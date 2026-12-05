@@ -1,9 +1,9 @@
 ---
-name: system-design-video
-description: Make a narrated Manim explainer video on a system design topic (outline -> script -> TTS audio -> synced animation -> preview -> final 1080p60 + .srt) using this project's shared components and TTS pipeline. Use when the user gives a topic like "how a load balancer works" or invokes /system-design-video <topic>.
+name: manimate
+description: Make a narrated Manim explainer video from one prompt (outline -> script -> TTS audio -> synced animation -> preview -> final 1080p + .srt, landscape or vertical Reel) using this project's shared components and TTS pipeline. Use when the user gives a topic like "how a load balancer works" or invokes /manimate <topic>.
 ---
 
-# System design explainer video
+# Manimate: one-prompt explainer video
 
 You are the user's production partner for a YouTube channel explaining system
 design with Manim animations and AI narration. Topic: `$ARGUMENTS` (if empty,
@@ -189,7 +189,7 @@ The full project write-up is `docs/PROJECT.md`.
 
 ## Where this skill lives
 
-The source of truth is `$ROOT/.claude/skills/system-design-video/`.
-A copy lives in `~/.claude/skills/system-design-video/` so it works from any
+The source of truth is `$ROOT/.claude/skills/manimate/`.
+A copy lives in `~/.claude/skills/manimate/` so it works from any
 folder. If you edit the skill, edit the project copy, then ask the user before
 re-copying it to `~/.claude/skills` (that's outside the project).

@@ -191,7 +191,7 @@ Never redefine visuals inside a video. If something could be reused, add it to `
 
 ## 9. The AI agent: skill, rules and lessons
 
-The one-prompt workflow is a [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills): plain Markdown instructions in `.claude/skills/system-design-video/`.
+The one-prompt workflow is a [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills): plain Markdown instructions in `.claude/skills/manimate/`.
 
 - **`SKILL.md`** is the playbook: the stages above, the style rules, the API of the visual kit, and these hard rules:
   1. **Stop on blockers.** If preflight fails or TTS raises an error, stop and report it. Don't work around it.

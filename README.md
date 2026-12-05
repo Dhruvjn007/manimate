@@ -5,7 +5,7 @@
 You type one line into [Claude Code](https://claude.com/claude-code):
 
 ```
-/system-design-video how a load balancer works
+/manimate how a load balancer works
 ```
 
 and you get back a [Manim](https://www.manim.community/) animated video. It has a natural voiceover, the animations are timed to the words, subtitles are included, and it renders at 1080p. It can make normal 16:9 YouTube videos or vertical 9:16 Reels/Shorts with burned-in captions.
@@ -28,7 +28,7 @@ More than 240 videos have been made with this repo: system design, backend devel
                                       cached)   by audio)  checked)   captions)
 ```
 
-1. An AI agent (Claude Code, following the playbook in [`.claude/skills/system-design-video/SKILL.md`](.claude/skills/system-design-video/SKILL.md)) writes a scene outline and a narration script.
+1. An AI agent (Claude Code, following the playbook in [`.claude/skills/manimate/SKILL.md`](.claude/skills/manimate/SKILL.md)) writes a scene outline and a narration script.
 2. `common/tts.py` turns each narration line into speech and caches it by hash.
 3. The agent writes Manim scenes using a shared visual kit (`common/components.py`): servers, databases, caches, queues, requests that travel along arrows, code blocks and more. Each scene waits on the real audio length, so the visuals land on the words.
 4. `common/build.py` renders every scene, joins them, and writes subtitles. Reels also get captions burned into the video.
@@ -65,7 +65,7 @@ bash setup_env.sh                        # builds ./.venv (about 10 min, about 2
 
 ### Make the slash command available
 
-The skill is already inside the repo at `.claude/skills/system-design-video/`. Claude Code loads it automatically when you start `claude` **inside this folder**:
+The skill is already inside the repo at `.claude/skills/manimate/`. Claude Code loads it automatically when you start `claude` **inside this folder**:
 
 ```bash
 cd manimate
@@ -75,7 +75,7 @@ claude
 If you want to use it from any folder, copy the skill to your user skills folder:
 
 ```bash
-mkdir -p ~/.claude/skills && cp -r .claude/skills/system-design-video ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r .claude/skills/manimate ~/.claude/skills/
 ```
 
 Then start Claude Code with `claude --add-dir /path/to/manimate`.
@@ -87,7 +87,7 @@ Then start Claude Code with `claude --add-dir /path/to/manimate`.
 Inside Claude Code:
 
 ```
-/system-design-video how a CDN works
+/manimate how a CDN works
 ```
 
 The agent will:
@@ -151,7 +151,7 @@ manimate/
 │   ├── preflight.py          free checks before any work starts
 │   └── build.py              render, concat, subtitles, burned captions
 ├── videos/<slug>/            one folder per video (sources only; audio and renders are regenerated)
-├── .claude/skills/system-design-video/
+├── .claude/skills/manimate/
 │   ├── SKILL.md              the playbook the agent follows
 │   └── LESSONS.md            every mistake that cost time, and its fix
 └── docs/
@@ -183,7 +183,7 @@ Rebuild any of them with the three commands above.
 | `'X' object has no attribute ...` in one scene | A scene class is named like a Manim class (`Code`, `Create`, `Table`, `Queue`). Rename the scene. |
 | TTS stalls or times out | Run it on its own, not at the same time as a heavy render. Lines already generated are cached and won't be redone. |
 
-More lessons are in [LESSONS.md](.claude/skills/system-design-video/LESSONS.md).
+More lessons are in [LESSONS.md](.claude/skills/manimate/LESSONS.md).
 
 ## License
 

@@ -5,7 +5,7 @@
 You type one line:
 
 ```
-/system-design-video how a load balancer works
+/manimate how a load balancer works
 ```
 
 and you get back a narrated, animated 1080p60 explainer video with a matching
@@ -74,7 +74,7 @@ manim_videos/
 │   ├── audio/<hash>.wav      cached speech
 │   ├── media/                Manim's render output
 │   └── output/               preview.mp4/.srt, final.mp4/.srt, timings/, logs/
-├── .claude/skills/system-design-video/
+├── .claude/skills/manimate/
 │   ├── SKILL.md              the playbook the agent follows
 │   └── LESSONS.md            every mistake that cost time, and its fix
 └── docs/PROJECT.md           this file
@@ -523,4 +523,4 @@ V=videos/one_prompt_video_pipeline
 ./.venv/bin/python    -m common.build $V --final    # final.mp4 + final.srt
 ```
 
-Or, from any folder, in Claude Code: `/system-design-video <topic>`.
+Or, from any folder, in Claude Code: `/manimate <topic>`.
