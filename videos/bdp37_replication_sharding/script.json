@@ -1,0 +1,93 @@
+{
+  "title": "Database replication and sharding",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You scaled out to thirty app servers. Great. But they all talk to one database, and now that database is the thing on fire.",
+      "audio_path": "audio/456efc90aeec94cf.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "r1",
+      "scene": "Replicas",
+      "text": "Step one: replication. Keep one primary database that takes all the writes. Then add read replicas, copies that follow it.",
+      "audio_path": "audio/ca7326f1fb179cc9.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "r2",
+      "scene": "Replicas",
+      "text": "Every change on the primary streams to the replicas. Most apps read far more than they write, so spreading reads across copies takes a huge load off.",
+      "audio_path": "audio/f288d1bdbb621684.wav",
+      "duration": 10.5
+    },
+    {
+      "id": "l1",
+      "scene": "Lag",
+      "text": "The catch is replication lag. Copies are usually a little behind, maybe milliseconds, sometimes seconds.",
+      "audio_path": "audio/5e0de18357b1ad38.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "l2",
+      "scene": "Lag",
+      "text": "A user changes their address, the page reloads, the read hits a lagging replica, and they see the old address. The fix: read your own recent writes from the primary.",
+      "audio_path": "audio/a72cdb28958f5762.wav",
+      "duration": 12.2
+    },
+    {
+      "id": "f1",
+      "scene": "Failover",
+      "text": "Replicas also help when the primary dies. One replica gets promoted to be the new primary. But if replication was asynchronous, the last few writes may be lost.",
+      "audio_path": "audio/a77f9c7ef2a6255c.wav",
+      "duration": 11.95
+    },
+    {
+      "id": "s1",
+      "scene": "Sharding",
+      "text": "Replicas don't help with too many writes, or too much data for one machine. For that, you shard: split the rows across several databases.",
+      "audio_path": "audio/bb3c3b7f4ed31516.wav",
+      "duration": 10.075
+    },
+    {
+      "id": "s2",
+      "scene": "Sharding",
+      "text": "Pick a shard key, like user id. User id mod four picks one of four shards. Each shard holds a quarter of the users, and has its own replicas.",
+      "speak": "Pick a shard key, like user I D. User I D mod four picks one of four shards. Each shard holds a quarter of the users, and has its own replicas.",
+      "audio_path": "audio/fd60f4bcdf8670c1.wav",
+      "duration": 11.075
+    },
+    {
+      "id": "p1",
+      "scene": "Pain",
+      "text": "Sharding has real pain. A query across all users must ask every shard. Joins across shards are hard. And one huge seller can make a single shard hot.",
+      "audio_path": "audio/3a97dc5af6b14b25.wav",
+      "duration": 11.675
+    },
+    {
+      "id": "p2",
+      "scene": "Pain",
+      "text": "Changing the number of shards later means moving data around, live. Choose the shard key carefully.",
+      "audio_path": "audio/c1a8c252ce50b1d8.wav",
+      "duration": 6.825
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "So add read replicas first. They're cheap and simple. Shard only when writes or data size truly outgrow one primary.",
+      "audio_path": "audio/4d917c3fbdbe4040.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: replicas copy data to spread reads, lag is the trade off, and sharding splits data to spread writes, at a cost. Next up: message queues with Kafka and RabbitMQ. Follow for part thirty eight.",
+      "speak": "Recap: replicas copy data to spread reads, lag is the trade off, and sharding splits data to spread writes, at a cost. Next up: message queues with Kafka and Rabbit M Q. Follow for part thirty eight.",
+      "audio_path": "audio/94844157951ba3f1.wav",
+      "duration": 14.275
+    }
+  ]
+}

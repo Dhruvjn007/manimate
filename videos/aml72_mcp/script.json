@@ -1,0 +1,84 @@
+{
+  "title": "MCP (Model Context Protocol) explained",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Every AI app wants to connect to your tools: Google Drive, GitHub, Slack, your database. If each app builds its own connector for each tool, five apps and ten tools means fifty separate integrations.",
+      "audio_path": "audio/020652b147a22307.wav",
+      "duration": 15.025
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "MCP, the Model Context Protocol, introduced by Anthropic in 2024, is a standard plug. Think USB-C, for AI.",
+      "audio_path": "audio/2673096c72d2af38.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "a1",
+      "scene": "Arch",
+      "text": "On one side is the host: an AI app like Claude Desktop or a code editor. Inside it runs an MCP client.",
+      "audio_path": "audio/3af39168c61f1de3.wav",
+      "duration": 9.05
+    },
+    {
+      "id": "a2",
+      "scene": "Arch",
+      "text": "On the other side are MCP servers. Each one wraps a tool or data source, and speaks the same protocol, locally over standard input and output, or over HTTP.",
+      "audio_path": "audio/95a70d4ebd7cd2a6.wav",
+      "duration": 13.225
+    },
+    {
+      "id": "a3",
+      "scene": "Arch",
+      "text": "A server can offer three things. Tools, which are actions the model can call. Resources, which are data it can read. And prompts, which are reusable templates.",
+      "audio_path": "audio/e3181eb381c64065.wav",
+      "duration": 11.6
+    },
+    {
+      "id": "n1",
+      "scene": "NM",
+      "text": "Now build one MCP server for your college portal, and every MCP capable app can use it. Five apps plus ten servers: fifteen pieces instead of fifty.",
+      "audio_path": "audio/0092d558440b6d7b.wav",
+      "duration": 12.575
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "With FastMCP in Python, it's a few decorators. Create a server. Mark a function as a tool, with type hints and a docstring. The docstring becomes the description the model reads.",
+      "audio_path": "audio/c1a4d281c31a3788.wav",
+      "duration": 12.125
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "Expose a resource, like the latest notices, then call run. Point Claude Desktop at it, and the model can check attendance on its own.",
+      "audio_path": "audio/bd6aa82b3f7dc4bb.wav",
+      "duration": 9.775
+    },
+    {
+      "id": "s1",
+      "scene": "Safety",
+      "text": "One caution: servers can take real actions. Install only servers you trust, give them the minimum access they need, and keep confirmations on for anything risky.",
+      "audio_path": "audio/94ee1981a4a03957.wav",
+      "duration": 12.325
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. MCP standardises how AI apps connect to tools and data. Servers expose tools, resources and prompts. Build once, use everywhere.",
+      "audio_path": "audio/c0031a4f8bbe5c38.wav",
+      "duration": 12.075
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. What MCP server would you build for your college or workplace? Comment below. Next, evaluating LLM apps.",
+      "audio_path": "audio/06ac2231ab10160c.wav",
+      "duration": 9.925
+    }
+  ]
+}

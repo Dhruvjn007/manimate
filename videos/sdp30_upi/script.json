@@ -1,0 +1,84 @@
+{
+  "title": "Design UPI",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You scan a QR code at a chai stall and pay twenty rupees. Two seconds later, the shopkeeper's phone says: received. Money just moved between two different banks. How?",
+      "speak": "You scan a Q R code at a chai stall and pay twenty rupees. Two seconds later, the shopkeeper's phone says: received. Money just moved between two different banks. How?",
+      "audio_path": "audio/32b1c2f0f85ca6eb.wav",
+      "duration": 12.325
+    },
+    {
+      "id": "r1",
+      "scene": "Players",
+      "text": "UPI isn't one app. It's a network, run by NPCI, that connects every bank and every payment app.",
+      "speak": "U P I isn't one app. It's a network, run by N P C I, that connects every bank and every payment app.",
+      "audio_path": "audio/e5ec8894df178366.wav",
+      "duration": 8.175
+    },
+    {
+      "id": "r2",
+      "scene": "Players",
+      "text": "The players: your payment app, your bank, the shop's bank, and NPCI's switch in the middle.",
+      "speak": "The players: your payment app, your bank, the shop's bank, and N P C I's switch in the middle.",
+      "audio_path": "audio/47b888a0aef95aa4.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "v1",
+      "scene": "Players",
+      "text": "Your UPI ID, like name at bank, is just an address. The switch looks it up to find the real bank account behind it.",
+      "speak": "Your U P I I D, like name at bank, is just an address. The switch looks it up to find the real bank account behind it.",
+      "audio_path": "audio/f452cf9e60fb2e00.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "f1",
+      "scene": "Flow",
+      "text": "When you pay, the app sends the request to the switch, which asks your bank to debit twenty rupees. Your bank checks your PIN and your balance.",
+      "speak": "When you pay, the app sends the request to the switch, which asks your bank to debit twenty rupees. Your bank checks your PIN and your balance.",
+      "audio_path": "audio/87f585c240d8413c.wav",
+      "duration": 9.425
+    },
+    {
+      "id": "f2",
+      "scene": "Flow",
+      "text": "Then the switch tells the shop's bank to credit twenty rupees. Both banks confirm, and success goes back to both phones.",
+      "audio_path": "audio/7d882f5c256716f2.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "s1",
+      "scene": "Safety",
+      "text": "Every payment carries a unique transaction ID. If a reply gets lost, retrying with the same ID is safe. No double debit. That's idempotency.",
+      "speak": "Every payment carries a unique transaction I D. If a reply gets lost, retrying with the same I D is safe. No double debit. That's idempotency.",
+      "audio_path": "audio/e370fffcb5d39b46.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "p1",
+      "scene": "Safety",
+      "text": "And if the debit works but the credit fails? The payment goes pending, and a reconciliation process either completes it, or refunds you.",
+      "audio_path": "audio/efd87aca130ebe5e.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "s2",
+      "scene": "Safety",
+      "text": "At over ten billion payments a month, the switch is replicated across data centres, with strict timeouts at every hop.",
+      "audio_path": "audio/2000af98abcfbe25.wav",
+      "duration": 8.725
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: apps talk to a central switch, banks debit and credit, unique IDs make retries safe, and reconciliation fixes the rare half-done payment. Next up: IRCTC Tatkal booking. Follow for part thirty one.",
+      "speak": "Recap: apps talk to a central switch, banks debit and credit, unique I Ds make retries safe, and reconciliation fixes the rare half-done payment. Next up: I R C T C Tatkal booking. Follow for part thirty one.",
+      "audio_path": "audio/126db9386eb6ac45.wav",
+      "duration": 15.675
+    }
+  ]
+}

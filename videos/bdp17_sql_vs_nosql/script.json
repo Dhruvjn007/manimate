@@ -1,0 +1,113 @@
+{
+  "title": "SQL vs NoSQL: when to use which",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A startup picks a NoSQL database for its food app, because everyone says it scales.",
+      "speak": "A startup picks a no sequel database for its food app, because everyone says it scales.",
+      "audio_path": "audio/82d76811df49b49d.wav",
+      "duration": 6.375
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Six months later, they need refunds: match each order with its payment. No joins. So they glue the data together in app code, slowly and with bugs.",
+      "audio_path": "audio/1443ff5e612c283a.wav",
+      "duration": 10.825
+    },
+    {
+      "id": "s1",
+      "scene": "SQL",
+      "text": "SQL databases, like Postgres and MySQL, store data in tables with a fixed schema. Every row has the same columns.",
+      "speak": "Sequel databases, like Postgres and My sequel, store data in tables with a fixed schema. Every row has the same columns.",
+      "audio_path": "audio/ac00e887d45552b6.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "s2",
+      "scene": "SQL",
+      "text": "Tables point at each other with keys. An order has a user id. So one query can join users and orders, any way you like.",
+      "audio_path": "audio/63615308dcb8e649.wav",
+      "duration": 9.05
+    },
+    {
+      "id": "s3",
+      "scene": "SQL",
+      "text": "And transactions keep it all consistent, even when many things change at once.",
+      "audio_path": "audio/23433279c1edda49.wav",
+      "duration": 5.775
+    },
+    {
+      "id": "k1",
+      "scene": "Kinds",
+      "text": "NoSQL is really four different families. Document stores, like MongoDB, keep JSON like documents.",
+      "speak": "No sequel is really four different families. Document stores, like Mongo D B, keep Jason like documents.",
+      "audio_path": "audio/a23502db80496d12.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "k2",
+      "scene": "Kinds",
+      "text": "Key value stores, like Redis, are giant fast dictionaries. Wide column stores, like Cassandra, handle huge write volumes. And graph databases store relationships.",
+      "speak": "Key value stores, like Reddis, are giant fast dictionaries. Wide column stores, like Cassandra, handle huge write volumes. And graph databases store relationships.",
+      "audio_path": "audio/9dd193a10d2f9ce5.wav",
+      "duration": 12.05
+    },
+    {
+      "id": "d1",
+      "scene": "Document",
+      "text": "Here's where a document shines. A restaurant, with its whole menu nested inside it.",
+      "audio_path": "audio/33577d17fad99a68.wav",
+      "duration": 6.25
+    },
+    {
+      "id": "d2",
+      "scene": "Document",
+      "text": "The restaurant page reads one document and it's done. No joins needed, because the data is stored the way the screen uses it.",
+      "audio_path": "audio/965998da0f0ea049.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "t1",
+      "scene": "Tradeoffs",
+      "text": "So the trade off. SQL gives you flexible queries, joins, strong consistency, and a schema that keeps data clean.",
+      "speak": "So the trade off. Sequel gives you flexible queries, joins, strong consistency, and a schema that keeps data clean.",
+      "audio_path": "audio/11de253a0c83dad0.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "t2",
+      "scene": "Tradeoffs",
+      "text": "NoSQL gives you easy horizontal scaling and flexible shapes, but you must design around your exact access patterns up front.",
+      "speak": "No sequel gives you easy horizontal scaling and flexible shapes, but you must design around your exact access patterns up front.",
+      "audio_path": "audio/1c4463d6ba976afe.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "And schemaless has a cost. A year in, the same field exists as phone, phone number, and mobile, across different documents. Every read has to handle all three.",
+      "audio_path": "audio/6f30d14cb0610315.wav",
+      "duration": 11.025
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "A good default: start with Postgres. It goes much further than people think. Add a NoSQL store when one specific access pattern or scale demands it. Most real apps end up using both.",
+      "speak": "A good default: start with Postgres. It goes much further than people think. Add a no sequel store when one specific access pattern or scale demands it. Most real apps end up using both.",
+      "audio_path": "audio/12b80b33e6474c80.wav",
+      "duration": 13.175
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: SQL for relations and consistency, NoSQL for specific shapes and scale, and Postgres as the default. Next up: how indexes work, with B trees. Follow for part eighteen.",
+      "speak": "Recap: sequel for relations and consistency, no sequel for specific shapes and scale, and Postgres as the default. Next up: how indexes work, with B trees. Follow for part eighteen.",
+      "audio_path": "audio/3e018b3037d8117b.wav",
+      "duration": 13.475
+    }
+  ]
+}

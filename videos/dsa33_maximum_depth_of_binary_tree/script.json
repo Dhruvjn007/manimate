@@ -1,0 +1,401 @@
+{
+  "title": "Maximum Depth of Binary Tree (LeetCode 104)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 33,
+    "lc": 104,
+    "title": "Maximum Depth of Binary Tree",
+    "topic": "Trees",
+    "diff": "Easy",
+    "hook": "1 + max(left, right)",
+    "follow": "Now find the MINIMUM depth.\nWhy is it trickier?",
+    "hint": "a node with one child isn't a leaf",
+    "next": "Same Tree (LeetCode 100)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one oh four. Maximum Depth of Binary Tree.",
+      "speak": "LeetCode one oh four... Maximum Depth of Binary Tree.",
+      "audio_path": "audio/03c665bab91092cd.wav",
+      "duration": 4.725
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The template for almost every tree problem: ask the children, then combine their answers.",
+      "audio_path": "audio/3f190dd7cfe74ebf.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get the root of a binary tree. Return its maximum depth: the number of nodes on the longest path from the root down to a leaf.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            3,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ],
+          "y": 2.6,
+          "w": 5.0,
+          "lh": 1.2
+        }
+      ],
+      "audio_path": "audio/4b11904e120ecec8.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Three, twenty, fifteen is three nodes deep. That's the longest path, so the answer is three.",
+      "do": [
+        {
+          "hl": "t",
+          "i": [
+            0,
+            2,
+            5
+          ],
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "edge": "t",
+          "e": 2,
+          "c": "green"
+        },
+        {
+          "edge": "t",
+          "e": 5,
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "depth = 3",
+          "c": "green",
+          "y": -0.6,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/72959296dc13cc64.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "One approach is breadth first search: walk the tree level by level with a queue, and count the levels.",
+      "do": [
+        {
+          "heading": "Approach 1: count levels (BFS)"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            3,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ],
+          "y": 2.6,
+          "w": 5.0,
+          "lh": 1.2
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "blue",
+          "at": 0.4
+        },
+        {
+          "hl": "t",
+          "i": [
+            1,
+            2
+          ],
+          "c": "purple",
+          "at": 0.6
+        },
+        {
+          "hl": "t",
+          "i": [
+            5,
+            6
+          ],
+          "c": "yellow",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/9b00c5ffc2339c7d.wav",
+      "duration": 6.85
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Three levels, depth three. It's O of n time, and the queue can hold a whole level, up to n over two nodes.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "level 1 \u00b7 level 2 \u00b7 level 3",
+          "c": "yellow",
+          "y": 0.0,
+          "size": 30,
+          "at": 0.15
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(width)",
+          "y": -1.0,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/5ffff03dc5bdf0d7.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "The recursive view is even simpler. The depth of a tree is one, for the root, plus the deeper of its two subtrees.",
+      "do": [
+        {
+          "heading": "The idea: ask the children"
+        },
+        {
+          "new": "big",
+          "id": "e",
+          "text": "depth = 1 + max(L, R)",
+          "c": "green",
+          "y": 3.3,
+          "size": 42,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/5270db651cc27a7d.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "And an empty tree has depth zero. That's the base case. Like a manager asking each team lead how deep their team goes, and adding one.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "b",
+          "text": "empty  \u2192  0",
+          "c": "blue",
+          "y": 2.0,
+          "at": 0.25
+        }
+      ],
+      "audio_path": "audio/d0bf7999bbb922e6.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Nine has no children: max of zero and zero, plus one, is one.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            3,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ],
+          "y": 2.6,
+          "w": 5.0,
+          "lh": 1.2
+        },
+        {
+          "hl": "t",
+          "i": 1,
+          "c": "yellow",
+          "at": 0.2
+        },
+        {
+          "new": "eq",
+          "id": "e9",
+          "text": "9 \u2192 1",
+          "c": "yellow",
+          "y": -0.2,
+          "x": -2.0,
+          "size": 32,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/c50cd1e85fd13e94.wav",
+      "duration": 5.475
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Fifteen and seven are leaves, depth one each. So twenty is one plus one: two.",
+      "do": [
+        {
+          "hl": "t",
+          "i": [
+            5,
+            6
+          ],
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "new": "eq",
+          "id": "e15",
+          "text": "15 \u2192 1,  7 \u2192 1",
+          "c": "yellow",
+          "y": -0.2,
+          "x": 1.3,
+          "size": 28
+        },
+        {
+          "hl": "t",
+          "i": 2,
+          "c": "blue",
+          "at": 0.6
+        },
+        {
+          "new": "eq",
+          "id": "e20",
+          "text": "20 \u2192 2",
+          "c": "blue",
+          "y": -1.0,
+          "x": 1.3,
+          "size": 32
+        }
+      ],
+      "audio_path": "audio/200b3aee72745769.wav",
+      "duration": 6.4
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Finally the root: one plus the max of one and two. Three!",
+      "do": [
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "new": "eq",
+          "id": "e3",
+          "text": "3 \u2192 1 + max(1, 2) = 3",
+          "c": "green",
+          "y": -1.7,
+          "size": 30,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/3aa6771e50604fcd.wav",
+      "duration": 4.55
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "The code: if the node is empty, return zero.",
+      "do": [
+        {
+          "heading": "Optimal: recursion (DFS)"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def maxDepth(root):\n  if not root:\n    return 0\n  return 1 + max(maxDepth(root.left),\n                 maxDepth(root.right))",
+          "y": 2.8,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ],
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/c1cff3cb9654cd7d.wav",
+      "duration": 3.75
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Otherwise return one plus the larger depth of the two subtrees.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ]
+        }
+      ],
+      "audio_path": "audio/fb48ba65e9a06383.wav",
+      "duration": 4.525
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every node once: O of n time. The call stack goes as deep as the tree: O of h space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(h)",
+          "y": 0.2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/554c9fccf48a30ca.wav",
+      "duration": 6.85
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: now find the MINIMUM depth, to the nearest leaf. Why is it trickier than it looks?",
+      "audio_path": "audio/de1b4544f458d4b6.wav",
+      "duration": 6.2
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: a node with only one child is not a leaf. Comment the bug you'd avoid... next up, Same Tree.",
+      "audio_path": "audio/57ad7d246d4ea045.wav",
+      "duration": 7.375
+    }
+  ]
+}

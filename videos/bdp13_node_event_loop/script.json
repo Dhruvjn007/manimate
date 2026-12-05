@@ -1,0 +1,111 @@
+{
+  "title": "The Node.js event loop, visualized",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Here's a classic interview puzzle. Log one. Set a timeout of zero that logs two. A promise that logs three. And log four.",
+      "audio_path": "audio/d6fbbafb0bc571fa.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Most people say one, two, three, four. The real answer is one, four, three, two. Let's see why.",
+      "audio_path": "audio/e4613b5612c809cb.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "p1",
+      "scene": "Parts",
+      "text": "Node runs your JavaScript on one thread, using a call stack. Whatever's on the stack runs right now.",
+      "speak": "Node runs your JavaScript on one thread, using a call stack. Whatever's on the stack runs right now.",
+      "audio_path": "audio/cc25f667920d5115.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "p2",
+      "scene": "Parts",
+      "text": "Slow things like timers, files and network are handed to Node's background APIs, built on a library called libuv.",
+      "speak": "Slow things like timers, files and network are handed to Node's background A P Is, built on a library called lib U V.",
+      "audio_path": "audio/6b70a525ce87c6f3.wav",
+      "duration": 9.4
+    },
+    {
+      "id": "p3",
+      "scene": "Parts",
+      "text": "When they finish, their callbacks wait in queues. There are two that matter: the microtask queue for promises, and the task queue for timers and I/O.",
+      "speak": "When they finish, their callbacks wait in queues. There are two that matter: the microtask queue for promises, and the task queue for timers and I O.",
+      "audio_path": "audio/4ab5a160a47b606e.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Line one goes on the stack and prints one. Line two hands a timer to the background. Zero milliseconds later, its callback lands in the task queue.",
+      "audio_path": "audio/3cb3bd08cffd12e1.wav",
+      "duration": 10.85
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Line three: the promise is already resolved, so its then callback goes straight into the microtask queue.",
+      "audio_path": "audio/b48adbe2c001c590.wav",
+      "duration": 6.625
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Line four runs and prints four. Now the stack is empty.",
+      "audio_path": "audio/fe11656e7f33c3b4.wav",
+      "duration": 4.5
+    },
+    {
+      "id": "d1",
+      "scene": "Drain",
+      "text": "Here's the rule. When the stack empties, Node first drains every microtask. So three prints.",
+      "audio_path": "audio/81ebd4440484687a.wav",
+      "duration": 6.025
+    },
+    {
+      "id": "d2",
+      "scene": "Drain",
+      "text": "Only then does the loop take the next task, the timer, and two prints last. One, four, three, two.",
+      "audio_path": "audio/07220acd39d28aa2.wav",
+      "duration": 6.85
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Now the danger. Put a loop that runs for two seconds after setting that zero millisecond timer. The timer can't fire for two seconds, because the stack is never empty.",
+      "speak": "Now the danger. Put a loop that runs for two seconds after setting that zero millisecond timer. The timer can't fire for two seconds, because the stack is never empty.",
+      "audio_path": "audio/f417a733aee11475.wav",
+      "duration": 12.375
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "On a server, it's the same story. One request parsing a fifty megabyte JSON file blocks every other user until it finishes.",
+      "speak": "On a server, it's the same story. One request parsing a fifty megabyte Jason file blocks every other user until it finishes.",
+      "audio_path": "audio/32034606219a5a13.wav",
+      "duration": 9.875
+    },
+    {
+      "id": "x1",
+      "scene": "Offload",
+      "text": "So keep handlers async, and move heavy CPU work off the loop, to worker threads or a separate service.",
+      "audio_path": "audio/2d1a3f02af688867.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: the stack runs first, then all microtasks, then one task, and repeat. Never block the loop. Next up: sync versus async, and blocking I/O. Follow for part fourteen.",
+      "speak": "Recap: the stack runs first, then all microtasks, then one task, and repeat. Never block the loop. Next up: sync versus async, and blocking I O. Follow for part fourteen.",
+      "audio_path": "audio/1169b6a81f77d46e.wav",
+      "duration": 11.9
+    }
+  ]
+}

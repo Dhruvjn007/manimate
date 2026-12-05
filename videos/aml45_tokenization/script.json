@@ -1,0 +1,84 @@
+{
+  "title": "Tokenization: BPE, WordPiece",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Welcome to part six, large language models. First surprise: an LLM never sees letters or words. It sees tokens, chunks like un, believ, and able.",
+      "audio_path": "audio/c0abe11e8aa67f48.wav",
+      "duration": 10.9
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "That's why some chatbots famously struggled to count the r's in strawberry. They never saw the letters one by one.",
+      "audio_path": "audio/1f96291c3ffdb6f8.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "w1",
+      "scene": "Why",
+      "text": "Why chunks? Whole words make the vocabulary huge, and any new word, slang or typo becomes unknown. Single characters make every sentence super long. Sub-word pieces sit in the sweet spot.",
+      "audio_path": "audio/07ed3e31320f982e.wav",
+      "duration": 14.425
+    },
+    {
+      "id": "b1",
+      "scene": "BPE",
+      "text": "The most common method is byte pair encoding, B P E. Start with every word split into single characters.",
+      "audio_path": "audio/f3a339e1f51fdaee.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "b2",
+      "scene": "BPE",
+      "text": "Count which pair of neighbours appears most often across the whole dataset. Say l and o. Merge them into a new token, l o.",
+      "audio_path": "audio/457abdd1ae656cf9.wav",
+      "duration": 8.775
+    },
+    {
+      "id": "b3",
+      "scene": "BPE",
+      "text": "Repeat. l o plus w becomes low. Then e r becomes er. Keep merging until the vocabulary reaches a target size, like fifty thousand or a hundred thousand tokens.",
+      "audio_path": "audio/2d3e6731a7ba51ab.wav",
+      "duration": 13.2
+    },
+    {
+      "id": "p1",
+      "scene": "WordPiece",
+      "text": "BERT uses WordPiece, a close cousin. It picks merges by how much they improve the likelihood of the data, and marks pieces inside a word with two hashes, like play, hash hash ing.",
+      "audio_path": "audio/ffcccc3b3a5d1665.wav",
+      "duration": 13.875
+    },
+    {
+      "id": "l1",
+      "scene": "Lang",
+      "text": "One catch: tokenizers trained mostly on English split other languages into many more pieces. The same sentence in Hindi can take several times as many tokens. That means higher cost and less fits in the context window.",
+      "audio_path": "audio/e368bb0c01ac3f34.wav",
+      "duration": 15.15
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "With OpenAI's tiktoken library, load an encoding, encode text into token IDs, and decode each ID to see the pieces. Count tokens before sending prompts, because APIs charge per token.",
+      "audio_path": "audio/59019df30cd81ca4.wav",
+      "duration": 14.55
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. LLMs read tokens. B P E builds them by merging frequent pairs. Token counts drive cost and context length.",
+      "audio_path": "audio/ec58184a8f373958.wav",
+      "duration": 10.325
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why would a model trained on tokens struggle to reverse the letters of a word? Comment below. Next, embeddings: words as vectors.",
+      "audio_path": "audio/8d6322a52afea272.wav",
+      "duration": 10.55
+    }
+  ]
+}

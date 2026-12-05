@@ -1,0 +1,92 @@
+{
+  "title": "SQL vs NoSQL: which to pick and when",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You're building a new app. First big decision: where does the data live? SQL or NoSQL? Pick wrong, and you'll feel it for years.",
+      "speak": "You're building a new app. First big decision: where does the data live? Sequel, or no sequel? Pick wrong, and you'll feel it for years.",
+      "audio_path": "audio/368f512616f87ace.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "s1",
+      "scene": "SQL",
+      "text": "SQL databases, like MySQL and Postgres, store data in tables. Think of a neat Excel sheet, where every row has the same columns.",
+      "speak": "Sequel databases, like My sequel and Postgres, store data in tables. Think of a neat Excel sheet, where every row has the same columns.",
+      "audio_path": "audio/83d34db16e82b33a.wav",
+      "duration": 9.625
+    },
+    {
+      "id": "s2",
+      "scene": "SQL",
+      "text": "Tables link to each other. A users table and an orders table, connected by the user's ID.",
+      "speak": "Tables link to each other. A users table and an orders table, connected by the user's I D.",
+      "audio_path": "audio/c2455a34b16dc7d1.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "s3",
+      "scene": "SQL",
+      "text": "And they give you transactions. Sending money either fully happens, or doesn't happen at all. Never half.",
+      "audio_path": "audio/b99fa6b29ed01149.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "n1",
+      "scene": "NoSQL",
+      "text": "NoSQL databases, like MongoDB, are more relaxed. Each record is a document, and it can have whatever fields it needs.",
+      "speak": "No sequel databases, like Mongo D B, are more relaxed. Each record is a document, and it can have whatever fields it needs.",
+      "audio_path": "audio/ee9b5ec78dfafb3a.wav",
+      "duration": 9.6
+    },
+    {
+      "id": "n2",
+      "scene": "NoSQL",
+      "text": "They're built to spread across many machines, so they handle huge data and traffic more easily.",
+      "audio_path": "audio/946a60d17bf1f103.wav",
+      "duration": 6.55
+    },
+    {
+      "id": "n3",
+      "scene": "NoSQL",
+      "text": "There are a few kinds: document stores, key-value stores like Redis, wide-column stores like Cassandra, and graph databases.",
+      "audio_path": "audio/9787e1523d3f86cb.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "p1",
+      "scene": "Pick",
+      "text": "So which one? Pick SQL when the data has clear relationships and correctness matters. Payments, bookings, inventory.",
+      "speak": "So which one? Pick sequel when the data has clear relationships and correctness matters. Payments, bookings, inventory.",
+      "audio_path": "audio/cb5c31b9291da324.wav",
+      "duration": 8.7
+    },
+    {
+      "id": "p2",
+      "scene": "Pick",
+      "text": "Pick NoSQL when the shape keeps changing, or the scale is massive. Chat messages, activity feeds, sensor data.",
+      "speak": "Pick no sequel when the shape keeps changing, or the scale is massive. Chat messages, activity feeds, sensor data.",
+      "audio_path": "audio/f25bd9991f57959e.wav",
+      "duration": 8.3
+    },
+    {
+      "id": "p3",
+      "scene": "Pick",
+      "text": "And real companies use both. Orders can live in SQL, while live delivery locations sit in a NoSQL store.",
+      "speak": "And real companies use both. Orders can live in sequel, while live delivery locations sit in a no sequel store.",
+      "audio_path": "audio/3df7a4c6fac762cb.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: SQL means tables, relations and strong guarantees. NoSQL means flexible shapes and easy scaling. Next up: database indexing. Follow for part ten.",
+      "speak": "Recap: sequel means tables, relations and strong guarantees. No sequel means flexible shapes and easy scaling. Next up: database indexing. Follow for part ten.",
+      "audio_path": "audio/e5e9bafcbfb3e3e4.wav",
+      "duration": 12.875
+    }
+  ]
+}

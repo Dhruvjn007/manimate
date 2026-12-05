@@ -1,0 +1,140 @@
+{
+  "title": "Client-server and the request lifecycle",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You're hungry. You tap Place order on Swiggy. A spinner... two seconds... and then, Order placed.",
+      "audio_path": "audio/c8573b404301cf07.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "What actually happened in those two seconds? Let's follow that one tap through the backend.",
+      "audio_path": "audio/8cb60cb116ee4bff.wav",
+      "duration": 5.75
+    },
+    {
+      "id": "r1",
+      "scene": "Roles",
+      "text": "First, who does what. Your phone is the client. It asks for things and shows you the result.",
+      "audio_path": "audio/b8fb77105a7ed25b.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "r2",
+      "scene": "Roles",
+      "text": "The server owns the data and makes the decisions. Is the restaurant open? Is the price right? Never trust the client to decide that, because anyone can tamper with an app.",
+      "audio_path": "audio/4273dec86eb414e6.wav",
+      "duration": 11.85
+    },
+    {
+      "id": "q1",
+      "scene": "Request",
+      "text": "Your tap becomes a request. A method and a path: post to slash orders. Some headers, like your login token.",
+      "speak": "Your tap becomes a request. A method and a path: post, to slash orders. Some headers, like your login token.",
+      "audio_path": "audio/888b83c54f60f07c.wav",
+      "duration": 8.45
+    },
+    {
+      "id": "q2",
+      "scene": "Request",
+      "text": "And a body, in JSON, saying which restaurant and which dishes. Then it's sent off.",
+      "speak": "And a body, in Jason, saying which restaurant and which dishes. Then it's sent off.",
+      "audio_path": "audio/457617160d24426e.wav",
+      "duration": 5.725
+    },
+    {
+      "id": "v1",
+      "scene": "Arrival",
+      "text": "Swiggy doesn't have one server. It has hundreds. A load balancer picks one that's free and forwards your request to it.",
+      "audio_path": "audio/075eb73eeac5a6d5.wav",
+      "duration": 7.8
+    },
+    {
+      "id": "v2",
+      "scene": "Arrival",
+      "text": "On that machine, the web server receives the bytes and hands them to the app code that handles orders.",
+      "audio_path": "audio/167dfb3a790e53f1.wav",
+      "duration": 7.275
+    },
+    {
+      "id": "k1",
+      "scene": "Handler",
+      "text": "Now the handler runs a fixed checklist. Parse the JSON. Check your token: who are you?",
+      "speak": "Now the handler runs a fixed checklist. Parse the Jason. Check your token: who are you?",
+      "audio_path": "audio/f66999ed3610aa77.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "k2",
+      "scene": "Handler",
+      "text": "Validate: does this dish exist, is the restaurant open? Then the business logic works out the bill, with taxes and that coupon.",
+      "audio_path": "audio/5bb13adc87f8be7b.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "k3",
+      "scene": "Handler",
+      "text": "Finally, it writes the order to the database. Only once the database confirms is the order real.",
+      "audio_path": "audio/98316f098f20258e.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "s1",
+      "scene": "Response",
+      "text": "The server builds a response: status 201, created, plus the order details in JSON.",
+      "speak": "The server builds a response: status two oh one, created, plus the order details in Jason.",
+      "audio_path": "audio/9d94615a436346c7.wav",
+      "duration": 7.275
+    },
+    {
+      "id": "s2",
+      "scene": "Response",
+      "text": "It travels back the same way, and your app shows Order placed. One request in, one response out.",
+      "audio_path": "audio/99dfbe6a75e989b4.wav",
+      "duration": 7.15
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Now, failures. If your token has expired, the auth step stops right there and sends back 401. Nothing else runs.",
+      "speak": "Now, failures. If your token has expired, the auth step stops right there, and sends back four oh one. Nothing else runs.",
+      "audio_path": "audio/89268a36be24dd89.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "If the database is slow, your phone just keeps spinning, until it gives up with a timeout. The app has to handle every one of these outcomes.",
+      "audio_path": "audio/448c93b8371b6a59.wav",
+      "duration": 9.675
+    },
+    {
+      "id": "c1",
+      "scene": "Cost",
+      "text": "Split those two seconds by stage, and the database is usually the biggest slice. That's where most speed work happens.",
+      "audio_path": "audio/223893a1e145549c.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "c2",
+      "scene": "Cost",
+      "text": "And when not to do work in the request: sending the receipt email, or making an invoice PDF. Push that to a background job, and reply right away.",
+      "speak": "And when not to do work in the request: sending the receipt email, or making an invoice P D F. Push that to a background job, and reply right away.",
+      "audio_path": "audio/ff74e321f662163d.wav",
+      "duration": 10.85
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: the client asks, the server decides, and every request walks the same path and gets one response. Next up: an HTTP deep dive. Follow for part three.",
+      "speak": "Recap: the client asks, the server decides, and every request walks the same path, and gets one response. Next up: an H T T P deep dive. Follow for part three.",
+      "audio_path": "audio/2442ad9e67dc585a.wav",
+      "duration": 12.825
+    }
+  ]
+}

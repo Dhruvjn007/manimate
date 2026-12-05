@@ -1,0 +1,85 @@
+{
+  "title": "Horizontal vs vertical scaling",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Ten AM, Tatkal booking opens. Traffic jumps fifty times. Your single server hits a hundred percent CPU, and requests start timing out.",
+      "audio_path": "audio/9e870d12b6b05713.wav",
+      "duration": 10.45
+    },
+    {
+      "id": "v1",
+      "scene": "Vertical",
+      "text": "Option one: scale up, also called vertical scaling. Move to a bigger machine. Four cores, then sixteen, then sixty four.",
+      "audio_path": "audio/2dd8e7ebd11811ed.wav",
+      "duration": 9.225
+    },
+    {
+      "id": "v2",
+      "scene": "Vertical",
+      "text": "No code changes needed, which is lovely. But the price grows faster than the power, and eventually there's no bigger machine to buy.",
+      "audio_path": "audio/a6bbda0f1cce5c35.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "l1",
+      "scene": "VLimits",
+      "text": "And it's still one box. If it dies, everything dies. And resizing usually means a restart, which is downtime.",
+      "audio_path": "audio/3629be2690beec2f.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "z1",
+      "scene": "Horizontal",
+      "text": "Option two: scale out, or horizontal scaling. Add more ordinary servers behind a load balancer. Two, then six, then sixty.",
+      "audio_path": "audio/cccea65cb57db494.wav",
+      "duration": 10.025
+    },
+    {
+      "id": "z2",
+      "scene": "Horizontal",
+      "text": "Cost grows in a straight line, there's no ceiling, and losing one server just means slightly less capacity.",
+      "audio_path": "audio/6348c1b9418ce395.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "n1",
+      "scene": "Needs",
+      "text": "But scaling out has requirements. App servers must be stateless, with sessions and files in shared stores, so any server can take any request.",
+      "audio_path": "audio/301a37456a4afe25.wav",
+      "duration": 10.875
+    },
+    {
+      "id": "n2",
+      "scene": "Needs",
+      "text": "And all those servers still talk to one database. It becomes the next bottleneck. That's the next video's problem.",
+      "audio_path": "audio/71f5ec3955725d10.wav",
+      "duration": 8.15
+    },
+    {
+      "id": "a1",
+      "scene": "Auto",
+      "text": "In the cloud, horizontal scaling can be automatic. When average CPU stays above seventy percent, add instances. At three AM, when it's quiet, remove them and save money.",
+      "speak": "In the cloud, horizontal scaling can be automatic. When average C P U stays above seventy percent, add instances. At three A M, when it's quiet, remove them and save money.",
+      "audio_path": "audio/f528bc605236c45e.wav",
+      "duration": 13.625
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "So start simple: scale up first, it's one setting. Scale out the stateless app tier when you need resilience or more room. Leave the database for last, it's the hardest.",
+      "audio_path": "audio/0d0cff8847c959c8.wav",
+      "duration": 11.775
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: vertical is a bigger box with a ceiling, horizontal is more boxes that need stateless apps, and autoscaling follows the traffic. Next up: database replication and sharding. Follow for part thirty seven.",
+      "audio_path": "audio/aaeac9e8628e9370.wav",
+      "duration": 14.875
+    }
+  ]
+}

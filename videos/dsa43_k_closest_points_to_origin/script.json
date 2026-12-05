@@ -1,0 +1,429 @@
+{
+  "title": "K Closest Points to Origin (LeetCode 973)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 43,
+    "lc": 973,
+    "title": "K Closest Points to Origin",
+    "topic": "Heap / Priority Queue",
+    "diff": "Medium",
+    "hook": "A max-heap keeps the k best",
+    "follow": "Points arrive as an endless stream.\nKeep the k closest at all times?",
+    "hint": "the same max-heap, never resized",
+    "next": "Find Median from Data Stream (LeetCode 295)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode nine seventy three. K Closest Points to Origin.",
+      "speak": "LeetCode nine seventy three... K Closest Points to Origin.",
+      "audio_path": "audio/1840cd458279a3ef.wav",
+      "duration": 4.7
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Last time we kept the k largest with a min-heap. Now we flip it: the k smallest, with a max-heap.",
+      "audio_path": "audio/da38414a519f0ffb.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get points on a plane, and a number k. Return the k points closest to the origin, zero comma zero.",
+      "do": [
+        {
+          "heading": "The question  \u00b7  k = 2"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "O": [
+              0,
+              0
+            ],
+            "A": [
+              0.45,
+              1.35
+            ],
+            "B": [
+              -0.9,
+              0.9
+            ],
+            "C": [
+              2.25,
+              3.4
+            ],
+            "D": [
+              0,
+              0.5
+            ]
+          },
+          "edges": [],
+          "y": 0.4,
+          "x": -0.6
+        },
+        {
+          "new": "text",
+          "id": "lbl",
+          "text": "A(1,3)  B(\u22122,2)  C(5,8)  D(0,1)",
+          "c": "muted",
+          "y": -0.6,
+          "size": 24,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/229b9a6545f8fd43.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Distance squared is x squared plus y squared. A is ten, B is eight, C is eighty nine, D is one. The two closest are D and B.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "d\u00b2 = x\u00b2 + y\u00b2",
+          "c": "yellow",
+          "y": -1.4,
+          "size": 32,
+          "at": 0.1
+        },
+        {
+          "hl": "g",
+          "i": [
+            "D",
+            "B"
+          ],
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/9b510b44f4c44699.wav",
+      "duration": 9.975
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: compute every distance, sort all the points by it, and take the first k.",
+      "do": [
+        {
+          "heading": "Brute force: sort"
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            10,
+            8,
+            89,
+            1
+          ],
+          "y": 3.2,
+          "name": "d\u00b2",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            1,
+            8,
+            10,
+            89
+          ],
+          "y": 2.0,
+          "name": "sorted",
+          "index": false,
+          "c": "yellow",
+          "at": 0.5
+        },
+        {
+          "hl": "s",
+          "i": [
+            0,
+            1
+          ],
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/ec03bf05e4edfba9.wav",
+      "duration": 6.05
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "That's O of n log n. When n is huge and k is small, sorting everything is wasted work.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "y": 0.7,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/f772dce70c5c4476.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Keep the k closest so far in a MAX-heap, ordered by distance. The top is the FARTHEST of our current best k.",
+      "do": [
+        {
+          "heading": "The idea: max-heap of size k"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "top = worst of the best k",
+          "c": "yellow",
+          "y": 3.3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/7aaffc8309c8d799.wav",
+      "duration": 8.15
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "For each new point, push it. If the heap grows past k, pop the top, the farthest one. What remains are the k closest.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "push; if size > k: pop farthest",
+          "c": "blue",
+          "y": 2.4,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/1977a742f6fd3f08.wav",
+      "duration": 8.925
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Push A, distance ten. Push B, eight. The heap is full, with A on top as the farthest.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  k = 2"
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            "A:10",
+            "B:8",
+            "C:89",
+            "D:1"
+          ],
+          "y": 3.3,
+          "index": false,
+          "size": 1.3,
+          "fs": 26
+        },
+        {
+          "new": "bag",
+          "id": "h",
+          "name": "max-heap",
+          "values": [],
+          "y": 1.3,
+          "w": 4.6,
+          "h": 1.0
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "d",
+          "i": 0,
+          "name": "pt",
+          "side": "down"
+        },
+        {
+          "push": "h",
+          "v": "A:10",
+          "at": 0.2
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "at": 0.4
+        },
+        {
+          "push": "h",
+          "v": "B:8"
+        },
+        {
+          "flash": "h",
+          "k": "A:10",
+          "c": "yellow",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/b86b38b9ddbe334f.wav",
+      "duration": 6.15
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Push C, eighty nine. Too many, pop the farthest: C itself. Push D, distance one. Pop the farthest: A.",
+      "do": [
+        {
+          "move": "p",
+          "i": 2,
+          "at": 0.05
+        },
+        {
+          "push": "h",
+          "v": "C:89",
+          "c": "red"
+        },
+        {
+          "pop": "h",
+          "v": "C:89",
+          "at": 0.35
+        },
+        {
+          "move": "p",
+          "i": 3,
+          "at": 0.55
+        },
+        {
+          "push": "h",
+          "v": "D:1"
+        },
+        {
+          "pop": "h",
+          "v": "A:10",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/63c73d1d3942e6db.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "The heap holds B and D. Those are the two closest points.",
+      "do": [
+        {
+          "flash": "h",
+          "k": "B:8",
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "flash": "h",
+          "k": "D:1",
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return [B, D]",
+          "c": "green",
+          "y": -0.2,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/8eea267e3c389265.wav",
+      "duration": 4.4
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "Python only has a min-heap, so store negative distances to make it act like a max-heap.",
+      "do": [
+        {
+          "heading": "Optimal: max-heap"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "heap = []\nfor x, y in points:\n  heappush(heap, (-(x*x + y*y), x, y))\n  if len(heap) > k:\n    heappop(heap)\nreturn [[x, y] for _, x, y in heap]",
+          "y": 2.8,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": 2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/08a3ab9a449de8b7.wav",
+      "duration": 6.675
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Push each point. Over k, pop the farthest. Return what's left.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ],
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": 5,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/6707063eca9663f0.wav",
+      "duration": 4.825
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of n log k. Space O of k.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log k)",
+          "space": "O(k)",
+          "y": 0.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/1126c1569605eeb9.wav",
+      "duration": 3.25
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: if points arrive as an endless stream, how do you always know the k closest so far?",
+      "audio_path": "audio/132688dc93229287.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: it's the same heap, kept forever. Comment your answer... next up, Find Median from Data Stream.",
+      "audio_path": "audio/8b61121acc2baa0e.wav",
+      "duration": 7.225
+    }
+  ]
+}

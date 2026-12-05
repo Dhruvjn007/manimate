@@ -1,0 +1,93 @@
+{
+  "title": "Idempotency: why retries break things",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You pay four ninety nine for dinner. The request reaches the server, and your card is charged.",
+      "audio_path": "audio/1b853a1c2d1a3aaa.wav",
+      "duration": 6.625
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "But the reply gets lost in a tunnel. Your app shows a timeout, so you tap pay again. The server charges you... a second time.",
+      "audio_path": "audio/e049b73c58343c49.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "i1",
+      "scene": "Idea",
+      "text": "The fix has a fancy name: idempotency. Think of a lift button. Press it once or five times, and one lift comes.",
+      "audio_path": "audio/f159cb300c7fcc41.wav",
+      "duration": 7.275
+    },
+    {
+      "id": "i2",
+      "scene": "Idea",
+      "text": "An operation is idempotent if doing it twice has the same effect as doing it once. GET, PUT and DELETE are. POST, which creates something new each time, is not.",
+      "speak": "An operation is idempotent if doing it twice has the same effect as doing it once. Get, put, and delete are. Post, which creates something new each time, is not.",
+      "audio_path": "audio/d14eee81d8d9add0.wav",
+      "duration": 11.75
+    },
+    {
+      "id": "k1",
+      "scene": "Key",
+      "text": "So we make POST safe to retry with an idempotency key. When you tap pay, the app creates one random id for this payment, and sends it in a header.",
+      "speak": "So we make post safe to retry, with an idempotency key. When you tap pay, the app creates one random I D for this payment, and sends it in a header.",
+      "audio_path": "audio/766df1871fcdb12f.wav",
+      "duration": 9.6
+    },
+    {
+      "id": "k2",
+      "scene": "Key",
+      "text": "The server saves the key with the result. If the same key arrives again, it doesn't charge. It just returns the saved result. Retry all you want.",
+      "audio_path": "audio/b9d79d333313b9f0.wav",
+      "duration": 10.725
+    },
+    {
+      "id": "c1",
+      "scene": "CodeScene",
+      "text": "In code, it's a few lines. Read the key from the header, and look for a saved result.",
+      "audio_path": "audio/a81bc6e412a9daa6.wav",
+      "duration": 5.925
+    },
+    {
+      "id": "c2",
+      "scene": "CodeScene",
+      "text": "If one exists, return it straight away. Otherwise, charge the card, save the result under that key, and reply.",
+      "audio_path": "audio/ac453a39e92fbf43.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "r1",
+      "scene": "Race",
+      "text": "There's one trap. Two retries can arrive at the same moment. Both look up the key, both find nothing, and both charge.",
+      "audio_path": "audio/a1d85b7807b3729a.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "r2",
+      "scene": "Race",
+      "text": "The fix: insert the key first, with a unique constraint in the database. Only one insert can win. The other request waits, or gets told it's already in progress.",
+      "audio_path": "audio/fa50196d3fcbd5b4.wav",
+      "duration": 11.775
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "You don't need keys for reads, they're already safe. Expire old keys after a day or so. And a genuinely new payment must get a new key.",
+      "audio_path": "audio/4ee57ae496b63761.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: networks fail, clients retry, so make writes idempotent with a key, and insert it atomically. Next up: how a server handles many requests at once. Follow for part twelve.",
+      "audio_path": "audio/db3ff7c93caebed0.wav",
+      "duration": 13.525
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "title": "Clone Graph (LeetCode 133)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 53,
+    "lc": 133,
+    "title": "Clone Graph",
+    "topic": "Graphs",
+    "diff": "Medium",
+    "hook": "A map from old node to new node",
+    "follow": "Copy a linked list with random\npointers. (LeetCode 138)",
+    "hint": "the same old \u2192 new map",
+    "next": "Rotting Oranges (LeetCode 994)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one thirty three. Clone Graph.",
+      "speak": "LeetCode one thirty three... Clone Graph.",
+      "audio_path": "audio/8e8e0f5abdf5aec2.wav",
+      "duration": 3.5
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Making a deep copy of a graph. The danger is cycles. One hash map handles it.",
+      "audio_path": "audio/337954093332cf51.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a node in a connected, undirected graph. Each node has a value and a list of neighbours. Return a deep copy: brand new nodes, wired exactly the same way.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "1": [
+              -1,
+              1
+            ],
+            "2": [
+              1,
+              1
+            ],
+            "3": [
+              1,
+              -1
+            ],
+            "4": [
+              -1,
+              -1
+            ]
+          },
+          "edges": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "4",
+              "1"
+            ]
+          ],
+          "y": 2.4,
+          "x": -1.6
+        },
+        {
+          "new": "graph",
+          "id": "h",
+          "nodes": {
+            "1'": [
+              -1,
+              1
+            ],
+            "2'": [
+              1,
+              1
+            ],
+            "3'": [
+              1,
+              -1
+            ],
+            "4'": [
+              -1,
+              -1
+            ]
+          },
+          "edges": [
+            [
+              "1'",
+              "2'"
+            ],
+            [
+              "2'",
+              "3'"
+            ],
+            [
+              "3'",
+              "4'"
+            ],
+            [
+              "4'",
+              "1'"
+            ]
+          ],
+          "y": 2.4,
+          "x": 1.9,
+          "c": "green",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/78785d9f1077ad3f.wav",
+      "duration": 11.875
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The copy must not share a single node with the original. Changing one must never affect the other.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "no shared nodes",
+          "c": "yellow",
+          "y": 0.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/3f8d274a8995dc2e.wav",
+      "duration": 6.85
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "The naive recursion: copy a node, then recursively copy each neighbour. Start at one: copy two. From two: copy one... again. And again.",
+      "do": [
+        {
+          "heading": "Naive: copy recursively"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "1": [
+              -1,
+              1
+            ],
+            "2": [
+              1,
+              1
+            ],
+            "3": [
+              1,
+              -1
+            ],
+            "4": [
+              -1,
+              -1
+            ]
+          },
+          "edges": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "4",
+              "1"
+            ]
+          ],
+          "y": 2.4
+        },
+        {
+          "hl": "g",
+          "i": "1",
+          "c": "yellow",
+          "at": 0.35
+        },
+        {
+          "hl": "g",
+          "i": "2",
+          "c": "yellow",
+          "at": 0.5
+        },
+        {
+          "hl": "g",
+          "i": "1",
+          "c": "red",
+          "at": 0.7
+        },
+        {
+          "hl": "g",
+          "i": "2",
+          "c": "red",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/7d07cb14ce25ea91.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "The cycle makes it loop forever, creating infinite copies. Without remembering what we've already cloned, it never stops.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "cycle  \u2192  infinite recursion",
+          "c": "red",
+          "y": 0.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/17d4b96616b08b89.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Keep a hash map from each original node to its clone. Before cloning a node, check the map. If it's there, reuse that clone.",
+      "do": [
+        {
+          "heading": "The idea: old \u2192 new map"
+        },
+        {
+          "new": "map",
+          "id": "m",
+          "title": "clones",
+          "headers": [
+            "old",
+            "new"
+          ],
+          "y": 3.6,
+          "cw": 1.2,
+          "values": [
+            [
+              1,
+              "1'"
+            ],
+            [
+              2,
+              "2'"
+            ]
+          ],
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/e23a6c48d2b46acd.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "That map does two jobs. It's the visited set that breaks cycles, and it lets us wire edges to the right copies.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "visited set + lookup",
+          "c": "yellow",
+          "y": 0.9,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/140e20b3c908ed5b.wav",
+      "duration": 8.225
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Clone one, and record it. Visit neighbour two: not in the map, clone it. From two, neighbour one is already in the map. Just link to its clone.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "1": [
+              -1,
+              1
+            ],
+            "2": [
+              1,
+              1
+            ],
+            "3": [
+              1,
+              -1
+            ],
+            "4": [
+              -1,
+              -1
+            ]
+          },
+          "edges": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "4",
+              "1"
+            ]
+          ],
+          "y": 3.2,
+          "x": -1.6
+        },
+        {
+          "new": "map",
+          "id": "m",
+          "title": "clones",
+          "headers": [
+            "old",
+            "new"
+          ],
+          "y": 4.3,
+          "x": 2.0,
+          "cw": 1.0
+        },
+        {
+          "hl": "g",
+          "i": "1",
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "put": "m",
+          "k": 1,
+          "v": "1'"
+        },
+        {
+          "hl": "g",
+          "i": "2",
+          "c": "green",
+          "at": 0.35
+        },
+        {
+          "put": "m",
+          "k": 2,
+          "v": "2'"
+        },
+        {
+          "edge": "g",
+          "e": "1-2",
+          "c": "green"
+        },
+        {
+          "flash": "m",
+          "k": 1,
+          "c": "yellow",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/297628635c78503b.wav",
+      "duration": 10.15
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "From two, go to three: clone it. From three to four: clone it. Four's neighbour one is already cloned: link and stop.",
+      "do": [
+        {
+          "hl": "g",
+          "i": "3",
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "put": "m",
+          "k": 3,
+          "v": "3'"
+        },
+        {
+          "edge": "g",
+          "e": "2-3",
+          "c": "green"
+        },
+        {
+          "hl": "g",
+          "i": "4",
+          "c": "green",
+          "at": 0.4
+        },
+        {
+          "put": "m",
+          "k": 4,
+          "v": "4'"
+        },
+        {
+          "edge": "g",
+          "e": "3-4",
+          "c": "green"
+        },
+        {
+          "flash": "m",
+          "k": 1,
+          "c": "yellow",
+          "at": 0.7
+        },
+        {
+          "edge": "g",
+          "e": "4-1",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/31598f7803a846b8.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Every node cloned exactly once, every edge wired. Return the clone of the starting node.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return clones[start]",
+          "c": "green",
+          "y": 0.6,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/4b1c16674fa81598.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a clones map. If the node is already cloned, return its copy.",
+      "do": [
+        {
+          "heading": "Optimal: DFS + hash map"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "clones = {}\ndef clone(node):\n  if node in clones: return clones[node]\n  copy = Node(node.val)\n  clones[node] = copy\n  for nb in node.neighbors:\n    copy.neighbors.append(clone(nb))\n  return copy",
+          "y": 2.6,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/364aecd4f8cddfcc.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Otherwise make the copy and record it BEFORE visiting neighbours. That order is what breaks the cycles. Then clone and attach every neighbour.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 4,
+          "c": "red",
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ],
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/16c65d442d8336a8.wav",
+      "duration": 9.85
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every node and edge is handled once. Time O of V plus E. Space O of V for the map.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(V + E)",
+          "space": "O(V)",
+          "y": -0.8,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/31190d4f16bdc186.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: deep copy a linked list where each node also has a random pointer to any node.",
+      "audio_path": "audio/943700621cbddb31.wav",
+      "duration": 6.55
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: the very same old to new map. Comment your code... next up, Rotting Oranges.",
+      "audio_path": "audio/4d261bb1746dd0fb.wav",
+      "duration": 6.225
+    }
+  ]
+}

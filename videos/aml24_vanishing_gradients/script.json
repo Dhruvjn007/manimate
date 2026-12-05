@@ -1,0 +1,77 @@
+{
+  "title": "Vanishing and exploding gradients",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You build a fifty layer network. You train it for hours. The last layers learn fine, but the first layers... barely change at all. What happened?",
+      "audio_path": "audio/e37af26ba452aeb6.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "The gradient never reached them. It vanished on the way back.",
+      "audio_path": "audio/fa92dc31c94f2b07.wav",
+      "duration": 4.275
+    },
+    {
+      "id": "v1",
+      "scene": "Vanish",
+      "text": "Remember, backprop multiplies slopes layer by layer. The sigmoid's slope is at most a quarter.",
+      "audio_path": "audio/d33b5664a38f0caf.wav",
+      "duration": 6.6
+    },
+    {
+      "id": "v2",
+      "scene": "Vanish",
+      "text": "Multiply a quarter by itself twenty times, and you get about one in a trillion. The early layers get essentially no signal, so they stop learning.",
+      "audio_path": "audio/83882a6594f73807.wav",
+      "duration": 10.475
+    },
+    {
+      "id": "e1",
+      "scene": "Explode",
+      "text": "The opposite can happen too. If each factor is a bit bigger than one, say one point five, then fifty layers multiply it to over six hundred million.",
+      "audio_path": "audio/a0b5a30edc3ce267.wav",
+      "duration": 10.925
+    },
+    {
+      "id": "e2",
+      "scene": "Explode",
+      "text": "Weights take giant leaps, the loss shoots up, and soon you see NaN, not a number. That's an exploding gradient. It's common in RNNs and huge models.",
+      "audio_path": "audio/aa0a80eaa0c606c4.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "f1",
+      "scene": "Fixes",
+      "text": "Deep learning took off once we found the fixes. Use ReLU or GELU instead of sigmoid. Initialise weights carefully, so signals keep their size.",
+      "audio_path": "audio/ddefed0d1d765d9e.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "f2",
+      "scene": "Fixes",
+      "text": "Add normalisation layers. Add skip connections, so gradients have a highway straight back, that's ResNet. And for exploding gradients, clip them to a maximum size.",
+      "audio_path": "audio/4332e098166cc9f4.wav",
+      "duration": 11.825
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Long chains of multiplication shrink or blow up gradients. Good activations, init, normalisation, skip connections and clipping keep them healthy.",
+      "audio_path": "audio/027dba7898ea6cfe.wav",
+      "duration": 12.125
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Gradient clipping fixes exploding gradients. Why can't it fix vanishing ones? Comment below. Next, batch norm, layer norm and dropout.",
+      "audio_path": "audio/4cb44b7b194ce39b.wav",
+      "duration": 10.975
+    }
+  ]
+}

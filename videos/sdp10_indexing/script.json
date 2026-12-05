@@ -1,0 +1,85 @@
+{
+  "title": "Database indexing: why some queries are fast",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your app has ten crore users. Someone logs in, and the database has to find their row. Without help, it checks every row, one by one.",
+      "audio_path": "audio/9b537122b70fa6fd.wav",
+      "duration": 10.05
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "That's a full table scan. At ten crore rows, it takes seconds. Way too slow.",
+      "audio_path": "audio/d5b1bfd1a2bcf746.wav",
+      "duration": 6.175
+    },
+    {
+      "id": "a1",
+      "scene": "Book",
+      "text": "Think of a textbook. To find photosynthesis, you don't read every page. You check the index at the back... and jump straight to page two twelve.",
+      "audio_path": "audio/2152468c1b583f4b.wav",
+      "duration": 10.025
+    },
+    {
+      "id": "r1",
+      "scene": "Index",
+      "text": "A database index works the same way. It's a separate, sorted list that maps a value, like a phone number, to where its row lives.",
+      "audio_path": "audio/81ecd103fa50f945.wav",
+      "duration": 9.425
+    },
+    {
+      "id": "r2",
+      "scene": "Search",
+      "text": "Because it's sorted, the database can jump to the middle, then the middle again, like searching a dictionary.",
+      "audio_path": "audio/26266e47f5e6397c.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "r3",
+      "scene": "Search",
+      "text": "Ten crore rows take about twenty seven steps... instead of ten crore.",
+      "audio_path": "audio/a5b725d80f091b8a.wav",
+      "duration": 5.275
+    },
+    {
+      "id": "r4",
+      "scene": "BTree",
+      "text": "Most databases store indexes as a B-tree: a short, wide tree where each level narrows down the search.",
+      "speak": "Most databases store indexes as a B tree: a short, wide tree where each level narrows down the search.",
+      "audio_path": "audio/1b4b257d347c6e26.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "c1",
+      "scene": "Cost",
+      "text": "So why not index every column? Because indexes aren't free. Every insert or update has to update each index too, so writes get slower.",
+      "audio_path": "audio/44a16ae4b2847bd9.wav",
+      "duration": 10.675
+    },
+    {
+      "id": "c2",
+      "scene": "Cost",
+      "text": "And every index takes extra disk space.",
+      "audio_path": "audio/837fcb8a5cb8d1cd.wav",
+      "duration": 3.5
+    },
+    {
+      "id": "w1",
+      "scene": "Rule",
+      "text": "Rule of thumb: index the columns you search or filter by often, like email, phone or order date. Skip the ones you rarely query.",
+      "audio_path": "audio/bf50b6c1f968ab49.wav",
+      "duration": 10.05
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: an index is a sorted shortcut to your rows. Reads get much faster, writes get a little slower. Next up: replication, keeping copies of your data. Follow for part eleven.",
+      "audio_path": "audio/f088a1c5cc5281bc.wav",
+      "duration": 13.325
+    }
+  ]
+}

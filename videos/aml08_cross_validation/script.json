@@ -1,0 +1,98 @@
+{
+  "title": "Train/validation/test split and cross-validation",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Imagine a teacher hands out the exact exam questions as homework. Everyone scores a hundred. Does that score mean anything?",
+      "audio_path": "audio/9e0357026b89492d.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "No. And testing a model on the same data it trained on is exactly that. You need data the model has never seen.",
+      "audio_path": "audio/31b4ebfa8298bbe7.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "s1",
+      "scene": "Split",
+      "text": "So we split the data in three. The biggest chunk, around seventy percent, is the training set. The model learns its weights from this.",
+      "audio_path": "audio/d4470dcb087e11d6.wav",
+      "duration": 9.25
+    },
+    {
+      "id": "s2",
+      "scene": "Split",
+      "text": "Next, the validation set. We use it to make choices, like the learning rate, the lambda, or which model to pick.",
+      "audio_path": "audio/ccc40664f3741531.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "s3",
+      "scene": "Split",
+      "text": "Finally, the test set. Lock it away and touch it only once, at the very end, to report how good the model really is.",
+      "audio_path": "audio/1d5b7ff763a1e474.wav",
+      "duration": 8.225
+    },
+    {
+      "id": "s4",
+      "scene": "Split",
+      "text": "If you keep tweaking until the test score looks good, the test set quietly becomes training data, and your score is a lie. That's called data leakage.",
+      "audio_path": "audio/cb0b914a9e0886c4.wav",
+      "duration": 10.275
+    },
+    {
+      "id": "k1",
+      "scene": "KFold",
+      "text": "But what if you only have a thousand rows? One small validation set gives a noisy score. Enter k-fold cross-validation.",
+      "audio_path": "audio/2473decdd6d435bc.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "k2",
+      "scene": "KFold",
+      "text": "Split the training data into five folds. Train on four, validate on the fifth. Then rotate, so every fold gets one turn as the validation set.",
+      "audio_path": "audio/386156950535c468.wav",
+      "duration": 10.975
+    },
+    {
+      "id": "k3",
+      "scene": "KFold",
+      "text": "Average the five scores, and you get a much more reliable number, and you've used every row for both training and checking.",
+      "audio_path": "audio/b03820db50e1637e.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "In scikit-learn: train test split holds out the test set. Cross val score runs the five folds for you.",
+      "audio_path": "audio/a4b46e30c3511e7c.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "Then fit on the full training set, and score on the test set exactly once.",
+      "audio_path": "audio/b904cca1022cf078.wav",
+      "duration": 5.4
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Train to learn, validate to choose, test once to report.",
+      "audio_path": "audio/30a0f9f7fd4ff363.wav",
+      "duration": 5.4
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. You're predicting tomorrow's Sensex. Why is a random shuffle split a bad idea here? Comment below. Next, evaluation metrics.",
+      "audio_path": "audio/2957e23939b82d1e.wav",
+      "duration": 9.55
+    }
+  ]
+}

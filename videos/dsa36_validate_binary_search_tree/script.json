@@ -1,0 +1,440 @@
+{
+  "title": "Validate Binary Search Tree (LeetCode 98)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 36,
+    "lc": 98,
+    "title": "Validate Binary Search Tree",
+    "topic": "Trees",
+    "diff": "Medium",
+    "hook": "Pass down a (low, high) range",
+    "follow": "Solve it with an in-order traversal\nand O(1) extra state.",
+    "hint": "remember only the previous value",
+    "next": "Kth Smallest Element in a BST (LeetCode 230)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode ninety eight. Validate Binary Search Tree.",
+      "speak": "LeetCode ninety eight... Validate Binary Search Tree.",
+      "audio_path": "audio/583eb286392b2156.wav",
+      "duration": 4.275
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "There's a trap here that catches a lot of people. Let's walk right into it, and then out.",
+      "audio_path": "audio/530333bf7f1f21dd.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a binary tree. Is it a valid binary search tree? Every node in the left subtree must be smaller than the node, and every node in the right subtree larger.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            5,
+            4,
+            6,
+            null,
+            null,
+            3,
+            7
+          ],
+          "y": 2.8,
+          "w": 5.0,
+          "lh": 1.15
+        }
+      ],
+      "audio_path": "audio/474cb74426d794c0.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Check each parent and child: four is less than five, six is more. Three is less than six, seven is more. Looks fine!",
+      "do": [
+        {
+          "hl": "t",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "hl": "t",
+          "i": [
+            5,
+            6
+          ],
+          "c": "green",
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/2c75e925b9ba9036.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "But it's NOT valid. Three is in five's right subtree, and three is smaller than five. Every ancestor matters, not just the parent.",
+      "do": [
+        {
+          "hl": "t",
+          "i": 5,
+          "c": "red",
+          "at": 0.2
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "3 < 5 in the right subtree  \u2717",
+          "c": "red",
+          "y": -0.6,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/7493bcb0d4e69e67.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: for every node, scan its entire left subtree to confirm all values are smaller, and its right subtree for larger.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            5,
+            4,
+            6,
+            null,
+            null,
+            3,
+            7
+          ],
+          "y": 2.8,
+          "w": 5.0,
+          "lh": 1.15
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "hl": "t",
+          "i": [
+            2,
+            5,
+            6
+          ],
+          "c": "blue",
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/9c80dc1044114718.wav",
+      "duration": 8.275
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Each node can scan up to n others, so that's O of n squared in the worst case.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(h)",
+          "y": 0.0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/f686f2642d8ec986.wav",
+      "duration": 5.875
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Instead, carry a valid range down the tree. The root can be anything: minus infinity to infinity.",
+      "do": [
+        {
+          "heading": "The idea: allowed ranges"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            5,
+            4,
+            6,
+            null,
+            null,
+            3,
+            7
+          ],
+          "y": 2.8,
+          "w": 5.0,
+          "lh": 1.15
+        },
+        {
+          "new": "text",
+          "id": "r0",
+          "text": "(\u2212\u221e, \u221e)",
+          "c": "yellow",
+          "y": 4.3,
+          "x": 1.6,
+          "size": 24,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/e033148795260106.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Going left, the node becomes the new upper bound. Going right, it becomes the new lower bound. Each node must sit strictly inside its range.",
+      "do": [
+        {
+          "new": "text",
+          "id": "r1",
+          "text": "(\u2212\u221e, 5)",
+          "c": "blue",
+          "y": 1.6,
+          "x": -2.4,
+          "size": 24,
+          "at": 0.15
+        },
+        {
+          "new": "text",
+          "id": "r2",
+          "text": "(5, \u221e)",
+          "c": "purple",
+          "y": 2.6,
+          "x": 2.8,
+          "size": 24,
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "left: high = node \u00b7 right: low = node",
+          "c": "yellow",
+          "y": -0.6,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/308ebe2ffc9c6196.wav",
+      "duration": 10.525
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Five is in minus infinity to infinity. Good. Four must be in minus infinity to five. Good.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            5,
+            4,
+            6,
+            null,
+            null,
+            3,
+            7
+          ],
+          "y": 2.8,
+          "w": 5.0,
+          "lh": 1.15
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "5 in (\u2212\u221e, \u221e)  \u2713",
+          "c": "green",
+          "y": -0.2,
+          "size": 30,
+          "at": 0.1
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "green"
+        },
+        {
+          "update": "e",
+          "text": "4 in (\u2212\u221e, 5)  \u2713",
+          "c": "green",
+          "at": 0.55
+        },
+        {
+          "hl": "t",
+          "i": 1,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/9164a99b616951a8.wav",
+      "duration": 7.875
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Six must be in five to infinity. Good. Now three, the left child of six: its range is five to six.",
+      "do": [
+        {
+          "update": "e",
+          "text": "6 in (5, \u221e)  \u2713",
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "hl": "t",
+          "i": 2,
+          "c": "green"
+        },
+        {
+          "hl": "t",
+          "i": 5,
+          "c": "yellow",
+          "at": 0.55
+        },
+        {
+          "update": "e",
+          "text": "3 in (5, 6) ?",
+          "c": "yellow"
+        }
+      ],
+      "audio_path": "audio/35ab19e98b38d054.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Three is not between five and six. Invalid! Return false. The range caught what the parent check missed.",
+      "do": [
+        {
+          "hl": "t",
+          "i": 5,
+          "c": "red",
+          "at": 0.15
+        },
+        {
+          "update": "e",
+          "text": "3 in (5, 6)  \u2717  \u2192  false",
+          "c": "red"
+        }
+      ],
+      "audio_path": "audio/3b0e44b2fb3a0aec.wav",
+      "duration": 7.8
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a helper takes a node and its allowed low and high. An empty node is valid.",
+      "do": [
+        {
+          "heading": "Optimal: DFS with bounds"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def valid(node, lo=-inf, hi=inf):\n  if not node: return True\n  if not (lo < node.val < hi): return False\n  return (valid(node.left, lo, node.val) and\n          valid(node.right, node.val, hi))",
+          "y": 2.8,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/836715949e69514b.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "If the value is outside its range, fail. Otherwise check the left side with high set to this value, and the right side with low set to it.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 2
+        },
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ],
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/4e32b3ed7a265504.wav",
+      "duration": 9.925
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every node checked once: O of n time, O of h space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(h)",
+          "y": 0.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/ac272e4512a77751.wav",
+      "duration": 4.7
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: an in-order traversal of a valid BST is sorted. Can you validate it that way, remembering just one previous value?",
+      "audio_path": "audio/e7272e59a9ff5a0b.wav",
+      "duration": 10.025
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Comment your version below... next up, Kth Smallest Element in a BST.",
+      "audio_path": "audio/09204ddc9015dea8.wav",
+      "duration": 5.5
+    }
+  ]
+}

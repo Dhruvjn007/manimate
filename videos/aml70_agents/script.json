@@ -1,0 +1,77 @@
+{
+  "title": "AI agents: ReAct loop, planning, memory",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Plan a three day Goa trip under fifteen thousand rupees, find the cheapest train, and add it to my calendar. That's not one question. It's a dozen steps. An AI agent handles it by running an LLM in a loop, with tools.",
+      "audio_path": "audio/6052c2ec48aca5d6.wav",
+      "duration": 16.65
+    },
+    {
+      "id": "r1",
+      "scene": "ReAct",
+      "text": "The classic pattern is called ReAct: reason, then act. The model writes a thought: I need train prices first.",
+      "audio_path": "audio/ea767b1408f68640.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "r2",
+      "scene": "ReAct",
+      "text": "Then an action, a tool call: search trains from Delhi to Goa. Then an observation: the tool's result comes back.",
+      "audio_path": "audio/13d013bc5e526d1b.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "r3",
+      "scene": "ReAct",
+      "text": "Another thought: the sleeper class fits the budget, now hotels. Another action, another observation. The loop repeats until the model decides it's done, and gives a final answer.",
+      "audio_path": "audio/f1ebd7e3c3cf7e61.wav",
+      "duration": 12.725
+    },
+    {
+      "id": "p1",
+      "scene": "Plan",
+      "text": "Good agents also plan. Break the goal into steps: transport, stay, budget check, calendar. And replan when something fails, like a sold out train.",
+      "audio_path": "audio/5063dd74f3c34cd7.wav",
+      "duration": 10.9
+    },
+    {
+      "id": "m1",
+      "scene": "Memory",
+      "text": "Memory comes in two kinds. Short term is the context window: the conversation and the scratchpad of thoughts so far. When it gets long, summarise it.",
+      "audio_path": "audio/5a6dcc458b16e1b9.wav",
+      "duration": 10.825
+    },
+    {
+      "id": "m2",
+      "scene": "Memory",
+      "text": "Long term memory lives outside the model, often in a vector store, holding facts like: prefers window seats, vegetarian. The agent retrieves them when needed.",
+      "audio_path": "audio/bf4922360121b567.wav",
+      "duration": 11.625
+    },
+    {
+      "id": "x1",
+      "scene": "Risks",
+      "text": "The risks: agents can loop forever, rack up costs, and small errors compound over many steps. Web pages can even contain hidden instructions that hijack them. So add step limits, sandbox the tools, and require human approval for payments.",
+      "audio_path": "audio/fdef43bed5978e64.wav",
+      "duration": 17.475
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Thought, action, observation, repeat. Plan the steps, keep memory, and add guardrails.",
+      "audio_path": "audio/b0a58db6067ee591.wav",
+      "duration": 7.375
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. If each agent step is ninety five percent reliable, what's the chance a ten step task fully succeeds? Comment below. Next, multi agent systems with LangGraph.",
+      "audio_path": "audio/63124ee15abd4618.wav",
+      "duration": 12.125
+    }
+  ]
+}

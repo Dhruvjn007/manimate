@@ -1,0 +1,98 @@
+{
+  "title": "Normalization vs denormalization",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your orders table stores the restaurant's name and address inside every order. Ten thousand orders, ten thousand copies.",
+      "audio_path": "audio/9620dd0b63bbe1a4.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Then the restaurant moves. Your update script fails halfway. Now half the rows say the old address, half say the new one. Which one is true?",
+      "audio_path": "audio/99dad8b92f74e7e6.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "n1",
+      "scene": "Normalize",
+      "text": "Normalization means storing each fact exactly once. Pull the restaurant details into their own table.",
+      "audio_path": "audio/222dfddd23ac6e9c.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "n2",
+      "scene": "Normalize",
+      "text": "Each order just keeps a restaurant id, pointing to it. The address lives in one row. Change it once, and it's right everywhere.",
+      "audio_path": "audio/a66d964f6db2d8d8.wav",
+      "duration": 8.85
+    },
+    {
+      "id": "r1",
+      "scene": "Rules",
+      "text": "The textbook calls these normal forms. In plain words: one value per cell, no lists stuffed into a column.",
+      "audio_path": "audio/5969e70d42e57d93.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "r2",
+      "scene": "Rules",
+      "text": "And every column should describe the row's key, and nothing else. An order's row describes the order, not the restaurant.",
+      "audio_path": "audio/2b23f53f42e241dc.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "c1",
+      "scene": "Cost",
+      "text": "But there's a cost. The restaurant page now needs data from four tables: restaurant, menu, reviews and orders. That's four joins.",
+      "audio_path": "audio/15d55df5823b8e4a.wav",
+      "duration": 9.25
+    },
+    {
+      "id": "c2",
+      "scene": "Cost",
+      "text": "At millions of rows, on every page view, those joins get slow.",
+      "audio_path": "audio/fd89db420f688b2a.wav",
+      "duration": 4.95
+    },
+    {
+      "id": "d1",
+      "scene": "Denorm",
+      "text": "Denormalization is copying data on purpose, to make reads fast. Store the average rating and order count right on the restaurant row.",
+      "audio_path": "audio/aaea782abc08acbf.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "d2",
+      "scene": "Denorm",
+      "text": "The page now reads one row. The price is paid on writes: every new review must also update that copied rating.",
+      "audio_path": "audio/dd37ce3bc01bfdb9.wav",
+      "duration": 8.075
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "And if that update is ever missed, the copies drift. Four point five on the card, four point one on the reviews page. You need a job or trigger to keep them in sync.",
+      "audio_path": "audio/6b00934deb5e7484.wav",
+      "duration": 11.625
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "So normalize by default. Denormalize only the hot reads you've actually measured as slow, and own the extra write logic.",
+      "audio_path": "audio/8b2f95fea398c51a.wav",
+      "duration": 8.075
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: normalize to store each fact once, denormalize to speed up hot reads, and every copy needs keeping in sync. Next up: the N plus one query problem. Follow for part twenty two.",
+      "audio_path": "audio/483b52f3fc5bf4c6.wav",
+      "duration": 13.325
+    }
+  ]
+}

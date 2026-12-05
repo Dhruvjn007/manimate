@@ -1,0 +1,75 @@
+{
+  "title": "Build a URL shortener, part 2: cache and rate limits",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "An influencer shares one of our short links. Fifty thousand clicks a minute, all on the same code, and every single click hits the database.",
+      "audio_path": "audio/b3a41d05a65c8a98.wav",
+      "duration": 9.95
+    },
+    {
+      "id": "c1",
+      "scene": "CacheScene",
+      "text": "Redirects are the perfect thing to cache. First, check Redis for this code.",
+      "speak": "Redirects are the perfect thing to cache. First, check Reddis for this code.",
+      "audio_path": "audio/01a9b5576dc19c3f.wav",
+      "duration": 5.075
+    },
+    {
+      "id": "c2",
+      "scene": "CacheScene",
+      "text": "Hit? Redirect straight away, in about a millisecond. Miss? Read the database, store the answer in Redis for a day, then redirect.",
+      "speak": "Hit? Redirect straight away, in about a millisecond. Miss? Read the database, store the answer in Reddis for a day, then redirect.",
+      "audio_path": "audio/d8f7260d33e23317.wav",
+      "duration": 8.725
+    },
+    {
+      "id": "r1",
+      "scene": "HitRate",
+      "text": "Hot links stay in the cache, so the database barely notices the spike. And links almost never change, so a long expiry is safe. If a user edits one, just delete its key.",
+      "audio_path": "audio/aa9f65782fe69521.wav",
+      "duration": 12.525
+    },
+    {
+      "id": "a1",
+      "scene": "Abuse",
+      "text": "Now the other side. A spam bot starts creating a million short links, all pointing at phishing pages.",
+      "audio_path": "audio/a0475f8617372889.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "l1",
+      "scene": "Limit",
+      "text": "So we rate limit the create endpoint. Ten links per minute per user, counted in Redis with an atomic increment.",
+      "speak": "So we rate limit the create endpoint. Ten links per minute per user, counted in Reddis with an atomic increment.",
+      "audio_path": "audio/a413fd3cc326d5b6.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "l2",
+      "scene": "Limit",
+      "text": "Over the limit? Reply 429, too many requests. Real users never notice. The bot hits a wall.",
+      "speak": "Over the limit? Reply four twenty nine, too many requests. Real users never notice. The bot hits a wall.",
+      "audio_path": "audio/f4e9907e686db1af.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "s1",
+      "scene": "Safety",
+      "text": "Two more touches. Check every new URL against a blocklist of known bad domains. And don't count clicks inside the redirect. Drop a message on a queue, and let a worker update the stats, so redirects stay fast.",
+      "audio_path": "audio/6e35a295d8dc5def.wav",
+      "duration": 14.8
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: cache redirects in Redis, rate limit link creation, block bad domains, and count clicks asynchronously. Next, the finale: deploying it. Follow for part fifty.",
+      "speak": "Recap: cache redirects in Reddis, rate limit link creation, block bad domains, and count clicks asynchronously. Next, the finale: deploying it. Follow for part fifty.",
+      "audio_path": "audio/f2eafa40eb49b96a.wav",
+      "duration": 12.075
+    }
+  ]
+}

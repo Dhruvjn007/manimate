@@ -1,0 +1,84 @@
+{
+  "title": "Weight initialization",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Before training starts, every weight needs a first value. Easy, just set them all to zero? That quietly breaks everything.",
+      "audio_path": "audio/7555cf14f106bcdd.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "If every weight is the same, every neuron in a layer computes the same thing, and gets the same gradient. They stay identical forever. A hundred neurons, behaving like one.",
+      "audio_path": "audio/40980c31dba2c8ef.wav",
+      "duration": 12.525
+    },
+    {
+      "id": "s1",
+      "scene": "Scale",
+      "text": "So we use random values. But how big? Watch the signal as it passes through ten layers.",
+      "audio_path": "audio/0c5a70738b33782a.wav",
+      "duration": 6.775
+    },
+    {
+      "id": "s2",
+      "scene": "Scale",
+      "text": "Too small, and the values shrink layer after layer until they're all near zero. Gradients vanish.",
+      "audio_path": "audio/e4957384f1f69a2f.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "s3",
+      "scene": "Scale",
+      "text": "Too big, and they blow up layer after layer. Gradients explode.",
+      "audio_path": "audio/0ae60fe17ce384cf.wav",
+      "duration": 4.975
+    },
+    {
+      "id": "s4",
+      "scene": "Scale",
+      "text": "Just right, and the spread stays roughly the same through every layer. That's the goal.",
+      "audio_path": "audio/4be0d5fff1c35790.wav",
+      "duration": 5.65
+    },
+    {
+      "id": "x1",
+      "scene": "Rules",
+      "text": "The trick is to scale the random weights by how many inputs each neuron has, called fan in. More inputs, smaller weights.",
+      "audio_path": "audio/82c1ca243b7c4c55.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "x2",
+      "scene": "Rules",
+      "text": "Xavier, or Glorot, initialisation uses a variance of one over fan in. It suits tanh and sigmoid. He, or Kaiming, initialisation uses two over fan in, because ReLU zeroes out half the signal.",
+      "audio_path": "audio/e733690773010bb6.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "x3",
+      "scene": "Rules",
+      "text": "Good news: PyTorch already does this for you by default. Transformers like GPT use small random values with a standard deviation of about point zero two.",
+      "audio_path": "audio/e968134b4292465e.wav",
+      "duration": 11.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Random, not equal. Scaled by fan in. Xavier for tanh, He for ReLU.",
+      "audio_path": "audio/4f059c584c4dfe8c.wav",
+      "duration": 5.975
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why does setting every weight to point five fail, just like setting them to zero? Comment below. Next, building your first network in PyTorch.",
+      "audio_path": "audio/441d4be59f6aef56.wav",
+      "duration": 10.625
+    }
+  ]
+}

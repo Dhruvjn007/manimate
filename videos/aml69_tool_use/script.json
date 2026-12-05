@@ -1,0 +1,77 @@
+{
+  "title": "Function calling and tool use",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Ask a chatbot: is train twelve nine five one running late right now? It can't know. Its knowledge is frozen at training time. Unless you give it tools.",
+      "audio_path": "audio/97cac1f2130b20e2.wav",
+      "duration": 11.0
+    },
+    {
+      "id": "d1",
+      "scene": "Define",
+      "text": "Function calling works like this. You describe your tools to the model: a name, a description, and a JSON schema for the inputs. For example, get train status, which takes a train number.",
+      "audio_path": "audio/78ff77208aeb8e38.wav",
+      "duration": 13.4
+    },
+    {
+      "id": "l1",
+      "scene": "Loop",
+      "text": "The user asks a question. The model decides a tool would help, and instead of answering, it replies with a tool call: get train status, train number twelve nine five one.",
+      "audio_path": "audio/3112f52620f4d401.wav",
+      "duration": 12.275
+    },
+    {
+      "id": "l2",
+      "scene": "Loop",
+      "text": "Your code runs the real function, calling the railway API, and sends the result back to the model.",
+      "audio_path": "audio/142dfdbe03e81d13.wav",
+      "duration": 7.45
+    },
+    {
+      "id": "l3",
+      "scene": "Loop",
+      "text": "Now the model writes the final answer: running forty minutes late, expected at Mumbai Central by eight fifty.",
+      "audio_path": "audio/df15d40af518e144.wav",
+      "duration": 8.15
+    },
+    {
+      "id": "s1",
+      "scene": "Safety",
+      "text": "Notice: the model never runs anything itself. It only asks. Your code decides what actually executes. So validate the inputs, and ask the user before risky actions, like payments or deleting data.",
+      "audio_path": "audio/4a9292a6d42df725.wav",
+      "duration": 15.1
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "With the Anthropic SDK: define the tool with its input schema, and pass tools to messages dot create.",
+      "audio_path": "audio/101c1402b369d757.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "If the stop reason is tool use, find the tool call, run your function with its inputs, and send the result back as a tool result message. Then call the model again for the final answer.",
+      "audio_path": "audio/eda4348becd6cb16.wav",
+      "duration": 13.475
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Describe tools with schemas. The model requests calls. Your code executes them and returns results. The model answers.",
+      "audio_path": "audio/1cd6125a626617b0.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why should your code, not the model, decide whether to run a delete account tool call? Comment below. Next, AI agents.",
+      "audio_path": "audio/194c559de906ac95.wav",
+      "duration": 9.3
+    }
+  ]
+}

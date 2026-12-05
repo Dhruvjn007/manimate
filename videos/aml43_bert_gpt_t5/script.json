@@ -1,0 +1,77 @@
+{
+  "title": "Encoder-only (BERT) vs decoder-only (GPT) vs encoder-decoder (T5)",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "The original transformer had two towers: an encoder and a decoder. Since then, three families have split off, by keeping one tower, the other, or both.",
+      "audio_path": "audio/b943f9ed26d97f5a.wav",
+      "duration": 11.125
+    },
+    {
+      "id": "b1",
+      "scene": "BERT",
+      "text": "Encoder only, like BERT from Google. Every word can see every other word, in both directions.",
+      "audio_path": "audio/f8cc83f366c729f7.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "b2",
+      "scene": "BERT",
+      "text": "It's trained by hiding random words and guessing them: the cat sat on the mask. That builds deep understanding of a sentence. Great for search ranking, classifying, and finding answers in text. But it doesn't write.",
+      "audio_path": "audio/c08d0c50918d7546.wav",
+      "duration": 14.725
+    },
+    {
+      "id": "g1",
+      "scene": "GPT",
+      "text": "Decoder only, like GPT, LLaMA and Claude. Each word can only see the words before it, thanks to the mask.",
+      "audio_path": "audio/3184ca25b3525735.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "g2",
+      "scene": "GPT",
+      "text": "It's trained on one simple task: predict the next word. Scale that up, and you get models that write, chat, code and reason. Almost every modern chatbot is decoder only.",
+      "audio_path": "audio/a0a00cefac5266c3.wav",
+      "duration": 12.45
+    },
+    {
+      "id": "t1",
+      "scene": "T5",
+      "text": "Encoder decoder, like T5 and the original transformer. The encoder reads the full input, and the decoder writes an output, using cross attention.",
+      "audio_path": "audio/30ab714d137fbc63.wav",
+      "duration": 11.3
+    },
+    {
+      "id": "t2",
+      "scene": "T5",
+      "text": "T5 treats every task as text to text: translate English to German, summarise this, is this review positive. Natural for translation and summarisation.",
+      "audio_path": "audio/584d3aa572992a1c.wav",
+      "duration": 11.25
+    },
+    {
+      "id": "c1",
+      "scene": "Compare",
+      "text": "So, BERT understands, GPT generates, T5 transforms one text into another.",
+      "audio_path": "audio/2636d0fa5239c2ea.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Encoder only sees both ways and understands. Decoder only sees the past and generates. Encoder decoder maps input to output.",
+      "audio_path": "audio/8df58216ad70915a.wav",
+      "duration": 11.35
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. For ranking search results for a query, which family would you pick, and why? Comment below. Next, build a mini transformer in PyTorch.",
+      "audio_path": "audio/8c11c6302d56c987.wav",
+      "duration": 10.1
+    }
+  ]
+}

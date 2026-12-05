@@ -1,0 +1,95 @@
+{
+  "title": "Message queues: Kafka and RabbitMQ basics",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "When an order is placed, your API calls four services in a row: send an SMS, send an email, make the invoice, update analytics.",
+      "speak": "When an order is placed, your A P I calls four services in a row: send an S M S, send an email, make the invoice, update analytics.",
+      "audio_path": "audio/326e5da232da7239.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Then the SMS provider goes down for a minute. The call times out, and the whole order fails. Because of a text message.",
+      "speak": "Then the S M S provider goes down for a minute. The call times out, and the whole order fails. Because of a text message.",
+      "audio_path": "audio/161a09db22c440d5.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "q1",
+      "scene": "QueueScene",
+      "text": "A message queue breaks that chain. The order API, the producer, just drops a message: order placed. Then it replies to the user straight away.",
+      "audio_path": "audio/7e62716177a5f19a.wav",
+      "duration": 10.625
+    },
+    {
+      "id": "q2",
+      "scene": "QueueScene",
+      "text": "Consumers pick messages up at their own pace. If the SMS service is down, its messages simply wait in the queue until it's back. Nothing is lost, and orders keep flowing.",
+      "audio_path": "audio/6c8bfd1a46387d2d.wav",
+      "duration": 12.725
+    },
+    {
+      "id": "c1",
+      "scene": "ProdCons",
+      "text": "In code, the producer publishes a small JSON message to the orders queue. That's all the API does.",
+      "speak": "In code, the producer publishes a small Jason message to the orders queue. That's all the A P I does.",
+      "audio_path": "audio/cccede299fcca000.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "c2",
+      "scene": "ProdCons",
+      "text": "The consumer receives each message, does its job, and then acknowledges it. Only after the ack is the message considered done.",
+      "audio_path": "audio/f5402f519dc89096.wav",
+      "duration": 8.925
+    },
+    {
+      "id": "k1",
+      "scene": "Kinds",
+      "text": "Two popular tools work differently. RabbitMQ is a classic queue. A message goes to one consumer, and is deleted once it's acknowledged.",
+      "speak": "Two popular tools work differently. Rabbit M Q is a classic queue. A message goes to one consumer, and is deleted once it's acknowledged.",
+      "audio_path": "audio/55a065d03bab7b44.wav",
+      "duration": 10.725
+    },
+    {
+      "id": "k2",
+      "scene": "Kinds",
+      "text": "Kafka is a log. Messages are appended and kept for days. Each consumer group tracks its own position, so many groups can read the same events, and even replay old ones.",
+      "audio_path": "audio/2e4b82fa30f6180c.wav",
+      "duration": 12.0
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "What if a consumer crashes halfway? It never sent the ack, so the message is delivered again. That means handlers must be idempotent, safe to run twice.",
+      "audio_path": "audio/a65db86a30faa25c.wav",
+      "duration": 11.075
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "And a message that fails every single time gets moved to a dead letter queue, so it can't block everything behind it.",
+      "audio_path": "audio/7a05941509313cf7.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "Don't queue things that need an answer right now, like checking a password or a price. Queues add delay and more moving parts. Use them for work that can happen a moment later.",
+      "audio_path": "audio/2052e6d0a7b1beb8.wav",
+      "duration": 12.275
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: producers drop messages, consumers process at their own pace, acks prevent loss, and redelivery means idempotent handlers. Next up: background jobs and workers. Follow for part thirty nine.",
+      "audio_path": "audio/3229d75ef405e480.wav",
+      "duration": 14.975
+    }
+  ]
+}

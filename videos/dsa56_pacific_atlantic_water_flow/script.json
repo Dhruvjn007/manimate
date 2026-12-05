@@ -1,0 +1,658 @@
+{
+  "title": "Pacific Atlantic Water Flow (LeetCode 417)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 56,
+    "lc": 417,
+    "title": "Pacific Atlantic Water Flow",
+    "topic": "Graphs",
+    "diff": "Medium",
+    "hook": "Flow backwards from the oceans",
+    "follow": "Which cells drain to EXACTLY one\nocean? Same two searches?",
+    "hint": "symmetric difference of the sets",
+    "next": "Redundant Connection (LeetCode 684)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode four seventeen. Pacific Atlantic Water Flow.",
+      "speak": "LeetCode four seventeen... Pacific Atlantic Water Flow.",
+      "audio_path": "audio/26575659be05af2e.wav",
+      "duration": 4.9
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "When searching from every cell is too slow, search backwards from the destination instead.",
+      "audio_path": "audio/67161fa5048351a6.wav",
+      "duration": 6.4
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "A grid of land heights. The Pacific touches the top and left edges, the Atlantic the bottom and right. Rain flows to a neighbour that is equal or lower.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              1,
+              2,
+              2,
+              3,
+              5
+            ],
+            [
+              3,
+              2,
+              3,
+              4,
+              4
+            ],
+            [
+              2,
+              4,
+              5,
+              3,
+              1
+            ],
+            [
+              6,
+              7,
+              1,
+              4,
+              5
+            ],
+            [
+              5,
+              1,
+              1,
+              2,
+              4
+            ]
+          ],
+          "y": 2.4,
+          "size": 0.8
+        },
+        {
+          "new": "text",
+          "id": "p",
+          "text": "Pacific: top + left",
+          "c": "blue",
+          "y": 0.0,
+          "x": -1.7,
+          "size": 24,
+          "at": 0.4
+        },
+        {
+          "new": "text",
+          "id": "a",
+          "text": "Atlantic: bottom + right",
+          "c": "purple",
+          "y": 0.0,
+          "x": 1.8,
+          "size": 24,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/9625aafcf45d7659.wav",
+      "duration": 10.7
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Find every cell whose water can reach BOTH oceans. Here there are seven of them.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "c": "green",
+          "at": 0.35
+        }
+      ],
+      "audio_path": "audio/a77bbc447722942c.wav",
+      "duration": 5.725
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: from every single cell, run a search downhill, and check whether it touches both oceans.",
+      "do": [
+        {
+          "heading": "Brute force: search from each cell"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              1,
+              2,
+              2,
+              3,
+              5
+            ],
+            [
+              3,
+              2,
+              3,
+              4,
+              4
+            ],
+            [
+              2,
+              4,
+              5,
+              3,
+              1
+            ],
+            [
+              6,
+              7,
+              1,
+              4,
+              5
+            ],
+            [
+              5,
+              1,
+              1,
+              2,
+              4
+            ]
+          ],
+          "y": 2.4,
+          "size": 0.8
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            2
+          ],
+          "c": "yellow",
+          "at": 0.4
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "c": "blue",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/3d242c6f33e04818.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Each search can visit the whole grid, so that's O of m n squared. Lots of repeated work.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O((m\u00b7n)\u00b2)",
+          "space": "O(m\u00b7n)",
+          "y": -0.4,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/261335d09f267b2f.wav",
+      "duration": 6.825
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Reverse the question. Start from each ocean's edge, and walk UPHILL: to neighbours that are equal or higher. Every cell you reach can drain into that ocean.",
+      "do": [
+        {
+          "heading": "The idea: search uphill from the oceans"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "from ocean edges, go to h \u2265 current",
+          "c": "yellow",
+          "y": 3.3,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/656b060a28fadf59.wav",
+      "duration": 10.8
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Do it once for the Pacific, once for the Atlantic. The answer is the cells in both sets. Two searches total, instead of one per cell.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "answer = pacific \u2229 atlantic",
+          "c": "green",
+          "y": 2.4,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/ccebd7d1044c40a6.wav",
+      "duration": 9.55
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Search uphill from the Pacific edges. These are the cells that can drain to the Pacific.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              1,
+              2,
+              2,
+              3,
+              5
+            ],
+            [
+              3,
+              2,
+              3,
+              4,
+              4
+            ],
+            [
+              2,
+              4,
+              5,
+              3,
+              1
+            ],
+            [
+              6,
+              7,
+              1,
+              4,
+              5
+            ],
+            [
+              5,
+              1,
+              1,
+              2,
+              4
+            ]
+          ],
+          "y": 2.4,
+          "size": 0.8
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "c": "blue",
+          "at": 0.25
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "c": "blue",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/418cc552a4c524a9.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Now the Atlantic search, from the bottom and right edges.",
+      "do": [
+        {
+          "reset": "g",
+          "at": 0.1
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "c": "purple",
+          "at": 0.3
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "c": "purple",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/aa97f801fd13b11e.wav",
+      "duration": 4.25
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Cells in both sets can reach both oceans. Seven cells. That's the answer.",
+      "do": [
+        {
+          "reset": "g",
+          "at": 0.15
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "7 cells reach both",
+          "c": "green",
+          "y": -0.6,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/5e087a40d0dcea3c.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a DFS that adds a cell to a visited set, then moves to neighbours that are at least as high.",
+      "do": [
+        {
+          "heading": "Optimal: two reverse searches"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def dfs(r, c, seen):\n  seen.add((r, c))\n  for nr, nc in neighbours(r, c):\n    if (nr, nc) not in seen and h[nr][nc] >= h[r][c]:\n      dfs(nr, nc, seen)\npac, atl = set(), set()\nfor c in range(n): dfs(0, c, pac); dfs(m-1, c, atl)\nfor r in range(m): dfs(r, 0, pac); dfs(r, n-1, atl)\nreturn list(pac & atl)",
+          "y": 2.5,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/28d6a2af4800a035.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Run it from the Pacific edges into one set, and the Atlantic edges into another. Return their intersection.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 8,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/bfa2d232b9540027.wav",
+      "duration": 7.8
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each search visits each cell at most once. Time and space O of m times n.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(m\u00b7n)",
+          "space": "O(m\u00b7n)",
+          "y": -1.0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/b61f59f3ff6981f2.wav",
+      "duration": 5.9
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: which cells drain into exactly one ocean, not both?",
+      "audio_path": "audio/0258f95680b7ef67.wav",
+      "duration": 4.825
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: you already have both sets. Comment the one-liner... next up, Redundant Connection.",
+      "audio_path": "audio/fd6e3930b1c20042.wav",
+      "duration": 6.4
+    }
+  ]
+}

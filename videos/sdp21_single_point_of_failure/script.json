@@ -1,0 +1,78 @@
+{
+  "title": "Single point of failure, and how to avoid it",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your app has ten servers and two load balancers... and one database. One night, that database dies. Everything goes down.",
+      "audio_path": "audio/4e6d00da1db0ce28.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "That database was a single point of failure: one part that, when it fails, takes the whole system down with it.",
+      "audio_path": "audio/bbf8382b2ff61e77.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "a1",
+      "scene": "Wedding",
+      "text": "Think of a wedding running on one generator. When it trips, the lights, the music and the food warmers all go dark at once.",
+      "audio_path": "audio/f01976a2767a39eb.wav",
+      "duration": 8.7
+    },
+    {
+      "id": "f1",
+      "scene": "Find",
+      "text": "Finding them is simple. Walk through your diagram, box by box, and ask: what happens if this one dies?",
+      "audio_path": "audio/fa537227f8ad3d92.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "f2",
+      "scene": "Find",
+      "text": "Servers? We have ten. Fine. Load balancers? Two. Fine. Database? Only one. That's the problem.",
+      "audio_path": "audio/17453d960ae3ae72.wav",
+      "duration": 7.1
+    },
+    {
+      "id": "x1",
+      "scene": "Fix",
+      "text": "The fix is redundancy: at least two of everything that matters. A standby database, ready to take over the moment the main one fails.",
+      "audio_path": "audio/d21e7ade5db90fb2.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "x2",
+      "scene": "Fix",
+      "text": "And keep the copies apart. Two servers in the same rack die together when that rack loses power. So use different zones, even different cities.",
+      "audio_path": "audio/aee2a3b3156f4161.wav",
+      "duration": 10.3
+    },
+    {
+      "id": "s1",
+      "scene": "Hidden",
+      "text": "Watch for hidden ones too: a single DNS provider, a single payment gateway... or the one engineer who knows how everything works.",
+      "speak": "Watch for hidden ones too: a single D N S provider, a single payment gateway... or the one engineer who knows how everything works.",
+      "audio_path": "audio/0d12f8faf06679e5.wav",
+      "duration": 9.925
+    },
+    {
+      "id": "c1",
+      "scene": "Hidden",
+      "text": "Redundancy costs money, so spend it where it matters. Login and payments need backups. An internal report page can wait.",
+      "audio_path": "audio/341b93c98ec412b7.wav",
+      "duration": 8.975
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: a single point of failure is any one part that can take everything down. Find them, then add copies in different places. Next up: fault tolerance and circuit breakers. Follow for part twenty two.",
+      "audio_path": "audio/a88df9e28aec1f90.wav",
+      "duration": 14.575
+    }
+  ]
+}

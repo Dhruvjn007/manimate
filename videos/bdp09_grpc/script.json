@@ -1,0 +1,114 @@
+{
+  "title": "gRPC and Protocol Buffers",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Inside Zomato, the order service calls the payment service thousands of times a second. Each call is JSON over HTTP.",
+      "speak": "Inside Zomato, the order service calls the payment service thousands of times a second. Each call is Jason over H T T P.",
+      "audio_path": "audio/28b0c334b1a69045.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "A lot of CPU goes into turning objects into text and back. And when someone types amount with a typo, nothing catches it until production.",
+      "speak": "A lot of C P U goes into turning objects into text and back. And when someone types amount with a typo, nothing catches it until production.",
+      "audio_path": "audio/15805fd10b275e9f.wav",
+      "duration": 10.225
+    },
+    {
+      "id": "p1",
+      "scene": "Proto",
+      "text": "gRPC starts from a contract, written in a dot proto file. First, the messages: a payment request has an order id, an amount in paise, and a method.",
+      "speak": "G R P C starts from a contract, written in a dot proto file. First, the messages: a payment request has an order I D, an amount in paise, and a method.",
+      "audio_path": "audio/c872205f5a472abb.wav",
+      "duration": 12.1
+    },
+    {
+      "id": "p2",
+      "scene": "Proto",
+      "text": "Each field gets a number. On the wire, only the number is sent, never the name. That's part of why it's so small.",
+      "audio_path": "audio/66a459d41e176a8a.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "p3",
+      "scene": "Proto",
+      "text": "Then the service: a function called charge, that takes a payment request and returns a payment reply.",
+      "audio_path": "audio/34167553235f63dd.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "g1",
+      "scene": "Codegen",
+      "text": "A tool called protoc reads this file and generates code, in Go, Python, Java, whatever each team uses.",
+      "speak": "A tool called proto C reads this file and generates code, in Go, Python, Java, whatever each team uses.",
+      "audio_path": "audio/aca25cc9ecb0e0d9.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "g2",
+      "scene": "Codegen",
+      "text": "Now the order service just calls payments dot charge, like a local function. A wrong field name is a compile error, not a midnight incident.",
+      "audio_path": "audio/e7b20cb0e7da7302.wav",
+      "duration": 10.3
+    },
+    {
+      "id": "b1",
+      "scene": "Binary",
+      "text": "Here's the same payment as JSON: about sixty bytes of text, with field names repeated in every message.",
+      "speak": "Here's the same payment as Jason: about sixty bytes of text, with field names repeated in every message.",
+      "audio_path": "audio/98ea65b5aa1a4289.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "b2",
+      "scene": "Binary",
+      "text": "As protocol buffers, it's around fifteen bytes of binary. Smaller to send, and much faster to encode and decode.",
+      "audio_path": "audio/f98dac7f96052fe4.wav",
+      "duration": 8.85
+    },
+    {
+      "id": "s1",
+      "scene": "Streams",
+      "text": "gRPC runs on HTTP 2, so besides one request, one reply, it can stream. The server can push live order updates down one open call.",
+      "speak": "G R P C runs on H T T P two, so besides one request, one reply, it can stream. The server can push live order updates down one open call.",
+      "audio_path": "audio/84958cd0cfe56ed7.wav",
+      "duration": 12.85
+    },
+    {
+      "id": "s2",
+      "scene": "Streams",
+      "text": "Or both sides can stream at once, like a chat between two services.",
+      "audio_path": "audio/556089ea0ed4b301.wav",
+      "duration": 5.275
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "The downsides. Browsers can't call gRPC directly without a proxy. And you can't just read the bytes in a log or with curl.",
+      "speak": "The downsides. Browsers can't call G R P C directly without a proxy. And you can't just read the bytes in a log, or with curl.",
+      "audio_path": "audio/52b4d8fe1fcbf566.wav",
+      "duration": 9.675
+    },
+    {
+      "id": "w2",
+      "scene": "WhenNot",
+      "text": "So public APIs usually stay REST. gRPC shines between your own services, where speed and strict contracts matter most.",
+      "speak": "So public A P Is usually stay rest. G R P C shines between your own services, where speed and strict contracts matter most.",
+      "audio_path": "audio/190acafb0236782e.wav",
+      "duration": 9.95
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: write the contract first, send compact binary over HTTP 2, and use it inside your backend. Next up: WebSockets, polling and server sent events. Follow for part ten.",
+      "speak": "Recap: write the contract first, send compact binary over H T T P two, and use it inside your backend. Next up: web sockets, polling, and server sent events. Follow for part ten.",
+      "audio_path": "audio/664ccc7c39e295d2.wav",
+      "duration": 14.25
+    }
+  ]
+}

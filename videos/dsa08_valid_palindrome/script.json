@@ -1,0 +1,612 @@
+{
+  "title": "Valid Palindrome (LeetCode 125)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 8,
+    "lc": 125,
+    "title": "Valid Palindrome",
+    "topic": "Two Pointers",
+    "diff": "Easy",
+    "hook": "Two pointers, meeting in the middle",
+    "follow": "What if you may delete\nat most ONE character?",
+    "hint": "on a mismatch, try skipping either side",
+    "next": "3Sum (LeetCode 15)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one twenty five. Valid Palindrome.",
+      "speak": "LeetCode one twenty five... Valid Palindrome.",
+      "audio_path": "audio/66841754aa4011da.wav",
+      "duration": 4.1
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to the Two Pointers section. This is the simplest version of the pattern: two fingers, walking toward each other.",
+      "audio_path": "audio/34a30c670bd44c41.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a string. Ignoring case, and ignoring everything that isn't a letter or a digit, does it read the same forwards and backwards?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "T",
+            "a",
+            "c",
+            "o",
+            "_",
+            "c",
+            "a",
+            "t",
+            "!"
+          ],
+          "y": 3.3,
+          "size": 0.72,
+          "fs": 30
+        }
+      ],
+      "audio_path": "audio/04c9baf348d68fe3.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Taco cat, with a space and an exclamation mark. Drop those, lowercase it, and you get t a c o c a t. A palindrome! So true.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            4,
+            8
+          ],
+          "c": "red",
+          "at": 0.25
+        },
+        {
+          "new": "array",
+          "id": "c",
+          "values": [
+            "t",
+            "a",
+            "c",
+            "o",
+            "c",
+            "a",
+            "t"
+          ],
+          "y": 1.7,
+          "size": 0.72,
+          "fs": 30,
+          "c": "green",
+          "at": 0.55
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return true",
+          "c": "green",
+          "y": 0.5,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/319a661efdf4dd3e.wav",
+      "duration": 9.725
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "The straightforward way: build a cleaned copy with only lowercase letters and digits. Then reverse it, and compare.",
+      "do": [
+        {
+          "heading": "Brute force: clean + reverse"
+        },
+        {
+          "new": "array",
+          "id": "c",
+          "values": [
+            "t",
+            "a",
+            "c",
+            "o",
+            "c",
+            "a",
+            "t"
+          ],
+          "y": 3.2,
+          "size": 0.72,
+          "fs": 30,
+          "name": "clean"
+        },
+        {
+          "new": "array",
+          "id": "r",
+          "values": [
+            "t",
+            "a",
+            "c",
+            "o",
+            "c",
+            "a",
+            "t"
+          ],
+          "y": 2.0,
+          "size": 0.72,
+          "fs": 30,
+          "name": "rev",
+          "c": "yellow",
+          "at": 0.55
+        },
+        {
+          "par": [
+            {
+              "hl": "c",
+              "i": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "c": "green"
+            },
+            {
+              "hl": "r",
+              "i": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "c": "green"
+            }
+          ],
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/2f779df4166a3a21.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "It's one line, and it's already O of n time. But it builds two new strings, so it uses O of n extra space.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "clean == clean[::-1]",
+          "y": 0.7,
+          "size": 34
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -0.5,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/402e52acfab103a6.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "b3",
+      "scene": "Brute",
+      "text": "Interviewers usually follow up with: can you do it without the copies?",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "without extra copies?",
+          "c": "yellow",
+          "y": -1.4,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/4edc3f7e7a10fe65.wav",
+      "duration": 5.1
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Yes. Put one pointer at the start and one at the end. Compare the characters, and move both inward.",
+      "do": [
+        {
+          "heading": "The idea: two pointers"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "r",
+            "a",
+            "c",
+            "e",
+            "c",
+            "a",
+            "r"
+          ],
+          "y": 3.0,
+          "size": 0.8
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "a",
+          "i": 0,
+          "name": "L",
+          "at": 0.3
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "a",
+          "i": 6,
+          "name": "R",
+          "c": "blue",
+          "side": "down"
+        }
+      ],
+      "audio_path": "audio/3c4138f884100938.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "If they ever differ, it's not a palindrome. If the pointers meet in the middle, it is.",
+      "do": [
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 1
+            },
+            {
+              "move": "r",
+              "i": 5
+            }
+          ],
+          "at": 0.1
+        },
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 2
+            },
+            {
+              "move": "r",
+              "i": 4
+            }
+          ],
+          "at": 0.35
+        },
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 3
+            },
+            {
+              "move": "r",
+              "i": 3
+            }
+          ],
+          "at": 0.6
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/a175722eb3612988.wav",
+      "duration": 6.025
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "And when a pointer lands on a space or a symbol, it just skips over it.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "not a letter/digit?  skip it",
+          "c": "yellow",
+          "y": 0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/385c0773e54ce70f.wav",
+      "duration": 5.15
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Taco cat again. L is on capital T, R is on the exclamation mark. That's a symbol, so R skips left to t.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "T",
+            "a",
+            "c",
+            "o",
+            "_",
+            "c",
+            "a",
+            "t",
+            "!"
+          ],
+          "y": 3.0,
+          "size": 0.72,
+          "fs": 30
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "a",
+          "i": 0,
+          "name": "L",
+          "at": 0.2
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "a",
+          "i": 8,
+          "name": "R",
+          "c": "blue",
+          "side": "down"
+        },
+        {
+          "hl": "a",
+          "i": 8,
+          "c": "red",
+          "at": 0.6
+        },
+        {
+          "move": "r",
+          "i": 7,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/53e8e4149d23aa7d.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Lowercase T matches t. Move in. a matches a. c matches c.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            0,
+            7
+          ],
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 1
+            },
+            {
+              "move": "r",
+              "i": 6
+            }
+          ],
+          "at": 0.4
+        },
+        {
+          "hl": "a",
+          "i": [
+            1,
+            6
+          ],
+          "c": "green"
+        },
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 2
+            },
+            {
+              "move": "r",
+              "i": 5
+            }
+          ],
+          "at": 0.7
+        },
+        {
+          "hl": "a",
+          "i": [
+            2,
+            5
+          ],
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/82532c04c7f1c9a3.wav",
+      "duration": 4.875
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Now L is on o, and R lands on the space. Skip it. R moves to o as well. The pointers met. It's a palindrome!",
+      "do": [
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 3
+            },
+            {
+              "move": "r",
+              "i": 4
+            }
+          ],
+          "at": 0.1
+        },
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "red",
+          "at": 0.35
+        },
+        {
+          "move": "r",
+          "i": 3,
+          "at": 0.5
+        },
+        {
+          "hl": "a",
+          "i": 3,
+          "c": "green",
+          "at": 0.7
+        },
+        {
+          "new": "tag",
+          "id": "r2",
+          "text": "return true",
+          "c": "green",
+          "y": 1.0,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/78c455104b955b4c.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "Here's the code. L starts at zero, R at the end. While L is left of R, skip any non alphanumeric characters on both sides.",
+      "do": [
+        {
+          "heading": "Optimal: two pointers"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "l, r = 0, len(s) - 1\nwhile l < r:\n  while l < r and not s[l].isalnum(): l += 1\n  while l < r and not s[r].isalnum(): r -= 1\n  if s[l].lower() != s[r].lower():\n    return False\n  l, r = l + 1, r - 1\nreturn True",
+          "y": 2.6,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.15
+        },
+        {
+          "focus": "c",
+          "i": 1,
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ],
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/5ee80f8659d492d0.wav",
+      "duration": 9.675
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Compare the lowercase characters. A mismatch means false. Otherwise move both inward. If we finish, return true.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.55
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/fc67e1fcead788f1.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each character is visited once: O of n time. And just two indices: O of one space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": -0.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/e2a76e3e750c7829.wav",
+      "duration": 6.6
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if you're allowed to delete at most one character? Can it still become a palindrome?",
+      "audio_path": "audio/e31405df250424a1.wav",
+      "duration": 6.65
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: on the first mismatch, try skipping either side. Comment your answer... next up, 3Sum.",
+      "audio_path": "audio/c83fc7fe54ff216c.wav",
+      "duration": 7.025
+    }
+  ]
+}

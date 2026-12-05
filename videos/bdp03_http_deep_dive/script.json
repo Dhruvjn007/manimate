@@ -1,0 +1,147 @@
+{
+  "title": "HTTP deep dive: methods, status codes, headers",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A developer added a delete link to the cart page. A simple GET request: slash cart slash delete, with the item id.",
+      "speak": "A developer added a delete link to the cart page. A simple get request: slash cart, slash delete, with the item I D.",
+      "audio_path": "audio/bb9774c31a8d1d1f.wav",
+      "duration": 8.85
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Then a search engine crawler visited, followed every link... and emptied thousands of carts. The bug wasn't the code. It was the wrong HTTP method.",
+      "speak": "Then a search engine crawler visited, followed every link... and emptied thousands of carts. The bug wasn't the code. It was the wrong H T T P method.",
+      "audio_path": "audio/a125fc7ebe0ca774.wav",
+      "duration": 11.175
+    },
+    {
+      "id": "a1",
+      "scene": "Anatomy",
+      "text": "Let's open a real request. It's just text. The first line says the method, the path, and the version.",
+      "speak": "Let's open a real request. It's just text. The first line says the method, the path, and the version.",
+      "audio_path": "audio/b2444271559c2b3d.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "a2",
+      "scene": "Anatomy",
+      "text": "Then headers: one per line, name colon value. They carry extra information, like who you are and what format you're sending.",
+      "audio_path": "audio/16799f9ae1ac2443.wav",
+      "duration": 8.825
+    },
+    {
+      "id": "a3",
+      "scene": "Anatomy",
+      "text": "Then one empty line, and finally the body. Here, JSON describing the item to add.",
+      "speak": "Then one empty line, and finally the body. Here, Jason, describing the item to add.",
+      "audio_path": "audio/c4f71c70a8ecb460.wav",
+      "duration": 6.375
+    },
+    {
+      "id": "m1",
+      "scene": "Methods",
+      "text": "The method tells the server what you want to do. GET reads. POST creates something new.",
+      "speak": "The method tells the server what you want to do. Get reads. Post creates something new.",
+      "audio_path": "audio/651502b8fb585d63.wav",
+      "duration": 6.275
+    },
+    {
+      "id": "m2",
+      "scene": "Methods",
+      "text": "PUT replaces a whole thing. PATCH changes part of it. DELETE removes it.",
+      "speak": "Put replaces a whole thing. Patch changes part of it. Delete removes it.",
+      "audio_path": "audio/dbb7126602d59d7e.wav",
+      "duration": 5.4
+    },
+    {
+      "id": "m3",
+      "scene": "Methods",
+      "text": "And the rule that crawler broke: GET must be safe. Reading must never change data, because browsers, crawlers and caches will repeat GETs freely.",
+      "speak": "And the rule that crawler broke: get must be safe. Reading must never change data, because browsers, crawlers and caches will repeat gets freely.",
+      "audio_path": "audio/29ab1365d7b2f6dc.wav",
+      "duration": 10.625
+    },
+    {
+      "id": "s1",
+      "scene": "Status",
+      "text": "The server answers with a three digit status code. The first digit tells you the family.",
+      "audio_path": "audio/cab1dbe2d663a157.wav",
+      "duration": 6.425
+    },
+    {
+      "id": "s2",
+      "scene": "Status",
+      "text": "Two hundreds mean success: 200 OK, 201 created. Three hundreds mean go somewhere else, or use your cached copy.",
+      "speak": "Two hundreds mean success: two hundred okay, two oh one created. Three hundreds mean go somewhere else, or use your cached copy.",
+      "audio_path": "audio/3e4d77407a3959fe.wav",
+      "duration": 9.75
+    },
+    {
+      "id": "s3",
+      "scene": "Status",
+      "text": "Four hundreds mean the client messed up: 400 bad request, 401 not logged in, 403 not allowed, 404 not found, 429 slow down.",
+      "speak": "Four hundreds mean the client messed up: four hundred bad request, four oh one not logged in, four oh three not allowed, four oh four not found, four twenty nine slow down.",
+      "audio_path": "audio/94cdafcdfa7119ca.wav",
+      "duration": 12.875
+    },
+    {
+      "id": "s4",
+      "scene": "Status",
+      "text": "Five hundreds mean the server messed up. Easy way to remember: four is you, five is us.",
+      "speak": "Five hundreds mean the server messed up. Easy way to remember: four is you... five is us.",
+      "audio_path": "audio/b74f8a45992b19b7.wav",
+      "duration": 6.65
+    },
+    {
+      "id": "e1",
+      "scene": "Headers",
+      "text": "Responses have headers too. Content type tells the browser it's JSON, not a web page.",
+      "speak": "Responses have headers too. Content type tells the browser it's Jason, not a web page.",
+      "audio_path": "audio/07d4024292c813c7.wav",
+      "duration": 6.775
+    },
+    {
+      "id": "e2",
+      "scene": "Headers",
+      "text": "Cache control says how long it can be reused. And set cookie asks the browser to remember something for next time.",
+      "audio_path": "audio/a5e5af5b6e12848d.wav",
+      "duration": 8.175
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Now a very common mistake. The item is out of stock, and the server replies 200 OK, with an error hidden inside the body.",
+      "speak": "Now a very common mistake. The item is out of stock, and the server replies two hundred okay, with an error hidden inside the body.",
+      "audio_path": "audio/2f4f8fa81d030721.wav",
+      "duration": 9.75
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "Your monitoring sees only green. Retries and caches think it worked. Users are failing, and nobody knows. Use the real status code.",
+      "audio_path": "audio/bd240558ab1a36fe.wav",
+      "duration": 10.125
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "But don't overdo it either. Don't invent your own codes, and don't spend an hour choosing between two 4xx codes. Pick the obvious one and move on.",
+      "speak": "But don't overdo it either. Don't invent your own codes, and don't spend an hour choosing between two four hundred codes. Pick the obvious one, and move on.",
+      "audio_path": "audio/1005dfb656b67780.wav",
+      "duration": 10.725
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: the method says what you want, the status says how it went, and headers carry the details. Next up: HTTP 1, 2 and 3. Follow for part four.",
+      "speak": "Recap: the method says what you want, the status says how it went, and headers carry the details. Next up: H T T P one, two, and three. Follow for part four.",
+      "audio_path": "audio/dc09b5be01311ccf.wav",
+      "duration": 11.8
+    }
+  ]
+}

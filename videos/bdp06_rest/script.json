@@ -1,0 +1,131 @@
+{
+  "title": "What makes an API RESTful",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You join a new team and open their API. Get restaurants. Create new restaurant. Delete restaurant by id. Restaurant update two.",
+      "audio_path": "audio/646c17b33c9c2ace.wav",
+      "duration": 9.775
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Every endpoint is a surprise, and you have to read the code to guess each one. REST fixes this with a few simple rules.",
+      "speak": "Every endpoint is a surprise, and you have to read the code to guess each one. Rest fixes this with a few simple rules.",
+      "audio_path": "audio/b4b9fe0f881f1039.wav",
+      "duration": 8.625
+    },
+    {
+      "id": "i1",
+      "scene": "Idea",
+      "text": "Rule one: URLs name things, not actions. The things are called resources. Slash restaurants is the whole collection.",
+      "audio_path": "audio/c0d45afe0476dcf3.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "i2",
+      "scene": "Idea",
+      "text": "Slash restaurants slash 42 is one restaurant. And the action? That comes from the HTTP method, the verb.",
+      "speak": "Slash restaurants slash forty two is one restaurant. And the action? That comes from the H T T P method, the verb.",
+      "audio_path": "audio/a2347c74d9f7c0ec.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "t1",
+      "scene": "Routes",
+      "text": "So get restaurants lists them. Post to restaurants creates one. Get restaurants 42 fetches one.",
+      "speak": "So, get restaurants lists them. Post to restaurants creates one. Get restaurants forty two fetches one.",
+      "audio_path": "audio/e53f207bab28f949.wav",
+      "duration": 7.45
+    },
+    {
+      "id": "t2",
+      "scene": "Routes",
+      "text": "Patch updates it, and delete removes it. Two URLs, five methods, and a new developer can guess all of it.",
+      "audio_path": "audio/5c307ab966508ab7.wav",
+      "duration": 7.8
+    },
+    {
+      "id": "c1",
+      "scene": "Express",
+      "text": "Here's what that looks like in Express. Each route is a method, a path, and a handler function.",
+      "speak": "Here's what that looks like in Express. Each route is a method, a path, and a handler function.",
+      "audio_path": "audio/87b0ef0749f5f54b.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "c2",
+      "scene": "Express",
+      "text": "Colon id marks the variable part of the path. Creating returns 201. Deleting returns 204, meaning done, nothing to send back.",
+      "speak": "Colon I D marks the variable part of the path. Creating returns two oh one. Deleting returns two oh four, meaning done, nothing to send back.",
+      "audio_path": "audio/efe18241033f480c.wav",
+      "duration": 10.9
+    },
+    {
+      "id": "c3",
+      "scene": "Express",
+      "text": "FastAPI in Python looks almost identical. The pattern matters, not the framework.",
+      "speak": "Fast A P I in Python looks almost identical. The pattern matters, not the framework.",
+      "audio_path": "audio/bc6731c7acdf534a.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "r1",
+      "scene": "Rules",
+      "text": "Nice URLs alone don't make it RESTful though. Each request must be stateless, carrying its own auth.",
+      "speak": "Nice U R Ls alone don't make it restful though. Each request must be stateless, carrying its own auth.",
+      "audio_path": "audio/9004a6b4b9e64ef2.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "r2",
+      "scene": "Rules",
+      "text": "Use real status codes. Send resources as representations, usually JSON. Let GETs be cached. And nest related things, like a restaurant's menu.",
+      "speak": "Use real status codes. Send resources as representations, usually Jason. Let gets be cached. And nest related things, like a restaurant's menu.",
+      "audio_path": "audio/df8666aedbb849aa.wav",
+      "duration": 11.275
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "The classic anti-pattern: one endpoint, post to slash api, with the action hidden in the body.",
+      "speak": "The classic anti-pattern: one endpoint, post to slash A P I, with the action hidden in the body.",
+      "audio_path": "audio/2a69264f7da38d07.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "Now caches can't cache, retries can't tell safe from unsafe, and every tool that understands HTTP is blind.",
+      "speak": "Now caches can't cache, retries can't tell safe from unsafe, and every tool that understands H T T P is blind.",
+      "audio_path": "audio/6c51363eca86f0e3.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "Don't twist yourself into knots though. Refunding an order isn't create or delete. Post to orders 42 slash refund is perfectly fine.",
+      "speak": "Don't twist yourself into knots though. Refunding an order isn't create or delete. Post to orders forty two, slash refund, is perfectly fine.",
+      "audio_path": "audio/56a194e3871ecf7b.wav",
+      "duration": 10.45
+    },
+    {
+      "id": "w2",
+      "scene": "WhenNot",
+      "text": "And when screens need data from many resources at once, REST gets chatty. That's where GraphQL comes in.",
+      "speak": "And when screens need data from many resources at once, rest gets chatty. That's where Graph Q L comes in.",
+      "audio_path": "audio/54a85da9b80931df.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: nouns in the URL, verbs in the method, real status codes, and no hidden state. Next up: designing good endpoints. Follow for part seven.",
+      "audio_path": "audio/9ec3bf3ca5510158.wav",
+      "duration": 11.3
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "title": "RLHF, DPO and alignment explained",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Ask how to deal with a cockroach problem. One answer is clear and kind. Another is technically right, but rude and rambling. Both look fine to a simple imitation model.",
+      "audio_path": "audio/928b667aa2da8ef0.wav",
+      "duration": 12.45
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Alignment means steering a model to be helpful, honest and harmless, the way people actually want. The classic method is RLHF: reinforcement learning from human feedback.",
+      "audio_path": "audio/195159ca6c753ef7.wav",
+      "duration": 12.725
+    },
+    {
+      "id": "r1",
+      "scene": "RLHF",
+      "text": "Step one: start from the SFT model, and have it write several answers to the same prompt.",
+      "audio_path": "audio/f25ff3b1e7bbb280.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "r2",
+      "scene": "RLHF",
+      "text": "Step two: humans compare them. A is better than B. Thousands of these comparisons.",
+      "audio_path": "audio/34c849e22f126e33.wav",
+      "duration": 6.15
+    },
+    {
+      "id": "r3",
+      "scene": "RLHF",
+      "text": "Step three: train a reward model, a network that looks at an answer and predicts how much humans would like it.",
+      "audio_path": "audio/c25a530a7d3553a8.wav",
+      "duration": 7.475
+    },
+    {
+      "id": "r4",
+      "scene": "RLHF",
+      "text": "Step four: reinforcement learning, usually with an algorithm called PPO. The chatbot writes answers, the reward model scores them, and the chatbot is nudged towards higher scores.",
+      "audio_path": "audio/67059fa43358e6c0.wav",
+      "duration": 13.35
+    },
+    {
+      "id": "k1",
+      "scene": "Hack",
+      "text": "Careful though. Optimise a reward too hard, and the model finds loopholes, like padding every answer to look thorough. That's reward hacking. A penalty keeps it from drifting too far from the original model.",
+      "audio_path": "audio/48ddfaa0166fad9a.wav",
+      "duration": 14.25
+    },
+    {
+      "id": "d1",
+      "scene": "DPO",
+      "text": "In 2023 came DPO, direct preference optimisation. It skips the reward model and the RL loop entirely.",
+      "audio_path": "audio/e066ad3086db8e9e.wav",
+      "duration": 8.275
+    },
+    {
+      "id": "d2",
+      "scene": "DPO",
+      "text": "It trains directly on the preference pairs, with a simple loss that raises the probability of the chosen answer, and lowers the rejected one, relative to a frozen reference model. Simpler, cheaper, more stable, and now very popular.",
+      "audio_path": "audio/5837de364b043411.wav",
+      "duration": 16.7
+    },
+    {
+      "id": "a1",
+      "scene": "AIFeedback",
+      "text": "Some labs also use AI feedback guided by a written set of principles, sometimes called a constitution, to scale up the comparisons.",
+      "audio_path": "audio/af48a5d820eaa4b1.wav",
+      "duration": 9.95
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Collect preferences, train a reward model, optimise with RL. Or use DPO on the pairs directly.",
+      "audio_path": "audio/e41c5e50124a553d.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. If you trained a chatbot purely to maximise human thumbs up, what could go wrong? Comment below. Next, fine tuning with LoRA and QLoRA.",
+      "audio_path": "audio/25a7575e03c5dac5.wav",
+      "duration": 11.25
+    }
+  ]
+}

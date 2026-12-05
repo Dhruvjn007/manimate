@@ -1,0 +1,120 @@
+{
+  "title": "Client-server model: what happens when you open an app",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You tap Zomato. In under a second, restaurants near you show up.",
+      "audio_path": "audio/19dcc991584c2b19.wav",
+      "duration": 4.075
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "But your phone doesn't have that list. So where did it come from?",
+      "audio_path": "audio/1d0bf389a9565937.wav",
+      "duration": 4.45
+    },
+    {
+      "id": "r1",
+      "scene": "Roles",
+      "text": "Think of a restaurant. You, the customer, place an order. The kitchen prepares it and sends it out.",
+      "audio_path": "audio/18edef81d858fdf1.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "r2",
+      "scene": "Roles",
+      "text": "Apps work the same way. Your phone is the client. It asks for things.",
+      "audio_path": "audio/90860948d5a6bfdb.wav",
+      "duration": 5.075
+    },
+    {
+      "id": "r3",
+      "scene": "Roles",
+      "text": "The server is a computer in a data centre, switched on all the time. It answers.",
+      "audio_path": "audio/fa9f3f8ef518fd6f.wav",
+      "duration": 5.975
+    },
+    {
+      "id": "j1",
+      "scene": "Journey",
+      "text": "So what happens when you open the app? First, the app finds the server's address on the internet.",
+      "audio_path": "audio/5338a77d0f2b6d92.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "j2",
+      "scene": "Journey",
+      "text": "Then it sends a request: give me restaurants near this location.",
+      "speak": "Then it sends a request... give me restaurants near this location.",
+      "audio_path": "audio/fa70585e7135f016.wav",
+      "duration": 4.825
+    },
+    {
+      "id": "j3",
+      "scene": "Journey",
+      "text": "The server looks them up in its database...",
+      "audio_path": "audio/bc7cd666df60d9dc.wav",
+      "duration": 3.075
+    },
+    {
+      "id": "j4",
+      "scene": "Journey",
+      "text": "and sends back a response: a list of restaurants, with names, ratings and delivery times.",
+      "audio_path": "audio/8957ab4a7168a5e5.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "j5",
+      "scene": "Journey",
+      "text": "Your app turns that list into the screen you see. All of this, in a few hundred milliseconds.",
+      "audio_path": "audio/b1386f181798493f.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "w1",
+      "scene": "Why",
+      "text": "Why split it this way? One: your phone can't store every restaurant in India. The server can.",
+      "audio_path": "audio/c9ed312065952338.wav",
+      "duration": 7.025
+    },
+    {
+      "id": "w2",
+      "scene": "Why",
+      "text": "Two: when a restaurant changes its menu, it's updated in one place, and every phone sees it.",
+      "audio_path": "audio/a44fb0cde9ec17c7.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "w3",
+      "scene": "Why",
+      "text": "Three: important rules, like payments, run on the server, where users can't tamper with them.",
+      "audio_path": "audio/7fad6b79c47a36ef.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "The catch? The client depends on the server. If the server is down, every phone just shows a spinner.",
+      "audio_path": "audio/d01beb65a1218fce.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "And some apps skip the server entirely. Sharing a file over Bluetooth is peer to peer: two devices talk directly.",
+      "audio_path": "audio/8dff4b831e2186bb.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "So: the client asks, the server answers, and the internet carries the messages. Next up: what to do when one server isn't enough. Follow for part three.",
+      "audio_path": "audio/706f9cea5743b4d0.wav",
+      "duration": 10.675
+    }
+  ]
+}

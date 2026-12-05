@@ -1,0 +1,98 @@
+{
+  "title": "Loss functions: MSE, MAE, cross-entropy",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your model says the Swiggy order will arrive in thirty minutes. It takes forty five. How wrong was it?",
+      "audio_path": "audio/42f15037cc3ac264.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "A model can't learn from a feeling. It needs one number that says how wrong it was. That number is the loss, and training means making it smaller.",
+      "audio_path": "audio/6da24544e688f75a.wav",
+      "duration": 10.35
+    },
+    {
+      "id": "m1",
+      "scene": "MSE",
+      "text": "Loss one: mean squared error. Take each error, square it, and average.",
+      "audio_path": "audio/9a9b8da9ef41235c.wav",
+      "duration": 5.3
+    },
+    {
+      "id": "m2",
+      "scene": "MSE",
+      "text": "Errors of two, three and ten become four, nine and a hundred. Squaring punishes big mistakes much harder than small ones.",
+      "audio_path": "audio/d3ae1e3bc5c1c2ca.wav",
+      "duration": 9.075
+    },
+    {
+      "id": "a1",
+      "scene": "MAE",
+      "text": "Loss two: mean absolute error. Just drop the minus signs and average. Two, three and ten average to five.",
+      "audio_path": "audio/a1449d99b0e8a9f5.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "a2",
+      "scene": "MAE",
+      "text": "Now one order gets stuck in a traffic jam, an hour late. MSE explodes because of that one outlier. MAE barely moves.",
+      "audio_path": "audio/76b963322181e93a.wav",
+      "duration": 9.55
+    },
+    {
+      "id": "a3",
+      "scene": "MAE",
+      "text": "Picture them as curves. MSE is a smooth bowl that gets steep fast. MAE is a calm V shape.",
+      "audio_path": "audio/c85137a5f49533c4.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "x1",
+      "scene": "CrossEntropy",
+      "text": "But what if the answer isn't a number, it's a class? Is this photo a cat or a dog? The model outputs a probability.",
+      "audio_path": "audio/d1bc3279c581b465.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "x2",
+      "scene": "CrossEntropy",
+      "text": "Cross-entropy loss is minus log of the probability given to the right answer. Say ninety percent cat, when it is a cat, and the loss is tiny.",
+      "audio_path": "audio/3deb8506a3ae111f.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "x3",
+      "scene": "CrossEntropy",
+      "text": "Say ten percent, and the loss shoots up. Being confident and wrong gets punished the most.",
+      "audio_path": "audio/514309cbe781b5c9.wav",
+      "duration": 6.275
+    },
+    {
+      "id": "w1",
+      "scene": "Which",
+      "text": "So: predicting a number, use MSE, or MAE when there are wild outliers. Predicting a class, use cross-entropy.",
+      "audio_path": "audio/1a657418f7ba38c3.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Loss is how wrong the model is, as one number.",
+      "audio_path": "audio/743701a31ffeb105.wav",
+      "duration": 4.775
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Predicting flat prices in Mumbai, where a few sea-facing penthouses cost a hundred crore. MSE or MAE? Comment below. Next, gradient descent.",
+      "audio_path": "audio/b5148c30bd56d50b.wav",
+      "duration": 12.75
+    }
+  ]
+}

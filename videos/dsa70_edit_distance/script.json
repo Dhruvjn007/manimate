@@ -1,0 +1,616 @@
+{
+  "title": "Edit Distance (LeetCode 72)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 70,
+    "lc": 72,
+    "title": "Edit Distance",
+    "topic": "2D Dynamic Programming",
+    "diff": "Medium",
+    "hook": "Insert, delete, replace: take the min",
+    "follow": "Reduce the space to O(min(m, n))\nwith rolling rows.",
+    "hint": "you only read the previous row",
+    "next": "Maximum Subarray (LeetCode 53)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode seventy two. Edit Distance.",
+      "speak": "LeetCode seventy two... Edit Distance.",
+      "audio_path": "audio/db9638ebccc0bf7a.wav",
+      "duration": 3.325
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "How spell checkers decide which word you meant. Three operations, one table.",
+      "audio_path": "audio/61302d6b619e6ca3.wav",
+      "duration": 5.6
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Convert word one into word two using the fewest operations. Each operation inserts, deletes, or replaces one character.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "horse  \u2192  ros",
+          "c": "yellow",
+          "y": 3.3,
+          "size": 40
+        }
+      ],
+      "audio_path": "audio/eccf747907c9b366.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Replace h with r: rorse. Delete r: rose. Delete e: ros. Three operations.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "s1",
+          "text": "horse \u2192 rorse  (replace)",
+          "c": "blue",
+          "y": 2.2,
+          "size": 28,
+          "at": 0.1
+        },
+        {
+          "new": "eq",
+          "id": "s2",
+          "text": "rorse \u2192 rose   (delete)",
+          "c": "purple",
+          "y": 1.4,
+          "size": 28,
+          "at": 0.45
+        },
+        {
+          "new": "eq",
+          "id": "s3",
+          "text": "rose  \u2192 ros    (delete)",
+          "c": "purple",
+          "y": 0.6,
+          "size": 28,
+          "at": 0.7
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "answer = 3",
+          "c": "green",
+          "y": -0.4,
+          "at": 0.9
+        }
+      ],
+      "audio_path": "audio/d471e4bad5cfe310.wav",
+      "duration": 5.775
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: compare the last characters. If they're equal, skip them. Otherwise, try all three operations recursively, and take the cheapest.",
+      "do": [
+        {
+          "heading": "Brute force: recursion"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "equal  \u2192  skip both",
+          "c": "green",
+          "y": 3.3,
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "else  \u2192  1 + min(insert, delete, replace)",
+          "c": "yellow",
+          "y": 2.5,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/7f6e1e9a590cf49d.wav",
+      "duration": 10.025
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Three branches per step, with endless repeated subproblems. Exponential: O of three to the m plus n.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(3^(m+n))",
+          "space": "O(m+n)",
+          "y": 1.4,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/e63257e06213d586.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Let d p of i, j be the cost to turn the first i letters of word one into the first j letters of word two. The first row and column are just insertions or deletions.",
+      "do": [
+        {
+          "heading": "The idea: a 2D table"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              "",
+              "",
+              ""
+            ],
+            [
+              2,
+              "",
+              "",
+              ""
+            ],
+            [
+              3,
+              "",
+              "",
+              ""
+            ],
+            [
+              4,
+              "",
+              "",
+              ""
+            ],
+            [
+              5,
+              "",
+              "",
+              ""
+            ]
+          ],
+          "rlabels": [
+            "",
+            "h",
+            "o",
+            "r",
+            "s",
+            "e"
+          ],
+          "clabels": [
+            "",
+            "r",
+            "o",
+            "s"
+          ],
+          "y": 2.0,
+          "size": 0.68,
+          "at": 0.3
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "c": "blue",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/53fbf28e9a05a75c.wav",
+      "duration": 12.75
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "For other cells: if the letters match, copy the diagonal. Otherwise one plus the minimum of left, which is insert, up, which is delete, and diagonal, which is replace.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "1 + min(left, up, diag)",
+          "c": "yellow",
+          "y": -1.4,
+          "size": 30,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/36603006dae8041b.wav",
+      "duration": 11.775
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Row h: h versus r, differ. One plus min of zero, one, one, gives one. Then two, then three.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              "",
+              "",
+              ""
+            ],
+            [
+              2,
+              "",
+              "",
+              ""
+            ],
+            [
+              3,
+              "",
+              "",
+              ""
+            ],
+            [
+              4,
+              "",
+              "",
+              ""
+            ],
+            [
+              5,
+              "",
+              "",
+              ""
+            ]
+          ],
+          "rlabels": [
+            "",
+            "h",
+            "o",
+            "r",
+            "s",
+            "e"
+          ],
+          "clabels": [
+            "",
+            "r",
+            "o",
+            "s"
+          ],
+          "y": 2.0,
+          "size": 0.68
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            1
+          ],
+          "v": 1,
+          "at": 0.4
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            2
+          ],
+          "v": 2,
+          "at": 0.7
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            3
+          ],
+          "v": 3,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/b814eb8c0f6b7a23.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Row o: o matches o, so copy the diagonal, one. Keep filling. Row r: r matches r, diagonal again.",
+      "do": [
+        {
+          "set": "g",
+          "i": [
+            2,
+            1
+          ],
+          "v": 2,
+          "at": 0.1,
+          "rt": 0.3
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            2
+          ],
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "set": "g",
+          "i": [
+            2,
+            2
+          ],
+          "v": 1
+        },
+        {
+          "set": "g",
+          "i": [
+            2,
+            3
+          ],
+          "v": 2,
+          "rt": 0.3
+        },
+        {
+          "hl": "g",
+          "i": [
+            3,
+            1
+          ],
+          "c": "green",
+          "at": 0.6
+        },
+        {
+          "set": "g",
+          "i": [
+            3,
+            1
+          ],
+          "v": 2
+        },
+        {
+          "set": "g",
+          "i": [
+            3,
+            2
+          ],
+          "v": 2,
+          "rt": 0.3
+        },
+        {
+          "set": "g",
+          "i": [
+            3,
+            3
+          ],
+          "v": 2,
+          "rt": 0.3
+        }
+      ],
+      "audio_path": "audio/d1db4e2a2ec4e43c.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Rows s and e finish the table. The bottom right corner holds the answer: three.",
+      "do": [
+        {
+          "set": "g",
+          "i": [
+            4,
+            1
+          ],
+          "v": 3,
+          "at": 0.1,
+          "rt": 0.25
+        },
+        {
+          "set": "g",
+          "i": [
+            4,
+            2
+          ],
+          "v": 3,
+          "rt": 0.25
+        },
+        {
+          "hl": "g",
+          "i": [
+            4,
+            3
+          ],
+          "c": "green"
+        },
+        {
+          "set": "g",
+          "i": [
+            4,
+            3
+          ],
+          "v": 2,
+          "rt": 0.25
+        },
+        {
+          "set": "g",
+          "i": [
+            5,
+            1
+          ],
+          "v": 4,
+          "rt": 0.25
+        },
+        {
+          "set": "g",
+          "i": [
+            5,
+            2
+          ],
+          "v": 4,
+          "rt": 0.25
+        },
+        {
+          "set": "g",
+          "i": [
+            5,
+            3
+          ],
+          "v": 3,
+          "rt": 0.25
+        },
+        {
+          "hl": "g",
+          "i": [
+            5,
+            3
+          ],
+          "c": "green",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/8ec04465480c11dd.wav",
+      "duration": 6.3
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: initialise the first row and column with zero up to the length.",
+      "do": [
+        {
+          "heading": "Optimal: 2D DP"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "dp = [[0] * (n + 1) for _ in range(m + 1)]\nfor i in range(m + 1): dp[i][0] = i\nfor j in range(n + 1): dp[0][j] = j\nfor i in range(1, m + 1):\n  for j in range(1, n + 1):\n    if w1[i-1] == w2[j-1]: dp[i][j] = dp[i-1][j-1]\n    else: dp[i][j] = 1 + min(dp[i][j-1], dp[i-1][j], dp[i-1][j-1])\nreturn dp[m][n]",
+          "y": 2.5,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/501b2e00c1265981.wav",
+      "duration": 5.45
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Then fill: a match copies the diagonal, otherwise one plus the minimum of insert, delete and replace.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/64fb94e686012022.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of m times n. Space O of m times n.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(m \u00b7 n)",
+          "space": "O(m \u00b7 n)",
+          "y": -0.8,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/126d21c7250e5a40.wav",
+      "duration": 4.125
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you cut the space down to O of the shorter word?",
+      "audio_path": "audio/39c8c0118dcbfbdb.wav",
+      "duration": 4.375
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: each row only reads the previous row. Comment below... next up, Greedy and Intervals, starting with Maximum Subarray.",
+      "audio_path": "audio/b8ac5c7a2a49ca12.wav",
+      "duration": 8.4
+    }
+  ]
+}

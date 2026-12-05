@@ -1,0 +1,190 @@
+{
+  "title": "Two Sum (LeetCode 1)",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode problem number one. Two Sum.",
+      "speak": "LeetCode problem number one... Two Sum.",
+      "audio_path": "audio/20012c4d9f880685.wav",
+      "duration": 3.45
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "It's the first question most people ever solve... and it teaches the most useful trick in this whole playlist.",
+      "audio_path": "audio/6efeed5b1e9b28a6.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array of numbers, and a target. Here, two, seven, eleven, fifteen... and the target is nine.",
+      "audio_path": "audio/4e1a55eee0b59e3a.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Find two numbers that add up to the target, and return their positions. Two plus seven is nine, so the answer is index zero and index one.",
+      "audio_path": "audio/e5561b5ba3ce764e.wav",
+      "duration": 10.625
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "Two rules. There's exactly one answer... and you can't use the same element twice.",
+      "audio_path": "audio/ff02994d31173d48.wav",
+      "duration": 5.95
+    },
+    {
+      "id": "b1",
+      "scene": "BruteIdea",
+      "text": "The first idea anyone has: just try every pair. Take a bigger example, target ten.",
+      "audio_path": "audio/2848681345497469.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "b2",
+      "scene": "BruteIdea",
+      "text": "Fix the first number, three. Pair it with everything after it. Eleven, four, nine, seven. None of them is ten.",
+      "audio_path": "audio/78652ece99bb6350.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "b3",
+      "scene": "BruteIdea",
+      "text": "Move to eight. Eight plus one is nine. Eight plus six, fourteen. Eight plus four, twelve. Still nothing.",
+      "audio_path": "audio/3b9bfb14d8f6dd25.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "b4",
+      "scene": "BruteIdea",
+      "text": "Move to one. One plus six... seven. One plus four... five. Then six plus four. Ten. Found it, at the very end.",
+      "audio_path": "audio/49fe79e78f7b04cb.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "c1",
+      "scene": "BruteCost",
+      "text": "In code, that's two loops. i walks the array, j walks everything after i, and we check if the pair adds up.",
+      "audio_path": "audio/1659406d11c774f3.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "c2",
+      "scene": "BruteCost",
+      "text": "How many checks is that? Roughly n times n, divided by two. So time is O of n squared.",
+      "audio_path": "audio/bf87d25c47238960.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "c3",
+      "scene": "BruteCost",
+      "text": "Space is O of one, since we store nothing. It works... but with ten thousand numbers, that's fifty million checks. Too slow.",
+      "audio_path": "audio/78821d060db6e1fe.wav",
+      "duration": 8.625
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Here's the flip. Stop asking, which pair works? Instead, for each number, ask... what partner do I need?",
+      "audio_path": "audio/3e337339ca98afff.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "If the target is ten and I'm holding three, I need exactly seven. The partner is target minus x.",
+      "audio_path": "audio/ea5efa29f97e466a.wav",
+      "duration": 7.45
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "So if I remember every number I've already seen, I can check for the partner instantly. That memory is a hash map: number to index, with O of one lookups.",
+      "audio_path": "audio/c32e0d5b2f18cbf5.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "h1",
+      "scene": "HashWalk",
+      "text": "Let's walk it once. Start with an empty map.",
+      "audio_path": "audio/a20897fd02128aa3.wav",
+      "duration": 3.55
+    },
+    {
+      "id": "h2",
+      "scene": "HashWalk",
+      "text": "Three. I need seven. Not in the map. So store three, at index zero.",
+      "audio_path": "audio/f8452bcc1826c265.wav",
+      "duration": 5.325
+    },
+    {
+      "id": "h3",
+      "scene": "HashWalk",
+      "text": "Eight. I need two. Not there. Store eight, at index one.",
+      "audio_path": "audio/b57a4d9d2cc0cc83.wav",
+      "duration": 4.25
+    },
+    {
+      "id": "h4",
+      "scene": "HashWalk",
+      "text": "One. Need nine. Missing. Store one. Six. Need four. Missing. Store six.",
+      "audio_path": "audio/81f99758c399c424.wav",
+      "duration": 5.25
+    },
+    {
+      "id": "h5",
+      "scene": "HashWalk",
+      "text": "Four. I need six... and six is in the map, at index three. Return three and four. One pass, done.",
+      "audio_path": "audio/bacef85fa687ee0d.wav",
+      "duration": 7.375
+    },
+    {
+      "id": "p1",
+      "scene": "OptimalCode",
+      "text": "Here's the code. Make an empty map. Loop over the array with index i and value x.",
+      "audio_path": "audio/d97583f7c3f886c1.wav",
+      "duration": 6.375
+    },
+    {
+      "id": "p2",
+      "scene": "OptimalCode",
+      "text": "Compute need, as target minus x. If need is in the map, return its index and i.",
+      "audio_path": "audio/fae4030f47aad184.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "p3",
+      "scene": "OptimalCode",
+      "text": "Otherwise, store x with its index. Notice we check before we store... so a number can never pair with itself.",
+      "audio_path": "audio/2ad7ea3cd0d59511.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "p4",
+      "scene": "OptimalCode",
+      "text": "Time is O of n, one pass. Space is O of n for the map. We spent memory to buy speed... and that trade shows up again and again.",
+      "audio_path": "audio/1df6bfb15ab46c95.wav",
+      "duration": 10.1
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Now a follow-up for you. What if the array is already sorted? Can you solve it in O of one extra space?",
+      "audio_path": "audio/96f31a37b22f6cd0.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: two pointers. Drop your answer in the comments below... and next up, Contains Duplicate.",
+      "audio_path": "audio/0ddfa5185c1c1e17.wav",
+      "duration": 6.575
+    }
+  ]
+}

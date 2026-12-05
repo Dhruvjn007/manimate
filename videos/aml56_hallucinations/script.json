@@ -1,0 +1,84 @@
+{
+  "title": "Hallucinations: why they happen and how to reduce them",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Ask a chatbot for court cases supporting your argument, and it might list three, with names, years and citations. All of them invented. A lawyer in New York actually submitted fake cases like this to a court.",
+      "audio_path": "audio/9c63104780707f6a.wav",
+      "duration": 14.825
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "This is called a hallucination: fluent, confident, and wrong.",
+      "audio_path": "audio/0d31042fd6b02f6c.wav",
+      "duration": 4.675
+    },
+    {
+      "id": "w1",
+      "scene": "Why",
+      "text": "Why does it happen? Remember the training goal: predict a plausible next token. Plausible, not true. A fake citation looks exactly like a real one.",
+      "audio_path": "audio/77b803af66044a6b.wav",
+      "duration": 10.675
+    },
+    {
+      "id": "w2",
+      "scene": "Why",
+      "text": "Facts are squeezed into the weights in a lossy way. Common facts survive, rare ones get blurry. And training usually rewards answering, not saying, I don't know.",
+      "audio_path": "audio/8796b87b9cbaf03a.wav",
+      "duration": 11.575
+    },
+    {
+      "id": "w3",
+      "scene": "Why",
+      "text": "Add sampling randomness, and a knowledge cutoff, so the model doesn't know recent events, and you get confident guesses.",
+      "audio_path": "audio/b5c1ccc0662ba068.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "t1",
+      "scene": "Types",
+      "text": "Watch for made up facts, fake citations and links, wrong arithmetic, and misreading the very document you gave it.",
+      "audio_path": "audio/7f3facf1db61d960.wav",
+      "duration": 8.275
+    },
+    {
+      "id": "f1",
+      "scene": "Fixes",
+      "text": "How to reduce them. First, retrieval augmented generation: give the model the relevant documents, and ask it to answer only from them, with citations.",
+      "audio_path": "audio/5728daceb3e3fa82.wav",
+      "duration": 11.25
+    },
+    {
+      "id": "f2",
+      "scene": "Fixes",
+      "text": "Use low temperature for factual tasks. Explicitly allow, I don't know. Let the model use tools, like a calculator, search or code, instead of guessing.",
+      "audio_path": "audio/ae7cc336be419ed7.wav",
+      "duration": 11.025
+    },
+    {
+      "id": "f3",
+      "scene": "Fixes",
+      "text": "Sample several answers and check whether they agree. And for anything high stakes, like legal, medical or financial, a human must verify.",
+      "audio_path": "audio/19dca054b6fb9af1.wav",
+      "duration": 9.9
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. LLMs optimise for plausible, not true. Ground them, let them abstain, give them tools, and verify. That's part six done.",
+      "audio_path": "audio/3c31b13fa76d299d.wav",
+      "duration": 10.225
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why is a hallucination more dangerous when it's written fluently and confidently? Comment below. Next, part seven begins with autoencoders and VAEs.",
+      "audio_path": "audio/1e79e078332b59fc.wav",
+      "duration": 11.25
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "title": "PCA: dimensionality reduction",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Every phone on a shopping site has a hundred specs. Price, RAM, battery, camera megapixels, weight, and on and on.",
+      "audio_path": "audio/bc8868661d8ab22f.wav",
+      "duration": 8.825
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "You can't plot a hundred dimensions. And many specs say the same thing. What if we squeezed them down to two, and kept most of the information? That's PCA, principal component analysis.",
+      "audio_path": "audio/ac9189c1cad09cbd.wav",
+      "duration": 12.975
+    },
+    {
+      "id": "p1",
+      "scene": "Rotate",
+      "text": "Start small. Two features, say screen size and battery. Bigger phones have bigger batteries, so the points lie along a diagonal.",
+      "audio_path": "audio/7a32256008ee5788.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "p2",
+      "scene": "Rotate",
+      "text": "PCA finds the direction where the data spreads the most. That's the first principal component.",
+      "audio_path": "audio/0d865522a9168555.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "p3",
+      "scene": "Rotate",
+      "text": "The second component is at a right angle to it. Here, there's hardly any spread along it.",
+      "audio_path": "audio/bf88d18349fefaf3.wav",
+      "duration": 6.35
+    },
+    {
+      "id": "p4",
+      "scene": "Rotate",
+      "text": "So drop it. Project every point onto the first component. Two numbers per phone become one, and we lose very little.",
+      "audio_path": "audio/a7df263a398bc6e0.wav",
+      "duration": 8.7
+    },
+    {
+      "id": "v1",
+      "scene": "Variance",
+      "text": "How much did we keep? Each component explains a share of the total variance. Here, the first one alone explains ninety two percent.",
+      "audio_path": "audio/2b6dd3b3f40a644f.wav",
+      "duration": 9.6
+    },
+    {
+      "id": "v2",
+      "scene": "Variance",
+      "text": "With a hundred features, you keep adding components until you've explained, say, ninety five percent. Often that's just ten or twenty.",
+      "audio_path": "audio/2d798f945e9f118b.wav",
+      "duration": 9.325
+    },
+    {
+      "id": "u1",
+      "scene": "Uses",
+      "text": "Use it to visualise data, speed up models, and remove noise. But scale your features first, and remember: components are mixtures of features, so they're hard to explain. And PCA only finds straight-line patterns.",
+      "audio_path": "audio/6307af62d2f8b42a.wav",
+      "duration": 15.175
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "In code: scale, fit PCA with two components, and transform. Explained variance ratio tells you how much each component kept.",
+      "audio_path": "audio/77541238abca24ef.wav",
+      "duration": 9.9
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Find directions of maximum spread, keep the top few, project.",
+      "audio_path": "audio/d8729309e610a750.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. PCA kept ninety five percent of the variance. What could hide in the lost five percent that you actually care about? Comment below. Next, feature engineering and scaling.",
+      "audio_path": "audio/3a8e98d4a1cdfc59.wav",
+      "duration": 13.275
+    }
+  ]
+}

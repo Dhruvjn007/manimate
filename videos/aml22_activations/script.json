@@ -1,0 +1,84 @@
+{
+  "title": "Activation functions: ReLU, sigmoid, tanh, GELU",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Here's a strange fact. Stack a hundred layers without activation functions, and you get... one layer. Multiplying matrices together just gives another matrix.",
+      "audio_path": "audio/dcbaefe992b9ee74.wav",
+      "duration": 11.525
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "So the network can only draw straight lines, no matter how deep it is. Activation functions add the bends. They're what make deep learning deep.",
+      "audio_path": "audio/e5ac4f6e0cd679e6.wav",
+      "duration": 9.875
+    },
+    {
+      "id": "s1",
+      "scene": "Sigmoid",
+      "text": "The classic is the sigmoid. It squashes everything between zero and one. Great at the output, for a probability.",
+      "audio_path": "audio/4376fc4debcc094e.wav",
+      "duration": 8.275
+    },
+    {
+      "id": "s2",
+      "scene": "Sigmoid",
+      "text": "But look at the ends. The curve goes flat, so the slope is almost zero. During backprop, those tiny slopes multiply, and the gradient vanishes.",
+      "audio_path": "audio/f20a02723936f7fa.wav",
+      "duration": 9.625
+    },
+    {
+      "id": "t1",
+      "scene": "Tanh",
+      "text": "Tanh is similar, but goes from minus one to one, centred on zero. That helps training a bit, but the ends still go flat.",
+      "audio_path": "audio/82d8c1e3bb96da1d.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "r1",
+      "scene": "ReLU",
+      "text": "Then came ReLU. If the input is negative, output zero. If positive, pass it straight through. Dead simple, super fast, and the slope for positive inputs is always one. No vanishing.",
+      "audio_path": "audio/5aabf477b609435e.wav",
+      "duration": 13.95
+    },
+    {
+      "id": "r2",
+      "scene": "ReLU",
+      "text": "Its weakness: a neuron stuck on negative inputs outputs zero forever, and stops learning. That's a dead ReLU. Leaky ReLU fixes it with a small slope on the left.",
+      "audio_path": "audio/a20cf32c6b13af25.wav",
+      "duration": 12.7
+    },
+    {
+      "id": "g1",
+      "scene": "GELU",
+      "text": "GELU is a smooth version of ReLU, that curves gently around zero. It's the default inside transformers like BERT and GPT.",
+      "audio_path": "audio/2acc75ed077dddc5.wav",
+      "duration": 11.4
+    },
+    {
+      "id": "w1",
+      "scene": "Which",
+      "text": "Rule of thumb. Hidden layers: ReLU for CNNs, GELU for transformers. Output layer: sigmoid for yes or no, softmax for many classes, and nothing at all for predicting a number.",
+      "audio_path": "audio/814f0bac369b48ee.wav",
+      "duration": 13.45
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Activations add the bends. Sigmoid and tanh saturate. ReLU and GELU rule today.",
+      "audio_path": "audio/04a34389c26e64e4.wav",
+      "duration": 7.875
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Remove every activation from a ten layer network. What can it still learn? Comment below. Next, optimizers, from SGD to Adam.",
+      "audio_path": "audio/b7e36381c73b8284.wav",
+      "duration": 9.9
+    }
+  ]
+}

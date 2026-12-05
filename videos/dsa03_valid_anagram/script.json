@@ -1,0 +1,682 @@
+{
+  "title": "Valid Anagram (LeetCode 242)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 3,
+    "lc": 242,
+    "title": "Valid Anagram",
+    "topic": "Arrays & Hashing",
+    "diff": "Easy",
+    "hook": "Counting beats sorting",
+    "follow": "What if the strings contain\nany Unicode characters?",
+    "hint": "a hash map instead of 26 slots",
+    "next": "Group Anagrams (LeetCode 49)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two forty two. Valid Anagram.",
+      "speak": "LeetCode two forty two... Valid Anagram.",
+      "audio_path": "audio/f01d5bbf982136e9.wav",
+      "duration": 3.8
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "This one teaches the frequency count, a trick that powers a whole family of string problems.",
+      "audio_path": "audio/ef5826aaf21cc944.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get two strings, s and t. Return true if t is an anagram of s, meaning it uses exactly the same letters, the same number of times.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "l",
+            "i",
+            "s",
+            "t",
+            "e",
+            "n"
+          ],
+          "y": 3.3,
+          "name": "s",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "t",
+          "values": [
+            "s",
+            "i",
+            "l",
+            "e",
+            "n",
+            "t"
+          ],
+          "y": 2.2,
+          "name": "t",
+          "index": false,
+          "at": 0.25
+        }
+      ],
+      "audio_path": "audio/3e7b7c14c76d2301.wav",
+      "duration": 10.6
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Listen and silent. Same six letters, just shuffled. So the answer is true.",
+      "do": [
+        {
+          "par": [
+            {
+              "hl": "s",
+              "i": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "c": "green"
+            },
+            {
+              "hl": "t",
+              "i": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "c": "green"
+            }
+          ],
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "a1",
+          "text": "listen / silent  \u2192  true",
+          "c": "green",
+          "y": 1.0,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/1a3ef7dd0ed16f75.wav",
+      "duration": 5.625
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "But rat and car? Car has a c, and rat has a t. So that's false.",
+      "do": [
+        {
+          "new": "array",
+          "id": "r",
+          "values": [
+            "r",
+            "a",
+            "t"
+          ],
+          "y": -0.1,
+          "name": "s",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "c",
+          "values": [
+            "c",
+            "a",
+            "r"
+          ],
+          "y": -1.1,
+          "name": "t",
+          "index": false
+        },
+        {
+          "par": [
+            {
+              "hl": "r",
+              "i": 2,
+              "c": "red"
+            },
+            {
+              "hl": "c",
+              "i": 0,
+              "c": "red"
+            }
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/18034f042940aadd.wav",
+      "duration": 5.25
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "The first idea: sort both strings. If they are anagrams, the sorted versions must be identical.",
+      "do": [
+        {
+          "heading": "Brute force: sort"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "l",
+            "i",
+            "s",
+            "t",
+            "e",
+            "n"
+          ],
+          "y": 3.3,
+          "name": "s",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "t",
+          "values": [
+            "s",
+            "i",
+            "l",
+            "e",
+            "n",
+            "t"
+          ],
+          "y": 2.3,
+          "name": "t",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "ss",
+          "values": [
+            "e",
+            "i",
+            "l",
+            "n",
+            "s",
+            "t"
+          ],
+          "y": 0.9,
+          "name": "s",
+          "index": false,
+          "c": "yellow",
+          "at": 0.45
+        },
+        {
+          "new": "array",
+          "id": "ts",
+          "values": [
+            "e",
+            "i",
+            "l",
+            "n",
+            "s",
+            "t"
+          ],
+          "y": -0.1,
+          "name": "t",
+          "index": false,
+          "c": "yellow"
+        }
+      ],
+      "audio_path": "audio/759c111fc7d21dd4.wav",
+      "duration": 7.4
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "E I L N S T, both times. Equal, so true. It's one line of code.",
+      "do": [
+        {
+          "par": [
+            {
+              "hl": "ss",
+              "i": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "c": "green"
+            },
+            {
+              "hl": "ts",
+              "i": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "c": "green"
+            }
+          ],
+          "at": 0.3
+        },
+        {
+          "new": "eq",
+          "id": "code",
+          "text": "sorted(s) == sorted(t)",
+          "y": -1.2,
+          "size": 34,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/0c9e1580b231d64c.wav",
+      "duration": 6.125
+    },
+    {
+      "id": "b3",
+      "scene": "Brute",
+      "text": "But sorting costs O of n log n time. And we don't actually need the order... only the counts.",
+      "do": [
+        {
+          "out": [
+            "code"
+          ]
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "y": -1.2
+        },
+        {
+          "indicate": "cx",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/454a10d62c78e0a4.wav",
+      "duration": 6.825
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Here's the better idea. Two strings are anagrams exactly when every letter appears the same number of times.",
+      "do": [
+        {
+          "heading": "The idea: count letters"
+        },
+        {
+          "new": "big",
+          "id": "q",
+          "text": "Same letter counts?",
+          "c": "green",
+          "y": 3.3,
+          "at": 0.35
+        }
+      ],
+      "audio_path": "audio/28deca13a257e79b.wav",
+      "duration": 7.875
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Think of two bags of Scrabble tiles. You don't line them up. You just count the tiles of each letter.",
+      "do": [
+        {
+          "new": "bag",
+          "id": "b1",
+          "name": "bag s",
+          "values": [
+            "l",
+            "i",
+            "s",
+            "t",
+            "e",
+            "n"
+          ],
+          "y": 1.7,
+          "w": 6.2,
+          "h": 1.0
+        },
+        {
+          "new": "bag",
+          "id": "b2",
+          "name": "bag t",
+          "values": [
+            "s",
+            "i",
+            "l",
+            "e",
+            "n",
+            "t"
+          ],
+          "y": 0.0,
+          "w": 6.2,
+          "h": 1.0,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/f16597d635276353.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "One trick makes it neat: add one for every letter in s, subtract one for every letter in t. If all counts end at zero, it's an anagram.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r1",
+          "text": "s: count +1      t: count \u22121",
+          "c": "yellow",
+          "y": -1.2,
+          "at": 0.25
+        },
+        {
+          "new": "tag",
+          "id": "r2",
+          "text": "all zero  \u2192  anagram",
+          "c": "green",
+          "y": -1.85,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/203bd37388945d79.wav",
+      "duration": 10.45
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Let's try rat and car. Walk through s first, adding one for each letter.",
+      "do": [
+        {
+          "heading": "Count up, count down"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "r",
+            "a",
+            "t"
+          ],
+          "y": 3.3,
+          "name": "s",
+          "index": false,
+          "x": -1.6
+        },
+        {
+          "new": "array",
+          "id": "t",
+          "values": [
+            "c",
+            "a",
+            "r"
+          ],
+          "y": 3.3,
+          "name": "t",
+          "index": false,
+          "x": 1.9
+        },
+        {
+          "new": "map",
+          "id": "m",
+          "title": "count",
+          "headers": [
+            "char",
+            "count"
+          ],
+          "y": 2.2,
+          "cw": 1.3,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/1d1192142608efef.wav",
+      "duration": 5.4
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "r becomes one. a becomes one. t becomes one.",
+      "do": [
+        {
+          "par": [
+            {
+              "hl": "s",
+              "i": 0,
+              "c": "yellow"
+            },
+            {
+              "put": "m",
+              "k": "r",
+              "v": 1
+            }
+          ]
+        },
+        {
+          "par": [
+            {
+              "hl": "s",
+              "i": 1,
+              "c": "yellow"
+            },
+            {
+              "put": "m",
+              "k": "a",
+              "v": 1
+            }
+          ],
+          "at": 0.35
+        },
+        {
+          "par": [
+            {
+              "hl": "s",
+              "i": 2,
+              "c": "yellow"
+            },
+            {
+              "put": "m",
+              "k": "t",
+              "v": 1
+            }
+          ],
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/2f88e61c44de88e3.wav",
+      "duration": 4.125
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Now t, subtracting. c goes to minus one. a back to zero. r back to zero.",
+      "do": [
+        {
+          "par": [
+            {
+              "hl": "t",
+              "i": 0,
+              "c": "yellow"
+            },
+            {
+              "put": "m",
+              "k": "c",
+              "v": -1
+            }
+          ],
+          "at": 0.3
+        },
+        {
+          "par": [
+            {
+              "hl": "t",
+              "i": 1,
+              "c": "yellow"
+            },
+            {
+              "put": "m",
+              "k": "a",
+              "v": 0
+            }
+          ],
+          "at": 0.55
+        },
+        {
+          "par": [
+            {
+              "hl": "t",
+              "i": 2,
+              "c": "yellow"
+            },
+            {
+              "put": "m",
+              "k": "r",
+              "v": 0
+            }
+          ],
+          "at": 0.78
+        }
+      ],
+      "audio_path": "audio/6331464b19d7eda0.wav",
+      "duration": 6.425
+    },
+    {
+      "id": "w4",
+      "scene": "Walk",
+      "text": "t is stuck at one, and c at minus one. Not all zero... so it's not an anagram. Return false.",
+      "do": [
+        {
+          "flash": "m",
+          "k": "t",
+          "c": "red",
+          "at": 0.1
+        },
+        {
+          "flash": "m",
+          "k": "c",
+          "c": "red",
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return false",
+          "c": "red",
+          "y": -1.3,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/3f7cfc3de1bd9dfc.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: if the lengths differ, return false right away. Then make a count for every letter.",
+      "do": [
+        {
+          "heading": "Optimal: count array"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "if len(s) != len(t): return False\ncount = [0] * 26\nfor a, b in zip(s, t):\n  count[a] += 1\n  count[b] -= 1\nreturn all(c == 0 for c in count)",
+          "y": 2.7,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.1
+        },
+        {
+          "focus": "c",
+          "i": 1,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/e21cb1da81040021.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Walk both strings together: plus one for s, minus one for t. Finally, check every count is zero.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 5,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/ce45584c1d803805.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time is O of n. And space is O of one, because there are only twenty six letters, no matter how long the strings get.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": -0.4,
+          "at": 0.15
+        },
+        {
+          "new": "text",
+          "id": "t",
+          "text": "26 slots, fixed size",
+          "c": "green",
+          "y": -1.3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/a511211a35a6b61d.wav",
+      "duration": 8.725
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if the strings can contain any Unicode character, like emojis or Hindi letters?",
+      "audio_path": "audio/dcb461a4f37996dd.wav",
+      "duration": 7.0
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: twenty six slots won't cut it anymore. Drop your fix in the comments... next up, Group Anagrams.",
+      "audio_path": "audio/74130af8764fb010.wav",
+      "duration": 7.4
+    }
+  ]
+}

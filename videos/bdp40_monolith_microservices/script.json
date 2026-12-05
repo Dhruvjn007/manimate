@@ -1,0 +1,93 @@
+{
+  "title": "Monolith vs microservices",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A food app has grown to three hundred engineers, all working in one giant codebase. Fixing a typo on the menu page waits for a two hour deploy of everything.",
+      "audio_path": "audio/fb54663ca1e01464.wav",
+      "duration": 11.975
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "And one memory leak in the payments code takes down the whole app, including search and menus.",
+      "audio_path": "audio/63d8728ccd75aae9.wav",
+      "duration": 6.3
+    },
+    {
+      "id": "m1",
+      "scene": "Monolith",
+      "text": "That's a monolith: one application, deployed as one unit. Inside are modules, users, menu, orders, payments, all sharing one database.",
+      "audio_path": "audio/ffcfc03d8511c7ab.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "m2",
+      "scene": "Monolith",
+      "text": "Modules talk with plain function calls. Fast, simple, and all in one place.",
+      "audio_path": "audio/3611806fc8db55e2.wav",
+      "duration": 5.975
+    },
+    {
+      "id": "p1",
+      "scene": "Pros",
+      "text": "And honestly, monoliths are great early on. One thing to deploy, easy to debug, no network between modules, and one database transaction can cover everything.",
+      "audio_path": "audio/008a9b7f59b8202e.wav",
+      "duration": 12.15
+    },
+    {
+      "id": "s1",
+      "scene": "Micro",
+      "text": "Microservices split the app into small services. Users, menu, orders, payments, each running separately, each owning its own database.",
+      "audio_path": "audio/40f83e26eb753db0.wav",
+      "duration": 9.125
+    },
+    {
+      "id": "s2",
+      "scene": "Micro",
+      "text": "They talk over the network, with HTTP, gRPC, or message queues. Each service usually belongs to one team.",
+      "speak": "They talk over the network, with H T T P, G R P C, or message queues. Each service usually belongs to one team.",
+      "audio_path": "audio/2908cc6bf4a2ebd4.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "q1",
+      "scene": "MicroPros",
+      "text": "The wins: each team deploys on its own schedule. Scale only the busy service, like search on a sale day. And a crash in payments doesn't take down the menu.",
+      "audio_path": "audio/49de9421dc3c6c17.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "c1",
+      "scene": "Cost",
+      "text": "But you pay for it. Every function call is now a network call, which can be slow, or fail. You need timeouts, retries and circuit breakers everywhere.",
+      "audio_path": "audio/7821eb7748111703.wav",
+      "duration": 10.85
+    },
+    {
+      "id": "c2",
+      "scene": "Cost",
+      "text": "Data is spread out, so no joins across services, and no single transaction. And you need tracing, monitoring and careful versioning just to understand what's going on.",
+      "audio_path": "audio/a601196b498445d6.wav",
+      "duration": 12.25
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "So start with a well structured monolith, with clear modules. Pull out a service when team size or scaling truly demands it. The worst outcome is a distributed monolith: many services that still must deploy together.",
+      "audio_path": "audio/0d4db32c714f33a7.wav",
+      "duration": 15.6
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: monoliths are simple and fast to build, microservices trade simplicity for independence, and most teams should start modular and split later. Next up: API gateways and service discovery. Follow for part forty one.",
+      "speak": "Recap: monoliths are simple and fast to build, microservices trade simplicity for independence, and most teams should start modular and split later. Next up: A P I gateways and service discovery. Follow for part forty one.",
+      "audio_path": "audio/9559069761e74653.wav",
+      "duration": 15.725
+    }
+  ]
+}

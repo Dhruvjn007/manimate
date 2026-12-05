@@ -1,0 +1,445 @@
+{
+  "title": "Linked List Cycle (LeetCode 141)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 27,
+    "lc": 141,
+    "title": "Linked List Cycle",
+    "topic": "Linked List",
+    "diff": "Easy",
+    "hook": "Tortoise and hare",
+    "follow": "Can you also find the node\nwhere the cycle begins? (142)",
+    "hint": "restart one pointer at head",
+    "next": "Remove Nth Node From End of List (LeetCode 19)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one forty one. Linked List Cycle.",
+      "speak": "LeetCode one forty one... Linked List Cycle.",
+      "audio_path": "audio/c2fcf3ea4da8a30b.wav",
+      "duration": 3.9
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A classic with a famous answer: two pointers running at different speeds.",
+      "audio_path": "audio/7bcfe81ba447bff0.wav",
+      "duration": 5.325
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get the head of a linked list. Does it contain a cycle? That is, does some node's next pointer lead back to an earlier node?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            3,
+            2,
+            0,
+            -4
+          ],
+          "y": 3.0,
+          "null": false,
+          "cycle_to": 1
+        }
+      ],
+      "audio_path": "audio/0fb90ae46a3ec417.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Here, minus four points back to two. Walking this list, you'd go round and round forever. So the answer is true.",
+      "do": [
+        {
+          "edge": "l",
+          "e": 3,
+          "c": "red",
+          "at": 0.2
+        },
+        {
+          "hl": "l",
+          "i": [
+            1,
+            2,
+            3
+          ],
+          "c": "yellow",
+          "at": 0.5
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "has cycle  \u2192  true",
+          "c": "green",
+          "y": 1.0,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/02c6dbc062164316.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: walk the list and remember every node in a hash set. If you ever reach a node already in the set, there's a cycle.",
+      "do": [
+        {
+          "heading": "Brute force: visited set"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            3,
+            2,
+            0,
+            -4
+          ],
+          "y": 3.0,
+          "null": false,
+          "cycle_to": 1
+        },
+        {
+          "new": "bag",
+          "id": "s",
+          "name": "visited",
+          "values": [],
+          "y": 0.9,
+          "w": 5.0,
+          "h": 1.0,
+          "at": 0.3
+        },
+        {
+          "push": "s",
+          "v": 3,
+          "at": 0.45,
+          "rt": 0.3
+        },
+        {
+          "push": "s",
+          "v": 2,
+          "rt": 0.3
+        },
+        {
+          "push": "s",
+          "v": 0,
+          "rt": 0.3
+        },
+        {
+          "push": "s",
+          "v": -4,
+          "rt": 0.3
+        },
+        {
+          "flash": "s",
+          "k": 2,
+          "c": "red",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/04188b085aa9285e.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "If you reach null, there's no cycle. That's O of n time, but also O of n memory for the set.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/7726b5a4908af147.wav",
+      "duration": 6.925
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "The O of one idea: send two runners. The tortoise moves one step at a time. The hare moves two.",
+      "do": [
+        {
+          "heading": "The idea: slow and fast"
+        },
+        {
+          "new": "tag",
+          "id": "s",
+          "text": "slow: 1 step",
+          "c": "blue",
+          "y": 3.3,
+          "at": 0.45
+        },
+        {
+          "new": "tag",
+          "id": "f",
+          "text": "fast: 2 steps",
+          "c": "red",
+          "y": 2.5,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/73408c31511bf980.wav",
+      "duration": 7.275
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "With no cycle, the hare simply reaches the end. But on a circular track, the faster runner always laps the slower one, and they meet.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "a",
+          "text": "fast hits null  \u2192  no cycle",
+          "c": "muted",
+          "y": 1.3,
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "b",
+          "text": "they meet  \u2192  cycle!",
+          "c": "green",
+          "y": 0.5,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/d2f723268d534470.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Inside the loop, the gap between them shrinks by one each step. So they can't skip past each other.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "gap shrinks by 1 per step",
+          "c": "yellow",
+          "y": -0.6,
+          "size": 30,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/44af5af2d2ecdbb6.wav",
+      "duration": 7.15
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Both start at three. Step: slow to two, fast to zero.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            3,
+            2,
+            0,
+            -4
+          ],
+          "y": 2.6,
+          "null": false,
+          "cycle_to": 1
+        },
+        {
+          "new": "ptr",
+          "id": "s",
+          "on": "l",
+          "i": 0,
+          "name": "slow",
+          "c": "blue"
+        },
+        {
+          "new": "ptr",
+          "id": "f",
+          "on": "l",
+          "i": 0,
+          "name": "fast",
+          "c": "red",
+          "side": "down"
+        },
+        {
+          "par": [
+            {
+              "move": "s",
+              "i": 1
+            },
+            {
+              "move": "f",
+              "i": 2
+            }
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/4168f14977979792.wav",
+      "duration": 4.575
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Step: slow to zero. Fast goes to minus four, then around the loop back to two.",
+      "do": [
+        {
+          "move": "s",
+          "i": 2,
+          "at": 0.1
+        },
+        {
+          "move": "f",
+          "i": 3,
+          "at": 0.4
+        },
+        {
+          "move": "f",
+          "i": 1,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/2c6d25b130507bba.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Step: slow to minus four. Fast goes zero, then minus four. They're on the same node. Cycle detected!",
+      "do": [
+        {
+          "move": "s",
+          "i": 3,
+          "at": 0.1
+        },
+        {
+          "move": "f",
+          "i": 2,
+          "at": 0.3
+        },
+        {
+          "move": "f",
+          "i": 3,
+          "at": 0.5
+        },
+        {
+          "hl": "l",
+          "i": 3,
+          "c": "green",
+          "at": 0.7
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "slow == fast  \u2192  true",
+          "c": "green",
+          "y": 0.4
+        }
+      ],
+      "audio_path": "audio/2187c50c9bd5d5fd.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: slow and fast start at head. While fast and fast dot next exist, move slow one step and fast two.",
+      "do": [
+        {
+          "heading": "Optimal: Floyd's algorithm"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "slow = fast = head\nwhile fast and fast.next:\n  slow = slow.next\n  fast = fast.next.next\n  if slow is fast:\n    return True\nreturn False",
+          "y": 2.7,
+          "size": 25
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.25
+        },
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2,
+            3
+          ],
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/d680124d2badac89.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "If they ever land on the same node, return true. If fast falls off the end, return false.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/c1672b796f17ad8a.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of n. Space O of one, just two pointers.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": -0.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/e47a34d3ef38fd80.wav",
+      "duration": 4.1
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you also find the exact node where the cycle begins?",
+      "audio_path": "audio/c17d6058635944c7.wav",
+      "duration": 4.925
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: after they meet, restart one pointer at the head. Comment why it works... next up, Remove Nth Node From End of List.",
+      "audio_path": "audio/efcdf4cbf507cb15.wav",
+      "duration": 8.825
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Deploying an LLM app: FastAPI, Docker, latency and cost",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your RAG bot works perfectly in a Jupyter notebook. But your friends can't use a notebook. They need a link. Let's ship it: an API, a container, and a server.",
+      "audio_path": "audio/654c03bb804d7674.wav",
+      "duration": 10.875
+    },
+    {
+      "id": "f1",
+      "scene": "Endpoint",
+      "text": "Step one: wrap it in a web API with FastAPI. Define the request shape with Pydantic, and a POST endpoint, slash ask, that takes a question and returns the answer as JSON.",
+      "audio_path": "audio/d1b6387be304fe71.wav",
+      "duration": 12.85
+    },
+    {
+      "id": "f2",
+      "scene": "Endpoint",
+      "text": "Run it with uvicorn, and any app, website or phone can call it. For a chat feel, stream the tokens back as they're generated.",
+      "audio_path": "audio/13f4fe6d85254a2b.wav",
+      "duration": 8.375
+    },
+    {
+      "id": "d1",
+      "scene": "Docker",
+      "text": "Step two: Docker. A short Dockerfile starts from a slim Python image, installs your requirements, copies the code, and runs uvicorn. Now it runs the same on your laptop and on any server.",
+      "audio_path": "audio/234d8fc7b40029c5.wav",
+      "duration": 12.525
+    },
+    {
+      "id": "d2",
+      "scene": "Docker",
+      "text": "Deploy the container to a cloud service like Render, Railway, Cloud Run, or a plain virtual machine. Pass API keys as secrets or environment variables, never inside the image.",
+      "audio_path": "audio/0bbb086727095582.wav",
+      "duration": 14.075
+    },
+    {
+      "id": "l1",
+      "scene": "Latency",
+      "text": "Now speed. Users feel the time to the first token. Stream the output. Send easy questions to a smaller, faster model. Cache answers to repeated questions. And run retrieval steps in parallel.",
+      "audio_path": "audio/1f405b288de04746.wav",
+      "duration": 14.925
+    },
+    {
+      "id": "c1",
+      "scene": "Cost",
+      "text": "And cost. You pay for input plus output tokens. Ten thousand questions a day, at three thousand tokens each, is thirty million tokens a day. So trim the context you send, cap max tokens, route simple queries to cheaper models, and use prompt caching.",
+      "audio_path": "audio/7c6652b098d73f71.wav",
+      "duration": 18.575
+    },
+    {
+      "id": "m1",
+      "scene": "Monitor",
+      "text": "Finally, monitor everything: errors, rate limits, latency, and spend per day. Set a budget alert before your bill surprises you.",
+      "audio_path": "audio/57e8d7ee426a64da.wav",
+      "duration": 9.7
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. FastAPI for the endpoint, Docker for packaging, a cloud host, then tune latency and cost, and monitor. That's part eight done.",
+      "audio_path": "audio/00f1c636f814153f.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Your LLM bill doubled overnight. What are the first two things you'd check? Comment below. Next, the capstone: chat with your college PDFs.",
+      "audio_path": "audio/c60fe7caa8d38359.wav",
+      "duration": 10.625
+    }
+  ]
+}

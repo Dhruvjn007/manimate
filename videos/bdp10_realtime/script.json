@@ -1,0 +1,110 @@
+{
+  "title": "WebSockets vs polling vs SSE",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "IPL final, last over. Fifty lakh fans want every ball the instant it's bowled.",
+      "audio_path": "audio/921c9ec32377ba60.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "But plain HTTP only speaks when spoken to. The server can't just call your phone. So how does the score reach you?",
+      "speak": "But plain H T T P only speaks when spoken to. The server can't just call your phone. So how does the score reach you?",
+      "audio_path": "audio/96892fac267610b2.wav",
+      "duration": 8.9
+    },
+    {
+      "id": "p1",
+      "scene": "Polling",
+      "text": "Option one, polling. Every two seconds, the app asks: any update? Any update? Any update?",
+      "audio_path": "audio/ee1596d1facd9d73.wav",
+      "duration": 6.85
+    },
+    {
+      "id": "p2",
+      "scene": "Polling",
+      "text": "Most answers are no. That's millions of wasted requests, and a score can still be up to two seconds late.",
+      "audio_path": "audio/5c1f43f0d105bc0d.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "l1",
+      "scene": "LongPoll",
+      "text": "Long polling is smarter. The app asks once, and the server simply holds the request open, until a ball is actually bowled.",
+      "audio_path": "audio/6075596792043d0f.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "l2",
+      "scene": "LongPoll",
+      "text": "Then it replies, and the app immediately asks again. Fewer empty answers, but still a new request after every update.",
+      "audio_path": "audio/bbb30c10e8a51ed7.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "s1",
+      "scene": "SSE",
+      "text": "Server sent events go further. The app makes one request, and the server never finishes the response. It just keeps writing events into it.",
+      "audio_path": "audio/0cb7bcd1c6070fc2.wav",
+      "duration": 9.85
+    },
+    {
+      "id": "s2",
+      "scene": "SSE",
+      "text": "In the browser, it's one line: new EventSource, and an onmessage handler. The server sends lines starting with data. Reconnecting is built in.",
+      "speak": "In the browser, it's one line: new event source, and an on message handler. The server sends lines starting with data. Reconnecting is built in.",
+      "audio_path": "audio/3ab917674ad960c5.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "w1",
+      "scene": "WebSocket",
+      "text": "WebSockets start as HTTP too, but ask to upgrade. After that, the same connection becomes a two way pipe.",
+      "speak": "Web sockets start as H T T P too, but ask to upgrade. After that, the same connection becomes a two way pipe.",
+      "audio_path": "audio/5248ff5dfeb8b50a.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "w2",
+      "scene": "WebSocket",
+      "text": "Both sides can send whenever they want. The score comes down, and your reactions and chat messages go up, all on one socket.",
+      "audio_path": "audio/57769ce3e95a030b.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "The catch with anything always open: fifty lakh fans means fifty lakh open connections, each holding memory on your servers.",
+      "audio_path": "audio/4d70ab880f4d53fc.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "And when one server restarts, all its users reconnect at the same second. Clients need random backoff, or that reconnect storm knocks over the next server.",
+      "audio_path": "audio/8a2699dcefde9524.wav",
+      "duration": 11.4
+    },
+    {
+      "id": "c1",
+      "scene": "Choose",
+      "text": "So choose by need. Updates every few minutes? Just poll. Server to client only, like scores or notifications? SSE. Both ways, like chat or games? WebSockets.",
+      "speak": "So choose by need. Updates every few minutes? Just poll. Server to client only, like scores or notifications? S S E. Both ways, like chat or games? Web sockets.",
+      "audio_path": "audio/b75b8aff12208864.wav",
+      "duration": 12.825
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: polling asks repeatedly, SSE streams one way, and WebSockets talk both ways. Next up: idempotency, and why retries break things. Follow for part eleven.",
+      "speak": "Recap: polling asks repeatedly, S S E streams one way, and web sockets talk both ways. Next up: idempotency, and why retries break things. Follow for part eleven.",
+      "audio_path": "audio/f93829ef7a8e5333.wav",
+      "duration": 11.925
+    }
+  ]
+}

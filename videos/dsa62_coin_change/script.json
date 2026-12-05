@@ -1,0 +1,421 @@
+{
+  "title": "Coin Change (LeetCode 322)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 62,
+    "lc": 322,
+    "title": "Coin Change",
+    "topic": "1D Dynamic Programming",
+    "diff": "Medium",
+    "hook": "Greedy fails, DP doesn't",
+    "follow": "Count the NUMBER of ways to make\nthe amount. (Coin Change II, 518)",
+    "hint": "loop coins outside, amounts inside",
+    "next": "Longest Increasing Subsequence (LeetCode 300)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode three twenty two. Coin Change.",
+      "speak": "LeetCode three twenty two... Coin Change.",
+      "audio_path": "audio/d45f3d97996b9d10.wav",
+      "duration": 3.475
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The problem that proves why greedy isn't enough, and how DP fixes it.",
+      "audio_path": "audio/40fc1d454535ee8f.wav",
+      "duration": 5.425
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get coin values and a target amount. Find the fewest coins that add up to it. You have unlimited coins of each kind. If it's impossible, return minus one.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "c",
+          "values": [
+            1,
+            2,
+            5
+          ],
+          "y": 3.3,
+          "name": "coins",
+          "index": false
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "amount = 11",
+          "c": "yellow",
+          "y": 2.1,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/2b8c23d03bdeaa5e.wav",
+      "duration": 11.975
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Five plus five plus one is eleven. Three coins. That's the minimum.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "5 + 5 + 1  \u2192  3 coins",
+          "c": "green",
+          "y": 1.0,
+          "size": 34,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/9182cb678e3e37cd.wav",
+      "duration": 5.575
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Why not greedy, always taking the biggest coin? With coins one, three and four, and amount six, greedy picks four, one, one. Three coins. But three plus three is just two.",
+      "do": [
+        {
+          "heading": "Why not greedy?"
+        },
+        {
+          "new": "eq",
+          "id": "g",
+          "text": "greedy: 4 + 1 + 1 = 3 coins",
+          "c": "red",
+          "y": 3.3,
+          "size": 30,
+          "at": 0.55
+        },
+        {
+          "new": "eq",
+          "id": "o",
+          "text": "best:   3 + 3 = 2 coins",
+          "c": "green",
+          "y": 2.4,
+          "size": 30,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/c0952a8f6ec30ada.wav",
+      "duration": 12.0
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Brute force tries every coin at every step, recursively. The same remaining amounts are solved over and over. Exponential time.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(coins^amount)",
+          "space": "O(amount)",
+          "y": 1.2,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/f51bd0c66b27712a.wav",
+      "duration": 9.475
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Build a table where d p of a is the fewest coins to make amount a. Zero needs zero coins.",
+      "do": [
+        {
+          "heading": "The idea: dp over amounts"
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            0,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 3.0,
+          "size": 0.58,
+          "fs": 24,
+          "name": "dp"
+        },
+        {
+          "hl": "d",
+          "i": 0,
+          "c": "green",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/5841951b1e0b1492.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "For any amount, the last coin used was some coin c. So d p of a is one plus the best of d p of a minus c, over every coin.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "dp[a] = 1 + min(dp[a \u2212 c])",
+          "c": "yellow",
+          "y": 1.6,
+          "size": 32,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/5945670d78bea355.wav",
+      "duration": 9.9
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Amount one: one coin. Two: one coin, a two. Three: two plus one, two coins. Four: two coins. Five: one coin.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  coins 1, 2, 5"
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            0,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 3.0,
+          "size": 0.58,
+          "fs": 24,
+          "name": "dp"
+        },
+        {
+          "set": "d",
+          "i": 1,
+          "v": 1,
+          "at": 0.15
+        },
+        {
+          "set": "d",
+          "i": 2,
+          "v": 1,
+          "at": 0.3
+        },
+        {
+          "set": "d",
+          "i": 3,
+          "v": 2,
+          "at": 0.5
+        },
+        {
+          "set": "d",
+          "i": 4,
+          "v": 2,
+          "at": 0.68
+        },
+        {
+          "set": "d",
+          "i": 5,
+          "v": 1,
+          "at": 0.85
+        },
+        {
+          "hl": "d",
+          "i": 5,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/a8cae77119eeb369.wav",
+      "duration": 8.775
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Keep going. Six, seven, eight, nine, ten: ten is two fives, two coins.",
+      "do": [
+        {
+          "set": "d",
+          "i": 6,
+          "v": 2,
+          "at": 0.1,
+          "rt": 0.3
+        },
+        {
+          "set": "d",
+          "i": 7,
+          "v": 2,
+          "rt": 0.3
+        },
+        {
+          "set": "d",
+          "i": 8,
+          "v": 3,
+          "rt": 0.3
+        },
+        {
+          "set": "d",
+          "i": 9,
+          "v": 3,
+          "rt": 0.3
+        },
+        {
+          "set": "d",
+          "i": 10,
+          "v": 2,
+          "rt": 0.3
+        },
+        {
+          "hl": "d",
+          "i": 10,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/a6454360a39bac9b.wav",
+      "duration": 5.725
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Eleven: try each coin. Eleven minus one is ten, two coins, plus one is three. Minus two is nine, three plus one is four. Minus five is six, two plus one is three. Best: three.",
+      "do": [
+        {
+          "hl": "d",
+          "i": 10,
+          "c": "yellow",
+          "at": 0.15
+        },
+        {
+          "hl": "d",
+          "i": 9,
+          "c": "red",
+          "at": 0.4
+        },
+        {
+          "hl": "d",
+          "i": 6,
+          "c": "yellow",
+          "at": 0.65
+        },
+        {
+          "set": "d",
+          "i": 11,
+          "v": 3,
+          "at": 0.85
+        },
+        {
+          "hl": "d",
+          "i": 11,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/bfe9dbf84e5484ca.wav",
+      "duration": 13.5
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: d p starts at infinity everywhere except zero.",
+      "do": [
+        {
+          "heading": "Optimal: bottom-up DP"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "dp = [0] + [inf] * amount\nfor a in range(1, amount + 1):\n  for c in coins:\n    if c <= a:\n      dp[a] = min(dp[a], dp[a - c] + 1)\nreturn dp[amount] if dp[amount] != inf else -1",
+          "y": 2.7,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/1f5e654351242aae.wav",
+      "duration": 4.875
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For each amount, try each coin that fits, keeping the minimum. If the final value is still infinity, return minus one.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 5,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/ea7c5762d12ad191.wav",
+      "duration": 8.725
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of amount times the number of coins. Space O of amount.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(amount \u00b7 coins)",
+          "space": "O(amount)",
+          "y": -0.2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/5e66dd54d3902630.wav",
+      "duration": 5.075
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: instead of the fewest coins, count how many different combinations make the amount.",
+      "audio_path": "audio/e37d3fab5fda791a.wav",
+      "duration": 6.25
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: put the coin loop on the outside. Comment why... next up, Longest Increasing Subsequence.",
+      "audio_path": "audio/78822b349fa25232.wav",
+      "duration": 7.15
+    }
+  ]
+}

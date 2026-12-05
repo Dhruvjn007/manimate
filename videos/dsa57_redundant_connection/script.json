@@ -1,0 +1,505 @@
+{
+  "title": "Redundant Connection (LeetCode 684)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 57,
+    "lc": 684,
+    "title": "Redundant Connection",
+    "topic": "Graphs",
+    "diff": "Medium",
+    "hook": "Union-Find spots the cycle edge",
+    "follow": "Same question for a DIRECTED\ngraph. (LeetCode 685)",
+    "hint": "watch for a node with two parents",
+    "next": "Network Delay Time (LeetCode 743)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode six eighty four. Redundant Connection.",
+      "speak": "LeetCode six eighty four... Redundant Connection.",
+      "audio_path": "audio/0be03e611887e86d.wav",
+      "duration": 3.95
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "This one introduces Union Find, a tiny data structure that answers: are these two already connected?",
+      "audio_path": "audio/79bb69aba185c106.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "A tree of n nodes had one extra edge added, creating exactly one cycle. Given the edges in order, return the edge that can be removed to make it a tree again. If several work, return the last one.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "1": [
+              -1.6,
+              0.9
+            ],
+            "2": [
+              0.4,
+              0.9
+            ],
+            "3": [
+              0.4,
+              -0.9
+            ],
+            "4": [
+              -1.6,
+              -0.9
+            ],
+            "5": [
+              2.4,
+              0.9
+            ]
+          },
+          "edges": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "1",
+              "4"
+            ],
+            [
+              "1",
+              "5"
+            ]
+          ],
+          "y": 2.6
+        }
+      ],
+      "audio_path": "audio/25e92881b499bcb3.wav",
+      "duration": 14.45
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Edges come in this order: one two, two three, three four, one four, one five. The cycle is one, two, three, four. Its last edge in the list is one four.",
+      "do": [
+        {
+          "edge": "g",
+          "e": "1-2",
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "edge": "g",
+          "e": "2-3",
+          "c": "yellow",
+          "at": 0.2
+        },
+        {
+          "edge": "g",
+          "e": "3-4",
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "edge": "g",
+          "e": "1-4",
+          "c": "red",
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return [1, 4]",
+          "c": "red",
+          "y": 0.2,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/f999c3ac0f35027f.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: add the edges one at a time. Before adding an edge u v, run a DFS to check if u and v are already connected.",
+      "do": [
+        {
+          "heading": "Brute force: DFS per edge"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "already connected?  \u2192  this edge closes a cycle",
+          "c": "yellow",
+          "y": 3.3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/2b3b0b336c3e4d72.wav",
+      "duration": 9.625
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "If they are, this edge closes a cycle, so it's the answer. That's a DFS for each of the n edges: O of n squared.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(n)",
+          "y": 2.0,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/7bc91c579d1daf13.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Union Find answers already connected in nearly O of one. Every node points to a parent. Following parents leads to a root, the group's leader.",
+      "do": [
+        {
+          "heading": "The idea: Union-Find"
+        },
+        {
+          "new": "array",
+          "id": "p",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.2,
+          "name": "parent",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "n",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 2.3,
+          "name": "node",
+          "index": false,
+          "c": "muted",
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/bc3c7a996788c4f5.wav",
+      "duration": 10.55
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "For an edge, find both roots. Same root: they're already connected, and this edge is redundant. Different roots: union the two groups by linking one root to the other.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "find(u) == find(v)  \u2192  redundant",
+          "c": "red",
+          "y": 1.1,
+          "at": 0.25
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "else union: parent[ru] = rv",
+          "c": "green",
+          "y": 0.3,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/51c6ee5e3b42701b.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Edge one two: roots one and two differ. Union: one's parent becomes two. Edge two three: union, two points to three. Edge three four: three points to four.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "p",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.2,
+          "name": "parent",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "n",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 2.3,
+          "name": "node",
+          "index": false,
+          "c": "muted"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "edge (1, 2)",
+          "y": 0.9,
+          "size": 32
+        },
+        {
+          "set": "p",
+          "i": 0,
+          "v": 2,
+          "at": 0.25
+        },
+        {
+          "hl": "p",
+          "i": 0,
+          "c": "green"
+        },
+        {
+          "update": "e",
+          "text": "edge (2, 3)",
+          "at": 0.45
+        },
+        {
+          "set": "p",
+          "i": 1,
+          "v": 3
+        },
+        {
+          "hl": "p",
+          "i": 1,
+          "c": "green"
+        },
+        {
+          "update": "e",
+          "text": "edge (3, 4)",
+          "at": 0.75
+        },
+        {
+          "set": "p",
+          "i": 2,
+          "v": 4
+        },
+        {
+          "hl": "p",
+          "i": 2,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/65c0678c6490c474.wav",
+      "duration": 11.375
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Edge one four. Find one: one, two, three, four. Root four. Find four: root four. Same root! They were already connected. Return one four.",
+      "do": [
+        {
+          "update": "e",
+          "text": "edge (1, 4)",
+          "at": 0.05
+        },
+        {
+          "hl": "p",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "hl": "p",
+          "i": 1,
+          "c": "yellow"
+        },
+        {
+          "hl": "p",
+          "i": 2,
+          "c": "yellow"
+        },
+        {
+          "hl": "p",
+          "i": 3,
+          "c": "yellow"
+        },
+        {
+          "update": "e",
+          "text": "find(1) = 4 = find(4)",
+          "c": "red",
+          "at": 0.6
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return [1, 4]",
+          "c": "red",
+          "y": -0.1,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/d60e64d3c90c0e11.wav",
+      "duration": 9.7
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Path compression makes later finds faster: every node on that path can point straight to the root.",
+      "do": [
+        {
+          "set": "p",
+          "i": 0,
+          "v": 4,
+          "at": 0.3
+        },
+        {
+          "set": "p",
+          "i": 1,
+          "v": 4
+        },
+        {
+          "hl": "p",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "blue"
+        },
+        {
+          "new": "tag",
+          "id": "pc",
+          "text": "path compression",
+          "c": "blue",
+          "y": -1.0,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/93674eb2a9be2a91.wav",
+      "duration": 6.625
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: parent starts as itself. Find follows parents to the root, compressing the path as it goes.",
+      "do": [
+        {
+          "heading": "Optimal: Union-Find"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "parent = list(range(n + 1))\ndef find(x):\n  while parent[x] != x:\n    parent[x] = parent[parent[x]]  # compress\n    x = parent[x]\n  return x\nfor u, v in edges:\n  ru, rv = find(u), find(v)\n  if ru == rv: return [u, v]\n  parent[ru] = rv",
+          "y": 2.5,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/9b32a484493b5c1c.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For each edge, find both roots. Equal roots: return this edge. Otherwise, union them.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 8,
+          "at": 0.4
+        },
+        {
+          "focus": "c",
+          "i": 9,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/78860916baf0d419.wav",
+      "duration": 6.55
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "With path compression and union by rank, each operation is nearly constant. Time O of n times alpha of n, which is practically O of n. Space O of n.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n \u00b7 \u03b1(n))",
+          "space": "O(n)",
+          "y": -1.2,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/14b6de276dee4b8d.wav",
+      "duration": 11.875
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if the graph is directed? Now a node might end up with two parents.",
+      "audio_path": "audio/1fa340799b6b75e9.wav",
+      "duration": 5.775
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Comment how you'd handle both cases... next up, Network Delay Time.",
+      "audio_path": "audio/50a4ecba83b04b44.wav",
+      "duration": 5.375
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "title": "Binary Tree Level Order Traversal (LeetCode 102)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 35,
+    "lc": 102,
+    "title": "Level Order Traversal",
+    "topic": "Trees",
+    "diff": "Medium",
+    "hook": "BFS with a queue, one level at a time",
+    "follow": "Return only the RIGHT SIDE VIEW:\nthe last node of each level.",
+    "hint": "keep the last node per level",
+    "next": "Validate Binary Search Tree (LeetCode 98)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one oh two. Binary Tree Level Order Traversal.",
+      "speak": "LeetCode one oh two... Binary Tree Level Order Traversal.",
+      "audio_path": "audio/f47a86715d56402b.wav",
+      "duration": 4.85
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "This is breadth first search, the second great way to walk a tree.",
+      "audio_path": "audio/dee1161292f66911.wav",
+      "duration": 4.875
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get the root of a binary tree. Return its values level by level, from top to bottom, left to right.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            3,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ],
+          "y": 2.8,
+          "w": 5.0,
+          "lh": 1.15
+        }
+      ],
+      "audio_path": "audio/bbb20df905f174f5.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Here: three on level one. Nine and twenty on level two. Fifteen and seven on level three.",
+      "do": [
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "blue",
+          "at": 0.1
+        },
+        {
+          "new": "tag",
+          "id": "l1",
+          "text": "[3]",
+          "c": "blue",
+          "y": 0.3,
+          "x": -2.2,
+          "at": 0.15
+        },
+        {
+          "hl": "t",
+          "i": [
+            1,
+            2
+          ],
+          "c": "purple",
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "l2",
+          "text": "[9, 20]",
+          "c": "purple",
+          "y": 0.3,
+          "at": 0.45
+        },
+        {
+          "hl": "t",
+          "i": [
+            5,
+            6
+          ],
+          "c": "yellow",
+          "at": 0.75
+        },
+        {
+          "new": "tag",
+          "id": "l3",
+          "text": "[15, 7]",
+          "c": "yellow",
+          "y": 0.3,
+          "x": 2.2
+        }
+      ],
+      "audio_path": "audio/770acb0a1076daf8.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "A naive way: for level one, walk the whole tree and collect nodes at depth one. Then walk it again for depth two, and so on.",
+      "do": [
+        {
+          "heading": "Naive: one walk per level"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            3,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ],
+          "y": 2.8,
+          "w": 5.0,
+          "lh": 1.15
+        },
+        {
+          "hl": "t",
+          "i": [
+            0,
+            1,
+            2,
+            5,
+            6
+          ],
+          "c": "muted",
+          "o": 0.6,
+          "at": 0.4
+        },
+        {
+          "reset": "t",
+          "rt": 0.3
+        },
+        {
+          "hl": "t",
+          "i": [
+            0,
+            1,
+            2,
+            5,
+            6
+          ],
+          "c": "muted",
+          "o": 0.6,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/8848d12a93dbd01f.wav",
+      "duration": 9.1
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "That's one full traversal per level. O of n times h, which is O of n squared for a skinny tree.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n \u00b7 h)",
+          "space": "O(h)",
+          "y": 0.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/ecf185f5ccf5060d.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Use a queue instead: first in, first out. Nodes leave in the same order they joined, so a whole level gets processed before the next one.",
+      "do": [
+        {
+          "heading": "The idea: a queue (BFS)"
+        },
+        {
+          "new": "queue",
+          "id": "q",
+          "values": [
+            9,
+            20
+          ],
+          "y": 2.5,
+          "x": -1.6,
+          "name": "queue"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "first in, first out",
+          "c": "blue",
+          "y": 1.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/f2277b1ba68437f9.wav",
+      "duration": 9.975
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "The trick for grouping: at the start of each level, note the queue's size. Pop exactly that many nodes, and push their children for the next level.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "size = len(queue)  \u2192  pop that many",
+          "c": "yellow",
+          "y": 0.4,
+          "at": 0.35
+        }
+      ],
+      "audio_path": "audio/941eda0c6bdc6be4.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Start with the root in the queue. Size one. Pop three, record it, push nine and twenty.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            3,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ],
+          "y": 3.0,
+          "w": 5.0,
+          "lh": 1.0
+        },
+        {
+          "new": "queue",
+          "id": "q",
+          "values": [
+            3
+          ],
+          "y": 0.5,
+          "x": -1.6,
+          "name": "queue"
+        },
+        {
+          "new": "eq",
+          "id": "o",
+          "text": "[ ]",
+          "y": -1.0,
+          "size": 30
+        },
+        {
+          "pop": "q",
+          "at": 0.4
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "blue"
+        },
+        {
+          "update": "o",
+          "text": "[[3]]",
+          "c": "blue"
+        },
+        {
+          "push": "q",
+          "v": 9,
+          "at": 0.75
+        },
+        {
+          "push": "q",
+          "v": 20
+        }
+      ],
+      "audio_path": "audio/5530f1d2bd794ca3.wav",
+      "duration": 6.35
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Size two. Pop nine, no children. Pop twenty, push fifteen and seven. Level two is nine and twenty.",
+      "do": [
+        {
+          "pop": "q",
+          "at": 0.2
+        },
+        {
+          "hl": "t",
+          "i": 1,
+          "c": "purple"
+        },
+        {
+          "pop": "q",
+          "at": 0.45
+        },
+        {
+          "hl": "t",
+          "i": 2,
+          "c": "purple"
+        },
+        {
+          "push": "q",
+          "v": 15
+        },
+        {
+          "push": "q",
+          "v": 7
+        },
+        {
+          "update": "o",
+          "text": "[[3], [9, 20]]",
+          "c": "purple",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/23330dea04ab1a5c.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Size two again. Pop fifteen and seven. The queue is empty, so we're done.",
+      "do": [
+        {
+          "pop": "q",
+          "at": 0.25
+        },
+        {
+          "pop": "q"
+        },
+        {
+          "hl": "t",
+          "i": [
+            5,
+            6
+          ],
+          "c": "yellow"
+        },
+        {
+          "update": "o",
+          "text": "[[3], [9, 20], [15, 7]]",
+          "c": "green",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/282567d963e1eaf6.wav",
+      "duration": 5.375
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a deque holding the root. While it's not empty, take its current size as the level size.",
+      "do": [
+        {
+          "heading": "Optimal: BFS by level"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "res, q = [], deque([root] if root else [])\nwhile q:\n  level = []\n  for _ in range(len(q)):\n    node = q.popleft()\n    level.append(node.val)\n    if node.left: q.append(node.left)\n    if node.right: q.append(node.right)\n  res.append(level)\nreturn res",
+          "y": 2.4,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ],
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/4a0f66379fbbcc6c.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Pop that many nodes, record their values, push their children. Then add the finished level to the result.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7
+          ],
+          "at": 0.4
+        },
+        {
+          "focus": "c",
+          "i": 8,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/07a555cfc5e570e7.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each node is queued once: O of n time. The queue holds at most one level: O of n space in the worst case.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -1.2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/a3807d6417e3286b.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: return just the right side view: the last node you'd see on each level.",
+      "audio_path": "audio/c7d984973ef81278.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: a one-line change to this code. Comment it below... next up, Validate Binary Search Tree.",
+      "audio_path": "audio/91494e2414c446e8.wav",
+      "duration": 7.175
+    }
+  ]
+}

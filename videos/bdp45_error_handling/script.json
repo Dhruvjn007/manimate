@@ -1,0 +1,88 @@
+{
+  "title": "Error handling and graceful failures",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A bug in checkout throws an exception nobody catches. The user sees a stack trace: file paths, library versions, even the SQL query. Or worse, the whole server process crashes.",
+      "speak": "A bug in checkout throws an exception nobody catches. The user sees a stack trace: file paths, library versions, even the sequel query. Or worse, the whole server process crashes.",
+      "audio_path": "audio/477b3bf34298fd76.wav",
+      "duration": 13.825
+    },
+    {
+      "id": "k1",
+      "scene": "Kinds",
+      "text": "Errors come in two kinds. Expected ones are part of normal life: invalid input, item not found, out of stock. The user can fix those.",
+      "audio_path": "audio/816bddd191894e6e.wav",
+      "duration": 10.725
+    },
+    {
+      "id": "k2",
+      "scene": "Kinds",
+      "text": "Unexpected ones are bugs, or a database that's down. The user can't fix those, and shouldn't see the details.",
+      "audio_path": "audio/cc9795ad138d1b75.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "g1",
+      "scene": "Global",
+      "text": "So handle them in one place: a global error handler, registered after all your routes. Every thrown error ends up here.",
+      "audio_path": "audio/e10a8a55cf6adc17.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "g2",
+      "scene": "Global",
+      "text": "If it's one of your known app errors, reply with its status code and a safe message, like 409, out of stock.",
+      "speak": "If it's one of your known app errors, reply with its status code and a safe message, like four oh nine, out of stock.",
+      "audio_path": "audio/9bb685c5e6194ada.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "g3",
+      "scene": "Global",
+      "text": "Anything else: log the full details for you, and send the user a plain 500, something went wrong. Never the stack trace.",
+      "speak": "Anything else: log the full details for you, and send the user a plain five hundred, something went wrong. Never the stack trace.",
+      "audio_path": "audio/127cc3ae88e9d11c.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "s1",
+      "scene": "Shape",
+      "text": "Give every error the same shape: a code the app can check, a human message, and the request id, so support can find the logs.",
+      "speak": "Give every error the same shape: a code the app can check, a human message, and the request I D, so support can find the logs.",
+      "audio_path": "audio/51b5f8c06723ea9a.wav",
+      "duration": 9.4
+    },
+    {
+      "id": "r1",
+      "scene": "Graceful",
+      "text": "Graceful failure means a broken dependency doesn't break everything. Always set timeouts, so a slow service can't hang your request forever.",
+      "audio_path": "audio/21bf17a0effd9d70.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "r2",
+      "scene": "Graceful",
+      "text": "Retry briefly, with backoff. If the recommendations service is down, show yesterday's cached picks instead. And a circuit breaker stops calling a service that keeps failing, giving it time to recover.",
+      "audio_path": "audio/66bcc19191b8ee2d.wav",
+      "duration": 14.125
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Three mistakes. An empty catch block that swallows the error, so nobody ever knows. Sending internal details to users. And automatically retrying a payment that isn't idempotent.",
+      "audio_path": "audio/82e53f9deb46dfb5.wav",
+      "duration": 13.75
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: separate expected and unexpected errors, handle them in one global handler, use one error shape, and degrade gracefully when dependencies fail. Next up: testing backend code. Follow for part forty six.",
+      "audio_path": "audio/96e0ffe65c600b11.wav",
+      "duration": 16.025
+    }
+  ]
+}

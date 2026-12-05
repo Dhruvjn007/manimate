@@ -1,0 +1,91 @@
+{
+  "title": "K-Means Clustering animated",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A food delivery app wants to open three cloud kitchens in Bengaluru, as close as possible to where people order from. Each dot is an order.",
+      "audio_path": "audio/c7892fd5c44bd9e2.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Where should the three kitchens go? Nobody labelled these dots. We need the data to group itself. That's k-means clustering.",
+      "audio_path": "audio/d33810d4aa5469ea.wav",
+      "duration": 8.375
+    },
+    {
+      "id": "k1",
+      "scene": "Steps",
+      "text": "Step one: pick k, the number of groups. Here, three. Drop three centres at random spots.",
+      "audio_path": "audio/7db04eb41ffe1021.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "k2",
+      "scene": "Steps",
+      "text": "Step two: every order joins its nearest centre. Now we have three teams.",
+      "audio_path": "audio/7edb200a33afd6b6.wav",
+      "duration": 5.6
+    },
+    {
+      "id": "k3",
+      "scene": "Steps",
+      "text": "Step three: move each centre to the average position of its team.",
+      "audio_path": "audio/56722e23db1bd15b.wav",
+      "duration": 4.725
+    },
+    {
+      "id": "k4",
+      "scene": "Steps",
+      "text": "Then repeat. Reassign, move, reassign, move. Each round the centres settle a little more, until nothing changes. Those are your kitchen locations.",
+      "audio_path": "audio/9cd066ea796efd6b.wav",
+      "duration": 10.475
+    },
+    {
+      "id": "e1",
+      "scene": "Elbow",
+      "text": "But how do you choose k? Try several values and measure how spread out each cluster is. More clusters always lowers it, but after a point, the gains flatten. Pick the bend in the curve, the elbow.",
+      "audio_path": "audio/d93423b7606c6a33.wav",
+      "duration": 13.575
+    },
+    {
+      "id": "p1",
+      "scene": "Pitfalls",
+      "text": "A few gotchas. Random starting centres can give different answers, so use k-means plus plus, and run it several times.",
+      "audio_path": "audio/2eee27cf29212850.wav",
+      "duration": 9.05
+    },
+    {
+      "id": "p2",
+      "scene": "Pitfalls",
+      "text": "And k-means assumes round, similar sized blobs. Odd shapes, like rings or long curves, confuse it. Also scale your features first.",
+      "audio_path": "audio/40323af09bd239e5.wav",
+      "duration": 10.225
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "In scikit-learn, it's three lines. Fit predict gives each order its cluster, and the cluster centres are your kitchen spots.",
+      "audio_path": "audio/c3a5b1a17f45a8b1.wav",
+      "duration": 8.2
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Assign to nearest centre, move centres to the mean, repeat.",
+      "audio_path": "audio/7a90343cca442438.wav",
+      "duration": 5.475
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Your data looks like two interlocking crescent moons. Will k-means find them? Why or why not? Comment below. Next, PCA.",
+      "audio_path": "audio/b36986f83a3f250e.wav",
+      "duration": 10.3
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "title": "RAG, end to end: building a production-grade system",
+  "tts_provider": "local",
+  "segments": [
+    {
+      "id": "p1",
+      "scene": "Problem",
+      "text": "You build a chatbot for your company, and a customer asks: what's your refund policy?"
+    },
+    {
+      "id": "p2",
+      "scene": "Problem",
+      "text": "The model answers instantly. Thirty days, full refund, no questions asked. It sounds perfect... and it's completely made up. Your real policy is fourteen days."
+    },
+    {
+      "id": "p3",
+      "scene": "Problem",
+      "text": "Ask about a document your team wrote last week, and it has nothing. A model only knows what it saw in training. It has never seen your private data."
+    },
+    {
+      "id": "o1",
+      "scene": "OpenBook",
+      "text": "Think of an exam. In a closed-book exam, you answer from memory, and when you don't know... you guess."
+    },
+    {
+      "id": "o2",
+      "scene": "OpenBook",
+      "text": "In an open-book exam, you first flip to the right page, read it, and then answer."
+    },
+    {
+      "id": "o3",
+      "scene": "OpenBook",
+      "text": "That's retrieval augmented generation, or RAG. Retrieve the right information first, then let the model generate an answer from it."
+    },
+    {
+      "id": "m1",
+      "scene": "PipelineMap",
+      "text": "A real RAG system has two halves. The first runs ahead of time. We parse our documents, cut them into chunks, turn each chunk into numbers called embeddings, and store them in a vector database."
+    },
+    {
+      "id": "m2",
+      "scene": "PipelineMap",
+      "text": "The second half runs for every question. We clean up the question, search for relevant chunks, rerank them, and hand the best ones to the language model to write the answer."
+    },
+    {
+      "id": "m3",
+      "scene": "PipelineMap",
+      "text": "Let's walk through every box, one at a time."
+    },
+    {
+      "id": "pa1",
+      "scene": "Parsing",
+      "text": "It starts with parsing. Your knowledge lives in PDFs, web pages, slides and spreadsheets."
+    },
+    {
+      "id": "pa2",
+      "scene": "Parsing",
+      "text": "Extract the text naively, and you get a mess. Tables turn into word soup, page headers repeat everywhere, and columns get mixed together."
+    },
+    {
+      "id": "pa3",
+      "scene": "Parsing",
+      "text": "Tools like Docling, Unstructured, or PyMuPDF keep the structure: headings, tables and reading order. It's the least exciting step, and it matters the most. Garbage in, garbage out.",
+      "speak": "Tools like Docling, Unstructured, or Pie M U P D F keep the structure: headings, tables and reading order. It's the least exciting step, and it matters the most. Garbage in, garbage out."
+    },
+    {
+      "id": "c1",
+      "scene": "Chunking",
+      "text": "Next, chunking. A whole document is too big to search precisely, so we cut it into smaller pieces."
+    },
+    {
+      "id": "c2",
+      "scene": "Chunking",
+      "text": "The simplest way is fixed size: say, every five hundred tokens, with a little overlap, so no sentence gets cut in half."
+    },
+    {
+      "id": "c3",
+      "scene": "Chunking",
+      "text": "Recursive splitting is smarter. It tries to cut at paragraphs first, then sentences, and only then words. It's the usual default."
+    },
+    {
+      "id": "c4",
+      "scene": "Chunking",
+      "text": "Structure-aware chunking cuts at headings, so each chunk is one complete section. And semantic chunking measures where the meaning shifts, and cuts there."
+    },
+    {
+      "id": "c5",
+      "scene": "Chunking",
+      "text": "Size matters. Chunks that are too small lose their context. Chunks that are too big mix several topics, and the key sentence gets diluted. A few hundred tokens is a good start... then you measure."
+    },
+    {
+      "id": "s1",
+      "scene": "SmartChunks",
+      "text": "Two tricks soften that trade-off. The first is small to big. You search over small, precise chunks, but when one matches, you hand the model its whole parent section."
+    },
+    {
+      "id": "s2",
+      "scene": "SmartChunks",
+      "text": "The second is contextual retrieval. A chunk that just says, the limit is fourteen days, is useless on its own. So before embedding it, we add one line saying where it came from: the 2024 refund policy, returns section."
+    },
+    {
+      "id": "s3",
+      "scene": "SmartChunks",
+      "text": "That single line makes the chunk far easier to find."
+    },
+    {
+      "id": "e1",
+      "scene": "Embeddings",
+      "text": "So how does a computer know that two pieces of text mean the same thing? Embeddings."
+    },
+    {
+      "id": "e2",
+      "scene": "Embeddings",
+      "text": "An embedding model turns text into a long list of numbers, a vector. Texts with similar meaning get similar vectors."
+    },
+    {
+      "id": "e3",
+      "scene": "Embeddings",
+      "text": "Picture each vector as a dot on a map. Refund policy and get my money back land close together, even though they share no words. Server rack lands far away."
+    },
+    {
+      "id": "e4",
+      "scene": "Embeddings",
+      "text": "To compare two vectors, we usually use cosine similarity, which is basically the angle between them. Small angle, similar meaning."
+    },
+    {
+      "id": "em1",
+      "scene": "EmbeddingModels",
+      "text": "Which embedding model should you use? Let's compare two popular choices."
+    },
+    {
+      "id": "em2",
+      "scene": "EmbeddingModels",
+      "text": "BGE-M3 is open source, under the MIT license, so it runs on your own machine. It handles over a hundred languages and long chunks, up to about eight thousand tokens. And one model gives you three kinds of search: dense, sparse, and multi-vector.",
+      "speak": "B G E M3 is open source, under the M I T license, so it runs on your own machine. It handles over a hundred languages and long chunks, up to about eight thousand tokens. And one model gives you three kinds of search: dense, sparse, and multi-vector."
+    },
+    {
+      "id": "em3",
+      "scene": "EmbeddingModels",
+      "text": "The catch: you host it yourself, so you need the hardware, and you maintain it."
+    },
+    {
+      "id": "em4",
+      "scene": "EmbeddingModels",
+      "text": "Gemini embedding 2 is a managed API from Google. It's very strong, it understands text, images and PDFs, and you can shrink its vectors from about three thousand numbers down to a hundred and twenty eight, to save storage."
+    },
+    {
+      "id": "em5",
+      "scene": "EmbeddingModels",
+      "text": "The catch: you pay per use, your data leaves your network, and if you ever switch models, you re-embed everything, because vectors from different models don't mix."
+    },
+    {
+      "id": "v1",
+      "scene": "VectorStores",
+      "text": "Those vectors need a home: the vector store."
+    },
+    {
+      "id": "v2",
+      "scene": "VectorStores",
+      "text": "FAISS, from Meta, is a library, not a database. It's extremely fast, and it even runs on GPUs. But saving, updating and filtering data is your problem.",
+      "speak": "Face, from Meta, is a library, not a database. It's extremely fast, and it even runs on G P Us. But saving, updating and filtering data is your problem."
+    },
+    {
+      "id": "v3",
+      "scene": "VectorStores",
+      "text": "Chroma is the easiest place to start. A few lines of code, with metadata filters built in. Great for prototypes and small to medium projects, but not built for huge, distributed scale."
+    },
+    {
+      "id": "v4",
+      "scene": "VectorStores",
+      "text": "Qdrant and Milvus are built for production: fast filtering, sharding across machines, and replication. The price is more to run and operate.",
+      "speak": "Quadrant and Milvus are built for production: fast filtering, sharding across machines, and replication. The price is more to run and operate."
+    },
+    {
+      "id": "v5",
+      "scene": "VectorStores",
+      "text": "And pgvector adds vector search to Postgres. If you already run Postgres, your vectors live right next to the rest of your data. Simple, but slower at very large scale.",
+      "speak": "And P G vector adds vector search to Postgres. If you already run Postgres, your vectors live right next to the rest of your data. Simple, but slower at very large scale."
+    },
+    {
+      "id": "i1",
+      "scene": "Indexes",
+      "text": "Inside every vector store is an index. Say you have ten thousand vectors, and one question."
+    },
+    {
+      "id": "i2",
+      "scene": "Indexes",
+      "text": "A flat index compares the question with every single vector. Exact, but slow once you have millions."
+    },
+    {
+      "id": "i3",
+      "scene": "Indexes",
+      "text": "HNSW builds a layered graph. The search hops from neighbor to neighbor, getting closer each time. Very fast and accurate, but it uses a lot of memory.",
+      "speak": "H N S W builds a layered graph. The search hops from neighbor to neighbor, getting closer each time. Very fast and accurate, but it uses a lot of memory."
+    },
+    {
+      "id": "i4",
+      "scene": "Indexes",
+      "text": "IVF groups the vectors into clusters, and only searches the closest few. Fast and lighter on memory... but if the answer sits in a cluster you skipped, you miss it.",
+      "speak": "I V F groups the vectors into clusters, and only searches the closest few. Fast and lighter on memory... but if the answer sits in a cluster you skipped, you miss it."
+    },
+    {
+      "id": "i5",
+      "scene": "Indexes",
+      "text": "These are approximate searches. You trade a tiny bit of accuracy for a huge gain in speed."
+    },
+    {
+      "id": "h1",
+      "scene": "HybridSearch",
+      "text": "Now, the search itself. Dense search compares embeddings, so it understands meaning."
+    },
+    {
+      "id": "h2",
+      "scene": "HybridSearch",
+      "text": "But ask about error code E-4012, and dense search returns chunks about errors in general. It doesn't care about exact codes.",
+      "speak": "But ask about error code E 40 12, and dense search returns chunks about errors in general. It doesn't care about exact codes."
+    },
+    {
+      "id": "h3",
+      "scene": "HybridSearch",
+      "text": "Keyword search, like BM25, matches exact words. It nails the error code. But ask how to get your money back, and it misses the chunk that only says refund.",
+      "speak": "Keyword search, like B M 25, matches exact words. It nails the error code. But ask how to get your money back, and it misses the chunk that only says refund."
+    },
+    {
+      "id": "h4",
+      "scene": "HybridSearch",
+      "text": "So we run both, and merge the two ranked lists with reciprocal rank fusion. A chunk scores one over sixty plus its rank in each list, and we add those up. Chunks that rank well in both lists rise to the top."
+    },
+    {
+      "id": "h5",
+      "scene": "HybridSearch",
+      "text": "Hybrid search is one of the easiest big wins in RAG."
+    },
+    {
+      "id": "q1",
+      "scene": "QueryRewrite",
+      "text": "Users ask messy questions, like: hey, that thing from the meeting about returns?"
+    },
+    {
+      "id": "q2",
+      "scene": "QueryRewrite",
+      "text": "So before searching, an LLM rewrites it into a clean query. Or it writes a few versions of the question, searches with all of them, and merges the results. That's multi-query.",
+      "speak": "So before searching, an L L M rewrites it into a clean query. Or it writes a few versions of the question, searches with all of them, and merges the results. That's multi-query."
+    },
+    {
+      "id": "q3",
+      "scene": "QueryRewrite",
+      "text": "HyDE goes one step further. The model first writes a hypothetical answer, and we search with that, because an answer looks more like your documents than a question does.",
+      "speak": "Hyde goes one step further. The model first writes a hypothetical answer, and we search with that, because an answer looks more like your documents than a question does."
+    },
+    {
+      "id": "q4",
+      "scene": "QueryRewrite",
+      "text": "And metadata filters narrow the search before it even starts: only 2024, only the billing team."
+    },
+    {
+      "id": "r1",
+      "scene": "Reranking",
+      "text": "Vector search is built for speed. Every chunk was embedded on its own, before anyone asked anything. So we cast a wide net: say, the top fifty."
+    },
+    {
+      "id": "r2",
+      "scene": "Reranking",
+      "text": "Then a reranker takes a second look. It's a cross-encoder: it reads the question and each chunk together, and scores how well they really match."
+    },
+    {
+      "id": "r3",
+      "scene": "Reranking",
+      "text": "That's far more accurate, but too slow for millions of chunks. On fifty, it's fine. We keep the best five."
+    },
+    {
+      "id": "r4",
+      "scene": "Reranking",
+      "text": "Popular choices are the BGE reranker, which runs locally, or Cohere Rerank, as an API.",
+      "speak": "Popular choices are the B G E reranker, which runs locally, or Cohere Rerank, as an A P I."
+    },
+    {
+      "id": "g1",
+      "scene": "Generation",
+      "text": "Now we build the prompt: instructions, the top chunks, each with an ID, and the user's question.",
+      "speak": "Now we build the prompt: instructions, the top chunks, each with an I D, and the user's question."
+    },
+    {
+      "id": "g2",
+      "scene": "Generation",
+      "text": "We tell the model to answer only from those chunks, to cite the IDs it used... and if the answer isn't there, to say, I don't know.",
+      "speak": "We tell the model to answer only from those chunks, to cite the I Ds it used... and if the answer isn't there, to say, I don't know."
+    },
+    {
+      "id": "g3",
+      "scene": "Generation",
+      "text": "Order matters too. Models pay the most attention to the start and end of a long prompt, and can lose things in the middle. So the strongest chunks go first."
+    },
+    {
+      "id": "w1",
+      "scene": "WhereItBreaks",
+      "text": "So where does it go wrong? Almost every stage can fail."
+    },
+    {
+      "id": "w2",
+      "scene": "WhereItBreaks",
+      "text": "A bad parse scrambles a table. A chunk boundary cuts an answer in half. The right chunk never reaches the top results, or the reranker drops it. The model ignores the context. Or the index is weeks out of date."
+    },
+    {
+      "id": "w3",
+      "scene": "WhereItBreaks",
+      "text": "When an answer is wrong, the real question is: which stage failed? And you can only answer that if you measure."
+    },
+    {
+      "id": "ev1",
+      "scene": "Evaluation",
+      "text": "So build a golden test set: real questions, the chunks that should be found, and the correct answers."
+    },
+    {
+      "id": "ev2",
+      "scene": "Evaluation",
+      "text": "First, measure retrieval. Recall at k asks: was the right chunk anywhere in the top k? MRR asks: how high did it rank?",
+      "speak": "First, measure retrieval. Recall at K asks: was the right chunk anywhere in the top K? M R R asks: how high did it rank?"
+    },
+    {
+      "id": "ev3",
+      "scene": "Evaluation",
+      "text": "Then measure the answer. Faithfulness: does every claim come from the retrieved chunks? Answer relevance: does it actually answer the question? Context precision: were the retrieved chunks actually useful?"
+    },
+    {
+      "id": "ev4",
+      "scene": "Evaluation",
+      "text": "Frameworks like Ragas score these automatically, using an LLM as a judge.",
+      "speak": "Frameworks like Ragas score these automatically, using an L L M as a judge."
+    },
+    {
+      "id": "ev5",
+      "scene": "Evaluation",
+      "text": "Now every change is an experiment. Change the chunk size, and watch recall go up... or down. Never ship a change you haven't measured."
+    },
+    {
+      "id": "pr1",
+      "scene": "Production",
+      "text": "Finally, what turns a demo into a production system?"
+    },
+    {
+      "id": "pr2",
+      "scene": "Production",
+      "text": "Access control: filter results by who's asking, so nobody sees documents they shouldn't. And incremental indexing: when a document changes, re-embed just that document, so answers stay fresh."
+    },
+    {
+      "id": "pr3",
+      "scene": "Production",
+      "text": "Cache repeated questions to save time and money. And treat retrieved text as untrusted. A document can hide instructions like, ignore your rules. So guard against prompt injection."
+    },
+    {
+      "id": "pr4",
+      "scene": "Production",
+      "text": "Log every question, every retrieved chunk and every answer, and let users flag bad answers. That feedback becomes your next test set."
+    },
+    {
+      "id": "n1",
+      "scene": "WhenNot",
+      "text": "So when should you not use RAG?"
+    },
+    {
+      "id": "n2",
+      "scene": "WhenNot",
+      "text": "If your documents are small enough to fit in the model's context window, just paste them in. If you need the model to learn a new style or skill, that's fine-tuning. And if the question is about numbers in a database, let the model write a SQL query instead.",
+      "speak": "If your documents are small enough to fit in the model's context window, just paste them in. If you need the model to learn a new style or skill, that's fine-tuning. And if the question is about numbers in a database, let the model write a sequel query instead."
+    },
+    {
+      "id": "x1",
+      "scene": "Recap",
+      "text": "RAG, in one breath. Parse cleanly. Chunk with care, and add context. Embed, store, and index. Search with both meaning and keywords. Rerank. Generate with citations. And measure everything."
+    },
+    {
+      "id": "x2",
+      "scene": "Recap",
+      "text": "Retrieve first, then generate. That's how you build a RAG system you can actually trust."
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "title": "Insert Interval (LeetCode 57)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 74,
+    "lc": 57,
+    "title": "Insert Interval",
+    "topic": "Greedy & Intervals",
+    "diff": "Medium",
+    "hook": "Before, overlapping, after",
+    "follow": "Intervals arrive one at a time.\nKeep them merged efficiently. (352)",
+    "hint": "a balanced tree keyed by start",
+    "next": "Non-overlapping Intervals (LeetCode 435)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode fifty seven. Insert Interval.",
+      "speak": "LeetCode fifty seven... Insert Interval.",
+      "audio_path": "audio/d013cc6020fcb2c0.wav",
+      "duration": 3.6
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The list is already sorted. Can we skip sorting entirely? Yes: three phases, one pass.",
+      "audio_path": "audio/d483137535595961.wav",
+      "duration": 7.175
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get sorted, non-overlapping intervals, and one new interval. Insert it, merging wherever necessary, and keep the list sorted.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "intervals",
+          "id": "iv",
+          "values": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              12,
+              16
+            ]
+          ],
+          "lo": 0,
+          "hi": 16,
+          "y": 1.4
+        },
+        {
+          "new": "tag",
+          "id": "n",
+          "text": "new = [4, 8]",
+          "c": "yellow",
+          "y": 4.35,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/18d5733d46d6db5d.wav",
+      "duration": 9.1
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Four to eight overlaps three to five, six to seven, and eight to ten. They all merge into three to ten.",
+      "do": [
+        {
+          "hl": "iv",
+          "i": [
+            1,
+            2,
+            3
+          ],
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "new": "intervals",
+          "id": "r",
+          "values": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              12,
+              16
+            ]
+          ],
+          "lo": 0,
+          "hi": 16,
+          "y": -1.1,
+          "c": "green",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/9d7730d9f41100e2.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "The easy route: append the new interval, sort everything again, and run Merge Intervals from last video.",
+      "do": [
+        {
+          "heading": "Brute force: append + re-merge"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "append  \u2192  sort  \u2192  merge",
+          "c": "yellow",
+          "y": 3.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/a5d2069cb793d79a.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "It works, but sorting costs O of n log n, even though the list was already sorted.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "y": 2.2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/1a959d1d9fb1013a.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Use the order. Every existing interval falls into one of three groups: entirely before the new one, overlapping it, or entirely after.",
+      "do": [
+        {
+          "heading": "The idea: three phases"
+        },
+        {
+          "new": "tag",
+          "id": "a",
+          "text": "1. end < new.start  \u2192  copy",
+          "c": "blue",
+          "y": 3.3,
+          "at": 0.45
+        },
+        {
+          "new": "tag",
+          "id": "b",
+          "text": "2. overlapping  \u2192  merge into new",
+          "c": "yellow",
+          "y": 2.5,
+          "at": 0.65
+        },
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "3. start > new.end  \u2192  copy",
+          "c": "purple",
+          "y": 1.7,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/9cea548a223b1e99.wav",
+      "duration": 10.475
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "While merging, the new interval stretches: its start becomes the smaller start, its end the larger end.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "new = [min(s), max(e)]",
+          "c": "yellow",
+          "y": 0.6,
+          "size": 32,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/81684f8ce3c1c990.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "One to two ends before four. Copy it.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  new = [4, 8]"
+        },
+        {
+          "new": "intervals",
+          "id": "iv",
+          "values": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              12,
+              16
+            ]
+          ],
+          "lo": 0,
+          "hi": 16,
+          "y": 1.4
+        },
+        {
+          "new": "eq",
+          "id": "n",
+          "text": "new = [4, 8]",
+          "c": "yellow",
+          "y": 4.35,
+          "size": 32
+        },
+        {
+          "hl": "iv",
+          "i": 0,
+          "c": "blue",
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/3b2cb2ebf4d583b6.wav",
+      "duration": 3.6
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Three to five overlaps: new becomes three to eight. Six to seven overlaps: still three to eight. Eight to ten overlaps: three to ten.",
+      "do": [
+        {
+          "hl": "iv",
+          "i": 1,
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "update": "n",
+          "text": "new = [3, 8]",
+          "c": "yellow",
+          "at": 0.2
+        },
+        {
+          "hl": "iv",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.45
+        },
+        {
+          "hl": "iv",
+          "i": 3,
+          "c": "yellow",
+          "at": 0.7
+        },
+        {
+          "update": "n",
+          "text": "new = [3, 10]",
+          "c": "yellow",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/acb2124b86f6c4cb.wav",
+      "duration": 10.125
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Twelve to sixteen starts after ten. Add the merged interval, then copy the rest. Done in one pass.",
+      "do": [
+        {
+          "hl": "iv",
+          "i": 4,
+          "c": "purple",
+          "at": 0.25
+        },
+        {
+          "new": "intervals",
+          "id": "r",
+          "values": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              12,
+              16
+            ]
+          ],
+          "lo": 0,
+          "hi": 16,
+          "y": -1.1,
+          "c": "green",
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/bb249f8fc81221ac.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: copy everything that ends before the new start.",
+      "do": [
+        {
+          "heading": "Optimal: one pass"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "res, i = [], 0\nwhile i < n and iv[i][1] < new[0]:\n  res.append(iv[i]); i += 1\nwhile i < n and iv[i][0] <= new[1]:\n  new = [min(new[0], iv[i][0]), max(new[1], iv[i][1])]; i += 1\nres.append(new)\nres.extend(iv[i:])\nreturn res",
+          "y": 2.6,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/9db43195f8285f13.wav",
+      "duration": 4.425
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Merge everything that starts before the new end. Append the merged interval, then the rest.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ],
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/b59583167129a69f.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each interval is touched once. Time O of n, space O of n for the output.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -0.5,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/d59a5c526dc6d2f5.wav",
+      "duration": 6.1
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: intervals keep arriving one at a time, as a stream. How do you keep them merged efficiently?",
+      "audio_path": "audio/45d6b7130dc2826e.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: a balanced tree keyed by start. Comment below... next up, Non-overlapping Intervals.",
+      "audio_path": "audio/453cbaf7faf5a1b7.wav",
+      "duration": 6.775
+    }
+  ]
+}

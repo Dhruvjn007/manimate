@@ -1,0 +1,98 @@
+{
+  "title": "Gradient Boosting and XGBoost",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A batting coach doesn't fix everything at once. Session one, he spots your biggest weakness, the short ball, and you practise that.",
+      "audio_path": "audio/c9c33c98f6e6bdcd.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Next session, he works on whatever's still going wrong. Each session fixes the leftover mistakes. That's boosting.",
+      "audio_path": "audio/407fae0fce177d1b.wav",
+      "duration": 8.05
+    },
+    {
+      "id": "b1",
+      "scene": "Boost",
+      "text": "Say a flat really costs fifty lakh. Tree one is a small, simple tree. It predicts forty. We're off by ten.",
+      "audio_path": "audio/ee46d22a439bdb49.wav",
+      "duration": 8.15
+    },
+    {
+      "id": "b2",
+      "scene": "Boost",
+      "text": "Tree two doesn't predict the price. It predicts the leftover error, those ten lakh. It guesses eight. Now we're at forty eight.",
+      "audio_path": "audio/31018a625df76ee7.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "b3",
+      "scene": "Boost",
+      "text": "Tree three predicts the remaining two, and so on. Add up all the trees, and the prediction creeps closer to the truth.",
+      "audio_path": "audio/a64bfd50a6ae8b9b.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "b4",
+      "scene": "Boost",
+      "text": "Each tree is scaled down by a learning rate, so the model takes small careful steps. Fitting the errors like this is gradient descent, done with trees. Hence the name, gradient boosting.",
+      "audio_path": "audio/703643efadad74a2.wav",
+      "duration": 13.125
+    },
+    {
+      "id": "v1",
+      "scene": "Versus",
+      "text": "Compare with random forests. A forest grows deep trees in parallel and averages them, to cut variance. Boosting grows shallow trees one after another, each fixing the last, to cut bias.",
+      "audio_path": "audio/6f56c4b7bd15340e.wav",
+      "duration": 14.1
+    },
+    {
+      "id": "x1",
+      "scene": "XGB",
+      "text": "XGBoost is gradient boosting, engineered for speed and accuracy. It adds regularization, handles missing values, and finds splits in parallel.",
+      "audio_path": "audio/302ad440d539c12e.wav",
+      "duration": 10.125
+    },
+    {
+      "id": "x2",
+      "scene": "XGB",
+      "text": "For years it won Kaggle competitions on tabular data. Its cousins LightGBM and CatBoost are just as popular today.",
+      "audio_path": "audio/e8ec81a8b291d219.wav",
+      "duration": 9.05
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "Using it is simple. Five hundred trees, a small learning rate, shallow depth.",
+      "audio_path": "audio/b1d98c64abd426ca.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "Early stopping watches the validation set, and stops adding trees once it stops improving.",
+      "audio_path": "audio/7392b9fff039e5e0.wav",
+      "duration": 6.425
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Each new tree fixes the errors left by the ones before.",
+      "audio_path": "audio/3473f7da382e9340.wav",
+      "duration": 5.475
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. What happens if you keep adding ten thousand trees with no early stopping? Comment below. Next, support vector machines.",
+      "audio_path": "audio/a1dfe86ac35e0de7.wav",
+      "duration": 9.7
+    }
+  ]
+}

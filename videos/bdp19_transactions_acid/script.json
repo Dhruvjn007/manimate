@@ -1,0 +1,94 @@
+{
+  "title": "Transactions and ACID",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Asha sends Ravi five hundred rupees. Two steps: take five hundred from Asha, then add five hundred to Ravi.",
+      "audio_path": "audio/165b94eecd8c5e9c.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Step one runs. Then the server crashes, before step two. Asha lost five hundred, Ravi got nothing. The money simply vanished.",
+      "audio_path": "audio/b18eef690fae4171.wav",
+      "duration": 8.975
+    },
+    {
+      "id": "t1",
+      "scene": "Txn",
+      "text": "A transaction fixes this. You wrap related changes between BEGIN and COMMIT.",
+      "speak": "A transaction fixes this. You wrap related changes between begin, and commit.",
+      "audio_path": "audio/33b8c808b1b659e6.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "t2",
+      "scene": "Txn",
+      "text": "The database treats everything inside as one unit. Either both updates happen, or neither does. Nothing in between is ever saved.",
+      "audio_path": "audio/3ba87fc79984e852.wav",
+      "duration": 9.675
+    },
+    {
+      "id": "r1",
+      "scene": "Rollback",
+      "text": "So if the crash happens after the debit, the database rolls back. When it restarts, the half-finished work is undone.",
+      "audio_path": "audio/5fbd09b511d37602.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "r2",
+      "scene": "Rollback",
+      "text": "Asha still has two thousand. The app can safely try again.",
+      "audio_path": "audio/1fbbc14e32243ef6.wav",
+      "duration": 4.4
+    },
+    {
+      "id": "a1",
+      "scene": "ACID",
+      "text": "Databases promise four things, called ACID. Atomic: all or nothing, like we just saw.",
+      "speak": "Databases promise four things, called acid. Atomic: all or nothing, like we just saw.",
+      "audio_path": "audio/87b6f03145ed4d90.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "a2",
+      "scene": "ACID",
+      "text": "Consistent: rules always hold. If balance can't go below zero, a transaction that breaks that is rejected.",
+      "audio_path": "audio/e2f779b3672e1f36.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "a3",
+      "scene": "ACID",
+      "text": "Isolated: other users never see your half-done work. And durable: once committed, it survives a crash, because it's first written to a log on disk.",
+      "audio_path": "audio/bb980810ad0a0475.wav",
+      "duration": 10.875
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "A common mistake: calling a slow payment API inside the transaction. Now the rows stay locked for seconds, and every other request touching them waits in line.",
+      "audio_path": "audio/18322626267a2daa.wav",
+      "duration": 12.0
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "And a database transaction can't span two services or two databases. That needs patterns like sagas. So keep transactions short, local, and free of network calls.",
+      "audio_path": "audio/248dff623336aa4a.wav",
+      "duration": 12.5
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: a transaction is all or nothing, ACID is the promise, and short transactions keep everyone moving. Next up: isolation levels and race conditions. Follow for part twenty.",
+      "speak": "Recap: a transaction is all or nothing, acid is the promise, and short transactions keep everyone moving. Next up: isolation levels and race conditions. Follow for part twenty.",
+      "audio_path": "audio/8acf034f616fd4c0.wav",
+      "duration": 13.9
+    }
+  ]
+}

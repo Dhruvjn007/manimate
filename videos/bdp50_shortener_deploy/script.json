@@ -1,0 +1,90 @@
+{
+  "title": "Build a URL shortener, part 3: deploy",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Our shortener works on a laptop. In this final part, we ship it, for millions of clicks.",
+      "audio_path": "audio/a609fc41ca00056a.wav",
+      "duration": 6.375
+    },
+    {
+      "id": "d1",
+      "scene": "Docker",
+      "text": "First, package it. A small Dockerfile: a slim Node base, install dependencies, copy the code, start the server.",
+      "speak": "First, package it. A small Docker file: a slim Node base, install dependencies, copy the code, start the server.",
+      "audio_path": "audio/2845c264a977aea5.wav",
+      "duration": 8.625
+    },
+    {
+      "id": "d2",
+      "scene": "Docker",
+      "text": "A compose file runs it locally with Postgres and Redis, so every developer gets the same setup in one command.",
+      "speak": "A compose file runs it locally with Postgres and Reddis, so every developer gets the same setup in one command.",
+      "audio_path": "audio/daa45c6372864c6a.wav",
+      "duration": 7.375
+    },
+    {
+      "id": "c1",
+      "scene": "Config",
+      "text": "No addresses or passwords in code. The database and Redis URLs come from environment variables, and production secrets come from a secrets manager.",
+      "speak": "No addresses or passwords in code. The database and Reddis U R Ls come from environment variables, and production secrets come from a secrets manager.",
+      "audio_path": "audio/72785afc3d8bc2ec.wav",
+      "duration": 10.9
+    },
+    {
+      "id": "p1",
+      "scene": "CI",
+      "text": "Every push runs the pipeline: tests, then build the image, then run database migrations, then deploy.",
+      "audio_path": "audio/6488b824cb60d75f.wav",
+      "duration": 7.65
+    },
+    {
+      "id": "p2",
+      "scene": "CI",
+      "text": "The new version goes to five percent of traffic first. Error rate fine? Roll it out to everyone.",
+      "audio_path": "audio/33b894b1d51ad642.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "a1",
+      "scene": "Arch",
+      "text": "Here's the full picture. Users hit a CDN, then a load balancer, which spreads requests over three stateless API servers.",
+      "speak": "Here's the full picture. Users hit a C D N, then a load balancer, which spreads requests over three stateless A P I servers.",
+      "audio_path": "audio/179fd4f8abb89d1c.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "a2",
+      "scene": "Arch",
+      "text": "Redirects are served from Redis. Postgres holds the links, with a read replica. And click events flow through a queue to a worker.",
+      "speak": "Redirects are served from Reddis. Postgres holds the links, with a read replica. And click events flow through a queue to a worker.",
+      "audio_path": "audio/fd9bfa45ca4ba718.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "w1",
+      "scene": "Watch",
+      "text": "Finally, watch it. A health endpoint for the load balancer, and a dashboard of latency and errors, with an alert before users notice.",
+      "audio_path": "audio/c5c84b29b8d73859.wav",
+      "duration": 9.825
+    },
+    {
+      "id": "s1",
+      "scene": "Series",
+      "text": "And that's the series. From what happens when you type a URL, through APIs, concurrency, databases, security, scaling, and production. Fifty videos, one real system.",
+      "speak": "And that's the series. From what happens when you type a U R L, through A P Is, concurrency, databases, security, scaling, and production. Fifty videos, one real system.",
+      "audio_path": "audio/191d9788373484e7.wav",
+      "duration": 12.35
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: containerise it, keep config in the environment, deploy through a pipeline, and watch it in production. Thanks for following the backend playlist. Now go build something.",
+      "audio_path": "audio/469bddd5f2ef5e23.wav",
+      "duration": 10.6
+    }
+  ]
+}

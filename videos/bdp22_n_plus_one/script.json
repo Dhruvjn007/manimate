@@ -1,0 +1,89 @@
+{
+  "title": "The N+1 query problem",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "On your laptop, the restaurants page loads instantly. Five test restaurants, no problem.",
+      "audio_path": "audio/173cc66fb0637d04.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "In production, with fifty restaurants per page, it takes three seconds. Count the database queries for that one page: fifty one.",
+      "audio_path": "audio/a17918c3d050609b.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "c1",
+      "scene": "LoopCode",
+      "text": "Here's the innocent looking code. Fetch the restaurants. Then loop over them, and print each one's dishes.",
+      "audio_path": "audio/b48351e8bd5bbf7a.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "c2",
+      "scene": "LoopCode",
+      "text": "The trap is r dot dishes. The ORM loads dishes lazily, only when you touch them. So it quietly runs a new query inside every loop step.",
+      "speak": "The trap is r dot dishes. The O R M loads dishes lazily, only when you touch them. So it quietly runs a new query inside every loop step.",
+      "audio_path": "audio/106914d8aa79bc9d.wav",
+      "duration": 11.5
+    },
+    {
+      "id": "q1",
+      "scene": "Queries",
+      "text": "One query for the list. Then N more, one per restaurant. That's N plus one.",
+      "audio_path": "audio/485ac9e468952eac.wav",
+      "duration": 5.725
+    },
+    {
+      "id": "q2",
+      "scene": "Queries",
+      "text": "Each query is fast on its own, but each is a round trip to the database. Fifty round trips at a few milliseconds each adds up fast.",
+      "audio_path": "audio/0b961d1ab23c529e.wav",
+      "duration": 9.625
+    },
+    {
+      "id": "f1",
+      "scene": "Fix",
+      "text": "The fix is eager loading. Tell the ORM up front that you'll need the dishes.",
+      "speak": "The fix is eager loading. Tell the O R M up front that you'll need the dishes.",
+      "audio_path": "audio/56ea96c6d1cad3be.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "f2",
+      "scene": "Fix",
+      "text": "With select in load, it runs one query for restaurants, and one more for all their dishes together. Fifty one queries become two.",
+      "speak": "With select in load, it runs one query for restaurants, and one more for all their dishes together. Fifty one queries become two.",
+      "audio_path": "audio/1963e621d81205a6.wav",
+      "duration": 9.425
+    },
+    {
+      "id": "d1",
+      "scene": "Detect",
+      "text": "To catch it early, log every SQL query in development, and watch the query count per request. If it grows with the data, you've found one.",
+      "speak": "To catch it early, log every sequel query in development, and watch the query count per request. If it grows with the data, you've found one.",
+      "audio_path": "audio/048194e54e77f816.wav",
+      "duration": 10.05
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "Don't swing too far, though. Eager loading every relation everywhere drags in data nobody shows. Load exactly what the page needs.",
+      "audio_path": "audio/3d45666e45347407.wav",
+      "duration": 9.75
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: lazy loading in a loop means N plus one queries, eager loading turns them into two, and query counts reveal it. Next up: what ORMs hide from you. Follow for part twenty three.",
+      "speak": "Recap: lazy loading in a loop means N plus one queries, eager loading turns them into two, and query counts reveal it. Next up: what O R Ms hide from you. Follow for part twenty three.",
+      "audio_path": "audio/5c34d4de8059a656.wav",
+      "duration": 13.35
+    }
+  ]
+}

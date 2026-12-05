@@ -1,0 +1,77 @@
+{
+  "title": "Mixture of Experts (MoE)",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "At a big hospital, you don't see all fifty doctors. The front desk sends you to the two specialists you need. Mixture of experts models work the same way.",
+      "audio_path": "audio/818969d84e2750b7.wav",
+      "duration": 11.125
+    },
+    {
+      "id": "d1",
+      "scene": "Dense",
+      "text": "In a normal, dense transformer, every token goes through every parameter in every layer. Bigger model, more work for every single token.",
+      "audio_path": "audio/62a0986f5e24d154.wav",
+      "duration": 10.325
+    },
+    {
+      "id": "m1",
+      "scene": "Experts",
+      "text": "A mixture of experts layer replaces the feed forward block with many smaller feed forward networks, called experts. Say eight of them.",
+      "audio_path": "audio/d4dac3a718c5cff7.wav",
+      "duration": 9.625
+    },
+    {
+      "id": "m2",
+      "scene": "Experts",
+      "text": "A tiny router network looks at each token and picks the top two experts for it. Only those two run. The rest stay idle for that token.",
+      "audio_path": "audio/1064e8e5ee484474.wav",
+      "duration": 9.6
+    },
+    {
+      "id": "m3",
+      "scene": "Experts",
+      "text": "Different tokens get routed to different experts. The word def in code might go to one pair, a Hindi word to another.",
+      "audio_path": "audio/90017907bde8432f.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "n1",
+      "scene": "Numbers",
+      "text": "So the model can hold huge knowledge, but only use a slice per token. Mixtral has about forty seven billion parameters in total, but uses only about thirteen billion per token. DeepSeek V3 has six hundred seventy one billion, with thirty seven billion active.",
+      "audio_path": "audio/db345576a6a89568.wav",
+      "duration": 18.725
+    },
+    {
+      "id": "b1",
+      "scene": "Balance",
+      "text": "One problem: the router might lazily send everything to its favourite expert. An extra load balancing loss encourages it to spread tokens evenly.",
+      "audio_path": "audio/c6c10d637c45934a.wav",
+      "duration": 10.825
+    },
+    {
+      "id": "t1",
+      "scene": "Trade",
+      "text": "The catch: all experts must still sit in memory, even if most are idle at any moment. So mixture of experts saves compute, not memory.",
+      "audio_path": "audio/5009673ebd5beb54.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Many experts, a router picks a few per token. Big total size, small active size.",
+      "audio_path": "audio/f73c2ac2f5bcc2de.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. A mixture of experts model runs fast. So why doesn't it save GPU memory? Comment below. Next, hallucinations.",
+      "audio_path": "audio/376ecac99ac06962.wav",
+      "duration": 9.875
+    }
+  ]
+}

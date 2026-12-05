@@ -1,0 +1,96 @@
+{
+  "title": "Authentication vs authorization",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You're logged into a food app, viewing your order: slash orders slash one zero zero one. Out of curiosity, you change it to one zero zero two.",
+      "audio_path": "audio/e1e56c195d02513b.wav",
+      "duration": 10.625
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "And you see a stranger's order. Their address, their phone number. The app checked that you were logged in. It never checked whose order it was.",
+      "audio_path": "audio/a49a785f20f82755.wav",
+      "duration": 9.475
+    },
+    {
+      "id": "a1",
+      "scene": "Office",
+      "text": "These are two different questions. Think of an office. At the gate, you show your ID badge: who are you? That's authentication.",
+      "audio_path": "audio/c8dc3c9be2992607.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "a2",
+      "scene": "Office",
+      "text": "Inside, your badge opens some floors and not others: what are you allowed to do? That's authorization.",
+      "audio_path": "audio/3ff67610c415f969.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "p1",
+      "scene": "Pipeline",
+      "text": "In a backend, every request passes both checks. First, authentication: is there a valid token? If not, reply 401, unauthorized.",
+      "speak": "In a backend, every request passes both checks. First, authentication: is there a valid token? If not, reply four oh one, unauthorized.",
+      "audio_path": "audio/a5c246e0fe87e735.wav",
+      "duration": 10.7
+    },
+    {
+      "id": "p2",
+      "scene": "Pipeline",
+      "text": "Then authorization: is this user allowed to do this, to this exact thing? If not, reply 403, forbidden. Confusingly, 401 really means unauthenticated.",
+      "speak": "Then authorization: is this user allowed to do this, to this exact thing? If not, reply four oh three, forbidden. Confusingly, four oh one really means unauthenticated.",
+      "audio_path": "audio/11626721592a3f68.wav",
+      "duration": 12.65
+    },
+    {
+      "id": "c1",
+      "scene": "Fix",
+      "text": "Here's the fix for our leak. No user? 401. Then load the order.",
+      "audio_path": "audio/8188a51a8b81a071.wav",
+      "duration": 5.75
+    },
+    {
+      "id": "c2",
+      "scene": "Fix",
+      "text": "And the line that was missing: if the order's user id isn't the logged in user's id, reply 403. The check sits right next to the data.",
+      "speak": "And the line that was missing: if the order's user I D isn't the logged in user's I D, reply four oh three. The check sits right next to the data.",
+      "audio_path": "audio/0fd78c605b5a9e71.wav",
+      "duration": 10.875
+    },
+    {
+      "id": "r1",
+      "scene": "Roles",
+      "text": "As apps grow, permissions are grouped into roles. A customer can see their own orders. A restaurant owner can edit their menu. An admin can issue refunds. That's role based access control.",
+      "audio_path": "audio/898fc805ebb254a3.wav",
+      "duration": 14.0
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "A common trap: hiding the refund button for normal users, and calling it security. Anyone can call your API directly. The server must check, every time.",
+      "speak": "A common trap: hiding the refund button for normal users, and calling it security. Anyone can call your A P I directly. The server must check, every time.",
+      "audio_path": "audio/ab7816b35ad539c8.wav",
+      "duration": 11.725
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "And don't build authentication yourself. Use a proven library or identity provider. But authorization is your business logic, so it lives in your server code.",
+      "audio_path": "audio/a115646112058f89.wav",
+      "duration": 11.625
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: authentication asks who you are, authorization asks what you can do, and both run on the server for every request. Next up: sessions versus JWT. Follow for part twenty seven.",
+      "speak": "Recap: authentication asks who you are, authorization asks what you can do, and both run on the server for every request. Next up: sessions versus J W T. Follow for part twenty seven.",
+      "audio_path": "audio/a9cef30b60e03542.wav",
+      "duration": 14.5
+    }
+  ]
+}

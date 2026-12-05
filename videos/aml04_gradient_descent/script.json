@@ -1,0 +1,105 @@
+{
+  "title": "Gradient Descent animated, plus SGD and mini-batch",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You're trekking in the Western Ghats, and thick fog rolls in. You can't see anything, but you need to get down to the valley.",
+      "audio_path": "audio/af488bf95ee9a996.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "So you feel the ground under your feet, find which way slopes down, and take a step. Repeat. That's gradient descent.",
+      "audio_path": "audio/d5d75050d0ab9cdc.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "g1",
+      "scene": "Descent",
+      "text": "In machine learning, the hill is the loss. Each position is a value of the weight w, and the height is how wrong the model is.",
+      "audio_path": "audio/4d32118906f23b53.wav",
+      "duration": 9.05
+    },
+    {
+      "id": "g2",
+      "scene": "Descent",
+      "text": "The gradient is the slope right where you stand. If it's positive, going right goes uphill, so we step left.",
+      "audio_path": "audio/25d3bc50ad553a59.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "g3",
+      "scene": "Descent",
+      "text": "The rule is: new w equals old w, minus learning rate times gradient. Steep slope, big step. Flat ground, tiny step, until we settle at the bottom.",
+      "audio_path": "audio/98302f83a4de40f9.wav",
+      "duration": 11.875
+    },
+    {
+      "id": "r1",
+      "scene": "Rate",
+      "text": "The learning rate is the step size, and it matters a lot. Too small, and you crawl forever.",
+      "audio_path": "audio/9cae500fbfd369cf.wav",
+      "duration": 6.4
+    },
+    {
+      "id": "r2",
+      "scene": "Rate",
+      "text": "Too big, and you jump right over the valley, bouncing higher and higher until the loss blows up.",
+      "audio_path": "audio/129994226ff852f1.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "b1",
+      "scene": "Batches",
+      "text": "Now, to compute the gradient, how much data do we look at? Batch gradient descent uses every example, every step. Smooth, but slow on ten lakh rows.",
+      "audio_path": "audio/a31056b48c22f556.wav",
+      "duration": 11.375
+    },
+    {
+      "id": "b2",
+      "scene": "Batches",
+      "text": "Stochastic gradient descent, or SGD, uses just one random example. Super fast steps, but the path is noisy and zigzags.",
+      "audio_path": "audio/848dbed3a0e69f35.wav",
+      "duration": 10.025
+    },
+    {
+      "id": "b3",
+      "scene": "Batches",
+      "text": "Mini-batch is the middle path. Thirty two or sixty four examples per step. Fast, fairly smooth, and GPUs love it. This is what everyone actually uses.",
+      "audio_path": "audio/0434bfc6a28a9609.wav",
+      "duration": 12.175
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "In code, it's two loops. For each epoch, shuffle the data, then walk through it sixty four rows at a time.",
+      "audio_path": "audio/943ccbfead116370.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "Compute the gradient on that small batch, and take a step. That's it.",
+      "audio_path": "audio/4db229e9709f3cad.wav",
+      "duration": 4.825
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Follow the slope downhill, pick a sensible step size, and use mini-batches.",
+      "audio_path": "audio/59af007a46394811.wav",
+      "duration": 6.55
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Your loss is shooting up to infinity after a few steps. What's the first thing you'd change? Comment below. Next, logistic regression.",
+      "audio_path": "audio/bf021516999a18cf.wav",
+      "duration": 10.6
+    }
+  ]
+}

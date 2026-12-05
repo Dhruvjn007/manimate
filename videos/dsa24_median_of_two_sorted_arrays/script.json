@@ -1,0 +1,515 @@
+{
+  "title": "Median of Two Sorted Arrays (LeetCode 4)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 24,
+    "lc": 4,
+    "title": "Median of Two Sorted Arrays",
+    "topic": "Binary Search",
+    "diff": "Hard",
+    "hook": "Binary search the partition",
+    "follow": "Generalise it: find the k-th\nsmallest of two sorted arrays.",
+    "hint": "discard k/2 elements each step",
+    "next": "Reverse Linked List (LeetCode 206)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode four. Median of Two Sorted Arrays.",
+      "speak": "LeetCode four... Median of Two Sorted Arrays.",
+      "audio_path": "audio/d5bfce2ba0786581.wav",
+      "duration": 3.975
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A legendary hard problem. The trick is to binary search for a cut, not for a value.",
+      "audio_path": "audio/556b9f7adbaaf4a8.wav",
+      "duration": 6.45
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get two sorted arrays. Return the median of all their numbers combined. And it must be O of log of m plus n.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            3,
+            8
+          ],
+          "y": 3.3,
+          "name": "A"
+        },
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "y": 2.1,
+          "name": "B",
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "O(log(m + n))",
+          "c": "red",
+          "y": 0.9,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/174ac022286742b3.wav",
+      "duration": 8.75
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Merged, they're one, two, three, four, five, seven, eight. Seven numbers. The middle one, four, is the median.",
+      "do": [
+        {
+          "new": "array",
+          "id": "m",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8
+          ],
+          "y": -0.2,
+          "name": "merged",
+          "c": "yellow",
+          "at": 0.15
+        },
+        {
+          "hl": "m",
+          "i": 3,
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/6e99585ececb1a54.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: merge the two arrays with two pointers, just like merge sort, and pick the middle.",
+      "do": [
+        {
+          "heading": "Brute force: merge"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            3,
+            8
+          ],
+          "y": 3.3,
+          "name": "A"
+        },
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "y": 2.1,
+          "name": "B"
+        },
+        {
+          "new": "array",
+          "id": "m",
+          "values": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 0.6,
+          "name": "merged",
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "set": "m",
+          "i": 0,
+          "v": 1,
+          "rt": 0.25,
+          "at": 0.55
+        },
+        {
+          "set": "m",
+          "i": 1,
+          "v": 2,
+          "rt": 0.25
+        },
+        {
+          "set": "m",
+          "i": 2,
+          "v": 3,
+          "rt": 0.25
+        },
+        {
+          "set": "m",
+          "i": 3,
+          "v": 4,
+          "rt": 0.25
+        },
+        {
+          "hl": "m",
+          "i": 3,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/6c23c00f56f9c5e5.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "That's O of m plus n time. Simple and correct, but linear, and the problem demands logarithmic.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(m + n)",
+          "space": "O(m + n)",
+          "y": -0.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/6e257162d9adf30b.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Think about what the median does. It splits everything into a left half and a right half, where every left number is at most every right number.",
+      "do": [
+        {
+          "heading": "The idea: find the cut"
+        },
+        {
+          "new": "array",
+          "id": "m",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8
+          ],
+          "y": 3.2
+        },
+        {
+          "hl": "m",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "c": "blue",
+          "at": 0.45
+        },
+        {
+          "hl": "m",
+          "i": [
+            4,
+            5,
+            6
+          ],
+          "c": "purple",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/cee176d7377ce2c6.wav",
+      "duration": 9.4
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "So cut A somewhere, and cut B so the left side always holds half the numbers. Then binary search on where to cut A.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "i from A  +  j from B  =  half",
+          "c": "yellow",
+          "y": 1.9,
+          "size": 30,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/1e558b5425c84944.wav",
+      "duration": 8.15
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "The cut is right when A's left max is at most B's right min, and B's left max is at most A's right min.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e2",
+          "text": "Aleft \u2264 Bright  and  Bleft \u2264 Aright",
+          "c": "green",
+          "y": 0.9,
+          "size": 28,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/4283655eb66408c5.wav",
+      "duration": 7.8
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "We need four on the left. Try one from A and three from B. B's left max is five, but A's right min is three. Five is bigger, so take more from A.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  half = 4"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            3,
+            8
+          ],
+          "y": 3.3,
+          "name": "A"
+        },
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "y": 1.9,
+          "name": "B"
+        },
+        {
+          "hl": "a",
+          "i": 0,
+          "c": "blue",
+          "at": 0.15
+        },
+        {
+          "hl": "b",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "blue"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "Bleft 5 > Aright 3  \u2717",
+          "c": "red",
+          "y": 0.5,
+          "size": 32,
+          "at": 0.55
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "move A's cut right",
+          "c": "yellow",
+          "y": -0.4,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/ebc4873b2800b096.wav",
+      "duration": 11.0
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Now two from A, two from B. A's left max three is at most B's right min five. B's left max four is at most A's right min eight. Valid cut!",
+      "do": [
+        {
+          "reset": "b"
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1
+          ],
+          "c": "blue"
+        },
+        {
+          "hl": "b",
+          "i": [
+            0,
+            1
+          ],
+          "c": "blue"
+        },
+        {
+          "update": "e",
+          "text": "3 \u2264 5  and  4 \u2264 8  \u2713",
+          "c": "green",
+          "at": 0.4
+        },
+        {
+          "out": "t"
+        }
+      ],
+      "audio_path": "audio/c5f75b34417c9813.wav",
+      "duration": 11.175
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Seven is odd, so the median is the largest number on the left side: max of three and four. Four!",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "median = max(3, 4) = 4",
+          "c": "green",
+          "y": -0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/9f2b5487c19c78f3.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: make A the shorter array. Binary search i, the number taken from A. j is the rest of the half.",
+      "do": [
+        {
+          "heading": "Optimal: binary search the cut"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "if len(A) > len(B): A, B = B, A\nhalf = (len(A) + len(B) + 1) // 2\nlo, hi = 0, len(A)\nwhile lo <= hi:\n  i = (lo + hi) // 2; j = half - i\n  Al = A[i-1] if i else -inf;  Ar = A[i] if i < len(A) else inf\n  Bl = B[j-1] if j else -inf;  Br = B[j] if j < len(B) else inf\n  if Al <= Br and Bl <= Ar:\n    if odd: return max(Al, Bl)\n    return (max(Al, Bl) + min(Ar, Br)) / 2\n  if Al > Br: hi = i - 1\n  else: lo = i + 1",
+          "y": 2.1,
+          "size": 20
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ],
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/2f4efe09d1afd15c.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Read the four border values, using infinities at the edges. If the cut is valid, compute the median. Otherwise move the cut left or right.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            7,
+            8,
+            9
+          ],
+          "at": 0.45
+        },
+        {
+          "focus": "c",
+          "i": [
+            10,
+            11
+          ],
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/78b115bceaff31f8.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "We binary search only the shorter array. Time O of log of min of m and n. Space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(log min(m,n))",
+          "space": "O(1)",
+          "y": -1.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/a717f72997e81a5b.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: generalise this. Find the k-th smallest element across two sorted arrays.",
+      "audio_path": "audio/f5c9599515e1ee3a.wav",
+      "duration": 6.375
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: throw away k over two elements each step. Comment your approach... next up, the Linked List section.",
+      "audio_path": "audio/50bc6bab49931096.wav",
+      "duration": 7.65
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "title": "Top K Frequent Elements (LeetCode 347)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 5,
+    "lc": 347,
+    "title": "Top K Frequent Elements",
+    "topic": "Arrays & Hashing",
+    "diff": "Medium",
+    "hook": "Sorting in O(n)? Bucket sort!",
+    "follow": "What if the numbers arrive as a stream\nand you can't store them all?",
+    "hint": "a min-heap of size k",
+    "next": "Product of Array Except Self (LeetCode 238)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode three forty seven. Top K Frequent Elements.",
+      "speak": "LeetCode three forty seven... Top K Frequent Elements.",
+      "audio_path": "audio/5e8237852aa56dd2.wav",
+      "duration": 4.45
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "It's a counting problem with a twist: we'll sort in linear time, using buckets.",
+      "audio_path": "audio/c1bab797941f6c5d.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array of numbers and a number k. Return the k values that appear most often.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "y": 3.3
+        },
+        {
+          "new": "tag",
+          "id": "k",
+          "text": "k = 2",
+          "c": "yellow",
+          "y": 2.0,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/fff108e26299f877.wav",
+      "duration": 6.325
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Here, one appears three times, two appears twice, and three just once. With k equal to two, the answer is one and two.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "hl": "a",
+          "i": [
+            3,
+            4
+          ],
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return [1, 2]",
+          "c": "green",
+          "y": 0.9,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/d414a9bb4b62427d.wav",
+      "duration": 8.7
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "The natural first step: count how often each number appears, using a hash map.",
+      "do": [
+        {
+          "heading": "Brute force: count + sort"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "y": 3.3
+        },
+        {
+          "new": "map",
+          "id": "m",
+          "title": "count",
+          "headers": [
+            "num",
+            "freq"
+          ],
+          "y": 2.3,
+          "x": -2.3,
+          "at": 0.4
+        },
+        {
+          "put": "m",
+          "k": 1,
+          "v": 3,
+          "at": 0.6
+        },
+        {
+          "put": "m",
+          "k": 2,
+          "v": 2
+        },
+        {
+          "put": "m",
+          "k": 3,
+          "v": 1
+        }
+      ],
+      "audio_path": "audio/de8b7165b10cea80.wav",
+      "duration": 5.95
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Then sort the numbers by their count, biggest first, and take the first k.",
+      "do": [
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "y": 1.0,
+          "x": 1.9,
+          "name": "sorted",
+          "c": "yellow",
+          "index": false,
+          "at": 0.3
+        },
+        {
+          "hl": "s",
+          "i": [
+            0,
+            1
+          ],
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/df2498f3470f12b0.wav",
+      "duration": 5.325
+    },
+    {
+      "id": "b3",
+      "scene": "Brute",
+      "text": "Counting is O of n, but sorting the distinct values costs O of n log n. Can we skip the sort?",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "y": -0.6,
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "skip the sort?",
+          "c": "yellow",
+          "y": -1.5,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/d5b824f5282675c3.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Here's the trick. A number can appear at most n times. So frequencies live in a small range, from one to n.",
+      "do": [
+        {
+          "heading": "The idea: buckets"
+        },
+        {
+          "new": "big",
+          "id": "q",
+          "text": "freq is between 1 and n",
+          "c": "green",
+          "y": 3.3,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/5dd4855250f91443.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Make an array of buckets, where the index is the frequency. Drop each number into the bucket matching its count.",
+      "do": [
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 1.8,
+          "name": "bucket",
+          "size": 0.75,
+          "at": 0.2
+        },
+        {
+          "new": "text",
+          "id": "lbl",
+          "text": "index = frequency",
+          "c": "muted",
+          "y": 0.7,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/b31ec090822c52dc.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Like a shelf at a library, numbered by how many times a book was borrowed. Then just read the shelf from the top down.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "read buckets from high to low",
+          "c": "yellow",
+          "y": -0.5,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/411fbf02b3e260a5.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "We count first, exactly as before. One appears three times, two twice, three once.",
+      "do": [
+        {
+          "heading": "Bucket sort walk"
+        },
+        {
+          "new": "map",
+          "id": "m",
+          "title": "count",
+          "headers": [
+            "num",
+            "freq"
+          ],
+          "y": 4.2,
+          "x": 0,
+          "cw": 1.1,
+          "values": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/3364fb3e8df57e81.wav",
+      "duration": 6.25
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Now fill the buckets. One goes into bucket three. Two into bucket two. Three into bucket one.",
+      "do": [
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 1.2,
+          "name": "bucket",
+          "size": 0.75
+        },
+        {
+          "par": [
+            {
+              "flash": "m",
+              "k": 1,
+              "c": "yellow"
+            },
+            {
+              "set": "b",
+              "i": 3,
+              "v": 1
+            }
+          ],
+          "at": 0.3
+        },
+        {
+          "par": [
+            {
+              "flash": "m",
+              "k": 2,
+              "c": "yellow"
+            },
+            {
+              "set": "b",
+              "i": 2,
+              "v": 2
+            }
+          ],
+          "at": 0.55
+        },
+        {
+          "par": [
+            {
+              "flash": "m",
+              "k": 3,
+              "c": "yellow"
+            },
+            {
+              "set": "b",
+              "i": 1,
+              "v": 3
+            }
+          ],
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/bd442f1975f07e30.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Then scan from the highest bucket down. Six, five, four are empty. Bucket three gives us one. Bucket two gives us two. That's k numbers, so we stop.",
+      "do": [
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "b",
+          "i": 6,
+          "name": "f",
+          "side": "down",
+          "at": 0.15
+        },
+        {
+          "move": "p",
+          "i": 5,
+          "rt": 0.3
+        },
+        {
+          "move": "p",
+          "i": 4,
+          "rt": 0.3
+        },
+        {
+          "move": "p",
+          "i": 3,
+          "at": 0.42
+        },
+        {
+          "hl": "b",
+          "i": 3,
+          "c": "green"
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "at": 0.62
+        },
+        {
+          "hl": "b",
+          "i": 2,
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return [1, 2]",
+          "c": "green",
+          "y": -1.0,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/3acb7d574943fa75.wav",
+      "duration": 11.025
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: count with a counter. Make n plus one empty buckets, and place each number by its count.",
+      "do": [
+        {
+          "heading": "Optimal: bucket sort"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "count = Counter(nums)\nbuckets = [[] for _ in range(n + 1)]\nfor x, f in count.items():\n  buckets[f].append(x)\nres = []\nfor f in range(n, 0, -1):\n  for x in buckets[f]:\n    res.append(x)\n    if len(res) == k: return res",
+          "y": 2.3,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.15
+        },
+        {
+          "focus": "c",
+          "i": 1,
+          "at": 0.4
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ],
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/136836becd7dae2d.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Then walk the buckets from n down to one, collecting numbers until we have k of them.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 8,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/d264e683d9574d74.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every step is linear. Time O of n, space O of n. We beat sorting by using the limited range of the frequencies.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -1.0,
+          "at": 0.2
+        }
+      ],
+      "audio_path": "audio/cafe87af54e9b1c0.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if the numbers come as a huge stream, and you can't keep them all in memory?",
+      "audio_path": "audio/48ef5474b8834680.wav",
+      "duration": 6.075
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: a small heap that only keeps the best k. Comment how you'd do it... next up, Product of Array Except Self.",
+      "audio_path": "audio/64b672a09be8c446.wav",
+      "duration": 8.1
+    }
+  ]
+}

@@ -1,0 +1,586 @@
+{
+  "title": "Trapping Rain Water (LeetCode 42)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 11,
+    "lc": 42,
+    "title": "Trapping Rain Water",
+    "topic": "Two Pointers",
+    "diff": "Hard",
+    "hook": "Water level = min(left max, right max)",
+    "follow": "Can you solve it with a stack,\nfilling water layer by layer?",
+    "hint": "a monotonic decreasing stack",
+    "next": "Best Time to Buy and Sell Stock (LeetCode 121)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode forty two. Trapping Rain Water.",
+      "speak": "LeetCode forty two... Trapping Rain Water.",
+      "audio_path": "audio/4312476ce7fc577c.wav",
+      "duration": 3.625
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A famous hard problem. But once you see the one key formula, it's surprisingly short.",
+      "audio_path": "audio/b8653042c3521f8d.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an elevation map: an array of bar heights, each one unit wide. After it rains, how much water is trapped between the bars?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            1,
+            3,
+            2,
+            1,
+            2,
+            1
+          ],
+          "y": 1.2,
+          "unit": 0.7,
+          "w": 0.46
+        }
+      ],
+      "audio_path": "audio/bc284a2ac5923478.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Water collects in the dips. Here, the blue pools add up to six units. So the answer is six.",
+      "do": [
+        {
+          "fill": "b",
+          "i": 2,
+          "level": 1,
+          "at": 0.15
+        },
+        {
+          "fill": "b",
+          "i": 4,
+          "level": 2
+        },
+        {
+          "fill": "b",
+          "i": 5,
+          "level": 2
+        },
+        {
+          "fill": "b",
+          "i": 6,
+          "level": 2
+        },
+        {
+          "fill": "b",
+          "i": 9,
+          "level": 2
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "trapped = 6",
+          "c": "blue",
+          "y": -0.5,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/278847674ca1b158.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "o1",
+      "scene": "Brute",
+      "text": "Think about one single bar. The water above it rises until it spills over the lower of two walls: the tallest bar on its left, and the tallest bar on its right.",
+      "do": [
+        {
+          "heading": "The key formula"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            1,
+            3,
+            2,
+            1,
+            2,
+            1
+          ],
+          "y": 2.0,
+          "unit": 0.7,
+          "w": 0.46
+        },
+        {
+          "hl": "b",
+          "i": 5,
+          "c": "yellow",
+          "at": 0.2
+        },
+        {
+          "hl": "b",
+          "i": 3,
+          "c": "blue",
+          "at": 0.6
+        },
+        {
+          "hl": "b",
+          "i": 7,
+          "c": "purple",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/daaca4a2020549b4.wav",
+      "duration": 11.55
+    },
+    {
+      "id": "o2",
+      "scene": "Brute",
+      "text": "So water at i equals the minimum of left max and right max, minus the bar's own height. For this bar: min of two and three, minus zero. Two units.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "water[i] = min(Lmax, Rmax) \u2212 h[i]",
+          "c": "yellow",
+          "y": 0.8,
+          "size": 28
+        },
+        {
+          "fill": "b",
+          "i": 5,
+          "level": 2,
+          "at": 0.7
+        },
+        {
+          "new": "eq",
+          "id": "e2",
+          "text": "min(2, 3) \u2212 0 = 2",
+          "c": "green",
+          "y": 0.0,
+          "size": 32
+        }
+      ],
+      "audio_path": "audio/55cd75ae7c7098ea.wav",
+      "duration": 11.6
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: for every bar, scan left and scan right to find those maxima. That's O of n per bar, so O of n squared total.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(1)",
+          "y": -0.9,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/5eaf094dafc3277f.wav",
+      "duration": 9.475
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "A better version precomputes all left maxima and right maxima in two arrays. That's O of n time, but O of n extra space.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "prefix max arrays: O(n) time, O(n) space",
+          "c": "blue",
+          "y": -1.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/75b8f8aa957bea27.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "w0",
+      "scene": "OptimalIdea",
+      "text": "Can we drop the arrays? Yes, with two pointers. Keep left max and right max as just two running numbers.",
+      "do": [
+        {
+          "heading": "The idea: two pointers"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            1,
+            3,
+            2,
+            1,
+            2,
+            1
+          ],
+          "y": 1.8,
+          "unit": 0.7,
+          "w": 0.46
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "b",
+          "i": 0,
+          "name": "L",
+          "side": "down",
+          "c": "blue",
+          "at": 0.35
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "b",
+          "i": 11,
+          "name": "R",
+          "side": "down",
+          "c": "purple"
+        }
+      ],
+      "audio_path": "audio/dd6bdc1598756332.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "w1",
+      "scene": "OptimalIdea",
+      "text": "Here's the insight. If the left max is smaller than the right max, then for the L bar, the left side is the bottleneck. We already know its water exactly!",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "Lmax < Rmax  \u2192  water at L = Lmax \u2212 h[L]",
+          "c": "blue",
+          "y": -0.2,
+          "size": 26,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/d7259a1d71b793e1.wav",
+      "duration": 11.025
+    },
+    {
+      "id": "w2",
+      "scene": "OptimalIdea",
+      "text": "So we process the side with the smaller max, and move that pointer inward. And the mirror rule for the right side.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e2",
+          "text": "else  \u2192  water at R = Rmax \u2212 h[R]",
+          "c": "purple",
+          "y": -0.9,
+          "size": 26,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/bc6fa15fdb9621eb.wav",
+      "duration": 8.15
+    },
+    {
+      "id": "s1",
+      "scene": "Walk",
+      "text": "Watch it run. The side with the shorter bar always moves. L and R step in, and index two fills with one unit.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            1,
+            3,
+            2,
+            1,
+            2,
+            1
+          ],
+          "y": 1.8,
+          "unit": 0.7,
+          "w": 0.46
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "b",
+          "i": 0,
+          "name": "L",
+          "side": "down",
+          "c": "blue"
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "b",
+          "i": 11,
+          "name": "R",
+          "side": "down",
+          "c": "purple"
+        },
+        {
+          "new": "eq",
+          "id": "w",
+          "text": "water = 0",
+          "y": -0.6,
+          "size": 34
+        },
+        {
+          "move": "l",
+          "i": 1,
+          "rt": 0.4,
+          "at": 0.35
+        },
+        {
+          "move": "r",
+          "i": 10,
+          "rt": 0.4
+        },
+        {
+          "move": "l",
+          "i": 2,
+          "rt": 0.4
+        },
+        {
+          "fill": "b",
+          "i": 2,
+          "level": 1,
+          "at": 0.75
+        },
+        {
+          "update": "w",
+          "text": "water = 1",
+          "c": "blue"
+        },
+        {
+          "move": "l",
+          "i": 3,
+          "rt": 0.4
+        }
+      ],
+      "audio_path": "audio/297f0682841ea35c.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "s2",
+      "scene": "Walk",
+      "text": "Now both bars are two, so R moves. Index nine gets one unit. R keeps going until it reaches the tallest bar.",
+      "do": [
+        {
+          "move": "r",
+          "i": 9,
+          "rt": 0.4,
+          "at": 0.2
+        },
+        {
+          "fill": "b",
+          "i": 9,
+          "level": 2
+        },
+        {
+          "update": "w",
+          "text": "water = 2",
+          "c": "blue"
+        },
+        {
+          "move": "r",
+          "i": 8,
+          "rt": 0.4,
+          "at": 0.65
+        },
+        {
+          "move": "r",
+          "i": 7,
+          "rt": 0.4
+        }
+      ],
+      "audio_path": "audio/e755655db92f4b6e.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "s3",
+      "scene": "Walk",
+      "text": "Now L is shorter, so L walks. Index four gets one, five gets two, six gets one. The pointers meet. Total: six.",
+      "do": [
+        {
+          "move": "l",
+          "i": 4,
+          "rt": 0.4,
+          "at": 0.2
+        },
+        {
+          "fill": "b",
+          "i": 4,
+          "level": 2
+        },
+        {
+          "move": "l",
+          "i": 5,
+          "rt": 0.4
+        },
+        {
+          "fill": "b",
+          "i": 5,
+          "level": 2
+        },
+        {
+          "move": "l",
+          "i": 6,
+          "rt": 0.4
+        },
+        {
+          "fill": "b",
+          "i": 6,
+          "level": 2
+        },
+        {
+          "move": "l",
+          "i": 7,
+          "rt": 0.4,
+          "at": 0.7
+        },
+        {
+          "update": "w",
+          "text": "water = 6",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/750c1787d24b4b99.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: two pointers and two running maxima. While L is left of R, check which side has the smaller max.",
+      "do": [
+        {
+          "heading": "Optimal: two pointers"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "l, r = 0, n - 1\nlmax = rmax = water = 0\nwhile l < r:\n  if h[l] < h[r]:\n    lmax = max(lmax, h[l])\n    water += lmax - h[l]\n    l += 1\n  else:\n    rmax = max(rmax, h[r])\n    water += rmax - h[r]\n    r -= 1\nreturn water",
+          "y": 2.2,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/0af1f895586427b4.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "On that side, update the max, add the water above the bar, and step inward.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/881be7ee2dd0b4b7.wav",
+      "duration": 5.675
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "One pass, two variables. Time O of n, space O of one. A hard problem, solved in about ten lines.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": -1.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/d1db5cc5d35b8aee.wav",
+      "duration": 8.175
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you solve it with a stack instead, filling the water layer by layer?",
+      "audio_path": "audio/057d356f9fb7ef10.wav",
+      "duration": 5.825
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: keep bars in decreasing order. Comment your approach... next up, Sliding Window, starting with Best Time to Buy and Sell Stock.",
+      "audio_path": "audio/bcf4b5a4ad61003e.wav",
+      "duration": 9.3
+    }
+  ]
+}

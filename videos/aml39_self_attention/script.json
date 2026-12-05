@@ -1,0 +1,84 @@
+{
+  "title": "Self-attention step by step: Q, K, V",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Welcome to part five, transformers. Read this: the animal didn't cross the road because it was too tired. What does it refer to?",
+      "audio_path": "audio/ab0c168dfa11dd7d.wav",
+      "duration": 9.225
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "You instantly link it to animal. Self attention lets every word in a sentence look at every other word, to figure out exactly this kind of thing.",
+      "audio_path": "audio/0ed85abe652c333a.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "q1",
+      "scene": "QKV",
+      "text": "Each word starts as a vector, its embedding. Three learned matrices turn it into three new vectors: a query, a key, and a value.",
+      "audio_path": "audio/7f9c3afb15df8534.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "q2",
+      "scene": "QKV",
+      "text": "Think of YouTube search. The query is what you type. Keys are the video titles it matches against. Values are the actual videos you get back.",
+      "audio_path": "audio/d9e189b5f7d83e2b.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "s1",
+      "scene": "Scores",
+      "text": "For the word it, take its query, and compare it with every word's key using a dot product. A big number means a strong match.",
+      "audio_path": "audio/bf3d65263462b69a.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "s2",
+      "scene": "Scores",
+      "text": "Divide by the square root of the vector size to keep numbers stable, then softmax into weights. Here, it puts seventy percent of its attention on animal.",
+      "audio_path": "audio/38c2a172a516c132.wav",
+      "duration": 10.475
+    },
+    {
+      "id": "s3",
+      "scene": "Scores",
+      "text": "The new vector for it is the weighted mix of all the values. Now it carries the meaning of animal inside it.",
+      "audio_path": "audio/9da02943d5b724ab.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "m1",
+      "scene": "Matrix",
+      "text": "Every word does this at the same time. In matrix form: softmax of Q times K transpose, over root d, times V. One shot, fully parallel, perfect for GPUs. No more step by step RNNs.",
+      "audio_path": "audio/d8c79b5efffcfff3.wav",
+      "duration": 14.75
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "In NumPy it's five lines. Project into Q, K and V. Compute scaled scores. Softmax across each row. Multiply by V.",
+      "audio_path": "audio/b827549c3241c1ba.wav",
+      "duration": 8.975
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Queries ask, keys answer, values carry the content. Scores, softmax, weighted sum, for every word at once.",
+      "audio_path": "audio/a373e9e611f375d0.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why do we divide the scores by the square root of d before the softmax? Comment below. Next, multi head attention.",
+      "audio_path": "audio/c598dc6c2317542c.wav",
+      "duration": 8.15
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "title": "Maximum Subarray (LeetCode 53)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 71,
+    "lc": 53,
+    "title": "Maximum Subarray",
+    "topic": "Greedy & Intervals",
+    "diff": "Medium",
+    "hook": "Kadane: drop a negative past",
+    "follow": "Solve it with divide and conquer.\nWhat's the complexity?",
+    "hint": "best crossing the middle",
+    "next": "Jump Game (LeetCode 55)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode fifty three. Maximum Subarray.",
+      "speak": "LeetCode fifty three... Maximum Subarray.",
+      "audio_path": "audio/179bc8c99190f0b7.wav",
+      "duration": 3.1
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to Greedy. This is Kadane's algorithm, one of the most elegant ideas in all of DSA.",
+      "audio_path": "audio/45d96185cfaa4a01.wav",
+      "duration": 6.925
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array of numbers, positive and negative. Find the contiguous subarray with the largest sum, and return that sum.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            -2,
+            1,
+            -3,
+            4,
+            -1,
+            2,
+            1,
+            -5,
+            4
+          ],
+          "y": 3.3,
+          "size": 0.72,
+          "fs": 28
+        }
+      ],
+      "audio_path": "audio/0056a1437468c2de.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Four, minus one, two, one adds up to six. No other run beats it. The answer is six.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "4 \u2212 1 + 2 + 1 = 6",
+          "c": "green",
+          "y": 2.0,
+          "size": 34,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/1ee8b5c6410c3655.wav",
+      "duration": 6.625
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: fix a start, extend the end one step at a time keeping a running sum, and track the best. Do that for every start.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            -2,
+            1,
+            -3,
+            4,
+            -1,
+            2,
+            1,
+            -5,
+            4
+          ],
+          "y": 3.2,
+          "size": 0.72,
+          "fs": 28
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 3,
+          "name": "i",
+          "at": 0.3
+        },
+        {
+          "new": "ptr",
+          "id": "j",
+          "on": "a",
+          "i": 3,
+          "name": "j",
+          "side": "down",
+          "c": "blue"
+        },
+        {
+          "move": "j",
+          "i": 4,
+          "rt": 0.3,
+          "at": 0.55
+        },
+        {
+          "move": "j",
+          "i": 5,
+          "rt": 0.3
+        },
+        {
+          "move": "j",
+          "i": 6,
+          "rt": 0.3
+        },
+        {
+          "move": "j",
+          "i": 7,
+          "rt": 0.3
+        }
+      ],
+      "audio_path": "audio/d78422e80421696d.wav",
+      "duration": 9.425
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "That's n squared pairs of start and end. O of n squared time.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(1)",
+          "y": 1.2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/2c3e85b1a41598d6.wav",
+      "duration": 5.05
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Walk once, keeping the best sum of a subarray that ends right here. At each number, ask: should I extend the previous run, or start fresh from here?",
+      "do": [
+        {
+          "heading": "The idea: Kadane"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "cur = max(x, cur + x)",
+          "c": "yellow",
+          "y": 3.3,
+          "size": 36,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/fabe2998132f77d2.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "If the running sum so far is negative, it can only drag us down. Drop it and start over. Like a bad first half of a match: forget it, start counting again.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "negative past?  start fresh",
+          "c": "red",
+          "y": 2.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/bb0c8cb95a1a2152.wav",
+      "duration": 11.2
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Minus two: cur is minus two. One: starting fresh is better, cur is one. Minus three: cur minus two. Four: start fresh, cur four.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            -2,
+            1,
+            -3,
+            4,
+            -1,
+            2,
+            1,
+            -5,
+            4
+          ],
+          "y": 3.2,
+          "size": 0.72,
+          "fs": 28
+        },
+        {
+          "new": "array",
+          "id": "c",
+          "values": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 2.0,
+          "size": 0.72,
+          "fs": 28,
+          "name": "cur",
+          "c": "yellow",
+          "index": false
+        },
+        {
+          "new": "eq",
+          "id": "b",
+          "text": "best = \u22122",
+          "y": 0.6,
+          "size": 34
+        },
+        {
+          "set": "c",
+          "i": 0,
+          "v": -2,
+          "at": 0.1
+        },
+        {
+          "set": "c",
+          "i": 1,
+          "v": 1,
+          "at": 0.3
+        },
+        {
+          "update": "b",
+          "text": "best = 1"
+        },
+        {
+          "set": "c",
+          "i": 2,
+          "v": -2,
+          "at": 0.55
+        },
+        {
+          "set": "c",
+          "i": 3,
+          "v": 4,
+          "at": 0.8
+        },
+        {
+          "update": "b",
+          "text": "best = 4"
+        }
+      ],
+      "audio_path": "audio/729937a169a9f5d8.wav",
+      "duration": 10.0
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Minus one: extend to three. Two: five. One: six! New best. Minus five: one. Four: five.",
+      "do": [
+        {
+          "set": "c",
+          "i": 4,
+          "v": 3,
+          "at": 0.1
+        },
+        {
+          "set": "c",
+          "i": 5,
+          "v": 5,
+          "at": 0.25
+        },
+        {
+          "update": "b",
+          "text": "best = 5"
+        },
+        {
+          "set": "c",
+          "i": 6,
+          "v": 6,
+          "at": 0.4
+        },
+        {
+          "hl": "c",
+          "i": 6,
+          "c": "green"
+        },
+        {
+          "update": "b",
+          "text": "best = 6",
+          "c": "green"
+        },
+        {
+          "set": "c",
+          "i": 7,
+          "v": 1,
+          "at": 0.65
+        },
+        {
+          "set": "c",
+          "i": 8,
+          "v": 5,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/8162e3161236a1bb.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "The best we ever saw is six. That's the answer, found in a single pass.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "indicate": "b",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/326b7ff0b6b0b876.wav",
+      "duration": 5.4
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "The code is four lines. cur and best both start at the first number.",
+      "do": [
+        {
+          "heading": "Optimal: Kadane's algorithm"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "cur = best = nums[0]\nfor x in nums[1:]:\n  cur = max(x, cur + x)\n  best = max(best, cur)\nreturn best",
+          "y": 2.8,
+          "size": 26
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/bf888ab709fa76c2.wav",
+      "duration": 5.3
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For each number, extend or restart, then update the best.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/c0fd4c23e825f71d.wav",
+      "duration": 4.425
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "One pass, two variables. Time O of n, space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": 0.4,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/656b6e0a4f5ec0f7.wav",
+      "duration": 5.05
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: solve it with divide and conquer instead. What's the time complexity?",
+      "audio_path": "audio/303e909d21bb5f63.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: the best subarray crossing the middle. Comment below... next up, Jump Game.",
+      "audio_path": "audio/719a6932020ee17c.wav",
+      "duration": 5.3
+    }
+  ]
+}

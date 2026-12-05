@@ -1,0 +1,84 @@
+{
+  "title": "Fault tolerance and circuit breakers",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your order service calls the payment service. One day, payments gets slow. Every call now hangs for thirty seconds.",
+      "audio_path": "audio/7503629d3a488b41.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Requests pile up inside the order service, waiting... and soon orders goes down too. One slow service dragged another down. That's a cascading failure.",
+      "audio_path": "audio/5b08277afd3679d8.wav",
+      "duration": 11.15
+    },
+    {
+      "id": "f1",
+      "scene": "Tools",
+      "text": "Fault tolerance means designing so that when parts fail, the system bends instead of breaking.",
+      "audio_path": "audio/20a09004ac1fc811.wav",
+      "duration": 6.825
+    },
+    {
+      "id": "t1",
+      "scene": "Tools",
+      "text": "Tool one: timeouts. Never wait forever. If payments doesn't answer in two seconds, give up and move on.",
+      "audio_path": "audio/0b5f2ec38d03f887.wav",
+      "duration": 7.475
+    },
+    {
+      "id": "t2",
+      "scene": "Tools",
+      "text": "Tool two: retries, with a longer wait each time. Many failures are brief blips. But retry gently, or you'll pile more load onto a service that's already struggling.",
+      "audio_path": "audio/51f6ab736d96f7ed.wav",
+      "duration": 12.125
+    },
+    {
+      "id": "c1",
+      "scene": "Breaker",
+      "text": "Tool three, the big one: the circuit breaker. Like the fuse box at home: when something goes wrong, it trips, and protects everything else.",
+      "audio_path": "audio/e3c17ffb93900a17.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "c2",
+      "scene": "Breaker",
+      "text": "While calls are working, the breaker is closed, and requests flow through.",
+      "audio_path": "audio/bd9a66ff2c42a3ee.wav",
+      "duration": 4.775
+    },
+    {
+      "id": "c3",
+      "scene": "Breaker",
+      "text": "When too many calls fail, it trips open. Now requests fail instantly, without even trying, and the struggling service gets room to recover.",
+      "audio_path": "audio/1d87fb24c17f18e8.wav",
+      "duration": 10.15
+    },
+    {
+      "id": "c4",
+      "scene": "Breaker",
+      "text": "After a while, it goes half open, and lets a few test requests through. If they succeed, it closes again.",
+      "audio_path": "audio/940176844c3e5eeb.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "g1",
+      "scene": "Graceful",
+      "text": "And fail gracefully. If recommendations are down, show popular items instead of an error page.",
+      "audio_path": "audio/8cdb59504985a470.wav",
+      "duration": 7.375
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: timeouts, gentle retries, circuit breakers and graceful fallbacks stop one failure from becoming everyone's failure. Next up: monitoring and logging. Follow for part twenty three.",
+      "audio_path": "audio/9392974675259dae.wav",
+      "duration": 14.025
+    }
+  ]
+}

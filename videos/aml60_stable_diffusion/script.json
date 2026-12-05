@@ -1,0 +1,77 @@
+{
+  "title": "Stable Diffusion architecture and latent diffusion",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Running diffusion directly on a five hundred twelve by five hundred twelve image means denoising almost eight lakh numbers, fifty times over. Expensive.",
+      "audio_path": "audio/86033057156b17ae.wav",
+      "duration": 10.575
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "In 2022, Stable Diffusion made it run on an ordinary gaming GPU. The trick: don't diffuse pixels. Diffuse a compressed version. That's latent diffusion.",
+      "audio_path": "audio/ebc36eb937ffd5ce.wav",
+      "duration": 12.7
+    },
+    {
+      "id": "v1",
+      "scene": "Latent",
+      "text": "A VAE encoder squeezes the image down to a sixty four by sixty four latent with four channels. About forty eight times fewer numbers, but it keeps the important structure.",
+      "audio_path": "audio/14a22a5e39c36890.wav",
+      "duration": 12.375
+    },
+    {
+      "id": "p1",
+      "scene": "Pipeline",
+      "text": "Here's the full pipeline. Your prompt goes into a CLIP text encoder, which turns it into embeddings.",
+      "audio_path": "audio/4acc701b40c4f31a.wav",
+      "duration": 7.175
+    },
+    {
+      "id": "p2",
+      "scene": "Pipeline",
+      "text": "Generation starts from random noise in the small latent space. A U-Net denoises it step by step, looking at the text embeddings through cross attention. A scheduler decides how much noise to remove at each step.",
+      "audio_path": "audio/044377ad22b7874a.wav",
+      "duration": 14.35
+    },
+    {
+      "id": "p3",
+      "scene": "Pipeline",
+      "text": "When the latent is clean, the VAE decoder blows it back up into a full resolution image.",
+      "audio_path": "audio/c8f05cf337fca8e0.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "x1",
+      "scene": "Extras",
+      "text": "The same pieces enable more tricks. Image to image: start from a noisy version of your photo instead of pure noise. Inpainting: regenerate just a masked area. ControlNet: guide the pose or edges. And LoRA adapters add new styles.",
+      "audio_path": "audio/be5103097c548c1a.wav",
+      "duration": 16.75
+    },
+    {
+      "id": "x2",
+      "scene": "Extras",
+      "text": "Because the weights were released openly, a huge community built tools, styles and apps on top of it.",
+      "audio_path": "audio/5a48c26a7de00285.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Encode to a small latent, denoise there with a text guided U-Net, decode back to pixels.",
+      "audio_path": "audio/0260cf8306677403.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why does working in a sixty four by sixty four latent speed things up so much? Comment below. Next, CLIP: connecting images and text.",
+      "audio_path": "audio/ad001ab0bdaeb8da.wav",
+      "duration": 11.125
+    }
+  ]
+}

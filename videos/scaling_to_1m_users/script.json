@@ -1,0 +1,259 @@
+{
+  "title": "Scaling a system from 1 to 1 million users",
+  "tts_provider": "local",
+  "segments": [
+    {
+      "id": "p1",
+      "scene": "Problem",
+      "text": "You build an app over a weekend. One server runs everything: the code, the database, the files. For your first user, it's perfect.",
+      "audio_path": "audio/abc213315ec0c61d.wav",
+      "duration": 9.7
+    },
+    {
+      "id": "p2",
+      "scene": "Problem",
+      "text": "Then a post goes viral. A hundred users... a thousand... ten thousand. Requests start piling up, the server maxes out, and pages time out.",
+      "audio_path": "audio/43a8425fcafd7c4c.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "p3",
+      "scene": "Problem",
+      "text": "It worked on day one... and died on launch day. So how do real systems grow to a million users? One bottleneck at a time.",
+      "audio_path": "audio/90d0a69c4741664b.wav",
+      "duration": 9.4
+    },
+    {
+      "id": "f1",
+      "scene": "FoodStall",
+      "text": "Picture a food stall run by one cook. They take orders, cook, and keep every ingredient behind the counter.",
+      "audio_path": "audio/b8f96275918e94aa.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "f2",
+      "scene": "FoodStall",
+      "text": "When the line gets long, you don't just ask the cook to move faster. You add a pantry, more cooks, food prepped in advance.",
+      "audio_path": "audio/10cec6129ff0638f.wav",
+      "duration": 8.3
+    },
+    {
+      "id": "f3",
+      "scene": "FoodStall",
+      "text": "Software scales the same way. Our cook is a server, and the customers are users sending requests.",
+      "audio_path": "audio/b6391b3b3280b228.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "s1",
+      "scene": "SplitDB",
+      "text": "The first step is simple. Move the database onto its own machine.",
+      "audio_path": "audio/c9142a8dac6b22b4.wav",
+      "duration": 5.125
+    },
+    {
+      "id": "s2",
+      "scene": "SplitDB",
+      "text": "Now the app server handles requests, and the database server handles data. Each can get the hardware it needs, and they stop fighting over memory.",
+      "audio_path": "audio/d4223d3b981356f0.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "v1",
+      "scene": "Vertical",
+      "text": "Traffic keeps growing, so the easy fix is a bigger server. More CPU, more memory. This is called vertical scaling, or scaling up.",
+      "audio_path": "audio/94c3bc1556a8ab2a.wav",
+      "duration": 9.9
+    },
+    {
+      "id": "v2",
+      "scene": "Vertical",
+      "text": "It works for a while. But there's a ceiling... the biggest machine money can buy. And the price climbs much faster than the power.",
+      "audio_path": "audio/42d2a04aedad8340.wav",
+      "duration": 8.625
+    },
+    {
+      "id": "v3",
+      "scene": "Vertical",
+      "text": "Worse, it's still one box. If it crashes, everything goes down with it. That's a single point of failure.",
+      "audio_path": "audio/ec970258e79f0e65.wav",
+      "duration": 7.4
+    },
+    {
+      "id": "l1",
+      "scene": "LoadBalancer",
+      "text": "So instead of one huge server, we use many ordinary ones. That's horizontal scaling, or scaling out.",
+      "audio_path": "audio/e30710922ed28704.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "l2",
+      "scene": "LoadBalancer",
+      "text": "In front of them sits a load balancer. Every request hits it first, and it passes each one to a server, taking turns.",
+      "audio_path": "audio/de11e22bce66b425.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "l3",
+      "scene": "LoadBalancer",
+      "text": "Now if one server dies, the load balancer notices and simply stops sending it traffic. Users never see the failure. And when traffic grows, you just add another server.",
+      "audio_path": "audio/1747555f7330f4a4.wav",
+      "duration": 12.35
+    },
+    {
+      "id": "t1",
+      "scene": "Stateless",
+      "text": "But there's a catch. A user logs in, and server A remembers their session in its own memory.",
+      "audio_path": "audio/f4cb077fd9155cb1.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "t2",
+      "scene": "Stateless",
+      "text": "Their next request lands on server B... and server B has no idea who they are. They're suddenly logged out.",
+      "audio_path": "audio/bc74570a1d7bf016.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "t3",
+      "scene": "Stateless",
+      "text": "The fix is to keep servers stateless. Sessions move to a shared store, like Redis, and any server can handle any user.",
+      "audio_path": "audio/9370e093e53700d6.wav",
+      "duration": 8.3
+    },
+    {
+      "id": "r1",
+      "scene": "Replicas",
+      "text": "With plenty of servers, the pressure moves to the database. Every one of them is hitting that single machine.",
+      "audio_path": "audio/a4c99f494ca86a60.wav",
+      "duration": 7.375
+    },
+    {
+      "id": "r2",
+      "scene": "Replicas",
+      "text": "Here's the trick: most apps read far more than they write. So we keep one primary database for writes, and copy its data to read replicas.",
+      "audio_path": "audio/a449db08631a3c15.wav",
+      "duration": 9.875
+    },
+    {
+      "id": "r3",
+      "scene": "Replicas",
+      "text": "Writes go to the primary. Reads spread across the replicas. The catch is that copies arrive a moment late, so a replica can briefly show slightly old data.",
+      "audio_path": "audio/18356326e12a308d.wav",
+      "duration": 11.15
+    },
+    {
+      "id": "c1",
+      "scene": "CacheCDN",
+      "text": "Next, stop doing the same work twice. A cache keeps popular results in memory, close to the servers.",
+      "audio_path": "audio/a873e65acb2db687.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "c2",
+      "scene": "CacheCDN",
+      "text": "When the answer is already there, that's a cache hit. It comes back in a millisecond, and the database never even sees the request.",
+      "audio_path": "audio/7a46072be630ed3a.wav",
+      "duration": 9.225
+    },
+    {
+      "id": "c3",
+      "scene": "CacheCDN",
+      "text": "For images, videos and scripts, we go further. A CDN, a content delivery network, keeps copies on servers around the world, near your users.",
+      "speak": "For images, videos and scripts, we go further. A C D N, a content delivery network, keeps copies on servers around the world, near your users.",
+      "audio_path": "audio/b194409552b0348a.wav",
+      "duration": 11.175
+    },
+    {
+      "id": "c4",
+      "scene": "CacheCDN",
+      "text": "Those files load from nearby, and most of that traffic never reaches our servers at all.",
+      "audio_path": "audio/496520ad93d33855.wav",
+      "duration": 6.35
+    },
+    {
+      "id": "q1",
+      "scene": "Queue",
+      "text": "Some work is just slow. Resizing a photo, sending emails, processing a video. Doing it while the user waits makes everything feel sluggish.",
+      "audio_path": "audio/6a2c9b986a2047ea.wav",
+      "duration": 10.275
+    },
+    {
+      "id": "q2",
+      "scene": "Queue",
+      "text": "So the server drops a job into a message queue and replies right away. Separate workers pick up jobs and finish them in the background.",
+      "audio_path": "audio/d50db29a1f4fb559.wav",
+      "duration": 9.775
+    },
+    {
+      "id": "q3",
+      "scene": "Queue",
+      "text": "During a spike, the queue just gets longer for a bit. Nothing crashes, and you can add workers when it backs up.",
+      "audio_path": "audio/df1844b29ef1f319.wav",
+      "duration": 7.6
+    },
+    {
+      "id": "h1",
+      "scene": "Sharding",
+      "text": "At around a million users, even the primary can't keep up with all the writes. There's simply too much data for one machine.",
+      "audio_path": "audio/c2f888ba558fe23a.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "h2",
+      "scene": "Sharding",
+      "text": "So we split the data itself. Users A to H live on one database, I to P on another, Q to Z on a third. Each piece is called a shard.",
+      "audio_path": "audio/9412fd6a2c12a247.wav",
+      "duration": 10.575
+    },
+    {
+      "id": "h3",
+      "scene": "Sharding",
+      "text": "Each shard handles only its own slice of writes. But now a query across all users touches every shard, and moving data between shards is painful. So shard only when you're forced to.",
+      "audio_path": "audio/7e5f5008acbff5f3.wav",
+      "duration": 13.425
+    },
+    {
+      "id": "x1",
+      "scene": "Tradeoffs",
+      "text": "Look at how far we've come. But every box we added has a price.",
+      "audio_path": "audio/b3a4424cdee74c5a.wav",
+      "duration": 4.9
+    },
+    {
+      "id": "x2",
+      "scene": "Tradeoffs",
+      "text": "More moving parts that can break. Caches and replicas that can serve stale data. Bugs that hide across ten machines. And a bigger bill each month.",
+      "audio_path": "audio/32865574e0f6cfba.wav",
+      "duration": 10.775
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNotRecap",
+      "text": "So when should you not do all this? When you have a hundred users. A single good server handles far more than most people think.",
+      "audio_path": "audio/0e7aef583f500ab2.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "w2",
+      "scene": "WhenNotRecap",
+      "text": "Measure first, find the part that's actually red, and fix only that. The user counts here are rough guides, not rules.",
+      "audio_path": "audio/01c430490376162d.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "w3",
+      "scene": "WhenNotRecap",
+      "text": "To recap: split out the database. Scale out behind a load balancer. Keep servers stateless. Add read replicas, then a cache and a CDN. Push slow work to a queue. And shard when nothing else is enough.",
+      "audio_path": "audio/de50d573427c7c84.wav",
+      "duration": 14.825
+    },
+    {
+      "id": "w4",
+      "scene": "WhenNotRecap",
+      "text": "From one user to a million... one bottleneck at a time.",
+      "audio_path": "audio/1077fd69f532a01e.wav",
+      "duration": 4.525
+    }
+  ]
+}

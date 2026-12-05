@@ -1,0 +1,511 @@
+{
+  "title": "Network Delay Time (LeetCode 743)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 58,
+    "lc": 743,
+    "title": "Network Delay Time",
+    "topic": "Graphs",
+    "diff": "Medium",
+    "hook": "Dijkstra with a min-heap",
+    "follow": "Cheapest route with at most K\nstops? (LeetCode 787)",
+    "hint": "Bellman-Ford limited to K+1 rounds",
+    "next": "Word Ladder (LeetCode 127)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode seven forty three. Network Delay Time.",
+      "speak": "LeetCode seven forty three... Network Delay Time.",
+      "audio_path": "audio/fc566f795646a3d9.wav",
+      "duration": 4.225
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Shortest paths with weighted edges. Time to meet Dijkstra's algorithm, the engine behind map apps.",
+      "audio_path": "audio/aeeb8ca51182dd5d.wav",
+      "duration": 7.45
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "A network of n nodes, with directed travel times on its edges. A signal starts at node k. How long until every node receives it? If some node is unreachable, return minus one.",
+      "do": [
+        {
+          "heading": "The question  \u00b7  start = 1"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "1": [
+              -2.4,
+              0
+            ],
+            "2": [
+              0,
+              1.2
+            ],
+            "3": [
+              0,
+              -1.2
+            ],
+            "4": [
+              2.4,
+              0
+            ]
+          },
+          "edges": [
+            [
+              "1",
+              "2",
+              1
+            ],
+            [
+              "1",
+              "3",
+              4
+            ],
+            [
+              "2",
+              "3",
+              2
+            ],
+            [
+              "3",
+              "4",
+              1
+            ],
+            [
+              "2",
+              "4",
+              5
+            ]
+          ],
+          "directed": true,
+          "y": 2.4
+        }
+      ],
+      "audio_path": "audio/23662a15cfcab0a9.wav",
+      "duration": 13.8
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The answer is the longest of the shortest times. Here, node four is reached fastest by one, two, three, four: one plus two plus one is four.",
+      "do": [
+        {
+          "edge": "g",
+          "e": "1-2",
+          "c": "green",
+          "at": 0.45
+        },
+        {
+          "edge": "g",
+          "e": "2-3",
+          "c": "green"
+        },
+        {
+          "edge": "g",
+          "e": "3-4",
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "answer = 4",
+          "c": "green",
+          "y": 0.2,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/b4b7ab1eeee210a2.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "A brute force approach is Bellman Ford: relax every edge, again and again, n minus one times. Each pass can only improve distances.",
+      "do": [
+        {
+          "heading": "Brute force: Bellman-Ford"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "repeat n\u22121 times: relax all edges",
+          "c": "yellow",
+          "y": 3.3,
+          "size": 28,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/a1abcb764bf13f71.wav",
+      "duration": 10.1
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "That's O of V times E. It works even with negative weights, but here every weight is positive, so we can be smarter.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(V \u00b7 E)",
+          "space": "O(V)",
+          "y": 2.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/bae03113bd7c21a1.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Dijkstra: always settle the closest node that isn't settled yet. With positive weights, nothing later can find a shorter way to it.",
+      "do": [
+        {
+          "heading": "The idea: Dijkstra"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "settle the closest unsettled node",
+          "c": "green",
+          "y": 3.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/b451dfac7f934a9e.wav",
+      "duration": 9.4
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "A min-heap gives us that closest node fast. When we settle a node, we try to improve its neighbours' times, and push any improvements into the heap.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "min-heap of (time, node)",
+          "c": "yellow",
+          "y": 2.5,
+          "at": 0.25
+        },
+        {
+          "new": "tag",
+          "id": "t3",
+          "text": "relax neighbours, push improvements",
+          "c": "blue",
+          "y": 1.7,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/4d8e1208c7358a68.wav",
+      "duration": 10.1
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Settle node one at time zero. Its neighbours: two at time one, three at time four.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "1": [
+              -2.4,
+              0
+            ],
+            "2": [
+              0,
+              1.2
+            ],
+            "3": [
+              0,
+              -1.2
+            ],
+            "4": [
+              2.4,
+              0
+            ]
+          },
+          "edges": [
+            [
+              "1",
+              "2",
+              1
+            ],
+            [
+              "1",
+              "3",
+              4
+            ],
+            [
+              "2",
+              "3",
+              2
+            ],
+            [
+              "3",
+              "4",
+              1
+            ],
+            [
+              "2",
+              "4",
+              5
+            ]
+          ],
+          "directed": true,
+          "y": 2.8
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            0,
+            "\u221e",
+            "\u221e",
+            "\u221e"
+          ],
+          "y": 0.6,
+          "name": "time",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "nd",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": -0.3,
+          "name": "node",
+          "index": false,
+          "c": "muted"
+        },
+        {
+          "hl": "g",
+          "i": "1",
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "hl": "d",
+          "i": 0,
+          "c": "green"
+        },
+        {
+          "set": "d",
+          "i": 1,
+          "v": 1,
+          "at": 0.6
+        },
+        {
+          "set": "d",
+          "i": 2,
+          "v": 4
+        }
+      ],
+      "audio_path": "audio/100812e6e1541fd9.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Closest unsettled is two, at one. Through two, three improves to three, and four becomes six.",
+      "do": [
+        {
+          "hl": "g",
+          "i": "2",
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "hl": "d",
+          "i": 1,
+          "c": "green"
+        },
+        {
+          "edge": "g",
+          "e": "1-2",
+          "c": "green"
+        },
+        {
+          "set": "d",
+          "i": 2,
+          "v": 3,
+          "c": "yellow",
+          "at": 0.5
+        },
+        {
+          "set": "d",
+          "i": 3,
+          "v": 6,
+          "c": "yellow",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/326a2b4982eb6dc6.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Settle three, at three. Four improves to four. Settle four. Every node is reached. The slowest is four, so the answer is four.",
+      "do": [
+        {
+          "hl": "g",
+          "i": "3",
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "hl": "d",
+          "i": 2,
+          "c": "green"
+        },
+        {
+          "edge": "g",
+          "e": "2-3",
+          "c": "green"
+        },
+        {
+          "set": "d",
+          "i": 3,
+          "v": 4,
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "hl": "g",
+          "i": "4",
+          "c": "green",
+          "at": 0.5
+        },
+        {
+          "hl": "d",
+          "i": 3,
+          "c": "green"
+        },
+        {
+          "edge": "g",
+          "e": "3-4",
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "max time = 4",
+          "c": "green",
+          "y": -1.0,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/a7fd7746ff52d273.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: build the adjacency list. The heap starts with time zero at node k.",
+      "do": [
+        {
+          "heading": "Optimal: Dijkstra"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "adj = defaultdict(list)\nfor u, v, w in times: adj[u].append((v, w))\nheap, dist = [(0, k)], {}\nwhile heap:\n  t, u = heappop(heap)\n  if u in dist: continue\n  dist[u] = t\n  for v, w in adj[u]:\n    if v not in dist: heappush(heap, (t + w, v))\nreturn max(dist.values()) if len(dist) == n else -1",
+          "y": 2.4,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/0db27e4268965049.wav",
+      "duration": 6.025
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Pop the closest. If already settled, skip it. Otherwise settle it, and push its neighbours. At the end, take the maximum, or minus one if some node is missing.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7,
+            8
+          ],
+          "at": 0.4
+        },
+        {
+          "focus": "c",
+          "i": 9,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/f5bbf40ca5b9a4c6.wav",
+      "duration": 11.125
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each edge pushes at most once, and heap operations cost log. Time O of E log V. Space O of V plus E.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(E log V)",
+          "space": "O(V + E)",
+          "y": -1.3,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/d00e9473545e5dc3.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: find the cheapest flight route that uses at most K stops.",
+      "audio_path": "audio/7a85dc2398343ad2.wav",
+      "duration": 5.1
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: Bellman Ford, limited to K plus one rounds. Comment below... next up, Word Ladder.",
+      "audio_path": "audio/ea1211cab9d7a507.wav",
+      "duration": 6.875
+    }
+  ]
+}

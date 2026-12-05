@@ -1,0 +1,84 @@
+{
+  "title": "Neural networks: forward pass visualized",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Someone scribbles a seven on a cheque. How does a neural network read it? Let's follow the numbers, all the way through.",
+      "audio_path": "audio/4c311a44242b32f3.wav",
+      "duration": 7.8
+    },
+    {
+      "id": "i1",
+      "scene": "Input",
+      "text": "The image is twenty eight by twenty eight pixels. Each pixel is a number, from zero for black to one for white. Flatten it, and you get seven hundred eighty four numbers. That's the input layer.",
+      "audio_path": "audio/b6a296805c1d7e7a.wav",
+      "duration": 13.25
+    },
+    {
+      "id": "n1",
+      "scene": "Layers",
+      "text": "Next come hidden layers. Here, a hundred twenty eight neurons, then sixty four. Every neuron connects to every neuron in the layer before.",
+      "audio_path": "audio/7450ab35c85dc6e8.wav",
+      "duration": 9.9
+    },
+    {
+      "id": "n2",
+      "scene": "Layers",
+      "text": "The output layer has ten neurons, one for each digit, zero to nine.",
+      "audio_path": "audio/d2caaf4e889f60a7.wav",
+      "duration": 5.45
+    },
+    {
+      "id": "f1",
+      "scene": "Flow",
+      "text": "Each neuron does what the perceptron did: weighted sum of its inputs, plus a bias. Then a smooth activation function instead of a hard step. We'll cover those soon.",
+      "audio_path": "audio/06675175d3055a7d.wav",
+      "duration": 12.0
+    },
+    {
+      "id": "f2",
+      "scene": "Flow",
+      "text": "The forward pass is just this, layer after layer. Numbers flow in from the left, and get transformed at every step.",
+      "audio_path": "audio/ec1fb0079e2dd685.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "f3",
+      "scene": "Flow",
+      "text": "A whole layer at once is one matrix multiplication. h equals activation of W x plus b. That's why GPUs, built for matrix maths, made deep learning possible.",
+      "audio_path": "audio/49972de5181f2630.wav",
+      "duration": 13.375
+    },
+    {
+      "id": "s1",
+      "scene": "Output",
+      "text": "At the end, a softmax turns the ten outputs into probabilities that add up to one. Seven: ninety two percent. One: five percent. The network says seven.",
+      "audio_path": "audio/27a807bf20a54b93.wav",
+      "duration": 11.125
+    },
+    {
+      "id": "s2",
+      "scene": "Output",
+      "text": "This small network already has about a hundred and nine thousand weights. GPT three has a hundred seventy five billion. Same idea, much bigger.",
+      "audio_path": "audio/ad9fa2c28c9a1523.wav",
+      "duration": 10.875
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Layers of neurons, weighted sums, activations, softmax at the end.",
+      "audio_path": "audio/a1faa78d13373af2.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. A layer maps seven hundred eighty four inputs to a hundred twenty eight neurons. How many weights and biases does it have? Comment below. Next, backpropagation.",
+      "audio_path": "audio/62e53acb5af54eb8.wav",
+      "duration": 10.75
+    }
+  ]
+}

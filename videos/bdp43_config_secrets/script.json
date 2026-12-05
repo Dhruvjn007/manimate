@@ -1,0 +1,89 @@
+{
+  "title": "Config and secrets management",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A developer pastes a cloud access key right into the code, and pushes to a public GitHub repo. Bots scan GitHub constantly. Within minutes, someone is mining crypto on that account. The bill: lakhs of rupees.",
+      "audio_path": "audio/15ec35a57ad6bbca.wav",
+      "duration": 15.675
+    },
+    {
+      "id": "e1",
+      "scene": "Env",
+      "text": "The rule: config doesn't live in code. Build one image, and run that same image in development, staging and production.",
+      "audio_path": "audio/b369eb305d17942e.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "e2",
+      "scene": "Env",
+      "text": "The only difference between them is environment variables: which database, which cache, which payment key.",
+      "audio_path": "audio/272dec4f814a2e94.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "d1",
+      "scene": "DotEnv",
+      "text": "On your laptop, those values sit in a dot env file. Database URL, Redis URL, a test payment key.",
+      "speak": "On your laptop, those values sit in a dot E N V file. Database U R L, Reddis U R L, a test payment key.",
+      "audio_path": "audio/ea1c86313b3b845a.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "d2",
+      "scene": "DotEnv",
+      "text": "The code reads them from process dot env. And check them at startup. If a required value is missing, crash immediately with a clear message, not three hours later on the first payment.",
+      "speak": "The code reads them from process dot E N V. And check them at startup. If a required value is missing, crash immediately with a clear message, not three hours later on the first payment.",
+      "audio_path": "audio/d3b9bc95f48d6550.wav",
+      "duration": 13.425
+    },
+    {
+      "id": "g1",
+      "scene": "Git",
+      "text": "Add dot env to gitignore, so it never gets committed. Commit a dot env dot example instead, with the variable names and blank values, so teammates know what to fill in.",
+      "speak": "Add dot E N V to git ignore, so it never gets committed. Commit a dot E N V dot example instead, with the variable names and blank values, so teammates know what to fill in.",
+      "audio_path": "audio/4756bb76af3a5c06.wav",
+      "duration": 13.525
+    },
+    {
+      "id": "v1",
+      "scene": "Vault",
+      "text": "In production, use a secrets manager, like AWS Secrets Manager or Vault. Secrets are injected into the app when it starts, never stored in the repo or the image.",
+      "speak": "In production, use a secrets manager, like A W S secrets manager, or Vault. Secrets are injected into the app when it starts, never stored in the repo or the image.",
+      "audio_path": "audio/6382ec99bcac0487.wav",
+      "duration": 12.825
+    },
+    {
+      "id": "v2",
+      "scene": "Vault",
+      "text": "You get access control, an audit log of who read what, and easy rotation when a key needs changing.",
+      "audio_path": "audio/f423e83bf198b081.wav",
+      "duration": 7.45
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Secrets still leak in sneaky ways. Logging the whole config object at startup. Copying the env file into a Docker image layer.",
+      "audio_path": "audio/e34c045c86c5384a.wav",
+      "duration": 9.225
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "And putting a secret into frontend code, where every visitor can read it in their browser. If it ships to the browser, it isn't a secret.",
+      "audio_path": "audio/6ff6118c4e282682.wav",
+      "duration": 8.85
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: config lives in the environment, dot env stays out of git, production secrets come from a secrets manager, and nothing secret ships to the browser. Next up: logging, monitoring and tracing. Follow for part forty four.",
+      "speak": "Recap: config lives in the environment, dot E N V stays out of git, production secrets come from a secrets manager, and nothing secret ships to the browser. Next up: logging, monitoring, and tracing. Follow for part forty four.",
+      "audio_path": "audio/eb4bf934b5362f06.wav",
+      "duration": 16.1
+    }
+  ]
+}

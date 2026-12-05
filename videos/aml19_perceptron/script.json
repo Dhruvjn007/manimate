@@ -1,0 +1,91 @@
+{
+  "title": "The perceptron, from neuron to math",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Welcome to part two, deep learning. It all starts with one tiny idea, borrowed from your brain.",
+      "audio_path": "audio/10dfda7811670871.wav",
+      "duration": 6.975
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "A neuron receives signals from other neurons. If the total signal is strong enough, it fires. If not, it stays quiet. In 1958, Frank Rosenblatt turned that into maths, and called it the perceptron.",
+      "audio_path": "audio/c7f8114d2d26025b.wav",
+      "duration": 14.45
+    },
+    {
+      "id": "m1",
+      "scene": "Math",
+      "text": "Should you go to the gym today? Inputs: did you sleep well, yes. Is it raining, yes. Is your friend coming, no. Ones and zeros.",
+      "audio_path": "audio/6ea710e82ee826dc.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "m2",
+      "scene": "Math",
+      "text": "Each input gets a weight, showing how much it matters. Sleep, plus point six. Rain, minus point four. Friend, plus point five.",
+      "audio_path": "audio/e5026eca21ab54a8.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "m3",
+      "scene": "Math",
+      "text": "Multiply, add them up, and add a bias. Point six, minus point four, plus zero, minus point one. That's point one.",
+      "audio_path": "audio/beaeef77e9c315c6.wav",
+      "duration": 8.75
+    },
+    {
+      "id": "m4",
+      "scene": "Math",
+      "text": "Finally, a step function. Above zero, output one: go to the gym. Otherwise, zero. That's the entire perceptron.",
+      "audio_path": "audio/6ff264fda4c7bf1f.wav",
+      "duration": 8.725
+    },
+    {
+      "id": "l1",
+      "scene": "Learn",
+      "text": "How does it learn the weights? Show it an example. If it's right, do nothing. If it's wrong, nudge each weight towards the right answer, by the learning rate times the error times the input.",
+      "audio_path": "audio/89ba595cfad0c2eb.wav",
+      "duration": 12.05
+    },
+    {
+      "id": "l2",
+      "scene": "Learn",
+      "text": "Geometrically, a perceptron draws one straight line. It can learn AND, and OR, easily.",
+      "audio_path": "audio/3e12f16b4ae431e3.wav",
+      "duration": 6.55
+    },
+    {
+      "id": "x1",
+      "scene": "XOR",
+      "text": "But XOR, true when exactly one input is true, puts the ones on opposite corners. No single straight line can separate them.",
+      "audio_path": "audio/c6cd3483ac3918b8.wav",
+      "duration": 9.875
+    },
+    {
+      "id": "x2",
+      "scene": "XOR",
+      "text": "In 1969 this limitation helped trigger the first AI winter. The fix turned out to be simple: stack perceptrons into layers. Two lines can do what one cannot.",
+      "audio_path": "audio/40171a02273005d2.wav",
+      "duration": 12.775
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Weighted sum, plus bias, through a step. Learn by nudging weights when wrong.",
+      "audio_path": "audio/8f376984d821b235.wav",
+      "duration": 6.6
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. What weights and bias would make a perceptron compute AND of two inputs? Comment below. Next, neural networks and the forward pass.",
+      "audio_path": "audio/60cab19bce8f4849.wav",
+      "duration": 10.375
+    }
+  ]
+}

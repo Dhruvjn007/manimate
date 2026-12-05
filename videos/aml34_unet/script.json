@@ -1,0 +1,84 @@
+{
+  "title": "Image segmentation with U-Net",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A box around a tumour isn't enough for a surgeon. They need its exact outline. A self driving car needs to know exactly which pixels are road.",
+      "audio_path": "audio/a28251ad972c7eb4.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "That's image segmentation: give a label to every single pixel.",
+      "audio_path": "audio/772179397457b028.wav",
+      "duration": 5.15
+    },
+    {
+      "id": "s1",
+      "scene": "Kinds",
+      "text": "Semantic segmentation colours pixels by class: all cars blue, all road grey. Instance segmentation goes further, and separates car one from car two.",
+      "audio_path": "audio/0dca6041fd18b532.wav",
+      "duration": 11.85
+    },
+    {
+      "id": "u1",
+      "scene": "UNet",
+      "text": "The classic architecture is U-Net, from 2015, built for medical images. It has two halves, drawn as a U.",
+      "audio_path": "audio/d323464389da1158.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "u2",
+      "scene": "UNet",
+      "text": "The left side is an encoder. Convolutions and pooling shrink the image while adding channels. It learns what is in the image, but loses exactly where.",
+      "audio_path": "audio/2cf20d549d5fa992.wav",
+      "duration": 10.6
+    },
+    {
+      "id": "u3",
+      "scene": "UNet",
+      "text": "The right side is a decoder. It upsamples step by step, back to full size, to recover where things are.",
+      "audio_path": "audio/25f08e182c8ab055.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "u4",
+      "scene": "UNet",
+      "text": "The secret ingredient: skip connections across the U. Each decoder level gets a copy of the detailed features from the matching encoder level. That's how the outlines stay sharp.",
+      "audio_path": "audio/76981b15571bceea.wav",
+      "duration": 12.35
+    },
+    {
+      "id": "m1",
+      "scene": "Mask",
+      "text": "The output is a mask, the same size as the input, with a class for every pixel. Training compares it pixel by pixel with the true mask.",
+      "audio_path": "audio/4b619f9b4e3c9030.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "x1",
+      "scene": "Uses",
+      "text": "U-Net is everywhere: tumour and organ outlines, crop fields in satellite images, removing photo backgrounds. And a U-Net is the denoiser at the heart of Stable Diffusion.",
+      "audio_path": "audio/d222bb6ee91b40dd.wav",
+      "duration": 12.525
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Segmentation labels every pixel. U-Net encodes what, decodes where, and skip connections keep it sharp. That's part three done.",
+      "audio_path": "audio/1402729b3d7ec5bd.wav",
+      "duration": 10.45
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Remove U-Net's skip connections. What happens to the masks? Comment below. Next, part four begins with RNNs.",
+      "audio_path": "audio/d11736fcba395fbd.wav",
+      "duration": 9.35
+    }
+  ]
+}

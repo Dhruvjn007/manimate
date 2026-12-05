@@ -1,0 +1,601 @@
+{
+  "title": "Rotting Oranges (LeetCode 994)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 54,
+    "lc": 994,
+    "title": "Rotting Oranges",
+    "topic": "Graphs",
+    "diff": "Medium",
+    "hook": "Multi-source BFS = minutes",
+    "follow": "Distance from every cell to its\nnearest 0. (01 Matrix, LeetCode 542)",
+    "hint": "start BFS from all the zeros",
+    "next": "Course Schedule (LeetCode 207)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode nine ninety four. Rotting Oranges.",
+      "speak": "LeetCode nine ninety four... Rotting Oranges.",
+      "audio_path": "audio/b48f95a30d194bef.wav",
+      "duration": 4.0
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Breadth first search from many starting points at once. Each BFS level is exactly one minute.",
+      "audio_path": "audio/c3d970becd308aed.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "A grid holds empty cells, fresh oranges, and rotten ones. Every minute, rot spreads from each rotten orange to its fresh neighbours, up, down, left and right.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "y": 2.8,
+          "size": 1.0
+        },
+        {
+          "hl": "g",
+          "i": [
+            0,
+            0
+          ],
+          "c": "red",
+          "o": 0.6,
+          "at": 0.2
+        },
+        {
+          "new": "text",
+          "id": "k",
+          "text": "2 rotten \u00b7 1 fresh \u00b7 0 empty",
+          "c": "muted",
+          "y": 0.9,
+          "size": 26,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/782766f24c9437b6.wav",
+      "duration": 11.375
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "How many minutes until no fresh orange is left? Here it's four. If some orange can never be reached, return minus one.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "answer = 4 minutes",
+          "c": "green",
+          "y": 0.0,
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "r2",
+          "text": "unreachable fresh orange  \u2192  \u22121",
+          "c": "red",
+          "y": -0.8,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/df0fb11bba179a02.wav",
+      "duration": 8.625
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: simulate. Each minute, scan the whole grid, and rot every fresh orange next to a rotten one. Repeat until nothing changes.",
+      "do": [
+        {
+          "heading": "Brute force: rescan each minute"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "y": 2.8,
+          "size": 1.0
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "c": "muted",
+          "o": 0.5,
+          "at": 0.4
+        },
+        {
+          "reset": "g",
+          "at": 0.6
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "c": "muted",
+          "o": 0.5
+        }
+      ],
+      "audio_path": "audio/5d90a5c760d725bf.wav",
+      "duration": 10.025
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Up to m times n minutes, each with a full scan. O of m n squared time.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O((m\u00b7n)\u00b2)",
+          "space": "O(1)",
+          "y": 0.7,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/ad717940c5895cd8.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Instead, start a breadth first search from ALL rotten oranges at once. Put them all in the queue at time zero.",
+      "do": [
+        {
+          "heading": "The idea: multi-source BFS"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "queue \u2190 every rotten orange",
+          "c": "red",
+          "y": 3.3,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/04ff7da87918e1fd.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Process the queue one level at a time. Each level rots the next ring of oranges, and each level is one minute. Like ripples spreading from several stones at once.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "one BFS level = one minute",
+          "c": "yellow",
+          "y": 2.5,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/0fb21dc577cd178f.wav",
+      "duration": 11.675
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Minute one: the corner rots its two neighbours.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "y": 2.8,
+          "size": 1.0
+        },
+        {
+          "hl": "g",
+          "i": [
+            0,
+            0
+          ],
+          "c": "red",
+          "o": 0.6
+        },
+        {
+          "new": "eq",
+          "id": "t",
+          "text": "minute 0",
+          "y": 0.6,
+          "size": 36
+        },
+        {
+          "update": "t",
+          "text": "minute 1",
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "par": [
+            {
+              "hl": "g",
+              "i": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "c": "red",
+              "o": 0.6
+            },
+            {
+              "set": "g",
+              "i": [
+                0,
+                1
+              ],
+              "v": 2
+            },
+            {
+              "set": "g",
+              "i": [
+                1,
+                0
+              ],
+              "v": 2
+            }
+          ]
+        }
+      ],
+      "audio_path": "audio/126604c4666479fe.wav",
+      "duration": 3.6
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Minute two: those two rot the next ring. Minute three: the middle of the bottom row.",
+      "do": [
+        {
+          "update": "t",
+          "text": "minute 2",
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "par": [
+            {
+              "hl": "g",
+              "i": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "c": "red",
+              "o": 0.6
+            },
+            {
+              "set": "g",
+              "i": [
+                0,
+                2
+              ],
+              "v": 2
+            },
+            {
+              "set": "g",
+              "i": [
+                1,
+                1
+              ],
+              "v": 2
+            }
+          ]
+        },
+        {
+          "update": "t",
+          "text": "minute 3",
+          "c": "yellow",
+          "at": 0.6
+        },
+        {
+          "par": [
+            {
+              "hl": "g",
+              "i": [
+                2,
+                1
+              ],
+              "c": "red",
+              "o": 0.6
+            },
+            {
+              "set": "g",
+              "i": [
+                2,
+                1
+              ],
+              "v": 2
+            }
+          ]
+        }
+      ],
+      "audio_path": "audio/cb0125f20e423c11.wav",
+      "duration": 5.85
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Minute four: the last corner. The queue empties, and no fresh orange is left. Answer: four.",
+      "do": [
+        {
+          "update": "t",
+          "text": "minute 4",
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "par": [
+            {
+              "hl": "g",
+              "i": [
+                2,
+                2
+              ],
+              "c": "red",
+              "o": 0.6
+            },
+            {
+              "set": "g",
+              "i": [
+                2,
+                2
+              ],
+              "v": 2
+            }
+          ]
+        },
+        {
+          "update": "t",
+          "text": "fresh = 0  \u2192  4 minutes",
+          "c": "green",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/6a05b332af7703ca.wav",
+      "duration": 6.675
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: queue every rotten orange and count the fresh ones.",
+      "do": [
+        {
+          "heading": "Optimal: multi-source BFS"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "q = deque(rotten cells); fresh = count of 1s\nminutes = 0\nwhile q and fresh:\n  for _ in range(len(q)):\n    r, c = q.popleft()\n    for nr, nc in neighbours(r, c):\n      if grid[nr][nc] == 1:\n        grid[nr][nc] = 2; fresh -= 1\n        q.append((nr, nc))\n  minutes += 1\nreturn minutes if fresh == 0 else -1",
+          "y": 2.4,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/85c672fbf8cb98c4.wav",
+      "duration": 4.525
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Process one level at a time, rotting fresh neighbours and queueing them. After each level, add a minute. If fresh oranges remain, return minus one.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": 9,
+          "at": 0.6
+        },
+        {
+          "focus": "c",
+          "i": 10,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/a2b1bfb54d2cb285.wav",
+      "duration": 10.675
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each cell enters the queue at most once. Time and space are both O of m times n.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(m\u00b7n)",
+          "space": "O(m\u00b7n)",
+          "y": -1.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/d2f4cebb6b979aad.wav",
+      "duration": 5.9
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: for every cell in a grid, find the distance to the nearest zero.",
+      "audio_path": "audio/1e33b272244cfdb3.wav",
+      "duration": 5.475
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: start the BFS from all the zeros at once. Comment below... next up, Course Schedule.",
+      "audio_path": "audio/be61f796f47cc03c.wav",
+      "duration": 6.925
+    }
+  ]
+}

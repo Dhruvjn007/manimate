@@ -1,0 +1,489 @@
+{
+  "title": "Subsets (LeetCode 78)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 45,
+    "lc": 78,
+    "title": "Subsets",
+    "topic": "Backtracking",
+    "diff": "Medium",
+    "hook": "Include it, or don't",
+    "follow": "What if nums has DUPLICATES?\n(Subsets II, LeetCode 90)",
+    "hint": "sort, then skip equal neighbours",
+    "next": "Permutations (LeetCode 46)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode seventy eight. Subsets.",
+      "speak": "LeetCode seventy eight... Subsets.",
+      "audio_path": "audio/53b3f8c259be3b01.wav",
+      "duration": 3.175
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to Backtracking. Every problem in this section is a walk down a decision tree, and this is the simplest one.",
+      "audio_path": "audio/e0719a01e573486a.wav",
+      "duration": 8.45
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array of distinct numbers. Return all possible subsets, the power set, in any order.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "y": 3.3
+        }
+      ],
+      "audio_path": "audio/63fa77d64fb91fbe.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "For one, two, three, that's the empty set, three singles, three pairs, and the full set. Eight subsets in total: two to the power n.",
+      "do": [
+        {
+          "new": "bag",
+          "id": "s",
+          "name": "subsets",
+          "values": [
+            "\u2205",
+            "1",
+            "2",
+            "3",
+            "12",
+            "13",
+            "23",
+            "123"
+          ],
+          "y": 1.8,
+          "w": 6.6,
+          "h": 1.0,
+          "at": 0.15
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "2\u207f = 2\u00b3 = 8",
+          "c": "yellow",
+          "y": 0.2,
+          "size": 36,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/00c72928047b6bc0.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "One approach: bitmasks. Count from zero to seven in binary. Each bit says whether to take that number.",
+      "do": [
+        {
+          "heading": "Approach 1: bitmasks"
+        },
+        {
+          "new": "array",
+          "id": "m",
+          "values": [
+            1,
+            0,
+            1
+          ],
+          "y": 3.2,
+          "name": "mask 5",
+          "index": false,
+          "c": "yellow",
+          "at": 0.35
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "101  \u2192  {1, 3}",
+          "c": "green",
+          "y": 2.0,
+          "size": 36,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/3c3ebaccf788c60e.wav",
+      "duration": 6.675
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Two to the n masks, each read in n steps: O of n times two to the n. It works, but it doesn't extend to harder problems with pruning.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n \u00b7 2\u207f)",
+          "space": "O(n)",
+          "y": 0.8,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/859a6ff364f1c631.wav",
+      "duration": 10.3
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "The backtracking view: for each number, make one decision. Include it, or skip it. That's a binary decision tree.",
+      "do": [
+        {
+          "heading": "The idea: a decision tree"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            "\u2205",
+            "1",
+            "\u2205",
+            "12",
+            "1",
+            "2",
+            "\u2205",
+            "123",
+            "12",
+            "13",
+            "1",
+            "23",
+            "2",
+            "3",
+            "\u2205"
+          ],
+          "y": 2.4,
+          "w": 6.9,
+          "lh": 1.0,
+          "r": 0.37,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/d4131ae226044b53.wav",
+      "duration": 7.95
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Going left means take the number, going right means skip it. After three decisions, every leaf is one subset.",
+      "do": [
+        {
+          "edge": "t",
+          "e": 1,
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "edge": "t",
+          "e": 2,
+          "c": "red",
+          "at": 0.3
+        },
+        {
+          "hl": "t",
+          "i": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "c": "green",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/c62032bd8394f241.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Start empty. Take one. Take two. Take three. That's a leaf: record one, two, three.",
+      "do": [
+        {
+          "heading": "Walkthrough: depth first"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            "\u2205",
+            "1",
+            "\u2205",
+            "12",
+            "1",
+            "2",
+            "\u2205",
+            "123",
+            "12",
+            "13",
+            "1",
+            "23",
+            "2",
+            "3",
+            "\u2205"
+          ],
+          "y": 2.4,
+          "w": 6.9,
+          "lh": 1.0,
+          "r": 0.37
+        },
+        {
+          "new": "bag",
+          "id": "out",
+          "name": "result",
+          "values": [],
+          "y": -0.55,
+          "w": 6.6,
+          "h": 0.9
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "hl": "t",
+          "i": 1,
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "hl": "t",
+          "i": 3,
+          "c": "yellow",
+          "at": 0.4
+        },
+        {
+          "hl": "t",
+          "i": 7,
+          "c": "green",
+          "at": 0.6
+        },
+        {
+          "push": "out",
+          "v": "123",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/43ad67fd30f92e22.wav",
+      "duration": 6.175
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Back up: undo three, and take the skip branch. Record one, two. Back up again, skip two, and explore one, three, and then one alone.",
+      "do": [
+        {
+          "hl": "t",
+          "i": 8,
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "push": "out",
+          "v": "12"
+        },
+        {
+          "hl": "t",
+          "i": 4,
+          "c": "yellow",
+          "at": 0.5
+        },
+        {
+          "hl": "t",
+          "i": 9,
+          "c": "green"
+        },
+        {
+          "push": "out",
+          "v": "13"
+        },
+        {
+          "hl": "t",
+          "i": 10,
+          "c": "green",
+          "at": 0.8
+        },
+        {
+          "push": "out",
+          "v": "1"
+        }
+      ],
+      "audio_path": "audio/6d4a93dfe6bd20d7.wav",
+      "duration": 9.725
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Then the whole right side, without one: two three, two, three, and empty. Eight subsets.",
+      "do": [
+        {
+          "hl": "t",
+          "i": [
+            2,
+            5,
+            6
+          ],
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "hl": "t",
+          "i": 11,
+          "c": "green",
+          "at": 0.25
+        },
+        {
+          "push": "out",
+          "v": "23"
+        },
+        {
+          "hl": "t",
+          "i": 12,
+          "c": "green"
+        },
+        {
+          "push": "out",
+          "v": "2"
+        },
+        {
+          "hl": "t",
+          "i": 13,
+          "c": "green",
+          "at": 0.55
+        },
+        {
+          "push": "out",
+          "v": "3"
+        },
+        {
+          "hl": "t",
+          "i": 14,
+          "c": "green"
+        },
+        {
+          "push": "out",
+          "v": "\u2205"
+        }
+      ],
+      "audio_path": "audio/8b25e59267584423.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a path list, and a recursive function on index i. When i reaches the end, record a copy of the path.",
+      "do": [
+        {
+          "heading": "Backtracking"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "res, path = [], []\ndef dfs(i):\n  if i == len(nums):\n    res.append(path[:]); return\n  path.append(nums[i])  # take\n  dfs(i + 1)\n  path.pop()  # undo\n  dfs(i + 1)  # skip\ndfs(0); return res",
+          "y": 2.6,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ],
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/18585e4350049173.wav",
+      "duration": 8.45
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Take the number and recurse. Then undo, by popping it, and recurse again without it. That undo step is the back in backtracking.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/10ba60c7302b4ae0.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Two to the n subsets, each copied in O of n. Time O of n times two to the n. You can't do better: that's the size of the output.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n \u00b7 2\u207f)",
+          "space": "O(n) + output",
+          "y": -0.7,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/3f067fb732ea9508.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if the array can contain duplicates, and you must not return duplicate subsets?",
+      "audio_path": "audio/ef2ba95d79b3a39a.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: sort first, then skip equal neighbours. Comment your fix... next up, Permutations.",
+      "audio_path": "audio/88f5c9662ae1caa1.wav",
+      "duration": 6.525
+    }
+  ]
+}

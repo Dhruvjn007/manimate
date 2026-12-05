@@ -1,0 +1,74 @@
+{
+  "title": "API gateway and reverse proxy",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A big app can have fifty microservices. Should your phone know the address of all fifty? Should every service check logins on its own?",
+      "audio_path": "audio/4380425ca02a673d.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "a1",
+      "scene": "Hotel",
+      "text": "Think of a hotel. Guests don't wander into the kitchen or the laundry. They go to reception, which checks who they are, and sends each request to the right department.",
+      "audio_path": "audio/7f80955b32a541b6.wav",
+      "duration": 10.9
+    },
+    {
+      "id": "r1",
+      "scene": "Proxy",
+      "text": "A reverse proxy is that reception desk. It sits in front of your servers. Clients only talk to it, and it forwards each request to a server behind it.",
+      "audio_path": "audio/8af5388d5565d506.wav",
+      "duration": 10.95
+    },
+    {
+      "id": "r2",
+      "scene": "Proxy",
+      "text": "Clients never see the real servers. And the proxy can handle HTTPS, compression and caching in one place. Nginx is the classic example.",
+      "speak": "Clients never see the real servers. And the proxy can handle H T T P S, compression and caching in one place. Engine X is the classic example.",
+      "audio_path": "audio/93870955f489f7ae.wav",
+      "duration": 11.55
+    },
+    {
+      "id": "g1",
+      "scene": "Gateway",
+      "text": "An API gateway is a smarter reverse proxy, built for APIs. It routes by path: slash orders goes to the order service, slash payments to payments.",
+      "speak": "An A P I gateway is a smarter reverse proxy, built for A P Is. It routes by path: slash orders goes to the order service, slash payments to payments.",
+      "audio_path": "audio/5052718e0e0b7f62.wav",
+      "duration": 11.7
+    },
+    {
+      "id": "g2",
+      "scene": "Gateway",
+      "text": "And it does the shared work once, for everyone: checking login tokens, rate limiting, logging.",
+      "audio_path": "audio/37bab0797f1ae7bd.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "c1",
+      "scene": "Compare",
+      "text": "So what's the difference? A load balancer spreads traffic across copies of one service. A reverse proxy hides your servers behind one front door. An API gateway adds API smarts: routing, auth and limits.",
+      "speak": "So what's the difference? A load balancer spreads traffic across copies of one service. A reverse proxy hides your servers behind one front door. An A P I gateway adds A P I smarts: routing, auth and limits.",
+      "audio_path": "audio/423807abde17af31.wav",
+      "duration": 15.725
+    },
+    {
+      "id": "f1",
+      "scene": "Catch",
+      "text": "The catch: every request flows through the gateway. So it must be fast, and it must never go down. Always run several copies.",
+      "audio_path": "audio/9c299a75f4143ec8.wav",
+      "duration": 9.225
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: a reverse proxy is the front door, and an API gateway is a smart front door for APIs. Next, part four: single points of failure. Follow for part twenty one.",
+      "speak": "Recap: a reverse proxy is the front door, and an A P I gateway is a smart front door for A P Is. Next, part four: single points of failure. Follow for part twenty one.",
+      "audio_path": "audio/e02ee3dd1f4fe2a1.wav",
+      "duration": 13.35
+    }
+  ]
+}

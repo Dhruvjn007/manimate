@@ -1,0 +1,91 @@
+{
+  "title": "Convolutions visualized: kernels and filters",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Welcome to part three, computer vision. A small phone photo has twelve million pixel values. Feed that into a normal dense layer, and you'd need billions of weights.",
+      "audio_path": "audio/02caadb3938b6ff0.wav",
+      "duration": 12.325
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Worse, a cat in the top corner and a cat in the bottom corner would look like totally different inputs. Convolutions fix both problems.",
+      "audio_path": "audio/d7251d3af1bbc4b9.wav",
+      "duration": 9.425
+    },
+    {
+      "id": "k1",
+      "scene": "Slide",
+      "text": "A convolution uses a tiny grid of weights, called a kernel or filter. Here, three by three.",
+      "audio_path": "audio/542595bbe25ce1ea.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "k2",
+      "scene": "Slide",
+      "text": "Place it on the top left of the image. Multiply each pixel by the weight on top of it, and add everything up. That's one output number.",
+      "audio_path": "audio/fae1f5f8b9a07e3f.wav",
+      "duration": 9.75
+    },
+    {
+      "id": "k3",
+      "scene": "Slide",
+      "text": "Slide one step right, and repeat. Then the next row. The grid of outputs is called a feature map.",
+      "audio_path": "audio/163fb108e7820f06.wav",
+      "duration": 6.975
+    },
+    {
+      "id": "e1",
+      "scene": "Edges",
+      "text": "What does a kernel find? This one has minus ones on the left, and plus ones on the right. It lights up wherever dark changes to bright: a vertical edge.",
+      "audio_path": "audio/7c82becc440cfd08.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "e2",
+      "scene": "Edges",
+      "text": "Other kernels find horizontal edges, or blur, or sharpen. The magic of a CNN is that it learns its kernel weights from data, instead of us designing them.",
+      "audio_path": "audio/3cdd45c3efe0672d.wav",
+      "duration": 11.75
+    },
+    {
+      "id": "w1",
+      "scene": "Why",
+      "text": "Two big wins. The same nine weights are reused at every position, so very few parameters. And a pattern is detected wherever it appears in the image.",
+      "audio_path": "audio/1d84befc7ce548fc.wav",
+      "duration": 11.15
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "In PyTorch, a convolution layer takes the input channels, the output channels, and the kernel size. Three colour channels in, sixteen filters out.",
+      "audio_path": "audio/a5c85e6d698a18dd.wav",
+      "duration": 10.55
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "A thirty two by thirty two colour image comes out as sixteen feature maps. And the whole layer has just four hundred and forty eight weights.",
+      "audio_path": "audio/3d9488b4e5ef2369.wav",
+      "duration": 9.825
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. A small kernel slides over the image, multiplying and adding, producing feature maps.",
+      "audio_path": "audio/98405f05b1dc0487.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. What would a kernel with every weight equal to one ninth do to an image? Comment below. Next, pooling, strides and padding.",
+      "audio_path": "audio/e877377c4a4b000a.wav",
+      "duration": 9.65
+    }
+  ]
+}

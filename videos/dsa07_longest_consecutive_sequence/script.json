@@ -1,0 +1,530 @@
+{
+  "title": "Longest Consecutive Sequence (LeetCode 128)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 7,
+    "lc": 128,
+    "title": "Longest Consecutive Sequence",
+    "topic": "Arrays & Hashing",
+    "diff": "Medium",
+    "hook": "Only start where a run starts",
+    "follow": "Can you also return the sequence itself,\nnot just its length?",
+    "hint": "remember the best start",
+    "next": "Valid Palindrome (LeetCode 125)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one twenty eight. Longest Consecutive Sequence.",
+      "speak": "LeetCode one twenty eight... Longest Consecutive Sequence.",
+      "audio_path": "audio/30270767bc256364.wav",
+      "duration": 4.6
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "This one has a beautiful trick that turns a hopeless-looking nested loop into a clean O of n.",
+      "audio_path": "audio/027f66e1e2b3ef5c.wav",
+      "duration": 6.85
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an unsorted array of numbers. Find the length of the longest run of consecutive values, like five, six, seven, eight.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            100,
+            4,
+            200,
+            1,
+            3,
+            2
+          ],
+          "y": 3.3,
+          "fs": 30
+        }
+      ],
+      "audio_path": "audio/fcaa4a9c332ba67a.wav",
+      "duration": 9.25
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Here, one, two, three and four are all present, scattered around. That's a run of four. So the answer is four.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            3,
+            5,
+            4,
+            1
+          ],
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "1 \u2192 2 \u2192 3 \u2192 4",
+          "c": "green",
+          "y": 1.9,
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return 4",
+          "c": "green",
+          "y": 0.8,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/aa89f259e8d37151.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "And the challenge says: do it in O of n time. So sorting is not allowed.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "must be O(n)",
+          "c": "red",
+          "y": -0.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/563c7e1ad02f7b8a.wav",
+      "duration": 5.625
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: for every number x, keep searching the array for x plus one, then x plus two, and so on.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            100,
+            4,
+            200,
+            1,
+            3,
+            2
+          ],
+          "y": 3.1,
+          "fs": 30
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 3,
+          "name": "x",
+          "at": 0.15
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "find 2?  scan...",
+          "c": "yellow",
+          "y": 1.6,
+          "size": 34,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/11f9a26617987e10.wav",
+      "duration": 7.95
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Each search is a full scan of the array. And a run can be long. So this is O of n squared or even worse.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)+",
+          "space": "O(1)",
+          "y": 0.4,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/5ad827a479f6102a.wav",
+      "duration": 8.05
+    },
+    {
+      "id": "b3",
+      "scene": "Brute",
+      "text": "Sorting first helps, giving O of n log n. But we're asked for linear time.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "s",
+          "text": "sort first: O(n log n), still not O(n)",
+          "c": "yellow",
+          "y": -0.7,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/50e97545685c2633.wav",
+      "duration": 5.775
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Step one: put every number in a hash set. Now asking, does x plus one exist, takes O of one.",
+      "do": [
+        {
+          "heading": "The idea"
+        },
+        {
+          "new": "bag",
+          "id": "s",
+          "name": "set",
+          "values": [
+            100,
+            4,
+            200,
+            1,
+            3,
+            2
+          ],
+          "y": 3.3,
+          "w": 6.4,
+          "h": 1.0,
+          "at": 0.15
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "x + 1 in set?  O(1)",
+          "c": "blue",
+          "y": 1.8,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/2fb0b317a04248a9.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Step two, the real trick. Only start counting from a number that begins a run. That's a number whose x minus one is NOT in the set.",
+      "do": [
+        {
+          "new": "big",
+          "id": "b",
+          "text": "start only if x \u2212 1 is missing",
+          "c": "green",
+          "y": 0.7,
+          "size": 36,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/4ca5fe9151f8e9ea.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Like a queue of people: only the person with nobody in front starts counting the line. Everyone else stays quiet.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "q",
+          "text": "so each run is counted once",
+          "c": "yellow",
+          "y": -0.6,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/4c49783ee3de6c1e.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Walk the set. One hundred: is ninety nine there? No, so it starts a run. One hundred and one is missing. Length one.",
+      "do": [
+        {
+          "heading": "Count only from run starts"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            100,
+            4,
+            200,
+            1,
+            3,
+            2
+          ],
+          "y": 3.1,
+          "fs": 30
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "x"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "99? no \u2192 start",
+          "c": "green",
+          "y": 1.6,
+          "size": 32,
+          "at": 0.25
+        },
+        {
+          "update": "e",
+          "text": "run = 1",
+          "c": "yellow",
+          "at": 0.75
+        },
+        {
+          "new": "eq",
+          "id": "best",
+          "text": "best = 1",
+          "c": "fg",
+          "y": -1.2,
+          "size": 34
+        }
+      ],
+      "audio_path": "audio/6c542721dd3723e5.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Four: three is in the set, so four is NOT a start. Skip it. Two hundred: a start, length one.",
+      "do": [
+        {
+          "move": "p",
+          "i": 1
+        },
+        {
+          "update": "e",
+          "text": "3 exists \u2192 skip",
+          "c": "red",
+          "at": 0.2
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "at": 0.65
+        },
+        {
+          "update": "e",
+          "text": "199? no \u2192 run = 1",
+          "c": "yellow"
+        }
+      ],
+      "audio_path": "audio/ac6fcda0d076a852.wav",
+      "duration": 6.65
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "One: zero is missing, so it's a start! Count up. Two, three, four are there. Five isn't. Length four, our new best.",
+      "do": [
+        {
+          "move": "p",
+          "i": 3
+        },
+        {
+          "update": "e",
+          "text": "0? no \u2192 start",
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "hl": "a",
+          "i": 3,
+          "c": "green",
+          "at": 0.4
+        },
+        {
+          "hl": "a",
+          "i": 5,
+          "c": "green",
+          "at": 0.48
+        },
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "green",
+          "at": 0.55
+        },
+        {
+          "hl": "a",
+          "i": 1,
+          "c": "green",
+          "at": 0.62
+        },
+        {
+          "update": "e",
+          "text": "run = 4",
+          "c": "green",
+          "at": 0.75
+        },
+        {
+          "update": "best",
+          "text": "best = 4",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/f92b6e1c275d1fc6.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "w4",
+      "scene": "Walk",
+      "text": "Three and two both have a smaller neighbour, so we skip them instantly. Answer: four.",
+      "do": [
+        {
+          "move": "p",
+          "i": 4
+        },
+        {
+          "update": "e",
+          "text": "skip",
+          "c": "red"
+        },
+        {
+          "move": "p",
+          "i": 5,
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return 4",
+          "c": "green",
+          "y": 0.2,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/5615e42d04da4324.wav",
+      "duration": 5.9
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "Here's the code. Build the set. For each x, if x minus one is in the set, skip it.",
+      "do": [
+        {
+          "heading": "Optimal: hash set"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "s = set(nums)\nbest = 0\nfor x in s:\n  if x - 1 in s: continue\n  y = x\n  while y + 1 in s:\n    y += 1\n  best = max(best, y - x + 1)\nreturn best",
+          "y": 2.4,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/fb9b1bf75ae3f350.wav",
+      "duration": 6.35
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Otherwise walk upward while the next number exists, and update the best length.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/e85f30c0c47879e4.wav",
+      "duration": 5.775
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "It looks like a nested loop, but each number is visited by the inner while at most once. So time is O of n, and space is O of n for the set.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "each number walked once",
+          "c": "yellow",
+          "y": -0.4,
+          "at": 0.3
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -1.3,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/c5272ef8152cfe11.wav",
+      "duration": 10.8
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you return the actual sequence too, not just its length?",
+      "audio_path": "audio/ed96d4bf169f59bd.wav",
+      "duration": 5.15
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Drop your answer in the comments. That wraps up Arrays and Hashing... next up, Two Pointers, starting with Valid Palindrome.",
+      "audio_path": "audio/6db6142cac00d072.wav",
+      "duration": 8.625
+    }
+  ]
+}

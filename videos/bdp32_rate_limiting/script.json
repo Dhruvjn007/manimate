@@ -1,0 +1,113 @@
+{
+  "title": "Rate limiting: token bucket and sliding window",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your app sends a login OTP by SMS. Each SMS costs you twenty paise. A bot finds the endpoint and calls it ten thousand times a minute.",
+      "speak": "Your app sends a login O T P by S M S. Each S M S costs you twenty paise. A bot finds the endpoint and calls it ten thousand times a minute.",
+      "audio_path": "audio/3bc4c2def96a508a.wav",
+      "duration": 11.2
+    },
+    {
+      "id": "b1",
+      "scene": "Basics",
+      "text": "A rate limiter caps how often each key can call. The key might be a user, a phone number, or an IP. Say, five OTPs per ten minutes.",
+      "speak": "A rate limiter caps how often each key can call. The key might be a user, a phone number, or an I P. Say, five O T Ps per ten minutes.",
+      "audio_path": "audio/5a03b22623f891b3.wav",
+      "duration": 10.3
+    },
+    {
+      "id": "b2",
+      "scene": "Basics",
+      "text": "Over the limit, the server replies 429, too many requests, with a Retry After header saying when to come back.",
+      "speak": "Over the limit, the server replies four twenty nine, too many requests, with a retry after header saying when to come back.",
+      "audio_path": "audio/f7b009c186f0979d.wav",
+      "duration": 8.725
+    },
+    {
+      "id": "f1",
+      "scene": "Fixed",
+      "text": "The simplest algorithm is a fixed window. Count requests per minute, and reset the counter when the minute changes.",
+      "audio_path": "audio/e71347ffd0b1e08d.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "f2",
+      "scene": "Fixed",
+      "text": "The flaw is at the boundary. With a limit of ten, a bot sends ten at the end of one minute, and ten more at the start of the next. Twenty requests in two seconds.",
+      "audio_path": "audio/0dd4c13edd449b68.wav",
+      "duration": 11.25
+    },
+    {
+      "id": "s1",
+      "scene": "Sliding",
+      "text": "A sliding window fixes that. At every request, look back exactly sixty seconds from now, and count what's inside.",
+      "audio_path": "audio/0035ad65be951361.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "s2",
+      "scene": "Sliding",
+      "text": "Those twenty requests now fall in one window, and the second burst gets blocked.",
+      "audio_path": "audio/9bb43213ddf29baf.wav",
+      "duration": 5.775
+    },
+    {
+      "id": "t1",
+      "scene": "TokenBucket",
+      "text": "The other favourite is the token bucket. A bucket holds up to ten tokens, and refills at one token per second.",
+      "audio_path": "audio/d54f469fe795fd4f.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "t2",
+      "scene": "TokenBucket",
+      "text": "Each request takes a token. No token? Rejected. So users get short bursts up to ten, but over time, never more than one per second.",
+      "audio_path": "audio/c2021ebd0c00dc1c.wav",
+      "duration": 9.975
+    },
+    {
+      "id": "c1",
+      "scene": "RedisCode",
+      "text": "A simple version with Redis. Increment a counter for this user and this minute. If it's new, make it expire in sixty seconds.",
+      "speak": "A simple version with Reddis. Increment a counter for this user and this minute. If it's new, make it expire in sixty seconds.",
+      "audio_path": "audio/59845d0fd91cc7bb.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "c2",
+      "scene": "RedisCode",
+      "text": "If the count is over the limit, reply 429 with Retry After. Redis increments are atomic, so two requests can't sneak past together.",
+      "speak": "If the count is over the limit, reply four twenty nine with retry after. Reddis increments are atomic, so two requests can't sneak past together.",
+      "audio_path": "audio/9a00c19cdfdb6663.wav",
+      "duration": 10.15
+    },
+    {
+      "id": "x1",
+      "scene": "Failure",
+      "text": "Two mistakes. Counting in each server's own memory: with five servers, the real limit is five times higher. Keep counters in a shared store like Redis.",
+      "speak": "Two mistakes. Counting in each server's own memory: with five servers, the real limit is five times higher. Keep counters in a shared store like Reddis.",
+      "audio_path": "audio/aae02c91b23655c5.wav",
+      "duration": 10.35
+    },
+    {
+      "id": "x2",
+      "scene": "Failure",
+      "text": "And limiting by IP alone. A whole college or office can share one IP, so one student's script blocks everyone. Prefer user or phone keys when you have them.",
+      "speak": "And limiting by I P alone. A whole college or office can share one I P, so one student's script blocks everyone. Prefer user or phone keys when you have them.",
+      "audio_path": "audio/42054f9a586e389c.wav",
+      "duration": 12.15
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: limit per key, reply 429, sliding windows fix boundary bursts, token buckets allow controlled bursts, and counters live in a shared store. That's part five done. Next up: caching layers. Follow for part thirty three.",
+      "speak": "Recap: limit per key, reply four twenty nine, sliding windows fix boundary bursts, token buckets allow controlled bursts, and counters live in a shared store. That's part five done. Next up: caching layers. Follow for part thirty three.",
+      "audio_path": "audio/6e1ab53dece6c53d.wav",
+      "duration": 17.325
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "title": "Container With Most Water (LeetCode 11)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 10,
+    "lc": 11,
+    "title": "Container With Most Water",
+    "topic": "Two Pointers",
+    "diff": "Medium",
+    "hook": "Always move the shorter wall",
+    "follow": "Why is it safe to throw away\nthe shorter wall? Prove it!",
+    "hint": "the width only shrinks from here",
+    "next": "Trapping Rain Water (LeetCode 42)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode eleven. Container With Most Water.",
+      "speak": "LeetCode eleven... Container With Most Water.",
+      "audio_path": "audio/c2fac2d0cbf0c7e3.wav",
+      "duration": 3.925
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A short greedy argument turns an n squared search into a single sweep.",
+      "audio_path": "audio/3f4114adc4a55dbd.wav",
+      "duration": 5.15
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array of heights. Each one is a vertical wall. Pick two walls that, together with the floor, hold the most water.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            1,
+            8,
+            6,
+            2,
+            5,
+            4,
+            8,
+            3,
+            7
+          ],
+          "y": 0.6,
+          "unit": 0.42
+        }
+      ],
+      "audio_path": "audio/8efbd5f6277e8564.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The water level is set by the shorter wall, and the width is the distance between them. Area equals width times the shorter height.",
+      "do": [
+        {
+          "hl": "b",
+          "i": [
+            1,
+            8
+          ],
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "water": "b",
+          "i": 2,
+          "j": 7,
+          "level": 7,
+          "at": 0.3
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "area = width \u00d7 min(h)",
+          "c": "yellow",
+          "y": -0.6,
+          "size": 32,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/69d049bc53cc7aa1.wav",
+      "duration": 9.25
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "Here, the walls of height eight and seven are seven apart. Seven times seven is forty nine, the maximum.",
+      "do": [
+        {
+          "update": "e",
+          "text": "7 \u00d7 7 = 49",
+          "c": "green",
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/47839f39e5f9d074.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: try every pair of walls, compute the area, keep the biggest.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            1,
+            8,
+            6,
+            2,
+            5,
+            4,
+            8,
+            3,
+            7
+          ],
+          "y": 0.9,
+          "unit": 0.42
+        },
+        {
+          "hl": "b",
+          "i": [
+            0,
+            1
+          ],
+          "c": "yellow",
+          "at": 0.4
+        },
+        {
+          "reset": "b",
+          "rt": 0.2
+        },
+        {
+          "hl": "b",
+          "i": [
+            0,
+            2
+          ],
+          "c": "yellow",
+          "rt": 0.3
+        },
+        {
+          "reset": "b",
+          "rt": 0.2
+        },
+        {
+          "hl": "b",
+          "i": [
+            0,
+            3
+          ],
+          "c": "yellow",
+          "rt": 0.3
+        }
+      ],
+      "audio_path": "audio/711bd80655b73db3.wav",
+      "duration": 5.35
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "n walls give about n squared over two pairs. Time O of n squared. With a hundred thousand walls, that's too slow.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(1)",
+          "y": -0.6,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/3f9ffda2fe0259ad.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Start with the widest container: one pointer at each end. Now we must move one of them inward, and the width will shrink.",
+      "do": [
+        {
+          "heading": "The idea"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            1,
+            8,
+            6,
+            2,
+            5,
+            4,
+            8,
+            3,
+            7
+          ],
+          "y": 1.3,
+          "unit": 0.42
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "b",
+          "i": 0,
+          "name": "L",
+          "side": "down",
+          "c": "blue",
+          "at": 0.3
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "b",
+          "i": 8,
+          "name": "R",
+          "side": "down",
+          "c": "purple"
+        }
+      ],
+      "audio_path": "audio/6b79ec6c3b240aab.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Which one? Always the shorter wall. Keeping the short wall can never help, because the level can't rise above it, and the width only gets smaller.",
+      "do": [
+        {
+          "hl": "b",
+          "i": 0,
+          "c": "red",
+          "at": 0.15
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "move the shorter wall",
+          "c": "yellow",
+          "y": -0.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/81f4f957fb092483.wav",
+      "duration": 10.075
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Like two friends holding a tarp. The shorter friend limits the water, so they're the one who has to be replaced.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "short wall = the bottleneck",
+          "c": "blue",
+          "y": -1.4,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/ff75935749d51c9f.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "L on one, R on seven. Width eight, height one: area eight. L is shorter, so L moves.",
+      "do": [
+        {
+          "heading": "Squeeze inward"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            1,
+            8,
+            6,
+            2,
+            5,
+            4,
+            8,
+            3,
+            7
+          ],
+          "y": 1.6,
+          "unit": 0.42
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "b",
+          "i": 0,
+          "name": "L",
+          "side": "down",
+          "c": "blue"
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "b",
+          "i": 8,
+          "name": "R",
+          "side": "down",
+          "c": "purple"
+        },
+        {
+          "water": "b",
+          "i": 1,
+          "j": 7,
+          "level": 1,
+          "at": 0.3
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "8 \u00d7 1 = 8",
+          "c": "yellow",
+          "y": -0.2,
+          "size": 34
+        },
+        {
+          "new": "eq",
+          "id": "best",
+          "text": "best = 8",
+          "y": -1.2,
+          "size": 34
+        },
+        {
+          "move": "l",
+          "i": 1,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/9a5dea2cf5ca4401.wav",
+      "duration": 6.8
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Now eight and seven, width seven: forty nine! New best. R is shorter, so R moves.",
+      "do": [
+        {
+          "unfill": "b"
+        },
+        {
+          "water": "b",
+          "i": 2,
+          "j": 7,
+          "level": 7,
+          "at": 0.15
+        },
+        {
+          "update": "e",
+          "text": "7 \u00d7 7 = 49",
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "update": "best",
+          "text": "best = 49",
+          "c": "green"
+        },
+        {
+          "move": "r",
+          "i": 7,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/d6ff84d49e7058ff.wav",
+      "duration": 6.2
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Eight and three: eighteen. R moves. Eight and eight: forty. Less than forty nine. We keep squeezing until the pointers meet.",
+      "do": [
+        {
+          "unfill": "b"
+        },
+        {
+          "water": "b",
+          "i": 2,
+          "j": 6,
+          "level": 3
+        },
+        {
+          "update": "e",
+          "text": "6 \u00d7 3 = 18",
+          "c": "yellow"
+        },
+        {
+          "move": "r",
+          "i": 6,
+          "at": 0.3
+        },
+        {
+          "unfill": "b"
+        },
+        {
+          "water": "b",
+          "i": 2,
+          "j": 5,
+          "level": 8
+        },
+        {
+          "update": "e",
+          "text": "5 \u00d7 8 = 40",
+          "c": "yellow"
+        },
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 3
+            },
+            {
+              "unfill": "b"
+            }
+          ],
+          "at": 0.75
+        },
+        {
+          "move": "l",
+          "i": 5,
+          "rt": 0.6
+        }
+      ],
+      "audio_path": "audio/dc53ba244ddb4e14.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "w4",
+      "scene": "Walk",
+      "text": "The answer is forty nine, found in one pass.",
+      "do": [
+        {
+          "indicate": "best",
+          "c": "green",
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/d97317b0e2baa0d3.wav",
+      "duration": 3.95
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: L at zero, R at the end. While they haven't met, compute the area and update the best.",
+      "do": [
+        {
+          "heading": "Optimal: two pointers"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "l, r = 0, len(h) - 1\nbest = 0\nwhile l < r:\n  area = (r - l) * min(h[l], h[r])\n  best = max(best, area)\n  if h[l] < h[r]: l += 1\n  else: r -= 1\nreturn best",
+          "y": 2.6,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.2
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3,
+            4
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/f5245aeecb94468a.wav",
+      "duration": 7.175
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Then move whichever side is shorter. When they meet, return the best.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/d1b8a57f976e932a.wav",
+      "duration": 4.925
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each step moves one pointer, so at most n steps. Time O of n, space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": -0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/4e0d098f0cc903d1.wav",
+      "duration": 6.375
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you prove why it's safe to throw away the shorter wall? Why can it never be part of a bigger answer?",
+      "audio_path": "audio/ef76f4b24ae48f97.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: the width only shrinks from here. Write your proof in the comments... next up, Trapping Rain Water.",
+      "audio_path": "audio/ab907adcf350ce7f.wav",
+      "duration": 7.15
+    }
+  ]
+}

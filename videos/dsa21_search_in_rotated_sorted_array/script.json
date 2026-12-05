@@ -1,0 +1,519 @@
+{
+  "title": "Search in Rotated Sorted Array (LeetCode 33)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 21,
+    "lc": 33,
+    "title": "Search in Rotated Sorted Array",
+    "topic": "Binary Search",
+    "diff": "Medium",
+    "hook": "One half is always sorted",
+    "follow": "What if the array can contain\nDUPLICATES? (LeetCode 81)",
+    "hint": "nums[lo] == nums[mid] breaks the test",
+    "next": "Find Minimum in Rotated Sorted Array (LeetCode 153)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode thirty three. Search in Rotated Sorted Array.",
+      "speak": "LeetCode thirty three... Search in Rotated Sorted Array.",
+      "audio_path": "audio/c4fb04c2e9015c59.wav",
+      "duration": 4.7
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Binary search, but the array has been twisted. One observation untwists it.",
+      "audio_path": "audio/244d5dbf596891b4.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "A sorted array was rotated at some unknown point. Zero, one, two, four, five, six, seven became four, five, six, seven, zero, one, two.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "y": 3.3,
+          "name": "sorted",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ],
+          "y": 2.1,
+          "name": "rotated",
+          "c": "yellow",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/18ca4d91f4f44563.wav",
+      "duration": 11.25
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Given a target, return its index, or minus one. Target zero is at index four. And it must be O of log n.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "target = 0",
+          "c": "yellow",
+          "y": 0.8,
+          "at": 0.15
+        },
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "green",
+          "at": 0.45
+        },
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "O(log n) required",
+          "c": "red",
+          "y": 0.0,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/0fb3078866fa427c.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: scan the whole array. O of n. It works, but ignores the structure.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ],
+          "y": 3.1
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "i",
+          "at": 0.2
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "rt": 0.25
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "rt": 0.25
+        },
+        {
+          "move": "p",
+          "i": 3,
+          "rt": 0.25
+        },
+        {
+          "move": "p",
+          "i": 4,
+          "rt": 0.25
+        },
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "green"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": 1.4,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/df6a59834640d47d.wav",
+      "duration": 5.65
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Plain binary search fails too. The middle value no longer tells us which side the target is on.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "plain binary search breaks",
+          "c": "red",
+          "y": 0.4,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/b1bb43adf12895e5.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Here's the observation. Cut the rotated array at the middle. At least one of the two halves is perfectly sorted.",
+      "do": [
+        {
+          "heading": "The idea"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ],
+          "y": 3.1
+        },
+        {
+          "hl": "a",
+          "i": 3,
+          "c": "yellow",
+          "at": 0.4
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/a5c8b2fac3578fba.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "We can tell which: if the first element is at most the middle, the left half is sorted. Otherwise the right half is.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "nums[lo] \u2264 nums[mid]  \u2192  left sorted",
+          "c": "green",
+          "y": 1.5,
+          "size": 28,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/d3c6de87628552c0.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "In a sorted half, checking if the target lies inside is just a range check. If it does, search there. If not, search the other half.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "target in sorted half?  go there",
+          "c": "blue",
+          "y": 0.4,
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "else  \u2192  the other half",
+          "c": "purple",
+          "y": -0.4,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/54cfd01445f32e72.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Middle is seven. Four is at most seven, so the left half, four to seven, is sorted. Is zero between four and seven? No. Go right.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  target = 0"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ],
+          "y": 2.9
+        },
+        {
+          "new": "ptr",
+          "id": "lo",
+          "on": "a",
+          "i": 0,
+          "name": "lo",
+          "c": "blue",
+          "side": "down"
+        },
+        {
+          "new": "ptr",
+          "id": "hi",
+          "on": "a",
+          "i": 6,
+          "name": "hi",
+          "c": "purple",
+          "side": "down"
+        },
+        {
+          "new": "ptr",
+          "id": "m",
+          "on": "a",
+          "i": 3,
+          "name": "mid"
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "0 in [4, 7]?  no  \u2192  right",
+          "c": "blue",
+          "y": 0.5,
+          "size": 30,
+          "at": 0.6
+        },
+        {
+          "reset": "a",
+          "at": 0.85
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "c": "muted",
+          "o": 0.6
+        },
+        {
+          "move": "lo",
+          "i": 4
+        }
+      ],
+      "audio_path": "audio/6c2fa6442c995c71.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Now low is four, high is six. Middle is one. Zero is at most one, so the left part, zero to one, is sorted. Zero is in it. Go left.",
+      "do": [
+        {
+          "move": "m",
+          "i": 5,
+          "at": 0.25
+        },
+        {
+          "hl": "a",
+          "i": [
+            4,
+            5
+          ],
+          "c": "green",
+          "at": 0.5
+        },
+        {
+          "update": "e",
+          "text": "0 in [0, 1)?  yes  \u2192  left",
+          "c": "green",
+          "at": 0.75
+        },
+        {
+          "move": "hi",
+          "i": 4
+        }
+      ],
+      "audio_path": "audio/e47bd8f7b5bb503d.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Low and high are both four. Middle is zero. Found it, at index four.",
+      "do": [
+        {
+          "move": "m",
+          "i": 4,
+          "at": 0.3
+        },
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "green"
+        },
+        {
+          "update": "e",
+          "text": "return 4",
+          "c": "green",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/77b4ad97e1cd01f0.wav",
+      "duration": 5.4
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code, it's standard binary search. After checking the middle, decide which half is sorted.",
+      "do": [
+        {
+          "heading": "Optimal: modified binary search"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "lo, hi = 0, n - 1\nwhile lo <= hi:\n  mid = (lo + hi) // 2\n  if nums[mid] == target: return mid\n  if nums[lo] <= nums[mid]:  # left sorted\n    if nums[lo] <= target < nums[mid]: hi = mid - 1\n    else: lo = mid + 1\n  else:  # right sorted\n    if nums[mid] < target <= nums[hi]: lo = mid + 1\n    else: hi = mid - 1\nreturn -1",
+          "y": 2.3,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": 4,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/6918dfb59bc69377.wav",
+      "duration": 6.625
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "If the target is inside the sorted half's range, shrink to it. Otherwise jump to the other half. Same logic mirrored on the right.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            7,
+            8,
+            9
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/a0d7b384c301aa42.wav",
+      "duration": 9.425
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "We still halve the range each step. Time O of log n, space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(log n)",
+          "space": "O(1)",
+          "y": -1.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/a61dfa2fda9235e5.wav",
+      "duration": 5.625
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if the array can contain duplicates? Does the sorted half test still work?",
+      "audio_path": "audio/00ad70e4d4df579a.wav",
+      "duration": 6.275
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: try four, four, four, one, four. Comment what breaks... next up, Find Minimum in Rotated Sorted Array.",
+      "audio_path": "audio/840364c1bb3bb73a.wav",
+      "duration": 8.3
+    }
+  ]
+}

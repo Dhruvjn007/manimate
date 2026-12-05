@@ -1,0 +1,472 @@
+{
+  "title": "Longest Increasing Subsequence (LeetCode 300)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 63,
+    "lc": 300,
+    "title": "Longest Increasing Subsequence",
+    "topic": "1D Dynamic Programming",
+    "diff": "Medium",
+    "hook": "From n\u00b2 DP to n log n",
+    "follow": "COUNT how many longest increasing\nsubsequences exist. (LeetCode 673)",
+    "hint": "keep a count array next to dp",
+    "next": "Word Break (LeetCode 139)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode three hundred. Longest Increasing Subsequence.",
+      "speak": "LeetCode three hundred... Longest Increasing Subsequence.",
+      "audio_path": "audio/6e3dca76357d7f53.wav",
+      "duration": 4.375
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "We'll solve it twice: a clean DP first, then a clever binary search version.",
+      "audio_path": "audio/35208c639cb69f77.wav",
+      "duration": 6.15
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array. Find the length of the longest strictly increasing subsequence. A subsequence keeps the order, but can skip elements.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            10,
+            9,
+            2,
+            5,
+            3,
+            7,
+            101,
+            18
+          ],
+          "y": 3.3,
+          "fs": 28
+        }
+      ],
+      "audio_path": "audio/3d95078af439a64a.wav",
+      "duration": 9.1
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Two, three, seven, eighteen is increasing, and four long. Nothing longer exists. So the answer is four.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "answer = 4",
+          "c": "green",
+          "y": 2.0,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/ae50f49e261b4173.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: try all two to the n subsequences, and keep the longest increasing one. Exponential.",
+      "do": [
+        {
+          "heading": "Brute force \u2192 DP"
+        },
+        {
+          "new": "complexity",
+          "id": "c1",
+          "time": "O(2\u207f)",
+          "space": "O(n)",
+          "y": 3.3,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/73c310da938ac939.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "A DP improves it. Let d p of i be the longest increasing subsequence ending at i. It's one plus the best d p of any earlier, smaller element.",
+      "do": [
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            10,
+            9,
+            2,
+            5,
+            3,
+            7,
+            101,
+            18
+          ],
+          "y": 2.2,
+          "fs": 28
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "y": 0.9,
+          "name": "dp",
+          "c": "yellow",
+          "index": false,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/4d8ac1ae5457f2f9.wav",
+      "duration": 11.625
+    },
+    {
+      "id": "b3",
+      "scene": "Brute",
+      "text": "Each element checks all the earlier ones, so that's O of n squared. Good, but we can do better.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "c2",
+          "time": "O(n\u00b2)",
+          "space": "O(n)",
+          "y": -0.3,
+          "at": 0.35
+        }
+      ],
+      "audio_path": "audio/1cec589efd7f358f.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Keep an array called tails. Tails of k is the SMALLEST possible ending value of an increasing subsequence of length k plus one.",
+      "do": [
+        {
+          "heading": "The idea: tails + binary search"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "tails[k] = smallest end of a length k+1 run",
+          "c": "yellow",
+          "y": 3.3,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/a788e19437d75293.wav",
+      "duration": 9.85
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Small endings are good, they leave room to grow. For each number, binary search tails for the first value that's at least as big, and replace it. If none, append.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "replace first tail \u2265 x, else append",
+          "c": "blue",
+          "y": 2.4,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/c9ab7558e4b69010.wav",
+      "duration": 11.425
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Like patience solitaire: each card goes on the leftmost pile it can. The number of piles is the answer.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t3",
+          "text": "answer = len(tails)",
+          "c": "green",
+          "y": 1.5,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/f523600b1006d40d.wav",
+      "duration": 7.65
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Ten: tails is ten. Nine replaces ten. Two replaces nine. Five is bigger, append: two, five. Three replaces five: two, three.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            10,
+            9,
+            2,
+            5,
+            3,
+            7,
+            101,
+            18
+          ],
+          "y": 3.3,
+          "fs": 28
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "x",
+          "side": "down"
+        },
+        {
+          "new": "array",
+          "id": "t",
+          "values": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 1.2,
+          "name": "tails",
+          "c": "green",
+          "size": 1.0
+        },
+        {
+          "set": "t",
+          "i": 0,
+          "v": 10,
+          "at": 0.1
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "at": 0.22
+        },
+        {
+          "set": "t",
+          "i": 0,
+          "v": 9
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "at": 0.38
+        },
+        {
+          "set": "t",
+          "i": 0,
+          "v": 2
+        },
+        {
+          "move": "p",
+          "i": 3,
+          "at": 0.55
+        },
+        {
+          "set": "t",
+          "i": 1,
+          "v": 5
+        },
+        {
+          "move": "p",
+          "i": 4,
+          "at": 0.75
+        },
+        {
+          "set": "t",
+          "i": 1,
+          "v": 3
+        }
+      ],
+      "audio_path": "audio/d8aa88a6777f3525.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Seven: append. A hundred and one: append. Eighteen replaces a hundred and one.",
+      "do": [
+        {
+          "move": "p",
+          "i": 5,
+          "at": 0.05
+        },
+        {
+          "set": "t",
+          "i": 2,
+          "v": 7
+        },
+        {
+          "move": "p",
+          "i": 6,
+          "at": 0.35
+        },
+        {
+          "set": "t",
+          "i": 3,
+          "v": 101
+        },
+        {
+          "move": "p",
+          "i": 7,
+          "at": 0.7
+        },
+        {
+          "set": "t",
+          "i": 3,
+          "v": 18
+        }
+      ],
+      "audio_path": "audio/efd47342db28e64b.wav",
+      "duration": 6.3
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Tails has four values, so the answer is four. Note tails itself isn't always a real subsequence. Only its length matters.",
+      "do": [
+        {
+          "hl": "t",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "len(tails) = 4",
+          "c": "green",
+          "y": -0.1,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/80a9d0d4c571b281.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code, bisect left does the binary search for us.",
+      "do": [
+        {
+          "heading": "Optimal: patience sorting"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "tails = []\nfor x in nums:\n  i = bisect_left(tails, x)\n  if i == len(tails): tails.append(x)\n  else: tails[i] = x\nreturn len(tails)",
+          "y": 2.8,
+          "size": 25
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/c7299a7569f0bac8.wav",
+      "duration": 3.95
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "If the position is past the end, append. Otherwise replace. Return the length.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 3
+        },
+        {
+          "focus": "c",
+          "i": 4,
+          "at": 0.4
+        },
+        {
+          "focus": "c",
+          "i": 5,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/76e82fc12839f238.wav",
+      "duration": 5.85
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "n numbers, each with a log n binary search. Time O of n log n. Space O of n.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "y": 0.2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/d94cb157b016918f.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: count how many longest increasing subsequences there are.",
+      "audio_path": "audio/1ed73f047c4178e4.wav",
+      "duration": 4.825
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: keep a count array alongside the n squared DP. Comment below... next up, Word Break.",
+      "audio_path": "audio/0a13421cc7256bff.wav",
+      "duration": 7.075
+    }
+  ]
+}

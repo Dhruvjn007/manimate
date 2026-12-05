@@ -1,0 +1,79 @@
+{
+  "title": "Consistent hashing",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You spread your cache over four servers. Each key goes to hash of key, mod four. Works great.",
+      "audio_path": "audio/5f8b9f4849e69fb6.wav",
+      "duration": 6.975
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Then you add a fifth server. Now it's mod five, and almost every key moves to a different server. The whole cache goes cold, and the database gets flooded.",
+      "audio_path": "audio/52f41bf3392ebf7f.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "r1",
+      "scene": "Ring",
+      "text": "Consistent hashing fixes this. Picture a ring, like a clock face.",
+      "audio_path": "audio/2fadab23b4c82929.wav",
+      "duration": 5.05
+    },
+    {
+      "id": "r2",
+      "scene": "Ring",
+      "text": "Each server is placed on the ring by hashing its name.",
+      "audio_path": "audio/611934cc255cf6a3.wav",
+      "duration": 3.9
+    },
+    {
+      "id": "r3",
+      "scene": "Ring",
+      "text": "Each key is hashed onto the ring too. Walk clockwise from the key, and the first server you meet owns it.",
+      "audio_path": "audio/2dfea68927e03fe4.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "a1",
+      "scene": "AddRemove",
+      "text": "Now add a new server. It lands on the ring, and takes over only the keys just before it. Every other key stays put.",
+      "audio_path": "audio/547a367ea22adb09.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "a2",
+      "scene": "AddRemove",
+      "text": "Remove a server, and only its keys move, to the next server clockwise.",
+      "audio_path": "audio/311109d73e237857.wav",
+      "duration": 5.325
+    },
+    {
+      "id": "v1",
+      "scene": "Virtual",
+      "text": "One problem: with few servers, the gaps are uneven, so one server gets far more keys. The fix is virtual nodes. Each server appears at many spots on the ring.",
+      "audio_path": "audio/e94df619ab8a6d50.wav",
+      "duration": 12.075
+    },
+    {
+      "id": "u1",
+      "scene": "Uses",
+      "text": "You'll find this everywhere: in databases like Cassandra and DynamoDB, in CDNs, and in load balancers that keep users on the same server.",
+      "speak": "You'll find this everywhere: in databases like Cassandra and Dynamo D B, in C D Ns, and in load balancers that keep users on the same server.",
+      "audio_path": "audio/9f45963d03bffb99.wav",
+      "duration": 10.975
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: servers and keys sit on a ring, so adding or removing a server moves only a small slice of keys. Next, part three: REST versus GraphQL versus gRPC. Follow for part fifteen.",
+      "speak": "Recap: servers and keys sit on a ring, so adding or removing a server moves only a small slice of keys. Next, part three: REST versus Graph Q L versus G R P C. Follow for part fifteen.",
+      "audio_path": "audio/dcc757ed0e328f0f.wav",
+      "duration": 15.575
+    }
+  ]
+}

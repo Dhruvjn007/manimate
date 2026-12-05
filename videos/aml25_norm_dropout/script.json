@@ -1,0 +1,77 @@
+{
+  "title": "Batch Norm, Layer Norm and Dropout",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Inside a deep network, each layer's outputs keep shifting while training. One batch averages fifty, the next, point three.",
+      "audio_path": "audio/7097d663420191a5.wav",
+      "duration": 8.85
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "The next layer is chasing a moving target. Normalisation layers fix that by keeping numbers in a steady range.",
+      "audio_path": "audio/0be63ed52c48e288.wav",
+      "duration": 7.875
+    },
+    {
+      "id": "b1",
+      "scene": "BatchNorm",
+      "text": "Batch norm looks at one feature across the whole batch. Subtract the batch mean, divide by the standard deviation. Now that column has mean zero and spread one.",
+      "audio_path": "audio/1875eaf0953e688a.wav",
+      "duration": 11.75
+    },
+    {
+      "id": "b2",
+      "scene": "BatchNorm",
+      "text": "Then two learnable numbers, gamma and beta, rescale and shift it, so the network can still pick the range it likes.",
+      "audio_path": "audio/9a8f6779374b12d1.wav",
+      "duration": 8.2
+    },
+    {
+      "id": "b3",
+      "scene": "BatchNorm",
+      "text": "At test time there's no batch, so it uses running averages saved during training. It works great in CNNs, but it depends on having decent batch sizes.",
+      "audio_path": "audio/455080388535f244.wav",
+      "duration": 11.575
+    },
+    {
+      "id": "l1",
+      "scene": "LayerNorm",
+      "text": "Layer norm turns it sideways. It normalises across all the features of a single example. No batch needed, so it behaves the same for one sentence or a thousand. That's why transformers use it.",
+      "audio_path": "audio/14622552bdbdffe7.wav",
+      "duration": 14.525
+    },
+    {
+      "id": "d1",
+      "scene": "Dropout",
+      "text": "Dropout is different. It fights overfitting. During training, randomly switch off some neurons, say ten or fifty percent, on every step.",
+      "audio_path": "audio/dc5a4b6fc8b8ac96.wav",
+      "duration": 9.175
+    },
+    {
+      "id": "d2",
+      "scene": "Dropout",
+      "text": "Think of a cricket team where any player might be missing on match day. Everyone has to be useful, and nobody can rely on one star. At test time, everyone plays.",
+      "audio_path": "audio/20521135b8905921.wav",
+      "duration": 11.975
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Batch norm normalises across the batch, layer norm across features, and dropout randomly silences neurons while training.",
+      "audio_path": "audio/1e153a7ee929a3ff.wav",
+      "duration": 10.275
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why does batch norm behave badly with a batch size of one? Comment below. Next, weight initialisation.",
+      "audio_path": "audio/0f5ef3b2ba220012.wav",
+      "duration": 7.075
+    }
+  ]
+}

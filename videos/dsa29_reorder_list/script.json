@@ -1,0 +1,489 @@
+{
+  "title": "Reorder List (LeetCode 143)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 29,
+    "lc": 143,
+    "title": "Reorder List",
+    "topic": "Linked List",
+    "diff": "Medium",
+    "hook": "Middle, reverse, merge",
+    "follow": "Check if a linked list is a\npalindrome in O(1) space.",
+    "hint": "the same middle + reverse steps",
+    "next": "LRU Cache (LeetCode 146)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one forty three. Reorder List.",
+      "speak": "LeetCode one forty three... Reorder List.",
+      "audio_path": "audio/1bd5e5f2b5c3b335.wav",
+      "duration": 3.6
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "This one combines three linked list skills we've already learned into a single solution.",
+      "audio_path": "audio/1c98c1329f2e07c7.wav",
+      "duration": 6.275
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a list L zero, L one, up to L n. Reorder it in place to: first, last, second, second last, and so on.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.1
+        }
+      ],
+      "audio_path": "audio/3b2b94cc5dce7d93.wav",
+      "duration": 8.9
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "So one, two, three, four, five becomes one, five, two, four, three. You must relink the nodes, not just swap values.",
+      "do": [
+        {
+          "new": "list",
+          "id": "r",
+          "values": [
+            1,
+            5,
+            2,
+            4,
+            3
+          ],
+          "y": 1.6,
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "relink nodes, don't copy values",
+          "c": "yellow",
+          "y": 0.4,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/f118c826444198a4.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: put every node into an array. Then use two indices, one at each end, and stitch the nodes together alternately.",
+      "do": [
+        {
+          "heading": "Brute force: array of nodes"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.1,
+          "name": "nodes"
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 0,
+          "name": "i",
+          "at": 0.5
+        },
+        {
+          "new": "ptr",
+          "id": "j",
+          "on": "a",
+          "i": 4,
+          "name": "j",
+          "side": "down",
+          "c": "blue"
+        },
+        {
+          "par": [
+            {
+              "move": "i",
+              "i": 1
+            },
+            {
+              "move": "j",
+              "i": 3
+            }
+          ],
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/70f0010f95af08bc.wav",
+      "duration": 8.775
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Simple, O of n time, but O of n extra space for the array. Can we do it with no extra memory?",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": 1.0,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/2ead5862cb3443b6.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Look at the answer: it's the first half, interleaved with the second half read BACKWARDS. So three steps.",
+      "do": [
+        {
+          "heading": "The idea: 3 steps"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            1,
+            5,
+            2,
+            4,
+            3
+          ],
+          "y": 3.3,
+          "c": "green"
+        },
+        {
+          "hl": "l",
+          "i": [
+            0,
+            2,
+            4
+          ],
+          "c": "blue",
+          "at": 0.3
+        },
+        {
+          "hl": "l",
+          "i": [
+            1,
+            3
+          ],
+          "c": "purple",
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/226044fa34e8106d.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "One: find the middle, with slow and fast pointers. Two: reverse the second half. Three: merge the two halves, alternating.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "s1",
+          "text": "1. find middle (slow/fast)",
+          "c": "yellow",
+          "y": 1.8,
+          "at": 0.1
+        },
+        {
+          "new": "tag",
+          "id": "s2",
+          "text": "2. reverse second half",
+          "c": "purple",
+          "y": 1.0,
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "s3",
+          "text": "3. merge alternately",
+          "c": "green",
+          "y": 0.2,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/8c8ce0c25e6faa31.wav",
+      "duration": 9.1
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Step one. Slow moves one, fast moves two. When fast reaches the end, slow is on three, the middle. Cut after it.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.1
+        },
+        {
+          "new": "ptr",
+          "id": "s",
+          "on": "l",
+          "i": 0,
+          "name": "slow",
+          "c": "blue"
+        },
+        {
+          "new": "ptr",
+          "id": "f",
+          "on": "l",
+          "i": 0,
+          "name": "fast",
+          "c": "red",
+          "side": "down"
+        },
+        {
+          "par": [
+            {
+              "move": "s",
+              "i": 1
+            },
+            {
+              "move": "f",
+              "i": 2
+            }
+          ],
+          "at": 0.3
+        },
+        {
+          "par": [
+            {
+              "move": "s",
+              "i": 2
+            },
+            {
+              "move": "f",
+              "i": 4
+            }
+          ]
+        },
+        {
+          "hl": "l",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.7
+        },
+        {
+          "arrow": "l",
+          "i": 2,
+          "to": null,
+          "null_hide": true,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/32dbc10055bebce9.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Step two. Reverse the second half, four and five, into five then four.",
+      "do": [
+        {
+          "out": [
+            "s",
+            "f"
+          ]
+        },
+        {
+          "new": "list",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "y": 1.4,
+          "x": -1.1,
+          "c": "blue",
+          "at": 0.2
+        },
+        {
+          "new": "list",
+          "id": "b",
+          "values": [
+            5,
+            4
+          ],
+          "y": 0.2,
+          "x": -1.9,
+          "c": "purple",
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/ff8b8bf72e8bc72b.wav",
+      "duration": 5.225
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Step three. Take one from the first half, then one from the reversed half, and repeat. One, five, two, four, three.",
+      "do": [
+        {
+          "new": "list",
+          "id": "r",
+          "values": [
+            1,
+            5,
+            2,
+            4,
+            3
+          ],
+          "y": -1.2,
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "hl": "r",
+          "i": [
+            0,
+            2,
+            4
+          ],
+          "c": "blue",
+          "at": 0.6
+        },
+        {
+          "hl": "r",
+          "i": [
+            1,
+            3
+          ],
+          "c": "purple",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/96e10352184ca584.wav",
+      "duration": 8.05
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: slow and fast find the middle. Then cut the list and reverse the second half, exactly like Reverse Linked List.",
+      "do": [
+        {
+          "heading": "Optimal: middle + reverse + merge"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "slow, fast = head, head.next\nwhile fast and fast.next:\n  slow, fast = slow.next, fast.next.next\nsecond, slow.next = slow.next, None\nprev = None\nwhile second:\n  second.next, prev, second = prev, second, second.next\nfirst, second = head, prev\nwhile second:\n  n1, n2 = first.next, second.next\n  first.next, second.next = second, n1\n  first, second = n1, n2",
+          "y": 2.2,
+          "size": 20
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.25
+        },
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/194577341f661d44.wav",
+      "duration": 9.075
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Finally merge: save both nexts, link first to second, second to first's old next, and advance both.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "audio_path": "audio/ce9efacca7b9e45b.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Three linear passes, no extra structures. Time O of n, space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": -1.3,
+          "at": 0.35
+        }
+      ],
+      "audio_path": "audio/aca5bd4de8a751c4.wav",
+      "duration": 6.1
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: using the same steps, check whether a linked list is a palindrome in O of one space.",
+      "audio_path": "audio/601bac3c51342748.wav",
+      "duration": 7.1
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: middle, reverse, then compare. Comment your solution... next up, LRU Cache.",
+      "audio_path": "audio/6a0ee6453066d904.wav",
+      "duration": 6.15
+    }
+  ]
+}

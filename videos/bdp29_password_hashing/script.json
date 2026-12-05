@@ -1,0 +1,109 @@
+{
+  "title": "Password hashing with bcrypt",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A database gets leaked. The users table has a password column, in plain text.",
+      "audio_path": "audio/563e669e45f3690a.wav",
+      "duration": 6.175
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "People reuse passwords, so within hours, attackers are trying them on Gmail, Instagram and bank accounts.",
+      "audio_path": "audio/f3b6a342e63b969f.wav",
+      "duration": 7.375
+    },
+    {
+      "id": "a1",
+      "scene": "Hash",
+      "text": "So never store passwords. Store a hash. A hash function turns any input into a fixed scramble, and it only works one way.",
+      "audio_path": "audio/676248ff6274eb09.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "a2",
+      "scene": "Hash",
+      "text": "At login, hash what the user typed, and compare it with the stored hash. Match? Correct password. The real password is never saved.",
+      "audio_path": "audio/aec36411726b3a5f.wav",
+      "duration": 9.725
+    },
+    {
+      "id": "r1",
+      "scene": "Rainbow",
+      "text": "But a plain, fast hash has a weakness. The same password always gives the same hash. Attackers precompute hashes of millions of common passwords.",
+      "audio_path": "audio/e212af097ba7d268.wav",
+      "duration": 11.125
+    },
+    {
+      "id": "r2",
+      "scene": "Rainbow",
+      "text": "So one lookup cracks every user whose password is one two three four five six. Instantly.",
+      "audio_path": "audio/4fca203e71b4a935.wav",
+      "duration": 6.825
+    },
+    {
+      "id": "s1",
+      "scene": "Salt",
+      "text": "The fix is a salt: a random value, unique to each user, mixed in before hashing.",
+      "audio_path": "audio/6d97c126555ff965.wav",
+      "duration": 6.275
+    },
+    {
+      "id": "s2",
+      "scene": "Salt",
+      "text": "Now two users with the same password get completely different hashes. Precomputed tables become useless. Each user must be attacked separately.",
+      "audio_path": "audio/af07513f8f60920e.wav",
+      "duration": 10.6
+    },
+    {
+      "id": "l1",
+      "scene": "Slow",
+      "text": "One more problem. Hashes like SHA two fifty six are designed to be fast. A GPU can try billions per second.",
+      "speak": "One more problem. Hashes like sha two fifty six are designed to be fast. A G P U can try billions per second.",
+      "audio_path": "audio/13691cff5e86b7cb.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "l2",
+      "scene": "Slow",
+      "text": "Password hashes like bcrypt are slow on purpose. A cost factor makes each guess take around a hundred milliseconds. Fine for one login, hopeless for billions of guesses.",
+      "speak": "Password hashes like B crypt are slow on purpose. A cost factor makes each guess take around a hundred milliseconds. Fine for one login, hopeless for billions of guesses.",
+      "audio_path": "audio/038b865b918b8e57.wav",
+      "duration": 12.675
+    },
+    {
+      "id": "c1",
+      "scene": "TwoCalls",
+      "text": "In code, it's two calls. On signup, hash the password with a cost of twelve, and store the result.",
+      "audio_path": "audio/9bf8515bebd75c50.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "c2",
+      "scene": "TwoCalls",
+      "text": "On login, compare. The stored string holds the algorithm, the cost, the salt, and the hash, so you don't store the salt separately.",
+      "audio_path": "audio/7de6881136e5a52f.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "Never encrypt passwords, because encryption can be reversed. Never invent your own scheme. Use argon two or bcrypt, and raise the cost as hardware gets faster.",
+      "speak": "Never encrypt passwords, because encryption can be reversed. Never invent your own scheme. Use argon two, or B crypt, and raise the cost as hardware gets faster.",
+      "audio_path": "audio/06b06628f23811cf.wav",
+      "duration": 12.125
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: store hashes not passwords, salt every user, and use a slow password hash like bcrypt. Next up: CORS, explained properly. Follow for part thirty.",
+      "speak": "Recap: store hashes not passwords, salt every user, and use a slow password hash like B crypt. Next up: cors, explained properly. Follow for part thirty.",
+      "audio_path": "audio/a73bee5ce70b4f5c.wav",
+      "duration": 12.2
+    }
+  ]
+}

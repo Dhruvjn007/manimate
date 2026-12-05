@@ -1,0 +1,77 @@
+{
+  "title": "Scaling laws: why bigger works",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "In 2020, researchers at OpenAI found something surprising. Make a language model bigger, give it more data and more compute, and its loss drops along a smooth, predictable curve.",
+      "audio_path": "audio/e683638f9fae121a.wav",
+      "duration": 13.7
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Not lucky jumps. A law. You could predict how good a model would be before training it.",
+      "audio_path": "audio/22bb2b560a72941b.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "p1",
+      "scene": "Power",
+      "text": "Plot loss against compute on log scales, and you get an almost straight line. That's a power law. Ten times the compute gives a reliable, steady drop in loss.",
+      "audio_path": "audio/4845b9385562fa5c.wav",
+      "duration": 11.45
+    },
+    {
+      "id": "k1",
+      "scene": "Knobs",
+      "text": "There are three knobs. The number of parameters. The number of training tokens. And compute, which is roughly six times parameters times tokens.",
+      "audio_path": "audio/3a4dfe0e600249b5.wav",
+      "duration": 10.025
+    },
+    {
+      "id": "c1",
+      "scene": "Chinchilla",
+      "text": "In 2022, DeepMind's Chinchilla paper showed many models were too big for the data they saw. For a fixed budget, it's better to balance the two.",
+      "audio_path": "audio/96e3b67c247f1645.wav",
+      "duration": 10.85
+    },
+    {
+      "id": "c2",
+      "scene": "Chinchilla",
+      "text": "The rule of thumb: about twenty training tokens per parameter. Chinchilla, at seventy billion parameters with four times more data, beat the two hundred eighty billion parameter Gopher.",
+      "audio_path": "audio/13f0ccc0a1b3abef.wav",
+      "duration": 13.25
+    },
+    {
+      "id": "e1",
+      "scene": "Emergent",
+      "text": "Some abilities seem to appear only beyond a certain scale, like multi step arithmetic. Researchers still debate how sudden these jumps really are.",
+      "audio_path": "audio/a96cdbfe9d09c232.wav",
+      "duration": 9.8
+    },
+    {
+      "id": "l1",
+      "scene": "Limits",
+      "text": "But scaling has limits. High quality text is running out, and costs grow fast. So the newest trick is to scale thinking time instead: reasoning models spend more compute per answer.",
+      "audio_path": "audio/a91be796ae8f6e37.wav",
+      "duration": 13.05
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Loss falls predictably with parameters, data and compute. Balance size and data, about twenty tokens per parameter.",
+      "audio_path": "audio/8b7487103df0852a.wav",
+      "duration": 9.9
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. By the Chinchilla rule, how many tokens should a seven billion parameter model train on? Comment below. Next, sampling: temperature, top k and top p.",
+      "audio_path": "audio/c9786b3df013b251.wav",
+      "duration": 12.075
+    }
+  ]
+}

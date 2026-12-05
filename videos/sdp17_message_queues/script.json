@@ -1,0 +1,95 @@
+{
+  "title": "Message queues (Kafka, RabbitMQ): why UPI doesn't lose your payment",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You pay two hundred rupees on UPI. Behind the scenes, several systems must react: debit your bank, credit the shop, send an SMS, update your history.",
+      "speak": "You pay two hundred rupees on U P I. Behind the scenes, several systems must react: debit your bank, credit the shop, send an S M S, update your history.",
+      "audio_path": "audio/a2c523e304959b9b.wav",
+      "duration": 12.05
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "If the payment service called each one directly, and the SMS service was down... would your payment fail? Get lost?",
+      "speak": "If the payment service called each one directly, and the S M S service was down... would your payment fail? Get lost?",
+      "audio_path": "audio/9fa0e5643a952f90.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "a1",
+      "scene": "PostBox",
+      "text": "Think of a post box. You drop the letter and walk away. The postman picks it up later, even if the receiver isn't home right now.",
+      "audio_path": "audio/66e1a5aafc33e078.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "r1",
+      "scene": "Queue",
+      "text": "A message queue is that post box for software. The producer drops a message, payment done, into the queue, and moves on.",
+      "audio_path": "audio/1c1b3ec0be387614.wav",
+      "duration": 8.975
+    },
+    {
+      "id": "r2",
+      "scene": "Queue",
+      "text": "Consumers read messages from the queue at their own pace. The SMS service, the history service, the rewards service.",
+      "speak": "Consumers read messages from the queue at their own pace. The S M S service, the history service, the rewards service.",
+      "audio_path": "audio/56b7c25ec88e1a51.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "r3",
+      "scene": "Queue",
+      "text": "The queue stores every message safely on disk. If a consumer crashes, the message waits. When it comes back, it picks up right where it left off.",
+      "audio_path": "audio/c1e3baadc34efe2f.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "b1",
+      "scene": "Benefits",
+      "text": "This gives you three superpowers. Decoupling: services don't need to know about each other.",
+      "audio_path": "audio/ea7e2d3161ff485a.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "b2",
+      "scene": "Benefits",
+      "text": "Buffering: a sudden spike just makes the queue longer, instead of crashing everyone.",
+      "audio_path": "audio/eb887b571b17300f.wav",
+      "duration": 5.875
+    },
+    {
+      "id": "b3",
+      "scene": "Benefits",
+      "text": "And reliability: nothing is lost, because a message is only removed after it's processed.",
+      "audio_path": "audio/28a6d01152959efa.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "k1",
+      "scene": "Tools",
+      "text": "RabbitMQ is a classic queue: each message goes to one worker, then it's gone. Kafka is a log: messages stay for days, and many teams can each read the full stream.",
+      "speak": "Rabbit M Q is a classic queue: each message goes to one worker, then it's gone. Kafka is a log: messages stay for days, and many teams can each read the full stream.",
+      "audio_path": "audio/3c96a96d7b215347.wav",
+      "duration": 12.075
+    },
+    {
+      "id": "n1",
+      "scene": "WhenNot",
+      "text": "When not to use one? When the user needs an answer right now, like checking a balance. Queues make things eventual, not instant.",
+      "audio_path": "audio/c6a6f222e3ec84ac.wav",
+      "duration": 8.925
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: producers drop messages, consumers process them later, and nothing gets lost. Next up: microservices versus monolith. Follow for part eighteen.",
+      "audio_path": "audio/d8bf6db600ca20cb.wav",
+      "duration": 10.725
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "title": "Design a rate limiter",
+  "tts_provider": "local",
+  "segments": [
+    {
+      "id": "p1",
+      "scene": "Problem",
+      "text": "Your API serves thousands of users. Everything's fine... until one client goes wild.",
+      "speak": "Your A P I serves thousands of users. Everything's fine... until one client goes wild.",
+      "audio_path": "audio/46d1572f6c9afbe7.wav",
+      "duration": 7.075
+    },
+    {
+      "id": "p2",
+      "scene": "Problem",
+      "text": "Maybe it's a buggy script stuck in a loop, or a scraper. It sends hundreds of requests a second. The queue fills up, and the server slows to a crawl.",
+      "audio_path": "audio/6d8af99965cd7451.wav",
+      "duration": 10.375
+    },
+    {
+      "id": "p3",
+      "scene": "Problem",
+      "text": "Now everyone's requests are failing, not just theirs. One client... and everyone suffers.",
+      "audio_path": "audio/f55159963506d151.wav",
+      "duration": 6.8
+    },
+    {
+      "id": "b1",
+      "scene": "Bouncer",
+      "text": "Think of a busy club. The bouncer at the door lets people in at a steady pace. When it's full, he says: not now, come back later.",
+      "audio_path": "audio/f8ab105c77097fe8.wav",
+      "duration": 9.325
+    },
+    {
+      "id": "b2",
+      "scene": "Bouncer",
+      "text": "A rate limiter is that bouncer for your API. It sits in front of your servers, and for every request, it decides: let it through, or turn it away.",
+      "speak": "A rate limiter is that bouncer for your A P I. It sits in front of your servers, and for every request, it decides: let it through, or turn it away.",
+      "audio_path": "audio/18745d653a4d01e6.wav",
+      "duration": 10.55
+    },
+    {
+      "id": "r1",
+      "scene": "Requirements",
+      "text": "So what does a good rate limiter need?",
+      "audio_path": "audio/b6592022578e0ee0.wav",
+      "duration": 2.95
+    },
+    {
+      "id": "r2",
+      "scene": "Requirements",
+      "text": "It should limit by user, by IP address, or by API key. And it has to be fast, adding well under a millisecond, because it runs on every single call.",
+      "speak": "It should limit by user, by I P address, or by A P I key. And it has to be fast, adding well under a millisecond, because it runs on every single call.",
+      "audio_path": "audio/70d0f633369c03d6.wav",
+      "duration": 11.025
+    },
+    {
+      "id": "r3",
+      "scene": "Requirements",
+      "text": "It must work across many servers, not just one. And when it says no, it should tell the client when to try again.",
+      "audio_path": "audio/293f34bfb9e38d6d.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "t1",
+      "scene": "TokenBucket",
+      "text": "The most popular algorithm is the token bucket. Picture a bucket that holds up to ten tokens, and refills at five tokens per second.",
+      "audio_path": "audio/62bf12f38188c7bc.wav",
+      "duration": 10.025
+    },
+    {
+      "id": "t2",
+      "scene": "TokenBucket",
+      "text": "Every request takes one token. If there's a token, the request goes through.",
+      "audio_path": "audio/07f4a579cdf7e758.wav",
+      "duration": 5.775
+    },
+    {
+      "id": "t3",
+      "scene": "TokenBucket",
+      "text": "Now a burst of twelve requests arrives at once. The first ten each grab a token... the last two find the bucket empty, and get rejected.",
+      "audio_path": "audio/3860fbb679b1c157.wav",
+      "duration": 9.975
+    },
+    {
+      "id": "t4",
+      "scene": "TokenBucket",
+      "text": "A moment later, the bucket refills, and requests flow again. Token buckets allow short bursts, while keeping the average rate under control.",
+      "audio_path": "audio/8d45ffcad66fa9dc.wav",
+      "duration": 10.1
+    },
+    {
+      "id": "l1",
+      "scene": "LeakyBucket",
+      "text": "The leaky bucket flips the idea. Requests pour into a queue, and leak out the bottom at a fixed rate, say five per second.",
+      "audio_path": "audio/84fe9eff4f8ffeca.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "l2",
+      "scene": "LeakyBucket",
+      "text": "If requests arrive faster than that, the queue fills up. Once it's full, new requests are dropped.",
+      "audio_path": "audio/97033e06aff95321.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "l3",
+      "scene": "LeakyBucket",
+      "text": "The output is perfectly smooth, which servers love. But a burst has to wait in line, even when the server has spare capacity.",
+      "audio_path": "audio/66fc5eef64bd7e9b.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "f1",
+      "scene": "FixedWindow",
+      "text": "The simplest algorithm is the fixed window. Split time into one-minute windows, and count the requests in each. Say the limit is five.",
+      "audio_path": "audio/3103302b8678331a.wav",
+      "duration": 9.825
+    },
+    {
+      "id": "f2",
+      "scene": "FixedWindow",
+      "text": "Each request bumps the counter. The sixth request in the same minute is rejected. When the next minute starts, the counter resets to zero.",
+      "audio_path": "audio/796d5e66374a5ed4.wav",
+      "duration": 9.675
+    },
+    {
+      "id": "f3",
+      "scene": "FixedWindow",
+      "text": "But there's a flaw. A client sends five requests at the very end of one minute, then five more right at the start of the next. Each window sees only five, so all ten pass... ten requests in two seconds. Double the limit.",
+      "audio_path": "audio/6b9f530c5e0ab8fa.wav",
+      "duration": 15.575
+    },
+    {
+      "id": "s1",
+      "scene": "SlidingWindow",
+      "text": "Sliding windows fix that edge. The sliding log keeps a timestamp for every request, and only counts those from the last sixty seconds.",
+      "audio_path": "audio/2b3eb54b5f2ea128.wav",
+      "duration": 9.8
+    },
+    {
+      "id": "s2",
+      "scene": "SlidingWindow",
+      "text": "It's exact. But storing every timestamp, for millions of users, eats a lot of memory.",
+      "audio_path": "audio/8aec7357ce7ae8ed.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "s3",
+      "scene": "SlidingWindow",
+      "text": "The sliding window counter is the clever compromise. It keeps just two numbers: the count for the previous minute, and the count for the current one.",
+      "audio_path": "audio/505a66af60a46c47.wav",
+      "duration": 9.75
+    },
+    {
+      "id": "s4",
+      "scene": "SlidingWindow",
+      "text": "If we're thirty percent into the current minute, we take seventy percent of the previous count, add the current count, and compare that to the limit. Tiny memory, and close enough in practice.",
+      "audio_path": "audio/baa59535be1bbfe7.wav",
+      "duration": 12.55
+    },
+    {
+      "id": "c1",
+      "scene": "Compare",
+      "text": "So which one should you use?",
+      "audio_path": "audio/ad3b96093a998e0b.wav",
+      "duration": 2.4
+    },
+    {
+      "id": "c2",
+      "scene": "Compare",
+      "text": "Token bucket, when you want to allow short bursts. Leaky bucket, when you need a smooth, steady flow. Fixed window is the simplest, but leaky at the edges. The sliding log is exact, but expensive. And the sliding window counter is a great default: accurate, and cheap.",
+      "audio_path": "audio/c18c5e68811e912e.wav",
+      "duration": 18.125
+    },
+    {
+      "id": "w1",
+      "scene": "WhereToPut",
+      "text": "Where does the limiter live? You could put it inside each server. But then each server only sees its own share of the traffic, and the totals are wrong.",
+      "audio_path": "audio/7da1a8bf200e1044.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "w2",
+      "scene": "WhereToPut",
+      "text": "Putting it on the client doesn't work either. Clients can't be trusted to limit themselves.",
+      "audio_path": "audio/2f68632fb9f80033.wav",
+      "duration": 6.025
+    },
+    {
+      "id": "w3",
+      "scene": "WhereToPut",
+      "text": "The usual answer is an API gateway, or a middleware layer, in front of all your servers. One place to enforce the rules.",
+      "speak": "The usual answer is an A P I gateway, or a middleware layer, in front of all your servers. One place to enforce the rules.",
+      "audio_path": "audio/8185991d21a6607c.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "d1",
+      "scene": "Distributed",
+      "text": "But a busy gateway runs as many copies. If each copy keeps its own counter, a user who hits three copies gets three times the limit.",
+      "audio_path": "audio/c8bfc1e4b2513c68.wav",
+      "duration": 9.875
+    },
+    {
+      "id": "d2",
+      "scene": "Distributed",
+      "text": "So the counters move into one shared, fast store, usually Redis. Every limiter instance reads and writes the same count.",
+      "speak": "So the counters move into one shared, fast store, usually Reddis. Every limiter instance reads and writes the same count.",
+      "audio_path": "audio/e46b24ae754ba9b2.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "d3",
+      "scene": "Distributed",
+      "text": "Now there's a race. Two instances read the count at the same moment. Both see four, both allow the request, and both write five. One request slipped through.",
+      "audio_path": "audio/27000130bee8e5ba.wav",
+      "duration": 10.975
+    },
+    {
+      "id": "d4",
+      "scene": "Distributed",
+      "text": "The fix is to make the update atomic. Redis INCR adds one and returns the new value in a single step, so no two requests ever see the same number. For more complex logic, like a token bucket, you run it as a small Lua script inside Redis.",
+      "speak": "The fix is to make the update atomic. Reddis increment adds one and returns the new value in a single step, so no two requests ever see the same number. For more complex logic, like a token bucket, you run it as a small Lua script inside Reddis.",
+      "audio_path": "audio/0abab421ecc52599.wav",
+      "duration": 16.85
+    },
+    {
+      "id": "x1",
+      "scene": "Responses",
+      "text": "When a request is rejected, return status code 429: too many requests. Add a Retry-After header, so well-behaved clients know exactly when to come back, plus headers showing how many requests they have left.",
+      "speak": "When a request is rejected, return status code four twenty-nine: too many requests. Add a retry after header, so well-behaved clients know exactly when to come back, plus headers showing how many requests they have left.",
+      "audio_path": "audio/f77231beaf414668.wav",
+      "duration": 15.575
+    },
+    {
+      "id": "x2",
+      "scene": "Responses",
+      "text": "And what if Redis itself goes down? You have to choose. Fail open: let everything through, and stay available... but unprotected.",
+      "speak": "And what if Reddis itself goes down? You have to choose. Fail open: let everything through, and stay available... but unprotected.",
+      "audio_path": "audio/f712cf603f618307.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "x3",
+      "scene": "Responses",
+      "text": "Or fail closed: block everything, and stay safe... but now you're the outage. Most public APIs fail open, often with a rough local limit on each instance as a backup.",
+      "speak": "Or fail closed: block everything, and stay safe... but now you're the outage. Most public A P Is fail open, often with a rough local limit on each instance as a backup.",
+      "audio_path": "audio/24978675c819306b.wav",
+      "duration": 12.5
+    },
+    {
+      "id": "n1",
+      "scene": "WhenNotRecap",
+      "text": "When should you not bother? Calls between your own trusted services usually need backpressure, not rate limits. And a rate limiter is not a DDoS shield. Huge floods must be stopped earlier, at the network edge or your CDN.",
+      "speak": "When should you not bother? Calls between your own trusted services usually need backpressure, not rate limits. And a rate limiter is not a D DOS shield. Huge floods must be stopped earlier, at the network edge or your C D N.",
+      "audio_path": "audio/25cdf499d5ab4773.wav",
+      "duration": 15.55
+    },
+    {
+      "id": "n2",
+      "scene": "WhenNotRecap",
+      "text": "So, to design a rate limiter: pick an algorithm, usually a token bucket or a sliding window counter. Put it at the gateway. Keep the counts in Redis, and update them atomically. And answer with a 429, telling clients when to retry.",
+      "speak": "So, to design a rate limiter: pick an algorithm, usually a token bucket or a sliding window counter. Put it at the gateway. Keep the counts in Reddis, and update them atomically. And answer with a four twenty-nine, telling clients when to retry.",
+      "audio_path": "audio/ae83fa93cf514731.wav",
+      "duration": 16.675
+    }
+  ]
+}

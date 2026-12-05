@@ -1,0 +1,77 @@
+{
+  "title": "Capstone part 2: retrieval and answers with citations",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Our knowledge base of college PDFs is ready. Now the brain: find the right excerpts for any question, and answer with page level citations.",
+      "audio_path": "audio/dc962eed56b1448c.wav",
+      "duration": 10.525
+    },
+    {
+      "id": "r1",
+      "scene": "Retrieve",
+      "text": "Step one, retrieval. Run hybrid search: vector search for meaning, plus BM25 keyword search for exact terms like course codes and section numbers. Take the top twenty from both.",
+      "audio_path": "audio/2084d5a2bc4ce6bf.wav",
+      "duration": 13.75
+    },
+    {
+      "id": "r2",
+      "scene": "Retrieve",
+      "text": "Then rerank those twenty with a cross encoder, and keep the best five. Now the excerpts are both relevant and precise.",
+      "audio_path": "audio/2205ba96f6d66428.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "p1",
+      "scene": "Prompt",
+      "text": "Step two, the prompt. Number each excerpt, with its file and page: excerpt one, handbook, page twelve. Tell the model: answer only from these excerpts, cite them with numbers, and if the answer isn't there, say so.",
+      "audio_path": "audio/d70c982515f46dfa.wav",
+      "duration": 14.875
+    },
+    {
+      "id": "m1",
+      "scene": "Memory",
+      "text": "Step three, conversation memory. Keep the chat history. And before searching, rewrite follow ups. And for hostel students? becomes: what is the attendance rule for hostel students?",
+      "audio_path": "audio/b24b915132044aaf.wav",
+      "duration": 12.7
+    },
+    {
+      "id": "g1",
+      "scene": "Generate",
+      "text": "Step four, generate. Send the system rules, the history, the excerpts and the question to the model. Return the answer plus the source list, so the interface can link each citation to its page.",
+      "audio_path": "audio/9e8f552b38b52654.wav",
+      "duration": 13.225
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "Here's the ask function: rewrite the question, hybrid search and rerank, build the numbered context, and call the model with strict rules.",
+      "audio_path": "audio/9c2625d566ffde21.wav",
+      "duration": 9.625
+    },
+    {
+      "id": "e1",
+      "scene": "Eval",
+      "text": "Before shipping, test with thirty real questions. Check that answers are correct and the citations actually point to the right pages. Then tune chunk size and the number of excerpts.",
+      "audio_path": "audio/15d38475a5833f14.wav",
+      "duration": 12.525
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Hybrid search, rerank, numbered excerpts, strict citation rules, query rewriting, and evals.",
+      "audio_path": "audio/19e10647d1f7b2a4.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. A student asks about the canteen menu, which isn't in any PDF. What should the bot reply? Comment below. Next, the final capstone: interface and deployment.",
+      "audio_path": "audio/dbe7e10ac615a1db.wav",
+      "duration": 12.875
+    }
+  ]
+}

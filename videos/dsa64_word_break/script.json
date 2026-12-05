@@ -1,0 +1,461 @@
+{
+  "title": "Word Break (LeetCode 139)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 64,
+    "lc": 139,
+    "title": "Word Break",
+    "topic": "1D Dynamic Programming",
+    "diff": "Medium",
+    "hook": "dp[i]: can the first i letters split?",
+    "follow": "Return ALL the possible sentences,\nnot just true/false. (140)",
+    "hint": "backtracking + memo",
+    "next": "Decode Ways (LeetCode 91)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one thirty nine. Word Break.",
+      "speak": "LeetCode one thirty nine... Word Break.",
+      "audio_path": "audio/07b5acc021f2dd4a.wav",
+      "duration": 3.525
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A string DP where each position asks: can everything before me be split into words?",
+      "audio_path": "audio/1195133be5c6d49f.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a string and a dictionary of words. Can the string be split into a sequence of dictionary words? Words can be reused.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "l",
+            "e",
+            "e",
+            "t",
+            "c",
+            "o",
+            "d",
+            "e"
+          ],
+          "y": 3.3,
+          "size": 0.75
+        },
+        {
+          "new": "bag",
+          "id": "d",
+          "name": "dictionary",
+          "values": [
+            "leet",
+            "code"
+          ],
+          "y": 1.9,
+          "w": 4.0,
+          "h": 0.9,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/41536052616dcfc0.wav",
+      "duration": 8.825
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Leet code splits into leet and code. Both are in the dictionary. So true.",
+      "do": [
+        {
+          "hl": "s",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "c": "blue",
+          "at": 0.25
+        },
+        {
+          "hl": "s",
+          "i": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "c": "purple",
+          "at": 0.5
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "\"leet\" + \"code\"  \u2192  true",
+          "c": "green",
+          "y": 0.3,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/718d03ee4c24012c.wav",
+      "duration": 5.425
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: try every prefix that's a word, then recursively split the rest. If any path reaches the end, return true.",
+      "do": [
+        {
+          "heading": "Brute force: recursion"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "split(s) = any word w prefixes s\n           and split(s after w)",
+          "c": "yellow",
+          "y": 3.1,
+          "size": 26,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/569ec9ae16e4f0e0.wav",
+      "duration": 9.1
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "For a string like a a a a a b, with words a, a a, a a a, the same suffixes get re-split over and over. Exponential time.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "x",
+          "text": "\"aaaaab\",  {a, aa, aaa}",
+          "c": "red",
+          "y": 1.6,
+          "size": 30,
+          "at": 0.3
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(2\u207f)",
+          "space": "O(n)",
+          "y": 0.5,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/d9dc0b62cc31d392.wav",
+      "duration": 9.825
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Let d p of i mean: can the first i letters be split into words? The empty prefix can, so d p of zero is true.",
+      "do": [
+        {
+          "heading": "The idea: dp over prefixes"
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            "T",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 3.0,
+          "name": "dp",
+          "size": 0.7
+        },
+        {
+          "hl": "d",
+          "i": 0,
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/721fdefc3925fb23.wav",
+      "duration": 9.1
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "d p of i is true if there's some j, where d p of j is true, and the letters from j to i form a word.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "dp[i] = dp[j] and s[j:i] in words",
+          "c": "yellow",
+          "y": 1.6,
+          "size": 28,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/d34a86ab58cc5eac.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "For i from one to three, no prefix like l, l e, or l e e is a word. False. At i equal to four: d p of zero is true, and leet is a word. True!",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "l",
+            "e",
+            "e",
+            "t",
+            "c",
+            "o",
+            "d",
+            "e"
+          ],
+          "y": 3.3,
+          "size": 0.75,
+          "name": "s",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            "T",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 1.9,
+          "name": "dp",
+          "size": 0.7
+        },
+        {
+          "set": "d",
+          "i": 1,
+          "v": "F",
+          "at": 0.15,
+          "rt": 0.3
+        },
+        {
+          "set": "d",
+          "i": 2,
+          "v": "F",
+          "rt": 0.3
+        },
+        {
+          "set": "d",
+          "i": 3,
+          "v": "F",
+          "rt": 0.3
+        },
+        {
+          "hl": "s",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "c": "blue",
+          "at": 0.7
+        },
+        {
+          "set": "d",
+          "i": 4,
+          "v": "T",
+          "at": 0.85
+        },
+        {
+          "hl": "d",
+          "i": 4,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/1b3c3451c4dabf8d.wav",
+      "duration": 11.825
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Five, six and seven fail. At eight: d p of four is true, and code is a word. So d p of eight is true.",
+      "do": [
+        {
+          "set": "d",
+          "i": 5,
+          "v": "F",
+          "at": 0.1,
+          "rt": 0.3
+        },
+        {
+          "set": "d",
+          "i": 6,
+          "v": "F",
+          "rt": 0.3
+        },
+        {
+          "set": "d",
+          "i": 7,
+          "v": "F",
+          "rt": 0.3
+        },
+        {
+          "hl": "s",
+          "i": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "c": "purple",
+          "at": 0.55
+        },
+        {
+          "hl": "d",
+          "i": 4,
+          "c": "yellow"
+        },
+        {
+          "set": "d",
+          "i": 8,
+          "v": "T",
+          "at": 0.8
+        },
+        {
+          "hl": "d",
+          "i": 8,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/97f0b1f54bd6ec23.wav",
+      "duration": 8.175
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "The last entry is the answer: true.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "dp[8] = true",
+          "c": "green",
+          "y": 0.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/3284ad19e7eeda0c.wav",
+      "duration": 3.125
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: put the words in a set. d p of zero is true.",
+      "do": [
+        {
+          "heading": "Optimal: bottom-up DP"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "words = set(wordDict)\ndp = [True] + [False] * len(s)\nfor i in range(1, len(s) + 1):\n  for j in range(i):\n    if dp[j] and s[j:i] in words:\n      dp[i] = True\n      break\nreturn dp[len(s)]",
+          "y": 2.6,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/ace540346eefe42c.wav",
+      "duration": 4.625
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For each end i, try each split point j. If the left part works and the right part is a word, mark it and stop.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5,
+            6
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/a8910160613eb775.wav",
+      "duration": 7.8
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "n squared split points, each slicing up to n letters. O of n cubed in the worst case, or n squared times the longest word if you cap j. Space O of n.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2 \u00b7 L)",
+          "space": "O(n)",
+          "y": -0.6,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/bf43d080a7b76ddd.wav",
+      "duration": 11.7
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: return every possible sentence, not just whether one exists.",
+      "audio_path": "audio/f269993c9b5c51cd.wav",
+      "duration": 5.6
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: backtracking with memoization. Comment below... next up, Decode Ways.",
+      "audio_path": "audio/2fc62dbd37c1017c.wav",
+      "duration": 4.75
+    }
+  ]
+}

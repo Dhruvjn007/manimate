@@ -1,0 +1,84 @@
+{
+  "title": "Decision Trees: entropy and information gain",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Will Rahul play cricket this evening? You could ask: is there an exam tomorrow? If yes, no cricket. If no, is it raining?",
+      "audio_path": "audio/e191afeedb663c3e.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "A chain of yes or no questions, like a flowchart. That's a decision tree. The real question is: which question should you ask first?",
+      "audio_path": "audio/09574eca53b4b9c7.wav",
+      "duration": 8.275
+    },
+    {
+      "id": "e1",
+      "scene": "Entropy",
+      "text": "Here are ten past evenings. Rahul played on five, and skipped five. A perfect fifty fifty mix. Very uncertain.",
+      "audio_path": "audio/133f9c21cdf7aada.wav",
+      "duration": 8.75
+    },
+    {
+      "id": "e2",
+      "scene": "Entropy",
+      "text": "We measure that uncertainty with entropy. A pure group, all yes or all no, has entropy zero. A fifty fifty mix has entropy one, the maximum.",
+      "audio_path": "audio/31710ca92a4bd383.wav",
+      "duration": 11.1
+    },
+    {
+      "id": "g1",
+      "scene": "Gain",
+      "text": "Now try splitting on exam tomorrow. The four exam evenings: no cricket at all. Entropy zero. The six other evenings: five played, one didn't. Entropy point six five.",
+      "audio_path": "audio/5e657547ca59c7d5.wav",
+      "duration": 13.1
+    },
+    {
+      "id": "g2",
+      "scene": "Gain",
+      "text": "Weighted together, that's point three nine. We started at one, so this question removed point six one of uncertainty. That's the information gain.",
+      "audio_path": "audio/728d8aeff0a8c2c0.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "g3",
+      "scene": "Gain",
+      "text": "Splitting on weather instead only gains point zero five. So the tree asks about the exam first. It always picks the question with the biggest gain.",
+      "audio_path": "audio/ffce228e0fcc6acd.wav",
+      "duration": 10.6
+    },
+    {
+      "id": "t1",
+      "scene": "Grow",
+      "text": "Then it repeats on each branch, picking the next best question, until the groups are pure, or small enough. That's the whole training algorithm.",
+      "audio_path": "audio/6e684df000cc094b.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "t2",
+      "scene": "Grow",
+      "text": "The catch? Let it grow forever, and it asks oddly specific questions until it memorises every row. Deep trees overfit. So we limit the depth, or prune the branches.",
+      "audio_path": "audio/f90bfc9c01e96af7.wav",
+      "duration": 11.425
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Entropy measures the mix. Pick the split with the biggest information gain. Keep the tree shallow.",
+      "audio_path": "audio/dc0dfb9914366ece.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. A split on customer ID gives perfect information gain. Why is it useless? Comment below. Next, random forests.",
+      "audio_path": "audio/4db4ea1f923acd2d.wav",
+      "duration": 9.75
+    }
+  ]
+}

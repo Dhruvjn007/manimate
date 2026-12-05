@@ -1,0 +1,70 @@
+{
+  "title": "Evaluating LLM apps: evals, LLM-as-judge",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You tweak your prompt, try one question, and the answer looks better. Ship it? But did it quietly break twenty other questions? Judging by vibes doesn't scale. You need evals: unit tests for AI.",
+      "audio_path": "audio/81cfe1a75fca3c0f.wav",
+      "duration": 12.775
+    },
+    {
+      "id": "s1",
+      "scene": "Set",
+      "text": "Start with an eval set: fifty to two hundred real questions, each with an expected answer or clear criteria. Include the tricky ones: edge cases, out of scope questions, and attempts to trick the bot.",
+      "audio_path": "audio/d4defd470d0237f6.wav",
+      "duration": 13.5
+    },
+    {
+      "id": "m1",
+      "scene": "Metrics",
+      "text": "Some checks are simple code. Did it return valid JSON? Does the answer contain the right date? Exact match and regex checks are fast and reliable.",
+      "audio_path": "audio/0527f70ca48089ca.wav",
+      "duration": 11.125
+    },
+    {
+      "id": "m2",
+      "scene": "Metrics",
+      "text": "For RAG apps, measure each stage. Did retrieval find the right chunk? Is the answer faithful to the retrieved text? Is it relevant to the question? And always track latency and cost.",
+      "audio_path": "audio/5055685d19b2ba87.wav",
+      "duration": 13.05
+    },
+    {
+      "id": "j1",
+      "scene": "Judge",
+      "text": "For open ended answers, use an LLM as a judge. A strong model grades each answer against a rubric: correctness from one to five, grounded in sources, yes or no.",
+      "audio_path": "audio/3111532abc09777f.wav",
+      "duration": 13.05
+    },
+    {
+      "id": "j2",
+      "scene": "Judge",
+      "text": "Judges have biases. They often prefer the first answer shown, prefer longer answers, and can favour their own writing style. So use a clear rubric, swap the order in pairwise comparisons, and spot check with humans.",
+      "audio_path": "audio/3b4d71d183848fbb.wav",
+      "duration": 15.875
+    },
+    {
+      "id": "c1",
+      "scene": "Loop",
+      "text": "Run the evals on every change, like tests in CI, and track the scores over time. In production, collect thumbs up and down, and review a sample of real conversations each week.",
+      "audio_path": "audio/a4ece6cce533a251.wav",
+      "duration": 12.925
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Build an eval set, check with code where you can, use an LLM judge carefully, and run it on every change.",
+      "audio_path": "audio/f8bf4fb52a5da063.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why swap the order of answers A and B when an LLM judge compares them? Comment below. Next, deploying an LLM app.",
+      "audio_path": "audio/5c074c6fc1b84a3c.wav",
+      "duration": 10.55
+    }
+  ]
+}

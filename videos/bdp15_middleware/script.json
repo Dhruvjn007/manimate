@@ -1,0 +1,109 @@
+{
+  "title": "Middleware: the request pipeline",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your API has forty routes. Every single one starts with the same lines: log the request, check the login token, check the rate limit.",
+      "audio_path": "audio/39a743426b62a484.wav",
+      "duration": 10.325
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Then someone adds route forty one, forgets the auth check, and anyone can read anyone's orders.",
+      "audio_path": "audio/ba3788b76e67c0d1.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "a1",
+      "scene": "Airport",
+      "text": "Think of an airport. Before the gate, you pass check in, then security, then the boarding pass scan.",
+      "audio_path": "audio/5da321b6fabfd471.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "a2",
+      "scene": "Airport",
+      "text": "Each checkpoint either stops you, or waves you on to the next. The gate never has to repeat those checks.",
+      "audio_path": "audio/ebecca3c3ddf8aca.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "p1",
+      "scene": "Pipeline",
+      "text": "Middleware is exactly that. A chain of small functions that every request flows through before it reaches your handler.",
+      "audio_path": "audio/c1f3b7c9cb26af3b.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "p2",
+      "scene": "Pipeline",
+      "text": "A logger, CORS, authentication, a rate limiter. Each does one job, then passes the request along.",
+      "speak": "A logger, cors, authentication, a rate limiter. Each does one job, then passes the request along.",
+      "audio_path": "audio/a6b1a378151608ff.wav",
+      "duration": 7.6
+    },
+    {
+      "id": "p3",
+      "scene": "Pipeline",
+      "text": "And the response travels back out through the same chain, so the logger can record how long it took.",
+      "audio_path": "audio/77bf57c7345afb15.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "c1",
+      "scene": "CodeScene",
+      "text": "In Express, app dot use adds a middleware, in order. Routes come after.",
+      "speak": "In Express, app dot use adds a middleware, in order. Routes come after.",
+      "audio_path": "audio/c0ea71928dae560a.wav",
+      "duration": 5.4
+    },
+    {
+      "id": "c2",
+      "scene": "CodeScene",
+      "text": "A middleware gets the request, the response, and a function called next. No token? Reply 401 and stop right there.",
+      "speak": "A middleware gets the request, the response, and a function called next. No token? Reply four oh one, and stop right there.",
+      "audio_path": "audio/be763af462a92fcf.wav",
+      "duration": 8.775
+    },
+    {
+      "id": "c3",
+      "scene": "CodeScene",
+      "text": "Otherwise, call next, and the request moves on to the next step. Write it once, protect every route.",
+      "audio_path": "audio/071f5d94737f3513.wav",
+      "duration": 7.15
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Two classic bugs. First, order matters. Register the auth middleware after a route, and that route is completely unprotected.",
+      "audio_path": "audio/53717e6ec914fa09.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "Second, forget to call next, and don't send a response either. The request just hangs, until the client times out.",
+      "audio_path": "audio/d578335552c0b99e.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "Keep middleware for cross cutting concerns. Business rules, like whether a coupon is valid, belong in your handlers and services. And remember, every middleware runs on every request, so keep them fast.",
+      "audio_path": "audio/6c25f4d1ab56b9fd.wav",
+      "duration": 14.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: middleware is a chain, each step can stop or pass the request, and order matters. Next up: MVC and layered architecture. Follow for part sixteen.",
+      "speak": "Recap: middleware is a chain, each step can stop or pass the request, and order matters. Next up: M V C and layered architecture. Follow for part sixteen.",
+      "audio_path": "audio/02a9f890bdbc7ef8.wav",
+      "duration": 12.275
+    }
+  ]
+}

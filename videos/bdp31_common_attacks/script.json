@@ -1,0 +1,91 @@
+{
+  "title": "SQL injection, XSS and CSRF",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Three of the most common web attacks. They look different, but they share a root: treating user input as code, or trusting the browser blindly.",
+      "audio_path": "audio/ea12288857e767a2.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "q1",
+      "scene": "SQLi",
+      "text": "First, SQL injection. Here's a login query built by gluing strings together: where email equals, then whatever the user typed.",
+      "speak": "First, sequel injection. Here's a login query built by gluing strings together: where email equals, then whatever the user typed.",
+      "audio_path": "audio/9e15fc2b22f4a0b7.wav",
+      "duration": 9.775
+    },
+    {
+      "id": "q2",
+      "scene": "SQLi",
+      "text": "An attacker types: quote, OR one equals one. Now the query reads: email is empty, or one equals one. Always true. They're in, as the first user, often the admin.",
+      "audio_path": "audio/06d9945581e9430c.wav",
+      "duration": 12.25
+    },
+    {
+      "id": "p1",
+      "scene": "SQLiFix",
+      "text": "The fix: parameterised queries. The SQL has placeholders, and the values travel separately. Whatever the user types stays data, never code.",
+      "speak": "The fix: parameterised queries. The sequel has placeholders, and the values travel separately. Whatever the user types stays data, never code.",
+      "audio_path": "audio/fb92a50ce44174f5.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "x1",
+      "scene": "XSS",
+      "text": "Second, cross site scripting, or XSS. A user writes a product review, but the review contains a script tag.",
+      "speak": "Second, cross site scripting, or X S S. A user writes a product review, but the review contains a script tag.",
+      "audio_path": "audio/628eacc61a356fdf.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "x2",
+      "scene": "XSS",
+      "text": "If your page inserts that review as raw HTML, the script runs in every visitor's browser. It can steal their session, or act as them.",
+      "speak": "If your page inserts that review as raw H T M L, the script runs in every visitor's browser. It can steal their session, or act as them.",
+      "audio_path": "audio/b59ced7d4ef71018.wav",
+      "duration": 10.675
+    },
+    {
+      "id": "y1",
+      "scene": "XSSFix",
+      "text": "The fix: escape output. Render user text as text, never as HTML. Modern templates do this by default, unless you bypass them. Add HttpOnly cookies, and a content security policy, as backup.",
+      "speak": "The fix: escape output. Render user text as text, never as H T M L. Modern templates do this by default, unless you bypass them. Add H T T P only cookies, and a content security policy, as backup.",
+      "audio_path": "audio/4d01b64294d10001.wav",
+      "duration": 16.5
+    },
+    {
+      "id": "c1",
+      "scene": "CSRF",
+      "text": "Third, cross site request forgery. You're logged into the shop. You visit an evil page, and it secretly submits a form to the shop's change email endpoint.",
+      "audio_path": "audio/3a15fc9464097150.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "c2",
+      "scene": "CSRF",
+      "text": "Your browser helpfully attaches your shop cookie. To the server, it looks exactly like you asked. Now the attacker controls your account's email.",
+      "audio_path": "audio/0cfcd8184992b0c6.wav",
+      "duration": 10.125
+    },
+    {
+      "id": "d1",
+      "scene": "CSRFFix",
+      "text": "The fix: set cookies to SameSite lax, so browsers don't send them on cross site form posts. And require a CSRF token, a secret value the evil page can't know, on every write.",
+      "speak": "The fix: set cookies to same site lax, so browsers don't send them on cross site form posts. And require a C S R F token, a secret value the evil page can't know, on every write.",
+      "audio_path": "audio/f9bca90a17637772.wav",
+      "duration": 14.4
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: parameterise queries, escape output, and protect writes with SameSite cookies and CSRF tokens. Next up: rate limiting with token bucket and sliding window. Follow for part thirty two.",
+      "speak": "Recap: parameterise queries, escape output, and protect writes with same site cookies and C S R F tokens. Next up: rate limiting with token bucket and sliding window. Follow for part thirty two.",
+      "audio_path": "audio/62e7110680d60c7f.wav",
+      "duration": 13.85
+    }
+  ]
+}

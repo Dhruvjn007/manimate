@@ -1,0 +1,655 @@
+{
+  "title": "Contains Duplicate (LeetCode 217)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 2,
+    "lc": 217,
+    "title": "Contains Duplicate",
+    "topic": "Arrays & Hashing",
+    "diff": "Easy",
+    "hook": "Your first hash set problem",
+    "follow": "Only duplicates within k positions?\n(Contains Duplicate II)",
+    "hint": "a sliding window set",
+    "next": "Valid Anagram (LeetCode 242)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two seventeen. Contains Duplicate.",
+      "speak": "LeetCode two seventeen... Contains Duplicate.",
+      "audio_path": "audio/dba7d6e970fdf7f4.wav",
+      "duration": 4.025
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "It looks almost too easy... but it's the cleanest way to learn the hash set, a tool you'll use in half the problems ahead.",
+      "audio_path": "audio/e2401479952aa0c4.wav",
+      "duration": 8.225
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array of numbers. Return true if any value appears at least twice... and false if every value is unique.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            3,
+            1
+          ],
+          "y": 3.3
+        },
+        {
+          "new": "tag",
+          "id": "rule",
+          "text": "any value twice?  \u2192  true",
+          "c": "yellow",
+          "y": 1.9,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/e8bc5c4a7d806501.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Here, one shows up at index zero and again at index three. So the answer is true.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            0,
+            3
+          ],
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "new": "tag",
+          "id": "ans",
+          "text": "return true",
+          "c": "green",
+          "y": 0.9,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/b6522837715aaaff.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "But for one, two, three, four... nothing repeats, so we return false.",
+      "do": [
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": -0.3,
+          "c": "blue"
+        },
+        {
+          "new": "tag",
+          "id": "ans2",
+          "text": "return false",
+          "c": "red",
+          "y": -1.5,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/c79f0697a54c6360.wav",
+      "duration": 5.25
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: compare every number with every number after it.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            4,
+            7,
+            2,
+            9,
+            7
+          ],
+          "y": 3.1
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 0,
+          "name": "i",
+          "at": 0.5
+        },
+        {
+          "new": "ptr",
+          "id": "j",
+          "on": "a",
+          "i": 1,
+          "name": "j",
+          "side": "down",
+          "c": "blue"
+        }
+      ],
+      "audio_path": "audio/4a66d9d2553859e3.wav",
+      "duration": 4.675
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Four against seven, two, nine, seven. No match. Then seven against two, nine... and seven. A match!",
+      "do": [
+        {
+          "move": "j",
+          "i": 2,
+          "rt": 0.35,
+          "at": 0.15
+        },
+        {
+          "move": "j",
+          "i": 3,
+          "rt": 0.35
+        },
+        {
+          "move": "j",
+          "i": 4,
+          "rt": 0.35
+        },
+        {
+          "par": [
+            {
+              "move": "i",
+              "i": 1
+            },
+            {
+              "move": "j",
+              "i": 2
+            }
+          ],
+          "at": 0.45
+        },
+        {
+          "move": "j",
+          "i": 3,
+          "rt": 0.4,
+          "at": 0.62
+        },
+        {
+          "move": "j",
+          "i": 4,
+          "rt": 0.4,
+          "at": 0.8
+        },
+        {
+          "hl": "a",
+          "i": [
+            1,
+            4
+          ],
+          "c": "green"
+        },
+        {
+          "new": "eq",
+          "id": "m",
+          "text": "7 == 7",
+          "c": "green",
+          "y": 1.05
+        }
+      ],
+      "audio_path": "audio/82bd75a6df528807.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "b3",
+      "scene": "Brute",
+      "text": "That's two loops, so the time is O of n squared, and the space is O of one.",
+      "do": [
+        {
+          "out": "m",
+          "rt": 0.3
+        },
+        {
+          "new": "code",
+          "id": "code",
+          "code": "for i in range(n):\n  for j in range(i + 1, n):\n    if nums[i] == nums[j]:\n      return True\nreturn False",
+          "y": 0.15,
+          "size": 24
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(1)",
+          "y": -1.55,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/b7698e4800c25fb7.wav",
+      "duration": 5.775
+    },
+    {
+      "id": "s1",
+      "scene": "Sorting",
+      "text": "A smarter idea: sort the array first. Then any duplicates end up right next to each other.",
+      "do": [
+        {
+          "heading": "Better: sort first"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            4,
+            7,
+            2,
+            9,
+            7
+          ],
+          "y": 3.2,
+          "name": "before"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            2,
+            4,
+            7,
+            7,
+            9
+          ],
+          "y": 1.6,
+          "name": "sorted",
+          "at": 0.4
+        },
+        {
+          "hl": "s",
+          "i": [
+            2,
+            3
+          ],
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/1efbbb429a904440.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "s2",
+      "scene": "Sorting",
+      "text": "Now one pass checking neighbours is enough. But sorting costs O of n log n time.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "check nums[i] == nums[i-1]",
+          "c": "blue",
+          "y": 0.2
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(1)",
+          "y": -0.85,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/ae956f1d833b6a53.wav",
+      "duration": 6.175
+    },
+    {
+      "id": "s3",
+      "scene": "Sorting",
+      "text": "Better... but we can do it in a single linear pass.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "can we hit O(n)?",
+          "c": "yellow",
+          "y": -1.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/12670da820cf4c4d.wav",
+      "duration": 3.9
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Here's the key question at every step: have I seen this number before?",
+      "do": [
+        {
+          "heading": "The idea"
+        },
+        {
+          "new": "big",
+          "id": "q",
+          "text": "Seen this before?",
+          "c": "green",
+          "y": 3.3,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/c21c1c7d7ba6d053.wav",
+      "duration": 5.15
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Think of a guest list at a party. Each guest's name is checked at the door. If the name is already ticked, that's a duplicate.",
+      "do": [
+        {
+          "new": "bag",
+          "id": "g",
+          "name": "guest list",
+          "values": [
+            "Asha",
+            "Ravi"
+          ],
+          "y": 1.6,
+          "w": 5.6,
+          "h": 1.2
+        },
+        {
+          "new": "tag",
+          "id": "d",
+          "text": "Ravi again?  duplicate!",
+          "c": "red",
+          "y": 0.0,
+          "at": 0.65
+        },
+        {
+          "flash": "g",
+          "k": "Ravi",
+          "c": "red"
+        }
+      ],
+      "audio_path": "audio/c314c04604f4c2bb.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "In code, that guest list is a hash set. Checking and adding a value both take O of one time on average.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "hs",
+          "text": "hash set: check + add in O(1)",
+          "c": "blue",
+          "y": -1.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/386bf2845ff44493.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Let's walk through four, seven, two, nine, seven, with an empty set.",
+      "do": [
+        {
+          "heading": "One pass with a set"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            4,
+            7,
+            2,
+            9,
+            7
+          ],
+          "y": 3.0
+        },
+        {
+          "new": "bag",
+          "id": "seen",
+          "name": "seen",
+          "values": [],
+          "y": 0.9,
+          "w": 6.0,
+          "h": 1.1,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/c7766b2d12e8411f.wav",
+      "duration": 4.85
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Four. Not in the set, add it. Seven, add it. Two, add it. Nine, add it.",
+      "do": [
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 0,
+          "name": "x"
+        },
+        {
+          "push": "seen",
+          "v": 4
+        },
+        {
+          "par": [
+            {
+              "move": "i",
+              "i": 1
+            },
+            {
+              "push": "seen",
+              "v": 7
+            }
+          ],
+          "at": 0.4
+        },
+        {
+          "par": [
+            {
+              "move": "i",
+              "i": 2
+            },
+            {
+              "push": "seen",
+              "v": 2
+            }
+          ],
+          "at": 0.6
+        },
+        {
+          "par": [
+            {
+              "move": "i",
+              "i": 3
+            },
+            {
+              "push": "seen",
+              "v": 9
+            }
+          ],
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/3dd9edce1394cfed.wav",
+      "duration": 5.35
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Now seven again. Seven is already in the set... so we stop right here and return true.",
+      "do": [
+        {
+          "move": "i",
+          "i": 4
+        },
+        {
+          "flash": "seen",
+          "k": 7,
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "hl": "a",
+          "i": [
+            1,
+            4
+          ],
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return true",
+          "c": "green",
+          "y": -0.6,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/e6adb9e01c5ac706.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "w4",
+      "scene": "Walk",
+      "text": "And if we reach the end without a repeat, we return false.",
+      "do": [
+        {
+          "new": "text",
+          "id": "e",
+          "text": "end of array  \u2192  false",
+          "c": "muted",
+          "y": -1.5,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/2881f78ca4625ffe.wav",
+      "duration": 4.4
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "Here's the code. Start with an empty set. For each number x in the array...",
+      "do": [
+        {
+          "heading": "Optimal: hash set"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "seen = set()\nfor x in nums:\n  if x in seen:\n    return True\n  seen.add(x)\nreturn False",
+          "y": 2.8,
+          "size": 26
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": 1,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/390731c8ac06f05b.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "if x is already in seen, return true. Otherwise add x. If the loop finishes, return false.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 4,
+          "at": 0.5
+        },
+        {
+          "focus": "c",
+          "i": 5,
+          "at": 0.78
+        }
+      ],
+      "audio_path": "audio/6a739452347f01f3.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time is O of n, one pass. Space is O of n, because the set can hold every number. Once again, memory buys speed.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -0.2,
+          "at": 0.15
+        },
+        {
+          "new": "text",
+          "id": "t",
+          "text": "memory  \u2192  speed",
+          "c": "green",
+          "y": -1.2,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/459af2c8f13ffb6e.wav",
+      "duration": 9.225
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if a duplicate only counts when the two copies are at most k positions apart? That's Contains Duplicate two.",
+      "audio_path": "audio/0813046b50365420.wav",
+      "duration": 8.45
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: keep a set of just the last k numbers. Tell me your approach in the comments... next up, Valid Anagram.",
+      "audio_path": "audio/637e0076e7847040.wav",
+      "duration": 7.775
+    }
+  ]
+}

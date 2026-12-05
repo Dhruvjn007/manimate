@@ -1,0 +1,560 @@
+{
+  "title": "Merge k Sorted Lists (LeetCode 23)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 31,
+    "lc": 23,
+    "title": "Merge k Sorted Lists",
+    "topic": "Linked List",
+    "diff": "Hard",
+    "hook": "A min-heap of the k fronts",
+    "follow": "Solve it WITHOUT a heap, using\ndivide and conquer merging.",
+    "hint": "merge lists in pairs, like merge sort",
+    "next": "Invert Binary Tree (LeetCode 226)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode twenty three. Merge k Sorted Lists.",
+      "speak": "LeetCode twenty three... Merge k Sorted Lists.",
+      "audio_path": "audio/8a9d5f16a02890b5.wav",
+      "duration": 3.9
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Merging two lists was easy. Merging k of them efficiently needs a heap. Let's see why.",
+      "audio_path": "audio/c5ec924b09ec5d85.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get k sorted linked lists. Merge them all into one sorted list.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "list",
+          "id": "a",
+          "values": [
+            1,
+            4,
+            5
+          ],
+          "y": 3.4,
+          "x": -0.9
+        },
+        {
+          "new": "list",
+          "id": "b",
+          "values": [
+            1,
+            3,
+            4
+          ],
+          "y": 2.4,
+          "x": -0.9,
+          "c": "purple"
+        },
+        {
+          "new": "list",
+          "id": "c",
+          "values": [
+            2,
+            6
+          ],
+          "y": 1.4,
+          "x": -1.5,
+          "c": "orange"
+        }
+      ],
+      "audio_path": "audio/685e663a001d6667.wav",
+      "duration": 5.325
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The result is one, one, two, three, four, four, five, six.",
+      "do": [
+        {
+          "new": "array",
+          "id": "r",
+          "values": [
+            1,
+            1,
+            2,
+            3,
+            4,
+            4,
+            5,
+            6
+          ],
+          "y": 0.0,
+          "c": "green",
+          "index": false,
+          "at": 0.2
+        }
+      ],
+      "audio_path": "audio/8ac08403680bb1e8.wav",
+      "duration": 4.575
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Option one: dump every value into an array and sort. With N total nodes, that's O of N log N.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "complexity",
+          "id": "c1",
+          "time": "O(N log N)",
+          "space": "O(N)",
+          "y": 3.3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/cb6ba8f94426f6d7.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Option two: merge the lists one by one into a growing result. The result gets scanned again for every list. That's O of k times N.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "((L1 + L2) + L3) + ...",
+          "c": "yellow",
+          "y": 2.0,
+          "size": 32,
+          "at": 0.35
+        },
+        {
+          "new": "complexity",
+          "id": "c2",
+          "time": "O(k \u00b7 N)",
+          "space": "O(1)",
+          "y": 0.9,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/ff9bf53a0fa7aed8.wav",
+      "duration": 9.7
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "At any moment, the next smallest node is one of just k candidates: the current front of each list.",
+      "do": [
+        {
+          "heading": "The idea: a min-heap"
+        },
+        {
+          "new": "list",
+          "id": "a",
+          "values": [
+            1,
+            4,
+            5
+          ],
+          "y": 3.4,
+          "x": -0.9
+        },
+        {
+          "new": "list",
+          "id": "b",
+          "values": [
+            1,
+            3,
+            4
+          ],
+          "y": 2.4,
+          "x": -0.9,
+          "c": "purple"
+        },
+        {
+          "new": "list",
+          "id": "c",
+          "values": [
+            2,
+            6
+          ],
+          "y": 1.4,
+          "x": -1.5,
+          "c": "orange"
+        },
+        {
+          "hl": "a",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.6
+        },
+        {
+          "hl": "b",
+          "i": 0,
+          "c": "yellow"
+        },
+        {
+          "hl": "c",
+          "i": 0,
+          "c": "yellow"
+        }
+      ],
+      "audio_path": "audio/b2c64b44ccc9135b.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Put those fronts in a min-heap. It hands us the smallest in O of log k. Pop it, attach it to the answer, and push that node's next into the heap.",
+      "do": [
+        {
+          "new": "tree",
+          "id": "h",
+          "values": [
+            1,
+            1,
+            2
+          ],
+          "y": -0.3,
+          "w": 3.0,
+          "lh": 1.0,
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "new": "text",
+          "id": "hl",
+          "text": "min-heap",
+          "c": "yellow",
+          "y": -1.5,
+          "size": 26
+        }
+      ],
+      "audio_path": "audio/bac8dc0e6b1303ac.wav",
+      "duration": 10.275
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "The heap holds one, one and two. Pop one from the first list, push its next, four.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "list",
+          "id": "a",
+          "values": [
+            1,
+            4,
+            5
+          ],
+          "y": 3.4,
+          "x": -0.9
+        },
+        {
+          "new": "list",
+          "id": "b",
+          "values": [
+            1,
+            3,
+            4
+          ],
+          "y": 2.4,
+          "x": -0.9,
+          "c": "purple"
+        },
+        {
+          "new": "list",
+          "id": "c",
+          "values": [
+            2,
+            6
+          ],
+          "y": 1.4,
+          "x": -1.5,
+          "c": "orange"
+        },
+        {
+          "new": "tree",
+          "id": "h",
+          "values": [
+            1,
+            1,
+            2
+          ],
+          "y": 0.1,
+          "w": 3.0,
+          "lh": 0.9,
+          "x": -1.8,
+          "c": "yellow"
+        },
+        {
+          "new": "array",
+          "id": "r",
+          "values": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": -1.4,
+          "c": "green",
+          "index": false,
+          "size": 0.7
+        },
+        {
+          "set": "r",
+          "i": 0,
+          "v": 1,
+          "at": 0.45
+        },
+        {
+          "hl": "a",
+          "i": 0,
+          "c": "muted",
+          "o": 0.6
+        },
+        {
+          "set": "h",
+          "i": 0,
+          "v": 1,
+          "at": 0.7
+        },
+        {
+          "set": "h",
+          "i": 1,
+          "v": 2
+        },
+        {
+          "set": "h",
+          "i": 2,
+          "v": 4
+        }
+      ],
+      "audio_path": "audio/025d492a1a679ba1.wav",
+      "duration": 5.925
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Pop one from the second list, push three. Pop two from the third list, push six.",
+      "do": [
+        {
+          "set": "r",
+          "i": 1,
+          "v": 1,
+          "at": 0.1
+        },
+        {
+          "hl": "b",
+          "i": 0,
+          "c": "muted",
+          "o": 0.6
+        },
+        {
+          "set": "h",
+          "i": 0,
+          "v": 2
+        },
+        {
+          "set": "h",
+          "i": 1,
+          "v": 4
+        },
+        {
+          "set": "h",
+          "i": 2,
+          "v": 3
+        },
+        {
+          "set": "r",
+          "i": 2,
+          "v": 2,
+          "at": 0.55
+        },
+        {
+          "hl": "c",
+          "i": 0,
+          "c": "muted",
+          "o": 0.6
+        },
+        {
+          "set": "h",
+          "i": 0,
+          "v": 3
+        },
+        {
+          "set": "h",
+          "i": 1,
+          "v": 4
+        },
+        {
+          "set": "h",
+          "i": 2,
+          "v": 6
+        }
+      ],
+      "audio_path": "audio/88d28211bb1f5221.wav",
+      "duration": 5.6
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Keep going: three, four, four, five, six. When the heap is empty, the merged list is complete.",
+      "do": [
+        {
+          "set": "r",
+          "i": 3,
+          "v": 3,
+          "at": 0.1,
+          "rt": 0.3
+        },
+        {
+          "set": "r",
+          "i": 4,
+          "v": 4,
+          "rt": 0.3
+        },
+        {
+          "set": "r",
+          "i": 5,
+          "v": 4,
+          "rt": 0.3
+        },
+        {
+          "set": "r",
+          "i": 6,
+          "v": 5,
+          "rt": 0.3
+        },
+        {
+          "set": "r",
+          "i": 7,
+          "v": 6,
+          "rt": 0.3
+        },
+        {
+          "hl": "r",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/909e5ad61804efa6.wav",
+      "duration": 6.825
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: push each list's head into the heap, with its value first. The index breaks ties, so nodes are never compared.",
+      "do": [
+        {
+          "heading": "Optimal: min-heap"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "heap = [(l.val, i, l) for i, l in enumerate(lists) if l]\nheapify(heap)\ndummy = tail = ListNode()\nwhile heap:\n  val, i, node = heappop(heap)\n  tail.next = node; tail = node\n  if node.next:\n    heappush(heap, (node.next.val, i, node.next))\nreturn dummy.next",
+          "y": 2.5,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": 2,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/d94feee6be1391ef.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "While the heap isn't empty, pop the smallest, attach it, and push its successor.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/c2be9ed4a86af319.wav",
+      "duration": 5.35
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each of the N nodes passes through a heap of size k. Time O of N log k. Space O of k.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(N log k)",
+          "space": "O(k)",
+          "y": -0.9,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/21a704a9a5193534.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you solve it without a heap, using divide and conquer?",
+      "audio_path": "audio/0b4cf9ecae34f4fa.wav",
+      "duration": 4.975
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: merge the lists in pairs, like merge sort. Comment your approach... next up, the Trees section.",
+      "audio_path": "audio/35197bdb7245f2a7.wav",
+      "duration": 6.875
+    }
+  ]
+}

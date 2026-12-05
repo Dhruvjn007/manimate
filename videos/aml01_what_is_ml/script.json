@@ -1,0 +1,120 @@
+{
+  "title": "What is Machine Learning? Supervised vs unsupervised vs reinforcement",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Try writing rules to catch spam. If it says free money, block it. If it says lottery, block it.",
+      "audio_path": "audio/9f511469df48f264.wav",
+      "duration": 7.1
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Then spammers write fr33 m0ney... and your rules break. You can never write enough of them.",
+      "speak": "Then spammers write free money with numbers in place of letters... and your rules break. You can never write enough of them.",
+      "audio_path": "audio/f74dfd623470e718.wav",
+      "duration": 8.225
+    },
+    {
+      "id": "h3",
+      "scene": "Hook",
+      "text": "So what if the computer learned the rules by itself, from examples? That's machine learning.",
+      "audio_path": "audio/8758b92403a4ad53.wav",
+      "duration": 6.275
+    },
+    {
+      "id": "i1",
+      "scene": "Idea",
+      "text": "Normal programming: you give the computer rules and data, and it gives you answers.",
+      "audio_path": "audio/ee768463c05c0aa0.wav",
+      "duration": 6.175
+    },
+    {
+      "id": "i2",
+      "scene": "Idea",
+      "text": "Machine learning flips it. You give data and the answers, and it figures out the rules. Those learned rules are called a model.",
+      "audio_path": "audio/a4f6c6ad04c31251.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "s1",
+      "scene": "Supervised",
+      "text": "Type one: supervised learning. Every example comes with the right answer, called a label. This email is spam... this one isn't.",
+      "audio_path": "audio/8c2473d936e40748.wav",
+      "duration": 9.25
+    },
+    {
+      "id": "s2",
+      "scene": "Supervised",
+      "text": "The model studies thousands of labelled examples and learns a boundary between them.",
+      "audio_path": "audio/35e81bd5975c95a2.wav",
+      "duration": 6.075
+    },
+    {
+      "id": "s3",
+      "scene": "Supervised",
+      "text": "Now a new email arrives with no label, and the model predicts which side it falls on. Spam filters and house price predictors work like this.",
+      "audio_path": "audio/a72cea230b84511a.wav",
+      "duration": 10.275
+    },
+    {
+      "id": "u1",
+      "scene": "Unsupervised",
+      "text": "Type two: unsupervised learning. Now there are no labels at all. Just data, like lakhs of Flipkart shoppers.",
+      "audio_path": "audio/2858166d96489d3e.wav",
+      "duration": 7.375
+    },
+    {
+      "id": "u2",
+      "scene": "Unsupervised",
+      "text": "The model finds hidden groups by itself. Bargain hunters, festival-season buyers, gadget lovers... nobody told it these groups exist.",
+      "audio_path": "audio/5ef2aac858437402.wav",
+      "duration": 9.95
+    },
+    {
+      "id": "r1",
+      "scene": "Reinforcement",
+      "text": "Type three: reinforcement learning. There's no dataset. An agent acts in a world and gets rewards or penalties.",
+      "audio_path": "audio/e068bcaa5e24a83e.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "r2",
+      "scene": "Reinforcement",
+      "text": "Hit a wall, minus one. Reach the goal, plus ten. By trial and error, it learns the best path.",
+      "audio_path": "audio/64405d8254e2fda8.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "r3",
+      "scene": "Reinforcement",
+      "text": "That's how AI learned to beat humans at chess and Go, and it's part of how ChatGPT was tuned.",
+      "audio_path": "audio/20929da89b546189.wav",
+      "duration": 7.025
+    },
+    {
+      "id": "c1",
+      "scene": "Compare",
+      "text": "So, in one line each. Supervised learns from answers. Unsupervised finds patterns. Reinforcement learns from rewards.",
+      "audio_path": "audio/0cd54d516f9eb67b.wav",
+      "duration": 9.475
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Machine learning learns rules from data, in three main flavours.",
+      "audio_path": "audio/53f960486001c927.wav",
+      "duration": 5.875
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Now your turn. YouTube grouping similar videos together, with no labels... which type is that? Comment below. Next up, linear regression from scratch.",
+      "audio_path": "audio/fbcc0e23b20aed29.wav",
+      "duration": 11.1
+    }
+  ]
+}

@@ -1,0 +1,434 @@
+{
+  "title": "Same Tree (LeetCode 100)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 34,
+    "lc": 100,
+    "title": "Same Tree",
+    "topic": "Trees",
+    "diff": "Easy",
+    "hook": "Walk two trees in lockstep",
+    "follow": "Is tree t a SUBTREE of tree s?\n(LeetCode 572)",
+    "hint": "call isSame at every node of s",
+    "next": "Binary Tree Level Order Traversal (LeetCode 102)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one hundred. Same Tree.",
+      "speak": "LeetCode one hundred... Same Tree.",
+      "audio_path": "audio/1a4745f8f7f66244.wav",
+      "duration": 3.175
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A short one, but it teaches how to recurse over two trees at the same time.",
+      "audio_path": "audio/73c5392ba0a7f7f5.wav",
+      "duration": 4.975
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get the roots of two binary trees. Are they the same? Same shape, and the same value in every position.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tree",
+          "id": "p",
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "y": 3.2,
+          "w": 2.8,
+          "lh": 1.1,
+          "x": -1.8
+        },
+        {
+          "new": "tree",
+          "id": "q",
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "y": 3.2,
+          "w": 2.8,
+          "lh": 1.1,
+          "x": 1.8,
+          "c": "purple"
+        },
+        {
+          "new": "tag",
+          "id": "r1",
+          "text": "same  \u2192  true",
+          "c": "green",
+          "y": 1.6,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/a66e47f523d0dd3c.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "But one with a left child two, versus one with a RIGHT child two, are different. Same values, different shape. False.",
+      "do": [
+        {
+          "new": "tree",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            null
+          ],
+          "y": 0.2,
+          "w": 2.8,
+          "lh": 1.1,
+          "x": -1.8
+        },
+        {
+          "new": "tree",
+          "id": "b",
+          "values": [
+            1,
+            null,
+            2
+          ],
+          "y": 0.2,
+          "w": 2.8,
+          "lh": 1.1,
+          "x": 1.8,
+          "c": "purple"
+        },
+        {
+          "hl": "a",
+          "i": 1,
+          "c": "red",
+          "at": 0.5
+        },
+        {
+          "hl": "b",
+          "i": 2,
+          "c": "red"
+        },
+        {
+          "new": "tag",
+          "id": "r2",
+          "text": "different shape  \u2192  false",
+          "c": "red",
+          "y": -1.4,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/b468872bcccc3993.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "One approach: serialize each tree into a string, writing a marker for every missing child. Then compare the strings.",
+      "do": [
+        {
+          "heading": "Approach 1: serialize + compare"
+        },
+        {
+          "new": "eq",
+          "id": "s1",
+          "text": "1,2,#,#,#",
+          "c": "blue",
+          "y": 3.2,
+          "size": 34,
+          "at": 0.4
+        },
+        {
+          "new": "eq",
+          "id": "s2",
+          "text": "1,#,2,#,#",
+          "c": "purple",
+          "y": 2.3,
+          "size": 34,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/1c156d1d3c1dcd14.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Without those null markers, both would look like one, two, and you'd get the wrong answer. It works, in O of n time, but builds two O of n strings.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "w",
+          "text": "null markers are essential",
+          "c": "yellow",
+          "y": 1.2,
+          "at": 0.25
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": 0.2,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/1aa247a3eba2858b.wav",
+      "duration": 10.475
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Better: compare directly. Two trees are the same if their roots match, and their left subtrees are the same, and their right subtrees are the same.",
+      "do": [
+        {
+          "heading": "The idea: compare in lockstep"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "same(p, q) =\n p.val == q.val\n and same(p.L, q.L)\n and same(p.R, q.R)",
+          "c": "green",
+          "y": 2.6,
+          "size": 30,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/595fc6f67ceeff33.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Base cases: if both are empty, they match. If only one is empty, they don't.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "b1",
+          "text": "both empty  \u2192  true",
+          "c": "blue",
+          "y": 0.5,
+          "at": 0.25
+        },
+        {
+          "new": "tag",
+          "id": "b2",
+          "text": "one empty  \u2192  false",
+          "c": "red",
+          "y": -0.3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/86429ecc9520122e.wav",
+      "duration": 5.875
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Compare the roots: one and one, equal. Go left: two and two, equal. Their children are all empty. Fine.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "tree",
+          "id": "p",
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "y": 3.0,
+          "w": 2.8,
+          "lh": 1.1,
+          "x": -1.8
+        },
+        {
+          "new": "tree",
+          "id": "q",
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "y": 3.0,
+          "w": 2.8,
+          "lh": 1.1,
+          "x": 1.8,
+          "c": "purple"
+        },
+        {
+          "par": [
+            {
+              "hl": "p",
+              "i": 0,
+              "c": "green"
+            },
+            {
+              "hl": "q",
+              "i": 0,
+              "c": "green"
+            }
+          ],
+          "at": 0.2
+        },
+        {
+          "par": [
+            {
+              "hl": "p",
+              "i": 1,
+              "c": "green"
+            },
+            {
+              "hl": "q",
+              "i": 1,
+              "c": "green"
+            }
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/2f15c883251fd5d1.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Go right: three and three, equal. Every pair matched, so the trees are the same.",
+      "do": [
+        {
+          "par": [
+            {
+              "hl": "p",
+              "i": 2,
+              "c": "green"
+            },
+            {
+              "hl": "q",
+              "i": 2,
+              "c": "green"
+            }
+          ],
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "true",
+          "c": "green",
+          "y": 1.2,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/ccdc521dd1dd6c96.wav",
+      "duration": 5.375
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "The moment any pair differs, the answer is false, and the and short-circuits the rest.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "s",
+          "text": "first mismatch  \u2192  stop",
+          "c": "red",
+          "y": 0.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/67783061eb787e8e.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "The code: both empty, true. One empty, false.",
+      "do": [
+        {
+          "heading": "Optimal: recursive compare"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def isSame(p, q):\n  if not p and not q: return True\n  if not p or not q: return False\n  return (p.val == q.val and\n          isSame(p.left, q.left) and\n          isSame(p.right, q.right))",
+          "y": 2.7,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": 1,
+          "at": 0.2
+        },
+        {
+          "focus": "c",
+          "i": 2,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/9241f5cc6a823158.wav",
+      "duration": 4.05
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Otherwise, the values must match, and both pairs of subtrees must match.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "audio_path": "audio/3296ff4a5851f2b0.wav",
+      "duration": 4.775
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "O of n time, where n is the smaller tree. O of h space for the recursion.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(h)",
+          "y": 0.0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/f466ad5f8af8cc36.wav",
+      "duration": 6.15
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: given trees s and t, is t an exact subtree of s?",
+      "audio_path": "audio/85b9dafab6b51503.wav",
+      "duration": 4.775
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: reuse is same, at every node of s. Comment your solution... next up, Level Order Traversal.",
+      "audio_path": "audio/38712d3eaca1641d.wav",
+      "duration": 7.4
+    }
+  ]
+}

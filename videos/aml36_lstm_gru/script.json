@@ -1,0 +1,91 @@
+{
+  "title": "LSTM and GRU gates animated",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A plain RNN rewrites its whole memory at every step. After twenty words, the beginning is a blur.",
+      "audio_path": "audio/16d5f84c6243d5a9.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "In 1997, the LSTM, long short term memory, fixed this with a clever idea: a protected memory lane, guarded by gates.",
+      "audio_path": "audio/87ac94fd70ecec0e.wav",
+      "duration": 10.35
+    },
+    {
+      "id": "c1",
+      "scene": "Belt",
+      "text": "Picture a conveyor belt running along the top. That's the cell state. Information can ride along it for many steps, mostly untouched.",
+      "audio_path": "audio/2395f52bedc77f34.wav",
+      "duration": 9.7
+    },
+    {
+      "id": "c2",
+      "scene": "Belt",
+      "text": "Gates control the belt. Each gate is a sigmoid, so it outputs between zero and one, like a valve: zero means block, one means let everything through.",
+      "audio_path": "audio/a24617d0d96eb64d.wav",
+      "duration": 11.25
+    },
+    {
+      "id": "g1",
+      "scene": "Gates",
+      "text": "The forget gate decides what to erase from the belt. When a new subject appears in a sentence, it can drop details about the old one.",
+      "audio_path": "audio/979a40f3aedd81be.wav",
+      "duration": 9.475
+    },
+    {
+      "id": "g2",
+      "scene": "Gates",
+      "text": "The input gate decides what new information to write onto the belt.",
+      "audio_path": "audio/7779db60919416a7.wav",
+      "duration": 5.15
+    },
+    {
+      "id": "g3",
+      "scene": "Gates",
+      "text": "And the output gate decides how much of the belt to reveal as this step's hidden state.",
+      "audio_path": "audio/277537d0266ced28.wav",
+      "duration": 6.1
+    },
+    {
+      "id": "g4",
+      "scene": "Gates",
+      "text": "The key: the belt is updated by multiplying and adding, not by rewriting. Like a skip connection, that lets gradients travel back many steps without vanishing.",
+      "audio_path": "audio/950f17e5c3cc9b81.wav",
+      "duration": 11.8
+    },
+    {
+      "id": "r1",
+      "scene": "GRU",
+      "text": "In 2014 came the GRU, the gated recurrent unit. It merges things into just two gates, update and reset, and drops the separate belt. Fewer weights, often just as good.",
+      "audio_path": "audio/270e14eb4d5c0d53.wav",
+      "duration": 13.325
+    },
+    {
+      "id": "u1",
+      "scene": "Used",
+      "text": "LSTMs powered Google Translate, speech recognition and phone keyboards in the 2010s. Today, transformers have mostly taken over, but gates were the bridge.",
+      "audio_path": "audio/5a9c12203057421d.wav",
+      "duration": 12.05
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. A cell state belt, with forget, input and output gates. GRU is the lighter cousin.",
+      "audio_path": "audio/a44497ff8f1dc745.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why does adding to the cell state, instead of overwriting it, help gradients survive? Comment below. Next, seq to seq and encoder decoder models.",
+      "audio_path": "audio/8dde344546ea3df1.wav",
+      "duration": 11.175
+    }
+  ]
+}

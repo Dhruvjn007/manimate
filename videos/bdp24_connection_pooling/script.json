@@ -1,0 +1,101 @@
+{
+  "title": "Connection pooling",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Sale day. Traffic jumps ten times. Every request opens its own fresh connection to the database.",
+      "audio_path": "audio/3c8d7353f250fc9b.wav",
+      "duration": 7.65
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "The database allows only a hundred connections. Request one hundred and one gets an error: too many connections. The site goes down, even though the database isn't busy.",
+      "audio_path": "audio/4b0f91a48980023e.wav",
+      "duration": 12.35
+    },
+    {
+      "id": "c1",
+      "scene": "Cost",
+      "text": "Opening a connection is expensive. A network handshake, encryption, and a login. Often thirty milliseconds before any real work.",
+      "audio_path": "audio/a1c1aef953210723.wav",
+      "duration": 9.675
+    },
+    {
+      "id": "c2",
+      "scene": "Cost",
+      "text": "And on the database side, Postgres starts a whole process for each connection, using memory even when idle.",
+      "speak": "And on the database side, Postgres starts a whole process for each connection, using memory even when idle.",
+      "audio_path": "audio/929a73ac99bbabc9.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "p1",
+      "scene": "Pool",
+      "text": "A connection pool works like a taxi stand. Keep ten connections open and ready, all the time.",
+      "audio_path": "audio/3524f8a9db55722d.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "p2",
+      "scene": "Pool",
+      "text": "A request borrows one, runs its queries, and gives it back. The next request reuses it instantly. No handshake.",
+      "audio_path": "audio/672ac87e22ff3699.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "p3",
+      "scene": "Pool",
+      "text": "If all ten are busy, new requests wait in a short queue, instead of hammering the database.",
+      "audio_path": "audio/311062f07a49f97b.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "k1",
+      "scene": "PoolCode",
+      "text": "In Node, it's one line to create a pool with a max size. Then every query borrows and returns a connection for you.",
+      "audio_path": "audio/6871dd7198f37843.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "s1",
+      "scene": "Sizing",
+      "text": "Now, sizing. You run twenty app servers, each with a pool of ten. That's two hundred connections, against a limit of a hundred.",
+      "speak": "Now, sizing. You run twenty app servers, each with a pool of ten. That's two hundred connections, against a limit of a hundred.",
+      "audio_path": "audio/7e95b135c98c2231.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "s2",
+      "scene": "Sizing",
+      "text": "So big systems put a shared pooler like PgBouncer in the middle. Hundreds of app connections, funnelled into a few real database connections.",
+      "speak": "So big systems put a shared pooler like P G bouncer in the middle. Hundreds of app connections, funnelled into a few real database connections.",
+      "audio_path": "audio/31ca18f0ae3f7707.wav",
+      "duration": 10.35
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "The classic bug is a leak. Code borrows a connection, hits an error, and never gives it back. One by one, the pool empties, and every request starts timing out.",
+      "audio_path": "audio/3eef431379db60ad.wav",
+      "duration": 11.275
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "And with serverless functions, each copy gets its own tiny pool, so connections explode. Put a proxy in front of the database there too.",
+      "audio_path": "audio/4c75952ae87feb72.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: connections are expensive, pools reuse them, size pools against the database limit, and always give connections back. Next up: database migrations. Follow for part twenty five.",
+      "audio_path": "audio/02330f72917b5141.wav",
+      "duration": 14.275
+    }
+  ]
+}

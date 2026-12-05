@@ -1,0 +1,105 @@
+{
+  "title": "Cache invalidation strategies",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "There's an old joke: the two hardest things in computer science are naming things, and cache invalidation.",
+      "audio_path": "audio/cd3a8cd134e75aea.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Here's why. The sale starts, the price drops in the database, but the cache keeps showing the old price. How do you make the cache forget?",
+      "audio_path": "audio/78b57fc235276c8e.wav",
+      "duration": 8.9
+    },
+    {
+      "id": "t1",
+      "scene": "TTL",
+      "text": "Strategy one: time to live. Every cached value expires after a set time, say sixty seconds. No extra code, and data is never more than a minute old.",
+      "audio_path": "audio/4beed53312539ab3.wav",
+      "duration": 11.65
+    },
+    {
+      "id": "t2",
+      "scene": "TTL",
+      "text": "The trade off: a short TTL means more database load. A long TTL means staler data.",
+      "audio_path": "audio/e8f08b7717180823.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "d1",
+      "scene": "Delete",
+      "text": "Strategy two: delete on write. When the price changes, update the database, then delete that product's cache key.",
+      "audio_path": "audio/8812751c120c3235.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "d2",
+      "scene": "Delete",
+      "text": "The next read misses, loads the fresh price, and fills the cache again. Deleting is safer than updating the cache directly.",
+      "audio_path": "audio/f2fd8391b7629c31.wav",
+      "duration": 8.85
+    },
+    {
+      "id": "r1",
+      "scene": "Race",
+      "text": "But there's a subtle race. A slow reader fetches the old price from the database, just before your update.",
+      "audio_path": "audio/d38c6d336e8c7967.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "r2",
+      "scene": "Race",
+      "text": "You update and delete the key. Then the slow reader finishes, and writes the old price back into the cache. Stale again, with no expiry in sight.",
+      "audio_path": "audio/214b5ee050fdca58.wav",
+      "duration": 9.925
+    },
+    {
+      "id": "r3",
+      "scene": "Race",
+      "text": "Fixes: always keep a TTL as a safety net, delete a second time after a short delay, or include a version number in the key.",
+      "audio_path": "audio/4b24a7579ee205a5.wav",
+      "duration": 9.725
+    },
+    {
+      "id": "w1",
+      "scene": "WriteThrough",
+      "text": "Strategy three: write through. Every write goes to the cache and the database together, so the cache is always fresh, but writes are slower.",
+      "audio_path": "audio/16b63a93a808a776.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "w2",
+      "scene": "WriteThrough",
+      "text": "Its cousin, write behind, writes the cache now, and the database later. Very fast, but if the cache crashes first, data is lost.",
+      "audio_path": "audio/e583076307f12921.wav",
+      "duration": 9.45
+    },
+    {
+      "id": "e1",
+      "scene": "Events",
+      "text": "With many services holding copies, publish an event: price changed. Every service listening drops its copy. And CDNs have a purge API for the same job.",
+      "audio_path": "audio/a000594803747942.wav",
+      "duration": 11.85
+    },
+    {
+      "id": "c1",
+      "scene": "Choose",
+      "text": "Choose by how much staleness you can live with. A few seconds is fine? Just use a TTL. Money or stock? Delete on write, with a short TTL as a backup.",
+      "audio_path": "audio/a2db142541e3dd8b.wav",
+      "duration": 11.4
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: TTLs bound staleness, delete on write keeps data fresh, races need a safety net, and events spread the news. Next up: load balancing algorithms. Follow for part thirty five.",
+      "audio_path": "audio/53aaacded1d1b01d.wav",
+      "duration": 14.275
+    }
+  ]
+}

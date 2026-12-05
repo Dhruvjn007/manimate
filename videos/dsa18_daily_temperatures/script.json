@@ -1,0 +1,576 @@
+{
+  "title": "Daily Temperatures (LeetCode 739)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 18,
+    "lc": 739,
+    "title": "Daily Temperatures",
+    "topic": "Stack",
+    "diff": "Medium",
+    "hook": "The monotonic stack",
+    "follow": "Can you solve it walking from the\nRIGHT, with no stack at all?",
+    "hint": "jump using answers already found",
+    "next": "Largest Rectangle in Histogram (LeetCode 84)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode seven thirty nine. Daily Temperatures.",
+      "speak": "LeetCode seven thirty nine... Daily Temperatures.",
+      "audio_path": "audio/21ca265ac568c842.wav",
+      "duration": 4.125
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "This is the cleanest introduction to the monotonic stack, a pattern behind many next-greater-element problems.",
+      "audio_path": "audio/a0791eab8799eff4.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get daily temperatures. For each day, how many days until a warmer temperature? If there's none, the answer is zero.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            73,
+            74,
+            75,
+            71,
+            69,
+            72,
+            76,
+            73
+          ],
+          "y": 3.3,
+          "name": "temp",
+          "fs": 30
+        },
+        {
+          "new": "array",
+          "id": "o",
+          "values": [
+            1,
+            1,
+            4,
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          "y": 2.0,
+          "name": "wait",
+          "c": "green",
+          "index": false,
+          "fs": 30,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/836965f624aaa9fc.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Day two is seventy five. The next warmer day is seventy six, four days later. So its answer is four.",
+      "do": [
+        {
+          "hl": "a",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.15
+        },
+        {
+          "hl": "a",
+          "i": 6,
+          "c": "green",
+          "at": 0.5
+        },
+        {
+          "hl": "o",
+          "i": 2,
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/9c55a4bfeafe9806.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: for each day, scan forward until you find a warmer one.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            73,
+            74,
+            75,
+            71,
+            69,
+            72,
+            76,
+            73
+          ],
+          "y": 3.1,
+          "fs": 30
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 2,
+          "name": "i",
+          "at": 0.25
+        },
+        {
+          "new": "ptr",
+          "id": "j",
+          "on": "a",
+          "i": 3,
+          "name": "j",
+          "side": "down",
+          "c": "blue"
+        },
+        {
+          "move": "j",
+          "i": 4,
+          "rt": 0.3
+        },
+        {
+          "move": "j",
+          "i": 5,
+          "rt": 0.3
+        },
+        {
+          "move": "j",
+          "i": 6,
+          "rt": 0.3
+        },
+        {
+          "hl": "a",
+          "i": 6,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/49ec68b6a3e42904.wav",
+      "duration": 5.425
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "In a steadily falling month, every scan runs to the end. That's O of n squared time.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(1)",
+          "y": 1.0,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/4d1285d5b07cfa6d.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Flip it around. Keep a stack of days still waiting for a warmer day. Their temperatures are always falling from bottom to top.",
+      "do": [
+        {
+          "heading": "The idea: monotonic stack"
+        },
+        {
+          "new": "stack",
+          "id": "s",
+          "values": [
+            75,
+            71,
+            69
+          ],
+          "y": -0.8,
+          "name": "waiting days"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "stack is always decreasing",
+          "c": "yellow",
+          "y": 3.3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/25dd13b9943df431.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "When a warm day arrives, it answers every colder day on top of the stack. Pop them, and record how long each one waited.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "72 arrives",
+          "c": "green",
+          "y": 2.3,
+          "size": 34,
+          "at": 0.2
+        },
+        {
+          "pop": "s",
+          "at": 0.55
+        },
+        {
+          "pop": "s"
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "warmer day pops the colder ones",
+          "c": "green",
+          "y": 1.5
+        }
+      ],
+      "audio_path": "audio/fe641a1a44c872ba.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Like people in a queue waiting for a taller friend. When someone tall walks in, everyone shorter gets their answer at once.",
+      "do": [
+        {
+          "push": "s",
+          "v": 72,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/8a949b09baf788f1.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Seventy three goes on the stack. Seventy four is warmer: pop seventy three, it waited one day. Same for seventy four when seventy five arrives.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            73,
+            74,
+            75,
+            71,
+            69,
+            72,
+            76,
+            73
+          ],
+          "y": 3.3,
+          "fs": 30
+        },
+        {
+          "new": "array",
+          "id": "o",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "y": 2.2,
+          "c": "green",
+          "index": false,
+          "fs": 30
+        },
+        {
+          "new": "stack",
+          "id": "s",
+          "values": [],
+          "y": -1.3,
+          "name": "stack"
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "i"
+        },
+        {
+          "push": "s",
+          "v": 73,
+          "at": 0.2
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "at": 0.35
+        },
+        {
+          "pop": "s"
+        },
+        {
+          "set": "o",
+          "i": 0,
+          "v": 1
+        },
+        {
+          "push": "s",
+          "v": 74
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "at": 0.75
+        },
+        {
+          "pop": "s"
+        },
+        {
+          "set": "o",
+          "i": 1,
+          "v": 1
+        },
+        {
+          "push": "s",
+          "v": 75
+        }
+      ],
+      "audio_path": "audio/1e35f5acb60c4b77.wav",
+      "duration": 10.5
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Seventy one and sixty nine are colder, so they just pile on. Then seventy two pops sixty nine, after one day, and seventy one, after two.",
+      "do": [
+        {
+          "move": "p",
+          "i": 3,
+          "at": 0.1
+        },
+        {
+          "push": "s",
+          "v": 71
+        },
+        {
+          "move": "p",
+          "i": 4
+        },
+        {
+          "push": "s",
+          "v": 69
+        },
+        {
+          "move": "p",
+          "i": 5,
+          "at": 0.5
+        },
+        {
+          "pop": "s"
+        },
+        {
+          "set": "o",
+          "i": 4,
+          "v": 1
+        },
+        {
+          "pop": "s",
+          "at": 0.8
+        },
+        {
+          "set": "o",
+          "i": 3,
+          "v": 2
+        },
+        {
+          "push": "s",
+          "v": 72
+        }
+      ],
+      "audio_path": "audio/ca6437e8586cfb6d.wav",
+      "duration": 10.45
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Seventy six pops seventy two, and finally seventy five, after four days. The days left on the stack never get warmer, so they stay zero.",
+      "do": [
+        {
+          "move": "p",
+          "i": 6,
+          "at": 0.05
+        },
+        {
+          "pop": "s"
+        },
+        {
+          "set": "o",
+          "i": 5,
+          "v": 1
+        },
+        {
+          "pop": "s",
+          "at": 0.3
+        },
+        {
+          "set": "o",
+          "i": 2,
+          "v": 4
+        },
+        {
+          "push": "s",
+          "v": 76
+        },
+        {
+          "move": "p",
+          "i": 7,
+          "at": 0.6
+        },
+        {
+          "push": "s",
+          "v": 73
+        },
+        {
+          "hl": "o",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "c": "green",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/1f92745f195cc434.wav",
+      "duration": 10.375
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code, we store indices on the stack, so we can compute the waiting time.",
+      "do": [
+        {
+          "heading": "Optimal: monotonic stack"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "ans = [0] * n\nstack = []  # indices, temps decreasing\nfor i, t in enumerate(temps):\n  while stack and temps[stack[-1]] < t:\n    j = stack.pop()\n    ans[j] = i - j\n  stack.append(i)\nreturn ans",
+          "y": 2.6,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/a31ce89ccdaa091b.wav",
+      "duration": 5.75
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For each day, while it's warmer than the top, pop the top and set its answer to the gap in days. Then push today.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ],
+          "at": 0.4
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/c049fb5c2aff9cd9.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every day is pushed once and popped at most once. So time is O of n, even with the inner while. Space is O of n.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "each index: 1 push, \u2264 1 pop",
+          "c": "yellow",
+          "y": -0.2,
+          "at": 0.3
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -1.1,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/049edba0a034055e.wav",
+      "duration": 8.75
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you solve it by walking from the right end instead, using no stack at all?",
+      "audio_path": "audio/e07e6158e4e47279.wav",
+      "duration": 6.3
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: reuse the answers you already found to jump ahead. Comment below... next up, Largest Rectangle in Histogram.",
+      "audio_path": "audio/a9320ad9ad604999.wav",
+      "duration": 8.875
+    }
+  ]
+}

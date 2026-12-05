@@ -1,0 +1,515 @@
+{
+  "title": "Longest Palindromic Substring (LeetCode 5)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 66,
+    "lc": 5,
+    "title": "Longest Palindromic Substring",
+    "topic": "1D Dynamic Programming",
+    "diff": "Medium",
+    "hook": "Expand around every centre",
+    "follow": "Can it be done in O(n)?\nLook up Manacher's algorithm.",
+    "hint": "reuse mirror information",
+    "next": "Unique Paths (LeetCode 62)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode five. Longest Palindromic Substring.",
+      "speak": "LeetCode five... Longest Palindromic Substring.",
+      "audio_path": "audio/e00056cb0aac8817.wav",
+      "duration": 4.25
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Instead of checking every substring, grow palindromes outward from their middle.",
+      "audio_path": "audio/9d57d2605a8f6e60.wav",
+      "duration": 5.525
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a string. Return its longest substring that reads the same forwards and backwards.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "c",
+            "b",
+            "a",
+            "b",
+            "a",
+            "d"
+          ],
+          "y": 3.3
+        }
+      ],
+      "audio_path": "audio/4aed2778bd662b0b.wav",
+      "duration": 6.425
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Here, b a b and a b a are both palindromes of length three. Either one is a correct answer.",
+      "do": [
+        {
+          "hl": "s",
+          "i": [
+            1,
+            2,
+            3
+          ],
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "reset": "s",
+          "at": 0.5
+        },
+        {
+          "hl": "s",
+          "i": [
+            2,
+            3,
+            4
+          ],
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "\"bab\" or \"aba\"",
+          "c": "green",
+          "y": 2.0,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/f2226e40bc9b3a08.wav",
+      "duration": 7.075
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: check every substring, n squared of them, and test each for being a palindrome, which takes O of n.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "c",
+            "b",
+            "a",
+            "b",
+            "a",
+            "d"
+          ],
+          "y": 3.2
+        },
+        {
+          "hl": "s",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "red",
+          "at": 0.3,
+          "rt": 0.3
+        },
+        {
+          "reset": "s",
+          "rt": 0.2
+        },
+        {
+          "hl": "s",
+          "i": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "c": "red",
+          "rt": 0.3
+        },
+        {
+          "reset": "s",
+          "rt": 0.2
+        },
+        {
+          "hl": "s",
+          "i": [
+            1,
+            2,
+            3
+          ],
+          "c": "green",
+          "rt": 0.3
+        }
+      ],
+      "audio_path": "audio/3d4af07b16758b96.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "That's O of n cubed. For a thousand characters, a billion steps.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b3)",
+          "space": "O(1)",
+          "y": 1.8,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/b4b3960e431c9731.wav",
+      "duration": 5.125
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Every palindrome has a centre. Pick a centre, and expand outward while the two ends match. When they stop matching, you've found the longest palindrome around that centre.",
+      "do": [
+        {
+          "heading": "The idea: expand around centres"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "c",
+            "b",
+            "a",
+            "b",
+            "a",
+            "d"
+          ],
+          "y": 3.0
+        },
+        {
+          "hl": "s",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "hl": "s",
+          "i": [
+            1,
+            3
+          ],
+          "c": "green",
+          "at": 0.5
+        },
+        {
+          "hl": "s",
+          "i": [
+            0,
+            4
+          ],
+          "c": "red",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/b997fa93d5f915bc.wav",
+      "duration": 11.875
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Centres can be a single letter, for odd lengths, or the gap between two letters, for even lengths. So there are two n minus one centres.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "odd: centre on a letter",
+          "c": "blue",
+          "y": 1.5,
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "even: centre between letters",
+          "c": "purple",
+          "y": 0.7,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/f4484c2abf32a020.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Centre at index one, b. Neighbours c and a differ. Length one. Centre at index two, a: b and b match, length three. Then c and a differ. Stop. Best is b a b.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "c",
+            "b",
+            "a",
+            "b",
+            "a",
+            "d"
+          ],
+          "y": 3.0
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "s",
+          "i": 1,
+          "name": "L",
+          "c": "blue"
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "s",
+          "i": 1,
+          "name": "R",
+          "c": "purple",
+          "side": "down"
+        },
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 0
+            },
+            {
+              "move": "r",
+              "i": 2
+            }
+          ],
+          "at": 0.12
+        },
+        {
+          "hl": "s",
+          "i": [
+            0,
+            2
+          ],
+          "c": "red"
+        },
+        {
+          "reset": "s",
+          "at": 0.35
+        },
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 2
+            },
+            {
+              "move": "r",
+              "i": 2
+            }
+          ]
+        },
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 1
+            },
+            {
+              "move": "r",
+              "i": 3
+            }
+          ],
+          "at": 0.5
+        },
+        {
+          "hl": "s",
+          "i": [
+            1,
+            2,
+            3
+          ],
+          "c": "green"
+        },
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 0
+            },
+            {
+              "move": "r",
+              "i": 4
+            }
+          ],
+          "at": 0.7
+        },
+        {
+          "hl": "s",
+          "i": [
+            0,
+            4
+          ],
+          "c": "red"
+        },
+        {
+          "new": "eq",
+          "id": "b",
+          "text": "best = \"bab\"",
+          "c": "green",
+          "y": 0.6,
+          "size": 34,
+          "at": 0.88
+        }
+      ],
+      "audio_path": "audio/d07353de45e166a5.wav",
+      "duration": 12.65
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Centre at index three gives a b a, also three. No even centre has matching neighbours here. So the answer is length three.",
+      "do": [
+        {
+          "reset": "s",
+          "at": 0.05
+        },
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 2
+            },
+            {
+              "move": "r",
+              "i": 4
+            }
+          ],
+          "at": 0.15
+        },
+        {
+          "hl": "s",
+          "i": [
+            2,
+            3,
+            4
+          ],
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "even centres: no match",
+          "c": "muted",
+          "y": -0.4,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/932983e759183cdc.wav",
+      "duration": 9.175
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a helper expands from L and R while the characters match, and returns the palindrome's bounds.",
+      "do": [
+        {
+          "heading": "Optimal: expand around centre"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def expand(l, r):\n  while l >= 0 and r < n and s[l] == s[r]:\n    l, r = l - 1, r + 1\n  return l + 1, r  # s[l+1:r]\nbest = (0, 0)\nfor i in range(n):\n  for a, b in (expand(i, i), expand(i, i + 1)):\n    if b - a > best[1] - best[0]: best = (a, b)\nreturn s[best[0]:best[1]]",
+          "y": 2.5,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/49ac8ab293b54fc0.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For each index, expand an odd centre and an even centre, keeping the longest.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            7,
+            8
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/d02f058083ac6525.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Two n centres, each expanding up to n. Time O of n squared. Space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(1)",
+          "y": -1.0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/4b0e89c1377fdcd2.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can this be done in linear time? Look up Manacher's algorithm.",
+      "audio_path": "audio/19a73510ac75a10e.wav",
+      "duration": 4.85
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Comment if you've heard of it... next up, the 2D DP section, starting with Unique Paths.",
+      "audio_path": "audio/0079c57f939dd8c2.wav",
+      "duration": 6.825
+    }
+  ]
+}

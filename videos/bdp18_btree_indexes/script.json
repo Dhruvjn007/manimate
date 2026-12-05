@@ -1,0 +1,100 @@
+{
+  "title": "How database indexes work: B-trees",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your login looks up a user by phone number. With fifty lakh users, that query takes four seconds.",
+      "audio_path": "audio/cc0cdc5098c078b3.wav",
+      "duration": 7.4
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Why? The database is checking every single row, one by one, hoping to find a match. That's called a full table scan.",
+      "audio_path": "audio/1b65c583171966fc.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "b1",
+      "scene": "Book",
+      "text": "Think of a textbook. To find Kafka, you don't read every page. You flip to the index at the back: Kafka, page three twelve. Done.",
+      "audio_path": "audio/b0c31c6a21734512.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "t1",
+      "scene": "BTree",
+      "text": "A database index works the same way, using a structure called a B tree. It's a sorted tree, wide and shallow.",
+      "audio_path": "audio/c54f84edc0079abd.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "t2",
+      "scene": "BTree",
+      "text": "The root holds a few keys that split the range. Everything before M goes left, everything after goes right.",
+      "audio_path": "audio/25d58d46d4ef67b6.wav",
+      "duration": 8.075
+    },
+    {
+      "id": "t3",
+      "scene": "BTree",
+      "text": "To find P: at the root, P is after M, go right. Next node, P is before R, go left. And we land on the leaf with P, and its row's location.",
+      "audio_path": "audio/ca244cca99fe4354.wav",
+      "duration": 11.075
+    },
+    {
+      "id": "t4",
+      "scene": "BTree",
+      "text": "Each node holds hundreds of keys, so even fifty lakh rows need only three or four hops.",
+      "audio_path": "audio/f2228b9db761a209.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "e1",
+      "scene": "Explain",
+      "text": "You can see this with EXPLAIN ANALYZE. Before the index: a sequential scan, around four thousand milliseconds.",
+      "speak": "You can see this with explain analyze. Before the index: a sequential scan, around four thousand milliseconds.",
+      "audio_path": "audio/19b9e1b4898e209f.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "e2",
+      "scene": "Explain",
+      "text": "Create an index on the phone column. Run it again: an index scan, under one millisecond.",
+      "audio_path": "audio/f2e4573238c0606b.wav",
+      "duration": 7.025
+    },
+    {
+      "id": "l1",
+      "scene": "Leaves",
+      "text": "Bonus: the leaves are linked in order. So a range, like all orders between two dates, finds the start, then just walks sideways.",
+      "audio_path": "audio/36b2b0e149bd0a66.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "c1",
+      "scene": "Cost",
+      "text": "So why not index everything? Every insert and update must also update every index, so writes get slower. And indexes take disk space.",
+      "audio_path": "audio/0493538f3dbaa567.wav",
+      "duration": 10.9
+    },
+    {
+      "id": "c2",
+      "scene": "Cost",
+      "text": "And an index on a column with only a few values, like a yes or no flag, barely helps. Index the columns you actually search and filter by.",
+      "audio_path": "audio/5ae521dce45cdd94.wav",
+      "duration": 10.875
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: an index is a sorted B tree, a few hops replace a full scan, and every index slows writes a little. Next up: transactions and ACID. Follow for part nineteen.",
+      "speak": "Recap: an index is a sorted B tree, a few hops replace a full scan, and every index slows writes a little. Next up: transactions and acid. Follow for part nineteen.",
+      "audio_path": "audio/4e393174ba9248d2.wav",
+      "duration": 13.325
+    }
+  ]
+}

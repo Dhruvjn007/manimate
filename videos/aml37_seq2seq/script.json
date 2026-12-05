@@ -1,0 +1,84 @@
+{
+  "title": "Seq2Seq and encoder-decoder",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Translate: mujhe chai pasand hai. In English: I like tea. Four words in, three words out, and the order changes completely.",
+      "audio_path": "audio/bc95bff288b819f1.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "One RNN that outputs a word for each input word can't do this. We need a sequence in, and a different sequence out. Seq to seq.",
+      "audio_path": "audio/424dfb7d0e93f04b.wav",
+      "duration": 8.975
+    },
+    {
+      "id": "e1",
+      "scene": "Encoder",
+      "text": "Part one, the encoder. An RNN reads the Hindi sentence word by word.",
+      "audio_path": "audio/2d48b67a8409187d.wav",
+      "duration": 5.9
+    },
+    {
+      "id": "e2",
+      "scene": "Encoder",
+      "text": "Its final hidden state is a single vector that sums up the whole sentence. This is the context vector, a compressed meaning.",
+      "audio_path": "audio/9f70e98fedd3930c.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "d1",
+      "scene": "Decoder",
+      "text": "Part two, the decoder. Another RNN starts from that context vector, and generates English one word at a time.",
+      "audio_path": "audio/c67c77257513f96d.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "d2",
+      "scene": "Decoder",
+      "text": "Each word it produces is fed back in as the next input. I... like... tea... and finally a special end token that says stop.",
+      "audio_path": "audio/4a9e6f4f9601581b.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "t1",
+      "scene": "Training",
+      "text": "During training, we use teacher forcing: feed the decoder the correct previous word, not its own guess, so early mistakes don't snowball.",
+      "audio_path": "audio/17c67e5f52ed24db.wav",
+      "duration": 9.8
+    },
+    {
+      "id": "b1",
+      "scene": "Bottleneck",
+      "text": "But there's a catch. The entire sentence, whether five words or fifty, must squeeze through that one fixed size vector.",
+      "audio_path": "audio/7bea2003169bf029.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "b2",
+      "scene": "Bottleneck",
+      "text": "Long sentences lose details, and translation quality drops sharply. The fix, next video, is attention.",
+      "audio_path": "audio/6a1f6bfa9163996d.wav",
+      "duration": 8.3
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. An encoder compresses the input into a context vector. A decoder unrolls it into the output, word by word.",
+      "audio_path": "audio/fb20e5ced2f73909.wav",
+      "duration": 9.725
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. In a summariser, what goes into the encoder, and what comes out of the decoder? Comment below. Next, attention, the idea that changed everything.",
+      "audio_path": "audio/46963ba59c705550.wav",
+      "duration": 10.975
+    }
+  ]
+}

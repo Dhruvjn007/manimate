@@ -1,0 +1,508 @@
+{
+  "title": "Koko Eating Bananas (LeetCode 875)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 23,
+    "lc": 875,
+    "title": "Koko Eating Bananas",
+    "topic": "Binary Search",
+    "diff": "Medium",
+    "hook": "Binary search on the ANSWER",
+    "follow": "Same trick: ship packages within\nD days (LeetCode 1011)?",
+    "hint": "search the ship capacity",
+    "next": "Median of Two Sorted Arrays (LeetCode 4)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode eight seventy five. Koko Eating Bananas.",
+      "speak": "LeetCode eight seventy five... Koko Eating Bananas.",
+      "audio_path": "audio/4f4b9a4edfb2c45f.wav",
+      "duration": 3.9
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "This one teaches a powerful idea: binary search not on an array, but on the answer itself.",
+      "audio_path": "audio/65814094e5488f51.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Koko has piles of bananas, and h hours. Each hour she picks one pile and eats up to k bananas from it. If the pile has fewer, she finishes it and waits.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            3,
+            6,
+            7,
+            11
+          ],
+          "y": 1.2,
+          "unit": 0.28,
+          "w": 1.0
+        },
+        {
+          "new": "tag",
+          "id": "h",
+          "text": "h = 8 hours",
+          "c": "yellow",
+          "y": 0.3,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/0c57583d64a380e6.wav",
+      "duration": 11.125
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "What's the slowest speed k that still finishes all bananas within h hours? Here it's four bananas per hour.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "minimum k = 4",
+          "c": "green",
+          "y": -0.6,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/97a7d58a168d0e9e.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "At speed four: one hour, two hours, two hours, three hours. Eight in total. Exactly in time.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "1 + 2 + 2 + 3 = 8",
+          "c": "green",
+          "y": -1.4,
+          "size": 34,
+          "at": 0.25
+        }
+      ],
+      "audio_path": "audio/be71cc0ea5f01249.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: try speed one, then two, then three, and so on, until the hours fit.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "k",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "y": 3.1,
+          "name": "k",
+          "index": false,
+          "size": 0.58,
+          "fs": 26
+        },
+        {
+          "hl": "k",
+          "i": 0,
+          "c": "red",
+          "at": 0.35
+        },
+        {
+          "hl": "k",
+          "i": 1,
+          "c": "red",
+          "at": 0.5
+        },
+        {
+          "hl": "k",
+          "i": 2,
+          "c": "red",
+          "at": 0.65
+        },
+        {
+          "hl": "k",
+          "i": 3,
+          "c": "green",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/2747670b7bf5ab79.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Each try sums over all n piles. The biggest pile could be a billion bananas. So O of max pile times n. Way too slow.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "hours(k) = \u03a3 ceil(pile / k)",
+          "c": "yellow",
+          "y": 1.8,
+          "size": 28,
+          "at": 0.2
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(max \u00b7 n)",
+          "space": "O(1)",
+          "y": 0.6,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/3f9eb4c88f5423d1.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Notice the pattern. Small speeds fail. Once a speed works, every faster speed also works. The answers look like no, no, no, yes, yes, yes.",
+      "do": [
+        {
+          "heading": "The idea: search the answer"
+        },
+        {
+          "new": "array",
+          "id": "k",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "y": 3.1,
+          "name": "k",
+          "index": false,
+          "size": 0.58,
+          "fs": 26
+        },
+        {
+          "hl": "k",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "red",
+          "at": 0.3
+        },
+        {
+          "hl": "k",
+          "i": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "c": "green",
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/25b301559d52f17a.wav",
+      "duration": 10.85
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "That's a sorted yes, no pattern. So binary search for the first yes, between one and the biggest pile.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "find the first 'yes'",
+          "c": "yellow",
+          "y": 1.9,
+          "at": 0.4
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "k in [1, max(piles)]",
+          "c": "blue",
+          "y": 1.0,
+          "size": 32,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/9fff2cb63f228500.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Like adjusting a shower's temperature: too cold, turn it up halfway. Too hot, turn it back halfway.",
+      "do": [],
+      "audio_path": "audio/e1df66d7813280fe.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Low one, high eleven. Try mid six: one, one, two, two. Six hours. That works, so try slower: high becomes six.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  h = 8"
+        },
+        {
+          "new": "array",
+          "id": "k",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "y": 2.9,
+          "index": false,
+          "size": 0.58,
+          "fs": 26
+        },
+        {
+          "new": "ptr",
+          "id": "lo",
+          "on": "k",
+          "i": 0,
+          "name": "lo",
+          "c": "blue",
+          "side": "down"
+        },
+        {
+          "new": "ptr",
+          "id": "hi",
+          "on": "k",
+          "i": 10,
+          "name": "hi",
+          "c": "purple",
+          "side": "down"
+        },
+        {
+          "new": "ptr",
+          "id": "m",
+          "on": "k",
+          "i": 5,
+          "name": "mid",
+          "at": 0.2
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "k=6: 1+1+2+2 = 6 \u2264 8 \u2713",
+          "c": "green",
+          "y": 0.8,
+          "size": 30,
+          "at": 0.45
+        },
+        {
+          "move": "hi",
+          "i": 5,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/23ff61e69a6abef7.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Mid three: one, two, three, four. Ten hours. Too slow, so low becomes four.",
+      "do": [
+        {
+          "move": "m",
+          "i": 2
+        },
+        {
+          "update": "e",
+          "text": "k=3: 1+2+3+4 = 10 > 8 \u2717",
+          "c": "red",
+          "at": 0.3
+        },
+        {
+          "move": "lo",
+          "i": 3,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/d8858cea6d342804.wav",
+      "duration": 6.075
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Mid five: eight hours, works, high is five. Mid four: eight hours, works, high is four. Low meets high. The answer is four.",
+      "do": [
+        {
+          "move": "m",
+          "i": 4
+        },
+        {
+          "update": "e",
+          "text": "k=5: 8 \u2264 8 \u2713",
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "move": "hi",
+          "i": 4
+        },
+        {
+          "move": "m",
+          "i": 3,
+          "at": 0.45
+        },
+        {
+          "update": "e",
+          "text": "k=4: 8 \u2264 8 \u2713",
+          "c": "green"
+        },
+        {
+          "move": "hi",
+          "i": 3
+        },
+        {
+          "hl": "k",
+          "i": 3,
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/4c5078e546f91ef7.wav",
+      "duration": 8.825
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: low is one, high is the biggest pile. Take the middle speed and count the hours with a ceiling division.",
+      "do": [
+        {
+          "heading": "Optimal: binary search on k"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "lo, hi = 1, max(piles)\nwhile lo < hi:\n  k = (lo + hi) // 2\n  hours = sum((p + k - 1) // k for p in piles)\n  if hours <= h: hi = k\n  else: lo = k + 1\nreturn lo",
+          "y": 2.7,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": 3,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/e770ff2041926398.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "If it fits, this speed is a candidate, so high becomes k. If not, low jumps past k. Return low.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 4
+        },
+        {
+          "focus": "c",
+          "i": 5,
+          "at": 0.45
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/83c2f06bbb7eeba2.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Log of max pile steps, each costing n. Time O of n log max. Space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log max)",
+          "space": "O(1)",
+          "y": -0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/d00ebefe61b600bc.wav",
+      "duration": 6.975
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: packages must be shipped within D days. What's the minimum ship capacity? Can you use the same trick?",
+      "audio_path": "audio/3bc10a9aabb2d154.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: binary search the capacity. Comment your solution... next up, Median of Two Sorted Arrays.",
+      "audio_path": "audio/bf0f3f70171afd3d.wav",
+      "duration": 7.3
+    }
+  ]
+}

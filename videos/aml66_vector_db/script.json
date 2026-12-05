@@ -1,0 +1,77 @@
+{
+  "title": "Vector databases and semantic search",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You search your college notices for: when is the fee deadline? The notice actually says: last date for payment of tuition charges. Not a single word matches. Keyword search finds nothing.",
+      "audio_path": "audio/32b98455511c407f.wav",
+      "duration": 13.5
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Semantic search finds it instantly, because it searches by meaning. Here's how.",
+      "audio_path": "audio/205eb4f6ef688cc1.wav",
+      "duration": 5.575
+    },
+    {
+      "id": "e1",
+      "scene": "Embed",
+      "text": "First, split every document into chunks, and turn each chunk into an embedding vector, the meaning vectors from video forty six.",
+      "audio_path": "audio/012e44a8eb6d80e7.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "e2",
+      "scene": "Embed",
+      "text": "When a question comes in, embed it with the same model. Then find the stored vectors closest to it, by cosine similarity. Those chunks are your results.",
+      "audio_path": "audio/dbc6186afd186a36.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "a1",
+      "scene": "ANN",
+      "text": "Comparing against every vector works for a few thousand. For ten million, it's too slow. So we use approximate nearest neighbour indexes.",
+      "audio_path": "audio/e3dce23cedd8058c.wav",
+      "duration": 9.875
+    },
+    {
+      "id": "a2",
+      "scene": "ANN",
+      "text": "A popular one is HNSW, a graph where each vector links to its neighbours. You hop greedily towards the query, like asking for directions, and reach the closest points in a few dozen steps. A tiny bit of accuracy traded for huge speed.",
+      "audio_path": "audio/8373b852adb9faf2.wav",
+      "duration": 17.65
+    },
+    {
+      "id": "d1",
+      "scene": "DB",
+      "text": "A vector database stores the vectors along with the original text and metadata, like date or department, so you can filter too. Popular choices: FAISS as a library, Chroma, Qdrant, Pinecone, and Postgres with pgvector.",
+      "audio_path": "audio/07272807cca8c4ec.wav",
+      "duration": 14.075
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "With Chroma: create a collection, add your notices, and query in plain English. It embeds everything for you, and the tuition charges notice comes back first.",
+      "audio_path": "audio/b0b762d18bad97de.wav",
+      "duration": 10.95
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Embed chunks, embed the query, find nearest neighbours fast with an index, and store it all in a vector database.",
+      "audio_path": "audio/61f7001bb1f41046.wav",
+      "duration": 9.225
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why might pure semantic search miss an exact roll number, like twenty three U C S one oh one? Comment below. Next, RAG from scratch.",
+      "audio_path": "audio/28b65d80309145ee.wav",
+      "duration": 10.925
+    }
+  ]
+}

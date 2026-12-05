@@ -1,0 +1,92 @@
+{
+  "title": "Docker for backend developers",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "It works on my machine. Your laptop has Node twenty. The server has Node sixteen, and is missing an image library. Deploy, and it crashes on the first request.",
+      "audio_path": "audio/7fa3f63159918887.wav",
+      "duration": 12.025
+    },
+    {
+      "id": "c1",
+      "scene": "Container",
+      "text": "Docker fixes this the way shipping containers fixed cargo. Pack everything the app needs into one standard box: your code, the exact Node version, and every system library.",
+      "audio_path": "audio/201496ebe06bf218.wav",
+      "duration": 12.675
+    },
+    {
+      "id": "c2",
+      "scene": "Container",
+      "text": "That box is an image. A running copy of it is a container. Unlike a virtual machine, containers share the host's kernel, so they start in a second and use little memory.",
+      "audio_path": "audio/fc2a70fa0ee716dd.wav",
+      "duration": 12.175
+    },
+    {
+      "id": "d1",
+      "scene": "Dockerfile",
+      "text": "You describe the image in a Dockerfile. Start from an official Node base image. Set a working folder.",
+      "audio_path": "audio/38fe67c1183064ae.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "d2",
+      "scene": "Dockerfile",
+      "text": "Copy just the package files, and install dependencies. Then copy the rest of your code.",
+      "audio_path": "audio/40d101ca242276f9.wav",
+      "duration": 6.325
+    },
+    {
+      "id": "d3",
+      "scene": "Dockerfile",
+      "text": "Finally, say which port the app uses, and the command that starts it.",
+      "audio_path": "audio/ebfaad94079aa897.wav",
+      "duration": 4.825
+    },
+    {
+      "id": "l1",
+      "scene": "Layers",
+      "text": "Why copy the package files separately? Each step becomes a cached layer. When you change only your code, Docker reuses the dependency layer, and rebuilds in seconds instead of minutes.",
+      "audio_path": "audio/80f3bde950b7b54b.wav",
+      "duration": 13.425
+    },
+    {
+      "id": "r1",
+      "scene": "Run",
+      "text": "Build it with docker build, and give it a name. Run it with docker run, mapping port three thousand from the container to your machine.",
+      "audio_path": "audio/3b2ab162eab1c314.wav",
+      "duration": 9.075
+    },
+    {
+      "id": "r2",
+      "scene": "Run",
+      "text": "And with Docker Compose, one file starts your API, Postgres and Redis together. A new teammate is running the whole stack in one command.",
+      "speak": "And with Docker Compose, one file starts your A P I, Postgres, and Reddis together. A new teammate is running the whole stack in one command.",
+      "audio_path": "audio/206300635af1007f.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Common mistakes. Huge images from a full base image: use a slim one. Secrets copied into the image, where anyone who pulls it can read them.",
+      "audio_path": "audio/5de389603b894f25.wav",
+      "duration": 10.15
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "Running as root, which is a risk if someone breaks in. And database data inside the container, which vanishes when the container is deleted. Use a volume for that.",
+      "audio_path": "audio/0fc1ccbf8476a949.wav",
+      "duration": 11.9
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: an image packs code and runtime together, a Dockerfile builds it in cached layers, and Compose runs the whole stack. Next up: config and secrets management. Follow for part forty three.",
+      "audio_path": "audio/c649bde15119b604.wav",
+      "duration": 12.975
+    }
+  ]
+}

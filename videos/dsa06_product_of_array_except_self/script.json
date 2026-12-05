@@ -1,0 +1,569 @@
+{
+  "title": "Product of Array Except Self (LeetCode 238)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 6,
+    "lc": 238,
+    "title": "Product of Array Except Self",
+    "topic": "Arrays & Hashing",
+    "diff": "Medium",
+    "hook": "Prefix and suffix, no division",
+    "follow": "If division WERE allowed,\nhow would you handle zeros?",
+    "hint": "count the zeros first",
+    "next": "Longest Consecutive Sequence (LeetCode 128)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two thirty eight. Product of Array Except Self.",
+      "speak": "LeetCode two thirty eight... Product of Array Except Self.",
+      "audio_path": "audio/091c87e7dd33d9a4.wav",
+      "duration": 4.525
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "This one introduces prefix and suffix products, an idea you'll reuse in dozens of array problems.",
+      "audio_path": "audio/197fda67d4cdbc67.wav",
+      "duration": 7.475
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array of numbers. For every position, return the product of all the other numbers.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": 3.3,
+          "name": "nums"
+        },
+        {
+          "new": "array",
+          "id": "o",
+          "values": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 1.7,
+          "name": "out",
+          "c": "green",
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/9052b726a249bcc3.wav",
+      "duration": 6.6
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "For index zero, skip the one: two times three times four is twenty four. For index one, one times three times four is twelve. Then eight, then six.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            1,
+            2,
+            3
+          ],
+          "c": "yellow",
+          "at": 0.05
+        },
+        {
+          "set": "o",
+          "i": 0,
+          "v": 24,
+          "at": 0.3
+        },
+        {
+          "reset": "a"
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            2,
+            3
+          ],
+          "c": "yellow",
+          "at": 0.4
+        },
+        {
+          "set": "o",
+          "i": 1,
+          "v": 12,
+          "at": 0.65
+        },
+        {
+          "reset": "a"
+        },
+        {
+          "set": "o",
+          "i": 2,
+          "v": 8,
+          "at": 0.8
+        },
+        {
+          "set": "o",
+          "i": 3,
+          "v": 6,
+          "at": 0.9
+        }
+      ],
+      "audio_path": "audio/7abce0b6e840d83e.wav",
+      "duration": 11.0
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "The catch: you can't use division, and it must run in O of n time.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r1",
+          "text": "no division",
+          "c": "red",
+          "y": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "r2",
+          "text": "O(n) time",
+          "c": "yellow",
+          "y": -0.5,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/8282a59b07441ab2.wav",
+      "duration": 5.15
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: for each index, loop over the whole array and multiply everything except that index.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": 3.1,
+          "name": "nums"
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 2,
+          "name": "i",
+          "at": 0.3
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            3
+          ],
+          "c": "yellow",
+          "at": 0.6
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "1 \u00d7 2 \u00d7 4 = 8",
+          "c": "yellow",
+          "y": 1.5
+        }
+      ],
+      "audio_path": "audio/3cc2a5a184009b37.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "That's n numbers, each needing n multiplications. Time O of n squared, space O of one besides the output.",
+      "do": [
+        {
+          "new": "code",
+          "id": "c",
+          "code": "for i in range(n):\n  p = 1\n  for j in range(n):\n    if j != i: p *= nums[j]\n  out[i] = p",
+          "y": -0.1,
+          "size": 24
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(1)",
+          "y": -1.6,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/d6a141082a771637.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Look closer at what we want. The product except index i is just everything to the LEFT of i, times everything to the RIGHT of i.",
+      "do": [
+        {
+          "heading": "The idea: left \u00d7 right"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": 3.3
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 2,
+          "name": "i",
+          "side": "down",
+          "at": 0.3
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1
+          ],
+          "c": "blue",
+          "at": 0.55
+        },
+        {
+          "hl": "a",
+          "i": [
+            3
+          ],
+          "c": "purple",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/3932e43b0021223d.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Left of index two is one times two, which is two. Right of it is just four. Two times four is eight. Correct!",
+      "do": [
+        {
+          "new": "eq",
+          "id": "l",
+          "text": "left = 2",
+          "c": "blue",
+          "y": 1.5,
+          "x": -1.8,
+          "size": 34,
+          "at": 0.15
+        },
+        {
+          "new": "eq",
+          "id": "r",
+          "text": "right = 4",
+          "c": "purple",
+          "y": 1.5,
+          "x": 1.8,
+          "size": 34,
+          "at": 0.45
+        },
+        {
+          "new": "eq",
+          "id": "p",
+          "text": "2 \u00d7 4 = 8",
+          "c": "green",
+          "y": 0.4,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/dae21d9bcf8abd6c.wav",
+      "duration": 8.075
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "And all the left products can be built in one sweep, each from the one before. Same for the right, sweeping backwards.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "prefix sweep  \u2192    \u2190  suffix sweep",
+          "c": "yellow",
+          "y": -0.8,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/4d4e9e648a2169e8.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Sweep left to right with a running product, starting at one. Each slot gets the product of everything before it. One, one, two, six.",
+      "do": [
+        {
+          "heading": "Two sweeps"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": 3.3,
+          "name": "nums"
+        },
+        {
+          "new": "array",
+          "id": "pre",
+          "values": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 1.9,
+          "name": "left",
+          "c": "blue",
+          "at": 0.15
+        },
+        {
+          "set": "pre",
+          "i": 0,
+          "v": 1,
+          "at": 0.6
+        },
+        {
+          "set": "pre",
+          "i": 1,
+          "v": 1,
+          "at": 0.7
+        },
+        {
+          "set": "pre",
+          "i": 2,
+          "v": 2,
+          "at": 0.8
+        },
+        {
+          "set": "pre",
+          "i": 3,
+          "v": 6,
+          "at": 0.9
+        }
+      ],
+      "audio_path": "audio/16d54c932d6d53e3.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Now sweep right to left. Products of everything after each slot: twenty four, twelve, four, one.",
+      "do": [
+        {
+          "new": "array",
+          "id": "suf",
+          "values": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 0.5,
+          "name": "right",
+          "c": "purple"
+        },
+        {
+          "set": "suf",
+          "i": 3,
+          "v": 1,
+          "at": 0.45
+        },
+        {
+          "set": "suf",
+          "i": 2,
+          "v": 4,
+          "at": 0.6
+        },
+        {
+          "set": "suf",
+          "i": 1,
+          "v": 12,
+          "at": 0.75
+        },
+        {
+          "set": "suf",
+          "i": 0,
+          "v": 24,
+          "at": 0.88
+        }
+      ],
+      "audio_path": "audio/db637a135bdcbc4c.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Multiply them slot by slot. Twenty four, twelve, eight, six. That's our answer, with no division anywhere.",
+      "do": [
+        {
+          "new": "array",
+          "id": "o",
+          "values": [
+            24,
+            12,
+            8,
+            6
+          ],
+          "y": -0.9,
+          "name": "out",
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "hl": "o",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "c": "green",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/ae258e4a5693d41e.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "We can even skip the extra arrays. First, fill out with the left products using a running variable.",
+      "do": [
+        {
+          "heading": "Optimal: prefix \u00d7 suffix"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "out = [1] * n\nleft = 1\nfor i in range(n):\n  out[i] = left\n  left *= nums[i]\nright = 1\nfor i in range(n - 1, -1, -1):\n  out[i] *= right\n  right *= nums[i]\nreturn out",
+          "y": 2.3,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3,
+            4
+          ],
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/c66cd5c27a781cb8.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Then sweep backwards with a second running variable, multiplying the right products straight into out.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 5
+        },
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7,
+            8
+          ],
+          "at": 0.4
+        },
+        {
+          "focus": "c",
+          "i": 9,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/875ba0129bece65b.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Two passes, so time is O of n. And apart from the output, we only use two variables, so space is O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1) extra",
+          "y": -1.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/f7ca0b1ee7448daa.wav",
+      "duration": 8.3
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: suppose division WAS allowed. How would you handle zeros in the array?",
+      "audio_path": "audio/45ea21460e46341f.wav",
+      "duration": 5.975
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: what changes with one zero, versus two? Tell me in the comments... next up, Longest Consecutive Sequence.",
+      "audio_path": "audio/eddf2e833fcc7717.wav",
+      "duration": 8.225
+    }
+  ]
+}

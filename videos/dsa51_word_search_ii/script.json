@@ -1,0 +1,664 @@
+{
+  "title": "Word Search II (LeetCode 212)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 51,
+    "lc": 212,
+    "title": "Word Search II",
+    "topic": "Tries",
+    "diff": "Hard",
+    "hook": "DFS the board, guided by a trie",
+    "follow": "Why does deleting found words\nfrom the trie speed it up?",
+    "hint": "dead branches stop being explored",
+    "next": "Number of Islands (LeetCode 200)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two twelve. Word Search Two.",
+      "speak": "LeetCode two twelve... Word Search Two.",
+      "audio_path": "audio/1e4898d9687627e1.wav",
+      "duration": 3.525
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Word Search, but now with a whole list of words. Backtracking and a trie team up.",
+      "audio_path": "audio/1090c41be373d9ef.wav",
+      "duration": 5.35
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a grid of letters and a list of words. Return every word that can be traced on the grid through adjacent cells, without reusing a cell.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              "o",
+              "a",
+              "a",
+              "n"
+            ],
+            [
+              "e",
+              "t",
+              "a",
+              "e"
+            ],
+            [
+              "i",
+              "h",
+              "k",
+              "r"
+            ],
+            [
+              "i",
+              "f",
+              "l",
+              "v"
+            ]
+          ],
+          "y": 2.7,
+          "size": 0.85
+        },
+        {
+          "new": "bag",
+          "id": "w",
+          "name": "words",
+          "values": [
+            "oath",
+            "pea",
+            "eat",
+            "rain"
+          ],
+          "y": 0.3,
+          "w": 5.2,
+          "h": 0.9,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/2da1773718a547e3.wav",
+      "duration": 9.825
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Oath is there: o, a, t, h. And eat: e, a, t. Pea and rain are not. So the answer is oath and eat.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "c": "yellow",
+          "at": 0.4
+        },
+        {
+          "flash": "w",
+          "k": "oath",
+          "c": "green",
+          "at": 0.7
+        },
+        {
+          "flash": "w",
+          "k": "eat",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/84d9618f740e0c18.wav",
+      "duration": 8.05
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: run the Word Search algorithm once for every word.",
+      "do": [
+        {
+          "heading": "Brute force: one search per word"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "for each word: DFS whole board",
+          "c": "yellow",
+          "y": 3.3,
+          "size": 30,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/976d413b44990e90.wav",
+      "duration": 4.975
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "With thousands of words, we scan the board thousands of times, re-walking the same prefixes again and again. O of W times m times n times three to the L.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(W \u00b7 m\u00b7n \u00b7 3\u1d38)",
+          "space": "O(L)",
+          "y": 2.1,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/f5bbf38770783cbf.wav",
+      "duration": 11.15
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Put all the words into one trie. Then DFS the board just once from each cell, walking down the trie at the same time.",
+      "do": [
+        {
+          "heading": "The idea: board DFS + trie"
+        },
+        {
+          "new": "graph",
+          "id": "t",
+          "nodes": {
+            "r": [
+              0,
+              0
+            ],
+            "o": [
+              -2.2,
+              -0.9
+            ],
+            "p": [
+              0,
+              -0.9
+            ],
+            "e": [
+              1.6,
+              -0.9
+            ],
+            "r2": [
+              2.9,
+              -0.9
+            ],
+            "oa": [
+              -2.2,
+              -1.8
+            ],
+            "pe": [
+              0,
+              -1.8
+            ],
+            "ea": [
+              1.6,
+              -1.8
+            ],
+            "ra": [
+              2.9,
+              -1.8
+            ],
+            "oat": [
+              -2.2,
+              -2.7
+            ],
+            "pea": [
+              0,
+              -2.7
+            ],
+            "eat": [
+              1.6,
+              -2.7
+            ],
+            "rai": [
+              2.9,
+              -2.7
+            ],
+            "oath": [
+              -2.2,
+              -3.6
+            ],
+            "rain": [
+              2.9,
+              -3.6
+            ]
+          },
+          "labels": {
+            "r": "\u00b7",
+            "r2": "r",
+            "oa": "a",
+            "pe": "e",
+            "ea": "a",
+            "ra": "a",
+            "oat": "t",
+            "pea": "a",
+            "eat": "t",
+            "rai": "i",
+            "oath": "h",
+            "rain": "n"
+          },
+          "edges": [
+            [
+              "r",
+              "o"
+            ],
+            [
+              "r",
+              "p"
+            ],
+            [
+              "r",
+              "e"
+            ],
+            [
+              "r",
+              "r2"
+            ],
+            [
+              "o",
+              "oa"
+            ],
+            [
+              "p",
+              "pe"
+            ],
+            [
+              "e",
+              "ea"
+            ],
+            [
+              "r2",
+              "ra"
+            ],
+            [
+              "oa",
+              "oat"
+            ],
+            [
+              "pe",
+              "pea"
+            ],
+            [
+              "ea",
+              "eat"
+            ],
+            [
+              "ra",
+              "rai"
+            ],
+            [
+              "oat",
+              "oath"
+            ],
+            [
+              "rai",
+              "rain"
+            ]
+          ],
+          "y": 4.1,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/fbf56700c5ee9555.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "If the letters so far aren't a prefix of ANY word, the trie has no child for the next letter, and we stop immediately. One walk serves every word at once.",
+      "do": [
+        {
+          "hl": "t",
+          "i": [
+            "oath",
+            "pea",
+            "eat",
+            "rain"
+          ],
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "no trie child  \u2192  prune",
+          "c": "red",
+          "y": -0.6,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/d1d009de139fa484.wav",
+      "duration": 10.8
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Start at o. The trie has o. Move to a: o, a is a prefix. Then t, then h. The node is a word end: found oath!",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              "o",
+              "a",
+              "a",
+              "n"
+            ],
+            [
+              "e",
+              "t",
+              "a",
+              "e"
+            ],
+            [
+              "i",
+              "h",
+              "k",
+              "r"
+            ],
+            [
+              "i",
+              "f",
+              "l",
+              "v"
+            ]
+          ],
+          "y": 2.7,
+          "size": 0.85
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "prefix: o",
+          "c": "yellow",
+          "y": -0.3,
+          "size": 32
+        },
+        {
+          "hl": "g",
+          "i": [
+            0,
+            0
+          ],
+          "c": "yellow",
+          "at": 0.15
+        },
+        {
+          "hl": "g",
+          "i": [
+            0,
+            1
+          ],
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "update": "e",
+          "text": "prefix: oa",
+          "c": "yellow"
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            1
+          ],
+          "c": "yellow",
+          "at": 0.45
+        },
+        {
+          "update": "e",
+          "text": "prefix: oat",
+          "c": "yellow"
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            1
+          ],
+          "c": "green",
+          "at": 0.6
+        },
+        {
+          "update": "e",
+          "text": "oath  \u2713 found",
+          "c": "green"
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/b10c80c34c2460c4.wav",
+      "duration": 8.15
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "From i, the trie has no word starting with i. Prune instantly, no exploring. That's where the speedup comes from.",
+      "do": [
+        {
+          "reset": "g",
+          "at": 0.05
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            0
+          ],
+          "c": "red",
+          "at": 0.15
+        },
+        {
+          "update": "e",
+          "text": "prefix: i  \u2192  not in trie",
+          "c": "red"
+        }
+      ],
+      "audio_path": "audio/3728c4c4ef9febaf.wav",
+      "duration": 7.95
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "From e: e, a, t. Found eat. Pea and rain never complete, so the answer is oath and eat.",
+      "do": [
+        {
+          "reset": "g",
+          "at": 0.05
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            3
+          ],
+          "c": "yellow",
+          "at": 0.15
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            2
+          ],
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            1
+          ],
+          "c": "green",
+          "at": 0.35
+        },
+        {
+          "update": "e",
+          "text": "eat  \u2713 found",
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "[oath, eat]",
+          "c": "green",
+          "y": -1.2,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/5cb83822ff0abf4e.wav",
+      "duration": 6.625
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: insert all words into a trie, storing the full word at its end node. Then DFS from each cell with the trie root.",
+      "do": [
+        {
+          "heading": "Trie + backtracking"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def dfs(r, c, node):\n  ch = board[r][c]\n  if ch not in node.kids: return\n  nxt = node.kids[ch]\n  if nxt.word: res.append(nxt.word); nxt.word = None\n  board[r][c] = '#'\n  for dr, dc in dirs:\n    nr, nc = r + dr, c + dc\n    if 0 <= nr < m and 0 <= nc < n: dfs(nr, nc, nxt)\n  board[r][c] = ch\nfor r in range(m):\n  for c in range(n): dfs(r, c, root)",
+          "y": 2.3,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            10,
+            11
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/05af23660f4e3426.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "No child for this letter: return. If this node ends a word, record it and clear it so it's not found twice. Mark, explore the four neighbours, unmark.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 4,
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/ea0b6886607a4b49.wav",
+      "duration": 10.575
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Worst case O of m times n times three to the L, but now only once, not once per word. Space O of the total letters in the trie.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(m\u00b7n\u00b73\u1d38)",
+          "space": "O(total chars)",
+          "y": -1.4,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/b932c57a06b323ca.wav",
+      "duration": 10.075
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: why does deleting a found word from the trie, and pruning empty nodes, make this much faster?",
+      "audio_path": "audio/4be471b5ebdb7f78.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Comment your answer below... next up, the Graphs section, starting with Number of Islands.",
+      "audio_path": "audio/ac1f0e350ccbae0b.wav",
+      "duration": 6.15
+    }
+  ]
+}

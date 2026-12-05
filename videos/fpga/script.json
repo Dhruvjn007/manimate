@@ -1,0 +1,253 @@
+{
+  "title": "FPGAs: hardware you can rewrite",
+  "tts_provider": "local",
+  "segments": [
+    {
+      "id": "p1",
+      "scene": "Problem",
+      "text": "Your server sits on a network link pushing ten million packets every second. Each one needs to be checked, filtered, and passed on.",
+      "audio_path": "audio/381343045d2124f4.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "p2",
+      "scene": "Problem",
+      "text": "The CPU works through them one instruction at a time. The queue fills... the server falls behind... and packets start arriving too late to matter.",
+      "audio_path": "audio/bf774a5bc3ca6d53.wav",
+      "duration": 10.45
+    },
+    {
+      "id": "p3",
+      "scene": "Problem",
+      "text": "For a stock trader or a firewall, a few microseconds late is the same as wrong. So what do you do when even a fast CPU isn't fast enough?",
+      "audio_path": "audio/48273e9c7959483e.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "a1",
+      "scene": "Analogy",
+      "text": "Picture a kitchen. A CPU is one brilliant chef reading a recipe. It can cook anything... but one step at a time.",
+      "audio_path": "audio/3a33100481060917.wav",
+      "duration": 8.975
+    },
+    {
+      "id": "a2",
+      "scene": "Analogy",
+      "text": "An ASIC is a factory line built for one dish. Incredibly fast. But changing the dish means building a new factory, which costs millions and takes years.",
+      "speak": "An A sick is a factory line built for one dish. Incredibly fast. But changing the dish means building a new factory, which costs millions and takes years.",
+      "audio_path": "audio/c1f2fdb8fd2a0a65.wav",
+      "duration": 11.525
+    },
+    {
+      "id": "a3",
+      "scene": "Analogy",
+      "text": "An FPGA is a factory line made of LEGO. It's fast like a factory, but you can tear it down and rebuild it overnight.",
+      "speak": "An F P G A is a factory line made of LEGO. It's fast like a factory, but you can tear it down and rebuild it overnight.",
+      "audio_path": "audio/2a9bb12bb5343bd4.wav",
+      "duration": 9.075
+    },
+    {
+      "id": "f1",
+      "scene": "Fabric",
+      "text": "FPGA stands for field programmable gate array. Field programmable just means you can rewire it after it ships. So what's inside?",
+      "speak": "F P G A stands for field programmable gate array. Field programmable just means you can rewire it after it ships. So what's inside?",
+      "audio_path": "audio/34b4611a1c0dd358.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "f2",
+      "scene": "Fabric",
+      "text": "A grid of thousands of tiny logic blocks. On their own, none of them does anything yet.",
+      "audio_path": "audio/4c9b418a50e33ce0.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "f3",
+      "scene": "Fabric",
+      "text": "Between them runs a mesh of wires, with switches at every crossing. Flip the switches, and you decide which blocks talk to which.",
+      "audio_path": "audio/3a4dfac3e127aca5.wav",
+      "duration": 9.05
+    },
+    {
+      "id": "f4",
+      "scene": "Fabric",
+      "text": "And around the edge are the pins, where data comes in from the outside world and goes back out.",
+      "audio_path": "audio/a601ba251fdf21df.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "l1",
+      "scene": "LUT",
+      "text": "Let's zoom into one logic block. Its heart is a lookup table... a LUT. Think of it as a tiny cheat sheet.",
+      "speak": "Let's zoom into one logic block. Its heart is a lookup table... a lut. Think of it as a tiny cheat sheet.",
+      "audio_path": "audio/54b03221adb40364.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "l2",
+      "scene": "LUT",
+      "text": "With two inputs, there are only four possible combinations. The table stores one answer bit for each.",
+      "audio_path": "audio/f8e9322c18723b18.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "l3",
+      "scene": "LUT",
+      "text": "Load zero, zero, zero, one, and the output is one only when both inputs are one. That's an AND gate.",
+      "audio_path": "audio/584dcb9819d55597.wav",
+      "duration": 8.05
+    },
+    {
+      "id": "l4",
+      "scene": "LUT",
+      "text": "Now load zero, one, one, zero. Same box, no new hardware... and it's an XOR gate. Any logic at all is just a lookup.",
+      "audio_path": "audio/55c1f417fde2ed95.wav",
+      "duration": 9.125
+    },
+    {
+      "id": "l5",
+      "scene": "LUT",
+      "text": "Real chips use bigger tables, usually six inputs, and they pair each one with a tiny memory cell called a flip-flop that holds a value between clock ticks.",
+      "audio_path": "audio/ad3bc2e733c9f12c.wav",
+      "duration": 11.375
+    },
+    {
+      "id": "b1",
+      "scene": "Bitstream",
+      "text": "So how do you program it? You don't write a list of instructions. You describe a circuit, in a hardware language like Verilog.",
+      "speak": "So how do you program it? You don't write a list of instructions. You describe a circuit, in a hardware language like Verr-ilog.",
+      "audio_path": "audio/1f965724010783d5.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "b2",
+      "scene": "Bitstream",
+      "text": "Synthesis turns that description into lookup tables and flip-flops. Place and route decides which physical blocks to use, and which wires join them.",
+      "audio_path": "audio/ae6cb967a89eb87a.wav",
+      "duration": 10.475
+    },
+    {
+      "id": "b3",
+      "scene": "Bitstream",
+      "text": "The result is a bitstream: every table entry and every switch setting on the chip. Load it in, and in a fraction of a second, the chip becomes your circuit.",
+      "audio_path": "audio/fdf5ddfeaa6429e6.wav",
+      "duration": 10.7
+    },
+    {
+      "id": "x1",
+      "scene": "Parallel",
+      "text": "Here's why that's fast. Say every packet goes through four steps: parse, check, hash, send.",
+      "audio_path": "audio/67fcb51b8f38c8bd.wav",
+      "duration": 6.35
+    },
+    {
+      "id": "x2",
+      "scene": "Parallel",
+      "text": "A CPU core runs those steps in sequence, packet after packet. While it's hashing, nothing is being parsed.",
+      "audio_path": "audio/3c706044a0cd9273.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "x3",
+      "scene": "Parallel",
+      "text": "On an FPGA, each step is its own piece of circuit. On every clock tick, all four stages work at once, each on a different packet. That's a pipeline.",
+      "audio_path": "audio/0e8cbd493b2c23a5.wav",
+      "duration": 10.975
+    },
+    {
+      "id": "x4",
+      "scene": "Parallel",
+      "text": "And because it's wired, not scheduled, it takes the exact same number of ticks every time. No cache misses, no operating system getting in the way. Fast... and predictable.",
+      "audio_path": "audio/d0a356a6b61e7fcf.wav",
+      "duration": 12.75
+    },
+    {
+      "id": "s1",
+      "scene": "InTheSystem",
+      "text": "So where does this fit in a real system? Usually right on the network card, between the internet and your servers.",
+      "audio_path": "audio/2ceed8a7a72ff311.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "s2",
+      "scene": "InTheSystem",
+      "text": "The FPGA handles the hot path: dropping bad traffic, encrypting, compressing. Only the packets that matter reach the CPU, which is now free to run your actual application.",
+      "speak": "The F P G A handles the hot path: dropping bad traffic, encrypting, compressing. Only the packets that matter reach the CPU, which is now free to run your actual application.",
+      "audio_path": "audio/91ab8ee6c40f9763.wav",
+      "duration": 13.375
+    },
+    {
+      "id": "s3",
+      "scene": "InTheSystem",
+      "text": "Microsoft put FPGAs into its data center servers to speed up Bing search and Azure networking. Trading firms use them to react to the market in well under a microsecond.",
+      "speak": "Microsoft put F P G A's into its data center servers to speed up Bing search and Azure networking. Trading firms use them to react to the market in well under a microsecond.",
+      "audio_path": "audio/9f9dda2eb5979a93.wav",
+      "duration": 12.7
+    },
+    {
+      "id": "t1",
+      "scene": "TimingFailure",
+      "text": "But hardware has its own way of failing. Between two flip-flops, a signal has exactly one clock tick to arrive.",
+      "audio_path": "audio/8221035901a494f5.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "t2",
+      "scene": "TimingFailure",
+      "text": "If the path is too long, the tick fires before the signal gets there. The circuit captures garbage. That's a timing violation.",
+      "audio_path": "audio/40da5af352dfcebc.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "t3",
+      "scene": "TimingFailure",
+      "text": "The fix is to split the path with an extra flip-flop in the middle, so each hop fits in one tick. Or you slow down the clock for the whole design.",
+      "audio_path": "audio/8cf4eba3471cc4f2.wav",
+      "duration": 9.925
+    },
+    {
+      "id": "t4",
+      "scene": "TimingFailure",
+      "text": "And every fix means another rebuild. Place and route on a big design can take hours. Compare that with a few seconds to recompile software.",
+      "audio_path": "audio/595772c2b08db1f3.wav",
+      "duration": 10.525
+    },
+    {
+      "id": "w1",
+      "scene": "Tradeoffs",
+      "text": "So how does it compare? A CPU is flexible and easy to program, but it works mostly step by step.",
+      "audio_path": "audio/0c9d265b9da118a8.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "w2",
+      "scene": "Tradeoffs",
+      "text": "A GPU is great at huge batches of the same math, like training AI models. But it's built for throughput, not for reacting to one packet in a few hundred nanoseconds.",
+      "audio_path": "audio/61291a9d4046bdeb.wav",
+      "duration": 12.725
+    },
+    {
+      "id": "w3",
+      "scene": "Tradeoffs",
+      "text": "An FPGA gives you custom, predictable hardware you can change. An ASIC is faster and cheaper per chip still, but only once you're shipping millions and your design is final.",
+      "speak": "An F P G A gives you custom, predictable hardware you can change. An A sick is faster and cheaper per chip still, but only once you're shipping millions and your design is final.",
+      "audio_path": "audio/8e3550ce1b84b7aa.wav",
+      "duration": 13.1
+    },
+    {
+      "id": "w4",
+      "scene": "Tradeoffs",
+      "text": "So when should you not reach for one? If your logic changes every week. If nobody on your team writes hardware. Or if your work is mostly big floating point math... a GPU will win, and be far easier.",
+      "audio_path": "audio/6294ad88b57a09f8.wav",
+      "duration": 14.375
+    },
+    {
+      "id": "r1",
+      "scene": "Recap",
+      "text": "To recap. An FPGA is hardware you can rewrite. It's fast because everything runs in parallel, and predictable because it's wired, not scheduled. The price is a slow build loop and rare skills. Use it for the hot path... and nowhere else.",
+      "speak": "To recap. An F P G A is hardware you can rewrite. It's fast because everything runs in parallel, and predictable because it's wired, not scheduled. The price is a slow build loop and rare skills. Use it for the hot path... and nowhere else.",
+      "audio_path": "audio/74770138b1559b17.wav",
+      "duration": 17.9
+    }
+  ]
+}

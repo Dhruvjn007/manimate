@@ -1,0 +1,70 @@
+{
+  "title": "How LLMs are trained: pretraining with next-token prediction",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Before a chatbot ever talks to you, it reads trillions of words. Websites, books, Wikipedia, code. And it learns from all of it with one single task: guess the next token.",
+      "audio_path": "audio/fe27d20ae9217837.wav",
+      "duration": 11.65
+    },
+    {
+      "id": "n1",
+      "scene": "Next",
+      "text": "Take the text: the capital of India is New Delhi. Show the model, the capital of India is, and ask for the next token. It predicts New. Then New Delhi.",
+      "audio_path": "audio/155be3cb9d9223f4.wav",
+      "duration": 10.85
+    },
+    {
+      "id": "n2",
+      "scene": "Next",
+      "text": "Every position in every document is a free training example. No humans needed to label anything. This is called self supervised learning. The loss is cross entropy on the true next token.",
+      "audio_path": "audio/fd16bed746bac24c.wav",
+      "duration": 13.85
+    },
+    {
+      "id": "w1",
+      "scene": "Why",
+      "text": "Why does such a simple game create something smart? To predict well, the model has to learn grammar, facts, and patterns of reasoning. To guess the last line of a mystery novel, you need to understand the plot.",
+      "audio_path": "audio/3978b499b5d6a34a.wav",
+      "duration": 14.4
+    },
+    {
+      "id": "s1",
+      "scene": "Scale",
+      "text": "The scale is enormous. Modern models train on around fifteen trillion tokens, on thousands of GPUs, for weeks or months, costing many millions of dollars.",
+      "audio_path": "audio/aa0059459ecea1f6.wav",
+      "duration": 12.425
+    },
+    {
+      "id": "d1",
+      "scene": "Data",
+      "text": "The data is cleaned heavily first: remove duplicates, filter out low quality and toxic pages, strip personal information, and mix in plenty of code and maths.",
+      "audio_path": "audio/0ef4cee5b8159fe0.wav",
+      "duration": 11.9
+    },
+    {
+      "id": "b1",
+      "scene": "Base",
+      "text": "The result is a base model: a brilliant autocomplete. Ask it, what is the capital of France? and it might just continue with, what is the capital of Germany? It doesn't know it should answer you. That comes next, with instruction tuning.",
+      "audio_path": "audio/f61d61337b600217.wav",
+      "duration": 15.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Pretraining means predicting the next token over a gigantic, cleaned dataset. It produces a powerful but unhelpful base model.",
+      "audio_path": "audio/b60f6bf1afe43422.wav",
+      "duration": 10.525
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why does predicting the next word force a model to learn facts about the world? Comment below. Next, scaling laws.",
+      "audio_path": "audio/887bbd3ca0a3966d.wav",
+      "duration": 9.4
+    }
+  ]
+}

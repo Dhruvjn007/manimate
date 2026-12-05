@@ -1,0 +1,138 @@
+{
+  "title": "What happens when you type a URL",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "It's dinner time. You type zomato.com and hit enter. A third of a second later, the menu is on your screen.",
+      "audio_path": "audio/1be9540aea170260.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "In that blink, four separate things happened. Every backend developer should know all four.",
+      "audio_path": "audio/7115412e0f93b8fa.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "a1",
+      "scene": "Analogy",
+      "text": "Think of sending a courier. First you find the address. Then you call ahead to check someone's home.",
+      "speak": "Think of sending a courier. First you find the address. Then you call ahead, to check someone's home.",
+      "audio_path": "audio/77f3535cac405307.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "a2",
+      "scene": "Analogy",
+      "text": "You lock the parcel so nobody can peek. And finally, you hand over the letter. On the internet, those are DNS, TCP, TLS and HTTP.",
+      "speak": "You lock the parcel so nobody can peek. And finally, you hand over the letter. On the internet, those are D N S, T C P, T L S, and H T T P.",
+      "audio_path": "audio/939f203a406b2783.wav",
+      "duration": 11.4
+    },
+    {
+      "id": "d1",
+      "scene": "DNS",
+      "text": "Step one, DNS. Your phone only knows the name zomato.com, but computers connect using numbers called IP addresses.",
+      "speak": "Step one, D N S. Your phone only knows the name zomato dot com, but computers connect using numbers, called I P addresses.",
+      "audio_path": "audio/2bbb06e67689b5e0.wav",
+      "duration": 9.1
+    },
+    {
+      "id": "d2",
+      "scene": "DNS",
+      "text": "So it asks a resolver, usually run by Jio or Airtel, and gets the number back. Next time, it's cached, so this step is instant.",
+      "speak": "So it asks a resolver, usually run by Jio or Airtel, and gets the number back. Next time, it's cached... so this step is instant.",
+      "audio_path": "audio/403ed8441123597c.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "t1",
+      "scene": "TCP",
+      "text": "Step two, TCP. Before sending anything, your phone and the server shake hands. Syn... syn ack... ack.",
+      "speak": "Step two, T C P. Before sending anything, your phone and the server shake hands. Sin... sin ack... ack.",
+      "audio_path": "audio/d6471c2789b12fef.wav",
+      "duration": 7.275
+    },
+    {
+      "id": "t2",
+      "scene": "TCP",
+      "text": "That's one full round trip, just to agree that both sides are listening and ready to receive data in order.",
+      "audio_path": "audio/38d63c47d2077c62.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "s1",
+      "scene": "TLS",
+      "text": "Step three, TLS. The server sends its certificate, a kind of ID card, proving it really is Zomato and not a fake.",
+      "speak": "Step three, T L S. The server sends its certificate, a kind of I D card, proving it really is Zomato, and not a fake.",
+      "audio_path": "audio/2adf94e0a9551fcd.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "s2",
+      "scene": "TLS",
+      "text": "Then both sides agree on a secret key. From here on, everything is encrypted. That's the padlock in your browser.",
+      "audio_path": "audio/1ab13976b60d9bd9.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "p1",
+      "scene": "HTTP",
+      "text": "Step four, finally, HTTP. Your phone sends a request: get the home page.",
+      "speak": "Step four, finally, H T T P. Your phone sends a request: get the home page.",
+      "audio_path": "audio/c33f16e8cc2827c0.wav",
+      "duration": 6.15
+    },
+    {
+      "id": "p2",
+      "scene": "HTTP",
+      "text": "The server replies with status 200, meaning OK, plus the HTML. Your browser draws the page.",
+      "speak": "The server replies with status two hundred, meaning okay, plus the H T M L. Your browser draws the page.",
+      "audio_path": "audio/b5ae59e25b72983b.wav",
+      "duration": 8.175
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "This matters when things break, because each step fails differently. Site can't be reached? DNS failed. Connection timed out? TCP never got an answer.",
+      "speak": "This matters when things break, because each step fails differently. Site can't be reached? D N S failed. Connection timed out? T C P never got an answer.",
+      "audio_path": "audio/766422894902d9af.wav",
+      "duration": 11.425
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "Not secure warning? TLS rejected the certificate. And a 404 or 500 means you made it all the way, and the server itself said no.",
+      "speak": "Not secure warning? T L S rejected the certificate. And a four oh four, or five hundred, means you made it all the way... and the server itself said no.",
+      "audio_path": "audio/a3fd33b1c58220bb.wav",
+      "duration": 11.275
+    },
+    {
+      "id": "c1",
+      "scene": "Cost",
+      "text": "Notice the cost. Two or three round trips happen before a single byte of the menu arrives. On a slow mobile network, that's what you feel.",
+      "audio_path": "audio/51ee4a8bf49cbb13.wav",
+      "duration": 9.675
+    },
+    {
+      "id": "c2",
+      "scene": "Cost",
+      "text": "So we cheat. Cache DNS, reuse open connections, resume old TLS sessions, and HTTP 3 merges the handshakes. For one page it's milliseconds. At Zomato's scale, it's everything.",
+      "speak": "So we cheat. Cache D N S, reuse open connections, resume old T L S sessions, and H T T P three merges the handshakes. For one page, it's milliseconds. At Zomato's scale, it's everything.",
+      "audio_path": "audio/afaa35d622305a2e.wav",
+      "duration": 14.75
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: DNS finds the address, TCP connects, TLS secures, HTTP talks. Next up: the request lifecycle. Follow for part two.",
+      "speak": "Recap: D N S finds the address, T C P connects, T L S secures, H T T P talks. Next up: the request lifecycle. Follow for part two.",
+      "audio_path": "audio/da91ecbb82554518.wav",
+      "duration": 11.025
+    }
+  ]
+}

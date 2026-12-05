@@ -1,0 +1,98 @@
+{
+  "title": "Backpropagation step by step",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "The network said point three. The right answer was one. It has a hundred thousand weights. Which ones were to blame, and by how much?",
+      "audio_path": "audio/64ccf570c908f082.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Backpropagation answers that, for every weight, in one backward sweep. Let's do it by hand on the smallest network possible.",
+      "audio_path": "audio/4578e6df78ff590e.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "f1",
+      "scene": "Forward",
+      "text": "One input, x equals two. Weight one is point five, so the hidden value is one. ReLU keeps it at one.",
+      "audio_path": "audio/e98f914ccd29e97a.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "f2",
+      "scene": "Forward",
+      "text": "Weight two is point three, so the output is point three. The target is one. Squared error loss: point four nine.",
+      "audio_path": "audio/dda17e68a44b1957.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "b1",
+      "scene": "Backward",
+      "text": "Now go backwards. How does the loss change with the output? Two times the error: minus one point four.",
+      "audio_path": "audio/d3db169ce72576d8.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "b2",
+      "scene": "Backward",
+      "text": "Weight two's gradient is that, times what came into it, the hidden value one. Minus one point four.",
+      "audio_path": "audio/5e76dce9e1f6f672.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "b3",
+      "scene": "Backward",
+      "text": "To reach weight one, pass the blame back through weight two: minus one point four times point three, minus point four two. ReLU was active, so it passes straight through. Times the input two: minus point eight four.",
+      "audio_path": "audio/0eda46a84ed8c54d.wav",
+      "duration": 14.575
+    },
+    {
+      "id": "b4",
+      "scene": "Backward",
+      "text": "That's the chain rule. Multiply the local slopes along the path, from the loss back to each weight.",
+      "audio_path": "audio/818b2812070aaa4f.wav",
+      "duration": 7.025
+    },
+    {
+      "id": "u1",
+      "scene": "Update",
+      "text": "Both gradients are negative, so increasing the weights lowers the loss. With a learning rate of point one, weight two becomes point four four, weight one becomes point five eight four. Run it again, and the output moves closer to one.",
+      "audio_path": "audio/520c7c62722f8a8e.wav",
+      "duration": 16.175
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "Here's the same thing in NumPy with matrices. The forward pass computes the hidden layer, the output, and the loss.",
+      "audio_path": "audio/004afd4ba414d3e2.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "The backward pass walks back: output gradient, then weight two, then the hidden layer, through the ReLU gate, then weight one. PyTorch does exactly this for you, automatically.",
+      "audio_path": "audio/4531b7388c007d10.wav",
+      "duration": 12.05
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Forward to get the loss, backward with the chain rule to get every gradient, then step.",
+      "audio_path": "audio/99c12ca417dd555f.wav",
+      "duration": 7.025
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why does backprop sweep backwards, instead of working out each weight's gradient separately? Comment below. Next, activation functions.",
+      "audio_path": "audio/66d98459231b7886.wav",
+      "duration": 9.85
+    }
+  ]
+}

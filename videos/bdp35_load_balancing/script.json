@@ -1,0 +1,106 @@
+{
+  "title": "Load balancing algorithms",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Three servers sit behind a load balancer. It takes turns: one, two, three, one, two, three. Perfectly fair.",
+      "audio_path": "audio/f028bc36171af7c7.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "But server two keeps landing the slow requests, like big report exports. It's overloaded and red, while the others sit idle. Fair isn't the same as balanced.",
+      "audio_path": "audio/e500f0121226b8b3.wav",
+      "duration": 11.4
+    },
+    {
+      "id": "r1",
+      "scene": "RoundRobin",
+      "text": "That was round robin: simple rotation. It works well when every request costs about the same.",
+      "audio_path": "audio/e84da7cca58ea0b3.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "r2",
+      "scene": "RoundRobin",
+      "text": "If one server is twice as big, use weighted round robin. Give it a weight of two, and it gets twice the share.",
+      "audio_path": "audio/a9c130965c5ab3c0.wav",
+      "duration": 7.95
+    },
+    {
+      "id": "l1",
+      "scene": "LeastConn",
+      "text": "Least connections is smarter. The balancer tracks how many requests each server is handling right now.",
+      "audio_path": "audio/5923a47845084efe.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "l2",
+      "scene": "LeastConn",
+      "text": "Each new request goes to the server with the fewest. Slow requests pile up less, because busy servers get skipped.",
+      "audio_path": "audio/fc7815daacfc0b15.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "p1",
+      "scene": "Latency",
+      "text": "Checking every server gets costly with hundreds of them. The power of two choices trick: pick two servers at random, and send to the less busy one.",
+      "audio_path": "audio/ea0325ce707df460.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "p2",
+      "scene": "Latency",
+      "text": "It's almost as good as checking all of them, and much cheaper. Many modern balancers use it.",
+      "audio_path": "audio/f0f46529a864769d.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "s1",
+      "scene": "Hash",
+      "text": "Sometimes you want the same user on the same server, so its local cache stays warm. Hash the user id, or IP, to pick the server.",
+      "speak": "Sometimes you want the same user on the same server, so its local cache stays warm. Hash the user I D, or I P, to pick the server.",
+      "audio_path": "audio/741632e1f0934e15.wav",
+      "duration": 10.15
+    },
+    {
+      "id": "s2",
+      "scene": "Hash",
+      "text": "Use consistent hashing, so adding a server moves only a small slice of users, not everyone.",
+      "audio_path": "audio/0af008d4e7d61550.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "c1",
+      "scene": "Health",
+      "text": "Whatever the algorithm, the balancer runs health checks. Every few seconds it calls slash health. Fail a few times, and that server gets no traffic.",
+      "audio_path": "audio/8ff80b350d276acc.wav",
+      "duration": 10.275
+    },
+    {
+      "id": "c2",
+      "scene": "Health",
+      "text": "When it recovers, good balancers ramp it up slowly, instead of flooding a cold server.",
+      "audio_path": "audio/2e8894156439c2c4.wav",
+      "duration": 6.3
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "For most web apps, least connections or power of two choices is the right default. Reach for hashing or sticky sessions only when you truly need them.",
+      "audio_path": "audio/dde546dce525f31c.wav",
+      "duration": 10.625
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: round robin for equal work, least connections for uneven work, power of two at scale, hashing for affinity, and health checks always. Next up: horizontal versus vertical scaling. Follow for part thirty six.",
+      "audio_path": "audio/dcf01a46fd966191.wav",
+      "duration": 15.9
+    }
+  ]
+}

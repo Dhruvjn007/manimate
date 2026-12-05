@@ -1,0 +1,451 @@
+{
+  "title": "Combination Sum (LeetCode 39)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 47,
+    "lc": 39,
+    "title": "Combination Sum",
+    "topic": "Backtracking",
+    "diff": "Medium",
+    "hook": "Reuse allowed, prune early",
+    "follow": "Each number may be used only ONCE,\nand there are duplicates. (40)",
+    "hint": "move i forward, skip equal neighbours",
+    "next": "Word Search (LeetCode 79)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode thirty nine. Combination Sum.",
+      "speak": "LeetCode thirty nine... Combination Sum.",
+      "audio_path": "audio/e52c5927470957c9.wav",
+      "duration": 3.65
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Backtracking with a target, where we learn the second big idea: pruning branches that can't work.",
+      "audio_path": "audio/3daf4deab865ea23.wav",
+      "duration": 6.85
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get distinct candidate numbers and a target. Return every combination that sums to the target. You can reuse a number as many times as you like.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            2,
+            3,
+            6,
+            7
+          ],
+          "y": 3.3,
+          "name": "cand"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "target = 7",
+          "c": "yellow",
+          "y": 2.1,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/43836a0526582375.wav",
+      "duration": 10.7
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Two plus two plus three is seven. And seven alone is seven. Those are the two answers. Order inside doesn't matter: two, three, two is the same combination.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r1",
+          "text": "[2, 2, 3]",
+          "c": "green",
+          "y": 1.1,
+          "at": 0.15
+        },
+        {
+          "new": "tag",
+          "id": "r2",
+          "text": "[7]",
+          "c": "green",
+          "y": 0.3,
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "r3",
+          "text": "[2, 3, 2] is the same combination",
+          "c": "muted",
+          "y": -0.6,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/594ab2d28fba3bc6.wav",
+      "duration": 12.25
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: try every sequence of picks until the sum reaches or passes seven, then remove duplicate orderings with sorting and a set.",
+      "do": [
+        {
+          "heading": "Brute force: all sequences"
+        },
+        {
+          "new": "bag",
+          "id": "s",
+          "name": "sequences",
+          "values": [
+            "2,2,3",
+            "2,3,2",
+            "3,2,2",
+            "7"
+          ],
+          "y": 3.3,
+          "w": 6.4,
+          "h": 0.9,
+          "at": 0.35
+        },
+        {
+          "flash": "s",
+          "k": "2,3,2",
+          "c": "red",
+          "at": 0.75
+        },
+        {
+          "flash": "s",
+          "k": "3,2,2",
+          "c": "red"
+        }
+      ],
+      "audio_path": "audio/4e9c01f2c3d8f509.wav",
+      "duration": 9.6
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Every ordering of every combination gets generated, then thrown away. Exponential, and very wasteful.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "exponential, with duplicates",
+          "space": "O(t)",
+          "y": 1.9,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/582c276d169c0865.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Avoid duplicate orderings by only picking candidates in non-decreasing order. Pass an index i, and only choose from i onwards.",
+      "do": [
+        {
+          "heading": "The idea: index + pruning"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "choose from index i onwards (reuse i)",
+          "c": "blue",
+          "y": 3.3,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/15675ae5025d6d46.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Picking the same index again allows reuse. And with sorted candidates, once a number overshoots the remaining target, every bigger number will too. Stop that loop.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "same i again  \u2192  reuse",
+          "c": "green",
+          "y": 2.5,
+          "at": 0.25
+        },
+        {
+          "new": "tag",
+          "id": "t3",
+          "text": "x > remaining  \u2192  break (prune)",
+          "c": "red",
+          "y": 1.7,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/6bb2010f1e32b93b.wav",
+      "duration": 11.85
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Remaining seven. Pick two: five left. Pick two: three left. Pick two: one left. Now even two overshoots. Prune and back up.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  target 7"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            2,
+            3,
+            6,
+            7
+          ],
+          "y": 3.3,
+          "name": "cand"
+        },
+        {
+          "new": "stack",
+          "id": "p",
+          "values": [],
+          "y": -1.3,
+          "x": -2.0,
+          "name": "path",
+          "w": 1.0
+        },
+        {
+          "new": "eq",
+          "id": "r",
+          "text": "remaining = 7",
+          "y": 1.6,
+          "x": 0.6,
+          "size": 32
+        },
+        {
+          "push": "p",
+          "v": 2,
+          "at": 0.15
+        },
+        {
+          "update": "r",
+          "text": "remaining = 5"
+        },
+        {
+          "push": "p",
+          "v": 2,
+          "at": 0.3
+        },
+        {
+          "update": "r",
+          "text": "remaining = 3"
+        },
+        {
+          "push": "p",
+          "v": 2,
+          "at": 0.45
+        },
+        {
+          "update": "r",
+          "text": "remaining = 1"
+        },
+        {
+          "update": "r",
+          "text": "2 > 1  \u2192  prune",
+          "c": "red",
+          "at": 0.7
+        },
+        {
+          "pop": "p",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/6b0818d8635d4bd1.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "With three remaining, try three. Zero left! Record two, two, three. Back up. Six and seven overshoot. Prune.",
+      "do": [
+        {
+          "update": "r",
+          "text": "remaining = 3"
+        },
+        {
+          "push": "p",
+          "v": 3,
+          "at": 0.2
+        },
+        {
+          "update": "r",
+          "text": "remaining = 0  \u2713",
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "o1",
+          "text": "[2, 2, 3]",
+          "c": "green",
+          "y": 0.5,
+          "x": 0.9,
+          "at": 0.4
+        },
+        {
+          "pop": "p",
+          "at": 0.6
+        },
+        {
+          "pop": "p"
+        },
+        {
+          "update": "r",
+          "text": "6, 7 > 3  \u2192  prune",
+          "c": "red",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/d1796e47f516b896.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Other branches find nothing, until we start with seven: remaining zero. Record seven. Done.",
+      "do": [
+        {
+          "pop": "p",
+          "at": 0.15
+        },
+        {
+          "update": "r",
+          "text": "remaining = 7"
+        },
+        {
+          "push": "p",
+          "v": 7,
+          "at": 0.45
+        },
+        {
+          "update": "r",
+          "text": "remaining = 0  \u2713",
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "o2",
+          "text": "[7]",
+          "c": "green",
+          "y": -0.3,
+          "x": 0.9,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/f2c97ad5ce7c375d.wav",
+      "duration": 6.775
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: sort the candidates. The helper takes a start index and the remaining target. Zero remaining means record the path.",
+      "do": [
+        {
+          "heading": "Backtracking + pruning"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "cand.sort(); res, path = [], []\ndef dfs(i, rem):\n  if rem == 0:\n    res.append(path[:]); return\n  for j in range(i, len(cand)):\n    if cand[j] > rem: break\n    path.append(cand[j])\n    dfs(j, rem - cand[j])\n    path.pop()\ndfs(0, target); return res",
+          "y": 2.5,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ],
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/b79e0ad2d44d9beb.wav",
+      "duration": 8.825
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Loop from i. Break if this candidate overshoots. Otherwise choose it, recurse with the same index j, and undo.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7,
+            8
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/b5f1d0599acb3bb7.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "The tree has depth up to target over the smallest number. Time is exponential, about n to the power t over m. Space O of t over m for the path.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n^(t/m))",
+          "space": "O(t/m)",
+          "y": -1.2,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/2f11960b375ba8c0.wav",
+      "duration": 11.35
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if each number can be used only once, and the candidates contain duplicates?",
+      "audio_path": "audio/e90e2c0f0aa0355b.wav",
+      "duration": 6.425
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: recurse with j plus one, and skip equal neighbours. Comment your change... next up, Word Search.",
+      "audio_path": "audio/d13bedfa145f9e81.wav",
+      "duration": 6.875
+    }
+  ]
+}

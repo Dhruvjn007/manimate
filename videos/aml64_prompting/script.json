@@ -1,0 +1,77 @@
+{
+  "title": "Prompt engineering techniques: few-shot, chain-of-thought",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Welcome to part eight, building with LLMs. Same model, two prompts. One gets a vague, generic answer. The other gets exactly what you need. The difference is prompt engineering.",
+      "audio_path": "audio/5b111a419ebd76ac.wav",
+      "duration": 13.075
+    },
+    {
+      "id": "c1",
+      "scene": "Clear",
+      "text": "Technique one: be clear and specific. Give a role, the context, the task, and the format you want. Not, write about UPI. Instead: you're a fintech teacher, explain UPI to first year students, in five bullet points, with one Indian example each.",
+      "audio_path": "audio/f72c251641d8b222.wav",
+      "duration": 18.075
+    },
+    {
+      "id": "f1",
+      "scene": "FewShot",
+      "text": "Technique two: few shot prompting. Show a few examples of input and output, and the model copies the pattern.",
+      "audio_path": "audio/7c1a308b09f5ec23.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "f2",
+      "scene": "FewShot",
+      "text": "Here, two reviews already labelled positive and negative. Then a new review. The model answers in exactly the same format. No training, just examples in the prompt.",
+      "audio_path": "audio/5b6dd2b736d3e146.wav",
+      "duration": 12.175
+    },
+    {
+      "id": "t1",
+      "scene": "CoT",
+      "text": "Technique three: chain of thought. For maths or logic, ask the model to think step by step before answering.",
+      "audio_path": "audio/47af7c730d289d76.wav",
+      "duration": 7.8
+    },
+    {
+      "id": "t2",
+      "scene": "CoT",
+      "text": "A shop sells pens at twelve rupees each, with a free pen for every five bought. How much for twelve pens? Answering instantly, a model may say a hundred and forty four. Reasoning step by step, it finds you only pay for ten pens. A hundred and twenty rupees.",
+      "audio_path": "audio/3f37776fd68d3b29.wav",
+      "duration": 18.925
+    },
+    {
+      "id": "s1",
+      "scene": "Structure",
+      "text": "More tricks: use delimiters like triple quotes or XML tags to separate instructions from data. Ask for JSON when code will read the output. And put the most important instructions clearly, at the start or end.",
+      "audio_path": "audio/ca5d0c2b9e3da3e5.wav",
+      "duration": 15.975
+    },
+    {
+      "id": "k1",
+      "scene": "Code",
+      "text": "In code, few shot is just a list of messages: a system message, example user and assistant turns, then the real question.",
+      "audio_path": "audio/226964a945f59ae5.wav",
+      "duration": 9.45
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Be specific. Show examples. Ask for step by step reasoning. Structure inputs and outputs.",
+      "audio_path": "audio/d50b1f4a4e7636f0.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Rewrite this weak prompt: write something about cricket. What would you add? Comment below. Next, calling LLM APIs and structured outputs.",
+      "audio_path": "audio/6d6483a8eb5a66b0.wav",
+      "duration": 10.75
+    }
+  ]
+}

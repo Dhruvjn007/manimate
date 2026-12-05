@@ -1,0 +1,590 @@
+{
+  "title": "Number of Islands (LeetCode 200)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 52,
+    "lc": 200,
+    "title": "Number of Islands",
+    "topic": "Graphs",
+    "diff": "Medium",
+    "hook": "Flood fill every island once",
+    "follow": "Land is added one cell at a time.\nReport the count after each. (305)",
+    "hint": "union-find",
+    "next": "Clone Graph (LeetCode 133)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two hundred. Number of Islands.",
+      "speak": "LeetCode two hundred... Number of Islands.",
+      "audio_path": "audio/157782ffe6bca919.wav",
+      "duration": 3.45
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to Graphs. A grid is secretly a graph: every cell is a node, linked to its four neighbours.",
+      "audio_path": "audio/167066ddf09b56d3.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a grid of ones for land and zeros for water. Count the islands: groups of land cells connected up, down, left or right.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "y": 2.7,
+          "size": 0.85
+        }
+      ],
+      "audio_path": "audio/c80d21994e127662.wav",
+      "duration": 9.225
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The top left block is one island. The single cell in the middle is another. The bottom right pair is a third. Diagonals don't connect. Three islands.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            2
+          ],
+          "c": "yellow",
+          "at": 0.35
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "c": "purple",
+          "at": 0.55
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "islands = 3",
+          "c": "green",
+          "y": 0.3,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/7c668c49d3964b60.wav",
+      "duration": 10.675
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "A naive idea: for each land cell, search outward to see whether it connects to any land cell you already counted. If not, it's a new island.",
+      "do": [
+        {
+          "heading": "Naive: re-search every cell"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "y": 2.7,
+          "size": 0.85
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            1
+          ],
+          "c": "yellow",
+          "at": 0.35
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "c": "blue",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/b6dda5a57f7cb103.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Every cell may trigger a search over the whole grid. That's O of m n squared.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O((m\u00b7n)\u00b2)",
+          "space": "O(m\u00b7n)",
+          "y": 0.4,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/36d412b98a28c573.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Better: scan the grid once. When you hit unvisited land, that's a new island. Count it, then flood fill: sink the whole island so it's never counted again.",
+      "do": [
+        {
+          "heading": "The idea: count + flood fill"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "find land  \u2192  count += 1",
+          "c": "green",
+          "y": 3.3,
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "then DFS: turn the island to 0",
+          "c": "blue",
+          "y": 2.5,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/2717b2a3e42ad0eb.wav",
+      "duration": 10.95
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Like spilling paint on one island. It spreads to every connected land cell, and stops at water.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t3",
+          "text": "spreads up \u00b7 down \u00b7 left \u00b7 right",
+          "c": "yellow",
+          "y": 1.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/d8cd5f47d02067bb.wav",
+      "duration": 6.925
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Scan from the top left. Land! Count one. Flood it: its neighbours sink too, the whole block of four.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "y": 2.7,
+          "size": 0.85
+        },
+        {
+          "new": "eq",
+          "id": "c",
+          "text": "count = 0",
+          "y": 0.4,
+          "size": 34
+        },
+        {
+          "hl": "g",
+          "i": [
+            0,
+            0
+          ],
+          "c": "yellow",
+          "at": 0.2
+        },
+        {
+          "update": "c",
+          "text": "count = 1",
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "hl": "g",
+          "i": [
+            0,
+            1
+          ],
+          "c": "blue",
+          "at": 0.55
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            0
+          ],
+          "c": "blue"
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            1
+          ],
+          "c": "blue"
+        },
+        {
+          "par": [
+            {
+              "set": "g",
+              "i": [
+                0,
+                0
+              ],
+              "v": 0
+            },
+            {
+              "set": "g",
+              "i": [
+                0,
+                1
+              ],
+              "v": 0
+            },
+            {
+              "set": "g",
+              "i": [
+                1,
+                0
+              ],
+              "v": 0
+            },
+            {
+              "set": "g",
+              "i": [
+                1,
+                1
+              ],
+              "v": 0
+            }
+          ],
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/a96a1ab0b837043f.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Keep scanning. The rest of those cells are now water. At row two, more land. Count two. It has no land neighbours, so the flood stops at once.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            2,
+            2
+          ],
+          "c": "yellow",
+          "at": 0.4
+        },
+        {
+          "update": "c",
+          "text": "count = 2",
+          "c": "green",
+          "at": 0.5
+        },
+        {
+          "set": "g",
+          "i": [
+            2,
+            2
+          ],
+          "v": 0,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/aefc91d99628101d.wav",
+      "duration": 9.975
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Row three: land again. Count three. Flood it, sinking its neighbour too. The scan finishes. Three islands.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            3,
+            3
+          ],
+          "c": "yellow",
+          "at": 0.15
+        },
+        {
+          "update": "c",
+          "text": "count = 3",
+          "c": "green"
+        },
+        {
+          "hl": "g",
+          "i": [
+            3,
+            4
+          ],
+          "c": "blue",
+          "at": 0.45
+        },
+        {
+          "par": [
+            {
+              "set": "g",
+              "i": [
+                3,
+                3
+              ],
+              "v": 0
+            },
+            {
+              "set": "g",
+              "i": [
+                3,
+                4
+              ],
+              "v": 0
+            }
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/3188fbacc7bbb2ea.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: the DFS sinks a cell, then recurses in four directions. It stops at the edges and at water.",
+      "do": [
+        {
+          "heading": "Optimal: DFS flood fill"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def sink(r, c):\n  if r < 0 or c < 0 or r >= m or c >= n: return\n  if grid[r][c] != '1': return\n  grid[r][c] = '0'\n  sink(r+1, c); sink(r-1, c); sink(r, c+1); sink(r, c-1)\ncount = 0\nfor r in range(m):\n  for c in range(n):\n    if grid[r][c] == '1':\n      count += 1; sink(r, c)\nreturn count",
+          "y": 2.4,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/ce5dec73bb5ee31b.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "The main loop scans every cell. Each time it finds land, it counts an island and sinks it.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            8,
+            9
+          ],
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/242ca73d1e646899.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each cell is visited a constant number of times. Time O of m times n. Space O of m times n in the worst case, for the recursion.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(m\u00b7n)",
+          "space": "O(m\u00b7n)",
+          "y": -1.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/6049a94f8bfea17e.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: water turns into land one cell at a time. Report the island count after each addition, without re-scanning.",
+      "audio_path": "audio/f21390dda7314c5b.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: union find. Comment your approach... next up, Clone Graph.",
+      "audio_path": "audio/80c2da508f0edfc7.wav",
+      "duration": 4.85
+    }
+  ]
+}

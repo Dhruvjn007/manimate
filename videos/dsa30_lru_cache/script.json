@@ -1,0 +1,510 @@
+{
+  "title": "LRU Cache (LeetCode 146)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 30,
+    "lc": 146,
+    "title": "LRU Cache",
+    "topic": "Linked List",
+    "diff": "Medium",
+    "hook": "Hash map + doubly linked list",
+    "follow": "How would you build an LFU cache:\nevict the LEAST FREQUENTLY used?",
+    "hint": "one list per frequency",
+    "next": "Merge k Sorted Lists (LeetCode 23)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one forty six. LRU Cache.",
+      "speak": "LeetCode one forty six... L R U Cache.",
+      "audio_path": "audio/a10d9348588d4819.wav",
+      "duration": 3.725
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "One of the most asked design questions in interviews. Two data structures working as a team.",
+      "audio_path": "audio/f0b720bac81868cd.wav",
+      "duration": 6.775
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Design a cache with a fixed capacity. Get returns a key's value, or minus one. Put inserts or updates a key.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tag",
+          "id": "g",
+          "text": "get(key)  \u2192  value or \u22121",
+          "c": "blue",
+          "y": 3.4
+        },
+        {
+          "new": "tag",
+          "id": "p",
+          "text": "put(key, value)",
+          "c": "purple",
+          "y": 2.6,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/318f648e03e212a5.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "When the cache is full, put must evict the least recently used key, the one untouched for the longest time.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "e",
+          "text": "full?  evict least recently used",
+          "c": "red",
+          "y": 1.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/30cf61d936791ac4.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "And both operations must run in O of one time.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "get and put: O(1)",
+          "c": "yellow",
+          "y": 0.7,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/36350bd8b42275c8.wav",
+      "duration": 3.975
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Naive version: keep the keys in a plain list ordered by use. A hash map gives the values.",
+      "do": [
+        {
+          "heading": "Naive: a plain list"
+        },
+        {
+          "new": "array",
+          "id": "o",
+          "values": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "y": 3.1,
+          "name": "old\u2192new",
+          "index": false
+        }
+      ],
+      "audio_path": "audio/2ba1924c1ef78230.wav",
+      "duration": 6.975
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "But when you use a key, you must find it in the list and move it to the end. Finding it is a scan. O of n per operation.",
+      "do": [
+        {
+          "hl": "o",
+          "i": 1,
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "new": "array",
+          "id": "o2",
+          "values": [
+            3,
+            4,
+            2,
+            1
+          ],
+          "y": 1.8,
+          "name": "old\u2192new",
+          "index": false,
+          "at": 0.55
+        },
+        {
+          "hl": "o2",
+          "i": 3,
+          "c": "yellow"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n) per op",
+          "space": "O(cap)",
+          "y": 0.5,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/25de472942d15a48.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Fix both problems with two structures. A doubly linked list keeps the order: most recent at one end, least recent at the other.",
+      "do": [
+        {
+          "heading": "The idea: map + linked list"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            "L",
+            3,
+            1,
+            4,
+            "R"
+          ],
+          "y": 3.0,
+          "null": false,
+          "at": 0.4
+        },
+        {
+          "new": "text",
+          "id": "lr",
+          "text": "least recent  \u2190        \u2192  most recent",
+          "c": "muted",
+          "y": 2.1,
+          "size": 24,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/c92731e4b9edac08.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "And a hash map from each key straight to its node. So we can jump to any node, unlink it, and move it to the front, all in O of one.",
+      "do": [
+        {
+          "new": "map",
+          "id": "m",
+          "title": "map",
+          "headers": [
+            "key",
+            "node"
+          ],
+          "y": 1.3,
+          "cw": 1.2,
+          "values": [
+            [
+              3,
+              "\u25cf"
+            ],
+            [
+              1,
+              "\u25cf"
+            ],
+            [
+              4,
+              "\u25cf"
+            ]
+          ],
+          "at": 0.2
+        },
+        {
+          "flash": "m",
+          "k": 1,
+          "c": "yellow",
+          "at": 0.5
+        },
+        {
+          "hl": "l",
+          "i": 2,
+          "c": "yellow"
+        }
+      ],
+      "audio_path": "audio/0b870e5c413773ae.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Doubly linked matters: each node knows its previous neighbour, so unlinking needs no search.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "prev + next  \u2192  O(1) unlink",
+          "c": "green",
+          "y": -1.4,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/655fad30cf8ea9b1.wav",
+      "duration": 6.6
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Capacity two. Put one, then put two. Two is now the most recent.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  capacity 2"
+        },
+        {
+          "new": "array",
+          "id": "o",
+          "values": [
+            "",
+            ""
+          ],
+          "y": 3.1,
+          "name": "LRU \u2192 MRU",
+          "index": false,
+          "size": 1.0
+        },
+        {
+          "new": "map",
+          "id": "m",
+          "title": "map",
+          "headers": [
+            "key",
+            "val"
+          ],
+          "y": 1.9,
+          "cw": 1.1
+        },
+        {
+          "new": "eq",
+          "id": "op",
+          "text": "put(1, 1)",
+          "c": "purple",
+          "y": -1.2,
+          "size": 32,
+          "at": 0.3
+        },
+        {
+          "set": "o",
+          "i": 1,
+          "v": 1
+        },
+        {
+          "put": "m",
+          "k": 1,
+          "v": 1
+        },
+        {
+          "update": "op",
+          "text": "put(2, 2)",
+          "c": "purple",
+          "at": 0.6
+        },
+        {
+          "set": "o",
+          "i": 0,
+          "v": 1
+        },
+        {
+          "set": "o",
+          "i": 1,
+          "v": 2
+        },
+        {
+          "put": "m",
+          "k": 2,
+          "v": 2
+        }
+      ],
+      "audio_path": "audio/02e5e81e7f5437f6.wav",
+      "duration": 5.55
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Get one. Found, value one. And one moves to the most recent end.",
+      "do": [
+        {
+          "update": "op",
+          "text": "get(1) \u2192 1",
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "flash": "m",
+          "k": 1,
+          "c": "green"
+        },
+        {
+          "set": "o",
+          "i": 0,
+          "v": 2,
+          "at": 0.6
+        },
+        {
+          "set": "o",
+          "i": 1,
+          "v": 1
+        }
+      ],
+      "audio_path": "audio/c9ded30c4a2d94ac.wav",
+      "duration": 5.325
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Put three. The cache is full, so evict the least recent: two. Then get two returns minus one.",
+      "do": [
+        {
+          "update": "op",
+          "text": "put(3, 3)",
+          "c": "purple",
+          "at": 0.05
+        },
+        {
+          "hl": "o",
+          "i": 0,
+          "c": "red",
+          "at": 0.35
+        },
+        {
+          "flash": "m",
+          "k": 2,
+          "c": "red"
+        },
+        {
+          "put": "m",
+          "k": 2,
+          "v": "evicted"
+        },
+        {
+          "reset": "o"
+        },
+        {
+          "set": "o",
+          "i": 0,
+          "v": 1
+        },
+        {
+          "set": "o",
+          "i": 1,
+          "v": 3
+        },
+        {
+          "put": "m",
+          "k": 3,
+          "v": 3
+        },
+        {
+          "update": "op",
+          "text": "get(2) \u2192 \u22121",
+          "c": "red",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/ff4460b67b55aaaa.wav",
+      "duration": 6.975
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a map, plus a list with dummy left and right ends. Remove unlinks a node, insert adds it right before the right end.",
+      "do": [
+        {
+          "heading": "Optimal: map + doubly linked list"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def get(key):\n  if key not in cache: return -1\n  remove(cache[key]); insert(cache[key])\n  return cache[key].val\ndef put(key, val):\n  if key in cache: remove(cache[key])\n  cache[key] = Node(key, val); insert(cache[key])\n  if len(cache) > cap:\n    lru = left.next\n    remove(lru); del cache[lru.key]",
+          "y": 2.4,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/b8f2f777fe61017a.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Get moves the node to the recent end. Put inserts, and if over capacity, removes the node right after the left end, the least recent.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5,
+            6
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            7,
+            8,
+            9
+          ],
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/f2f056f74f99ef64.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every step is a map lookup or a pointer change. O of one per operation, O of capacity space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(1) per op",
+          "space": "O(capacity)",
+          "y": -1.0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/1fa114ab68b357de.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: how would you design an LFU cache, which evicts the least FREQUENTLY used key instead?",
+      "audio_path": "audio/af93d8aa8c5cbb93.wav",
+      "duration": 7.1
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: keep one list per frequency. Comment your design... next up, Merge k Sorted Lists.",
+      "audio_path": "audio/ee37d237bfee929e.wav",
+      "duration": 6.575
+    }
+  ]
+}

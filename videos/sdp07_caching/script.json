@@ -1,0 +1,94 @@
+{
+  "title": "Caching: why the second load is faster",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Open Instagram for the first time today, and the feed takes a moment. Close it, open it again... instant. What changed?",
+      "audio_path": "audio/a78035e338ee3cdd.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "a1",
+      "scene": "Counter",
+      "text": "Think of your kitchen. Things you use all the time sit on the counter, within reach. Everything else is in the storeroom downstairs.",
+      "audio_path": "audio/06784f843818b953.wav",
+      "duration": 8.725
+    },
+    {
+      "id": "a2",
+      "scene": "Counter",
+      "text": "Grabbing salt from the counter takes a second. A trip to the storeroom takes minutes.",
+      "audio_path": "audio/2f2a9fa00649c034.wav",
+      "duration": 5.6
+    },
+    {
+      "id": "r1",
+      "scene": "HitMiss",
+      "text": "A cache is that counter: a small, very fast memory that keeps recently used data close.",
+      "audio_path": "audio/45a74d3303b96de0.wav",
+      "duration": 6.8
+    },
+    {
+      "id": "r2",
+      "scene": "HitMiss",
+      "text": "When a request comes in, the server checks the cache first. Found it? That's a cache hit, and the answer comes back in about a millisecond.",
+      "audio_path": "audio/eeda69a96f2a8620.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "r3",
+      "scene": "HitMiss",
+      "text": "Not there? That's a miss. The server goes to the slower database... then keeps a copy in the cache for next time.",
+      "audio_path": "audio/c5c4247f9b1d06d4.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "w1",
+      "scene": "Where",
+      "text": "Caches are everywhere: in your browser, on your phone, on CDN servers around the world, and next to the database, with tools like Redis.",
+      "speak": "Caches are everywhere: in your browser, on your phone, on C D N servers around the world, and next to the database, with tools like Redis.",
+      "audio_path": "audio/4fc3572f100a047a.wav",
+      "duration": 9.7
+    },
+    {
+      "id": "s1",
+      "scene": "Stale",
+      "text": "But a cache can lie. The price changes in the database, and the cache still shows the old one. That's stale data.",
+      "audio_path": "audio/a2bdf4bdc17b56a0.wav",
+      "duration": 7.65
+    },
+    {
+      "id": "s2",
+      "scene": "Stale",
+      "text": "So cached items get an expiry time, or the app deletes them the moment the data changes.",
+      "audio_path": "audio/86235fa226368155.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "s3",
+      "scene": "LRU",
+      "text": "And caches are small. When it's full, it throws out whatever was used least recently, to make room. That's called LRU.",
+      "speak": "And caches are small. When it's full, it throws out whatever was used least recently, to make room. That's called L R U.",
+      "audio_path": "audio/78d6bcd94101310b.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "n1",
+      "scene": "WhenNot",
+      "text": "When not to cache? Data that must always be exact, like your balance during a payment. Or data that's rarely read twice.",
+      "audio_path": "audio/91db6059d9722b4d.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: a cache keeps hot data close. Hits are fast, misses go to the database, and stale data is the price you pay. Next up: CDNs, and how Hotstar streams to crores of people. Follow for part eight.",
+      "speak": "Recap: a cache keeps hot data close. Hits are fast, misses go to the database, and stale data is the price you pay. Next up: C D Ns, and how Hotstar streams to crores of people. Follow for part eight.",
+      "audio_path": "audio/3557a525f4cdb576.wav",
+      "duration": 13.9
+    }
+  ]
+}

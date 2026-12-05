@@ -1,0 +1,91 @@
+{
+  "title": "K-Nearest Neighbors",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You order a T-shirt online, but you're confused between medium and large. Here's a trick. Find five people with a height and weight close to yours, and see what they bought.",
+      "audio_path": "audio/cbe8bb754d2c02fe.wav",
+      "duration": 11.475
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "If most of them wear large, you probably do too. That's the entire k nearest neighbours algorithm.",
+      "audio_path": "audio/ccc91f8f04702dbf.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "k1",
+      "scene": "Vote",
+      "text": "Each dot is a past customer, placed by height and weight, coloured by the size they kept. A new customer arrives.",
+      "audio_path": "audio/f665022b7b630cee.wav",
+      "duration": 7.95
+    },
+    {
+      "id": "k2",
+      "scene": "Vote",
+      "text": "Measure the distance from them to every other point, and pick the k closest. Here, k is five.",
+      "audio_path": "audio/23fddd99ca6bc862.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "k3",
+      "scene": "Vote",
+      "text": "Three say large, two say medium. Majority wins, so we predict large.",
+      "audio_path": "audio/27bf079dda7d717f.wav",
+      "duration": 5.525
+    },
+    {
+      "id": "c1",
+      "scene": "ChooseK",
+      "text": "Choosing k matters. With k equal to one, a single odd neighbour decides everything. The boundary is jagged and overfits.",
+      "audio_path": "audio/2ae2d4973e7d7557.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "c2",
+      "scene": "ChooseK",
+      "text": "With a huge k, you just predict the most common size for everyone. That underfits. Pick k with cross-validation, and keep it odd to avoid ties.",
+      "audio_path": "audio/7a3acef6d40bce47.wav",
+      "duration": 9.925
+    },
+    {
+      "id": "s1",
+      "scene": "Catch",
+      "text": "Two catches. First, scale your features. If one feature is salary in lakhs and another is age, the salary numbers swamp the distance completely.",
+      "audio_path": "audio/f23a4acc07325d93.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "s2",
+      "scene": "Catch",
+      "text": "Second, k N N doesn't really train, it just memorises the data. So every prediction compares against every stored point. Fast to train, slow to predict on millions of rows.",
+      "audio_path": "audio/c826c352dfa79d13.wav",
+      "duration": 13.55
+    },
+    {
+      "id": "x1",
+      "scene": "Code",
+      "text": "In scikit-learn, fit just stores the data. Predict finds the five nearest, and takes the vote.",
+      "audio_path": "audio/de7cb4289b696431.wav",
+      "duration": 6.275
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Find the k closest points, and let them vote.",
+      "audio_path": "audio/4acd2988e6e2cca5.wav",
+      "duration": 4.475
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. With two classes, why do we usually pick an odd number for k? Comment below. Next, decision trees.",
+      "audio_path": "audio/148da0c9469097d9.wav",
+      "duration": 8.175
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "title": "Support Vector Machines and the kernel trick",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Two groups of points. You can draw this line between them... or this one... or this one. They all separate the data. So which line is best?",
+      "audio_path": "audio/cbf81b8f3e658b09.wav",
+      "duration": 9.625
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "A support vector machine has a clear answer: the one that leaves the widest street between the two groups.",
+      "audio_path": "audio/3be0a30d5a4c74b5.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "m1",
+      "scene": "Margin",
+      "text": "Picture a road running between the classes. The SVM makes the road as wide as possible. The width is called the margin.",
+      "audio_path": "audio/11b6f213a30e2fba.wav",
+      "duration": 8.7
+    },
+    {
+      "id": "m2",
+      "scene": "Margin",
+      "text": "The points sitting right on the edge of the road are the support vectors. Only they decide the boundary. Move any other point, and nothing changes.",
+      "audio_path": "audio/4ae4d3d45044d771.wav",
+      "duration": 9.55
+    },
+    {
+      "id": "m3",
+      "scene": "Margin",
+      "text": "Real data is messy, so we allow a few points inside the road. A setting called C decides how strict to be. Big C, very strict. Small C, more relaxed.",
+      "audio_path": "audio/410489e807db30b0.wav",
+      "duration": 11.6
+    },
+    {
+      "id": "k1",
+      "scene": "Kernel",
+      "text": "But what if no straight line works at all? Here, red sits in the middle and blue is on both sides. No single cut can separate them.",
+      "audio_path": "audio/dab3344f7119923c.wav",
+      "duration": 9.425
+    },
+    {
+      "id": "k2",
+      "scene": "Kernel",
+      "text": "Trick: add a new dimension, x squared. Lift every point up by its square. Suddenly the blue points rise high, red stays low, and a flat line splits them.",
+      "audio_path": "audio/6980e68f1a51daf2.wav",
+      "duration": 11.3
+    },
+    {
+      "id": "k3",
+      "scene": "Kernel",
+      "text": "The same works for a ring of points around a cluster. Lift by distance from the centre, and a flat plane separates them.",
+      "audio_path": "audio/e366936c00df2380.wav",
+      "duration": 8.275
+    },
+    {
+      "id": "k4",
+      "scene": "Kernel",
+      "text": "The kernel trick is that the SVM never actually computes those new coordinates. A kernel function gives the similarities directly. The RBF kernel is the popular default.",
+      "audio_path": "audio/e6fc7992e62a0569.wav",
+      "duration": 12.675
+    },
+    {
+      "id": "w1",
+      "scene": "When",
+      "text": "SVMs shine on small to medium datasets with lots of features, like text. On millions of rows, they get slow.",
+      "audio_path": "audio/d0f0dac1c090f81d.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Widest margin, support vectors decide it, kernels bend the boundary.",
+      "audio_path": "audio/dfda3b7a9f21d18e.wav",
+      "duration": 6.2
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. If you delete a point that is not a support vector, does the boundary change? Why? Comment below. Next, Naive Bayes.",
+      "audio_path": "audio/2cf965c54e7c8692.wav",
+      "duration": 9.025
+    }
+  ]
+}

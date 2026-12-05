@@ -1,0 +1,98 @@
+{
+  "title": "Autoencoders and VAEs",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Welcome to part seven, generative AI beyond text. Here's a challenge: squeeze a photo of a handwritten digit into just two numbers, then rebuild the photo from those two numbers.",
+      "audio_path": "audio/e64d0e30f4eb5954.wav",
+      "duration": 13.1
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "A network that learns to do this is called an autoencoder.",
+      "audio_path": "audio/de2531cc001f6d6f.wav",
+      "duration": 3.65
+    },
+    {
+      "id": "a1",
+      "scene": "AE",
+      "text": "The encoder takes seven hundred eighty four pixels and squeezes them down through smaller and smaller layers, into a tiny code in the middle, called the latent vector.",
+      "audio_path": "audio/71d087a4484e031b.wav",
+      "duration": 11.125
+    },
+    {
+      "id": "a2",
+      "scene": "AE",
+      "text": "The decoder takes that code and tries to rebuild the original image. The loss is simply how different the rebuild is from the input.",
+      "audio_path": "audio/49bed33415d9800f.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "a3",
+      "scene": "AE",
+      "text": "Because the middle is so small, the network is forced to keep only what matters: the shape of the stroke, not every pixel.",
+      "audio_path": "audio/d2a47a95894f23ff.wav",
+      "duration": 8.3
+    },
+    {
+      "id": "u1",
+      "scene": "Uses",
+      "text": "Uses: remove noise from images. Compress data. And catch fraud: train on normal transactions, and anything it reconstructs badly is suspicious.",
+      "audio_path": "audio/935585a7a11dd4cb.wav",
+      "duration": 11.075
+    },
+    {
+      "id": "g1",
+      "scene": "Gaps",
+      "text": "But try to generate something new: pick a random point in the latent space and decode it. Often you get garbage. The space has gaps, and nobody forced it to be smooth.",
+      "audio_path": "audio/51d8e11051c0853f.wav",
+      "duration": 11.575
+    },
+    {
+      "id": "v1",
+      "scene": "VAE",
+      "text": "The variational autoencoder, or VAE, fixes this. Instead of one point, the encoder outputs a small cloud: a mean and a spread. We sample a point from that cloud.",
+      "audio_path": "audio/6e59bbb173904a54.wav",
+      "duration": 11.45
+    },
+    {
+      "id": "v2",
+      "scene": "VAE",
+      "text": "An extra loss, called KL divergence, pulls all the clouds towards a standard normal distribution. The result is a smooth, filled latent space.",
+      "audio_path": "audio/880f83b0ead8b6b8.wav",
+      "duration": 10.975
+    },
+    {
+      "id": "v3",
+      "scene": "VAE",
+      "text": "Now sample any random point, and decode a brand new, realistic digit. Walk between two points, and one digit morphs smoothly into another.",
+      "audio_path": "audio/c5e56312ee0f312b.wav",
+      "duration": 10.45
+    },
+    {
+      "id": "s1",
+      "scene": "SD",
+      "text": "VAEs live on today inside Stable Diffusion, where one compresses images into a small latent space for the diffusion model to work in.",
+      "audio_path": "audio/d7615e019c713bb6.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Autoencoders compress and rebuild. VAEs make the latent space smooth, so you can sample new data.",
+      "audio_path": "audio/8269591d2e7fea4e.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why is a high reconstruction error a useful signal for spotting fraud? Comment below. Next, GANs: generator versus discriminator.",
+      "audio_path": "audio/ee861507ac343837.wav",
+      "duration": 11.6
+    }
+  ]
+}

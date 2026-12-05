@@ -1,0 +1,84 @@
+{
+  "title": "The training loop explained",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Last time, one training step was four lines. A real training loop wraps those four lines with a few more ideas. Let's walk through it, line by line.",
+      "audio_path": "audio/0f495186061122b0.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "e1",
+      "scene": "Epochs",
+      "text": "One full pass over the training data is called an epoch. With sixty thousand images in batches of sixty four, one epoch is about nine hundred and forty steps. We usually train for many epochs.",
+      "audio_path": "audio/e77e661f2b64c512.wav",
+      "duration": 13.875
+    },
+    {
+      "id": "c1",
+      "scene": "Loop",
+      "text": "The outer loop counts epochs. First, model dot train. That switches on dropout and lets batch norm update its statistics.",
+      "audio_path": "audio/93da77a3e7d4e258.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "c2",
+      "scene": "Loop",
+      "text": "The inner loop is our familiar step: move the batch to the GPU, compute the loss, zero the gradients, backward, step.",
+      "audio_path": "audio/89cf712d3b9b4e31.wav",
+      "duration": 8.775
+    },
+    {
+      "id": "c3",
+      "scene": "Loop",
+      "text": "After each epoch, model dot eval, and check the validation set inside torch no grad. No gradients needed, so it's faster and uses less memory.",
+      "audio_path": "audio/86de60cf9c67c643.wav",
+      "duration": 10.875
+    },
+    {
+      "id": "c4",
+      "scene": "Loop",
+      "text": "If the validation loss is the best so far, save a checkpoint. That way you always keep the best version of the model.",
+      "audio_path": "audio/40e39b549018794e.wav",
+      "duration": 8.3
+    },
+    {
+      "id": "v1",
+      "scene": "Curves",
+      "text": "Now plot both losses. Training loss keeps falling. Validation loss falls too... then starts rising. That's the model beginning to overfit.",
+      "audio_path": "audio/ac6a1861e3d3c996.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "v2",
+      "scene": "Curves",
+      "text": "Stop there. This is early stopping. Your saved checkpoint from the lowest point is the model you ship.",
+      "audio_path": "audio/fe735efd089ec9b0.wav",
+      "duration": 6.8
+    },
+    {
+      "id": "s1",
+      "scene": "Schedule",
+      "text": "One more trick: change the learning rate during training. Warm up slowly at the start, then decay it smoothly, often with a cosine curve. Big steps early, fine steps late.",
+      "audio_path": "audio/ea4e1452a8020edf.wav",
+      "duration": 12.15
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Epochs, train mode, eval mode with no grad, checkpoints, early stopping, and a schedule. That's part two done.",
+      "audio_path": "audio/edc6b79cf48a61da.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Training loss keeps dropping, but validation loss started rising at epoch six. What do you do? Comment below. Next, part three begins with convolutions.",
+      "audio_path": "audio/2bd747afb0c440dc.wav",
+      "duration": 11.7
+    }
+  ]
+}

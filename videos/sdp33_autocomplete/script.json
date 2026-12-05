@@ -1,0 +1,73 @@
+{
+  "title": "Design Google Search autocomplete",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You type three letters, i, p, l, and suggestions appear before you finish: IPL score, IPL schedule, IPL auction. How is that so fast?",
+      "speak": "You type three letters, I, P, L, and suggestions appear before you finish: I P L score, I P L schedule, I P L auction. How is that so fast?",
+      "audio_path": "audio/1bd70074b7a99535.wav",
+      "duration": 11.225
+    },
+    {
+      "id": "q1",
+      "scene": "Reqs",
+      "text": "Requirements: return the top five suggestions for any prefix, in under a hundred milliseconds, for every single keystroke, from billions of past searches.",
+      "audio_path": "audio/56fe7b5ed665f1a3.wav",
+      "duration": 11.725
+    },
+    {
+      "id": "t1",
+      "scene": "Trie",
+      "text": "The core data structure is a trie, a prefix tree. Each node is one letter, and each path from the top spells a prefix.",
+      "audio_path": "audio/0701bae1f0e7c74e.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "t2",
+      "scene": "Trie",
+      "text": "To find suggestions for i p l, walk down three letters. Everything below that node starts with i p l.",
+      "speak": "To find suggestions for I P L, walk down three letters. Everything below that node starts with I P L.",
+      "audio_path": "audio/3dc0682d766b12fc.wav",
+      "duration": 7.4
+    },
+    {
+      "id": "t3",
+      "scene": "Trie",
+      "text": "But searching that whole subtree on every keystroke is too slow. So each node stores its top five completions, precomputed. A lookup becomes one walk and one read.",
+      "audio_path": "audio/465a375e875a7c5a.wav",
+      "duration": 11.725
+    },
+    {
+      "id": "d1",
+      "scene": "Data",
+      "text": "Where do the rankings come from? Search logs flow into a pipeline that counts popular queries, and rebuilds the trie every few hours, with recent trends boosted.",
+      "audio_path": "audio/a61e927bb3bb33cc.wav",
+      "duration": 11.25
+    },
+    {
+      "id": "s1",
+      "scene": "Serve",
+      "text": "The trie lives in memory, split across servers by prefix, and replicated. Popular prefixes are cached, even in your browser.",
+      "audio_path": "audio/d6800935409ea1f6.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "s2",
+      "scene": "Serve",
+      "text": "And the app waits a few milliseconds between keystrokes before asking, so fast typers don't flood the servers.",
+      "audio_path": "audio/160f82a3597a2c4b.wav",
+      "duration": 7.6
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: a trie with top completions stored at each node, rebuilt from search logs, served from memory, sharded and cached. Next up, the finale: design a ChatGPT-like system. Follow for part thirty four.",
+      "speak": "Recap: a trie with top completions stored at each node, rebuilt from search logs, served from memory, sharded and cached. Next up, the finale: design a Chat G P T like system. Follow for part thirty four.",
+      "audio_path": "audio/9a9d0a53ee0d19e1.wav",
+      "duration": 15.05
+    }
+  ]
+}

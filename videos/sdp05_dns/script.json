@@ -1,0 +1,111 @@
+{
+  "title": "DNS: how a domain finds its server",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You type swiggy dot com. But computers don't understand names. They find each other using numbers, called IP addresses.",
+      "speak": "You type swiggy dot com. But computers don't understand names. They find each other using numbers, called I P addresses.",
+      "audio_path": "audio/d65f7676c291b7ac.wav",
+      "duration": 8.45
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "So who turns the name into the number?",
+      "audio_path": "audio/68d437a77c594269.wav",
+      "duration": 3.0
+    },
+    {
+      "id": "c1",
+      "scene": "Contacts",
+      "text": "It's like the contacts on your phone. You tap Mom, and the phone dials her number. You never type it.",
+      "audio_path": "audio/ab7d29569049dfab.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "c2",
+      "scene": "Contacts",
+      "text": "The internet's contact list is called DNS, the domain name system.",
+      "speak": "The internet's contact list is called D N S, the domain name system.",
+      "audio_path": "audio/482cf0eae1dbc2d0.wav",
+      "duration": 5.55
+    },
+    {
+      "id": "l1",
+      "scene": "Lookup",
+      "text": "Here's a lookup. First, your phone checks its own cache. Visited recently? It already knows the number.",
+      "audio_path": "audio/43224d2ea933217b.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "l2",
+      "scene": "Lookup",
+      "text": "If not, it asks a resolver, usually run by your internet provider, like Jio or Airtel.",
+      "audio_path": "audio/3d73f8365366ffa8.wav",
+      "duration": 6.2
+    },
+    {
+      "id": "l3",
+      "scene": "Lookup",
+      "text": "The resolver asks a root server: who handles dot com? The root points it to the dot com servers.",
+      "audio_path": "audio/f6b57e8ad6a2a887.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "l4",
+      "scene": "Lookup",
+      "text": "Those point to Swiggy's own name server... which finally answers with the IP address.",
+      "speak": "Those point to Swiggy's own name server... which finally answers with the I P address.",
+      "audio_path": "audio/f0ba2273ee1dd1de.wav",
+      "duration": 5.75
+    },
+    {
+      "id": "l5",
+      "scene": "Lookup",
+      "text": "The resolver hands it back, and your phone connects to Swiggy. All in a few milliseconds.",
+      "audio_path": "audio/5bc92076c4e2550f.wav",
+      "duration": 5.75
+    },
+    {
+      "id": "t1",
+      "scene": "TTL",
+      "text": "Doing this every time would be slow, so every answer is cached for a while. That time is called the TTL: time to live.",
+      "speak": "Doing this every time would be slow, so every answer is cached for a while. That time is called the T T L: time to live.",
+      "audio_path": "audio/7fd1e846cdef332e.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "t2",
+      "scene": "TTL",
+      "text": "The catch: if Swiggy moves to a new server, some users keep using the old address until their TTL runs out.",
+      "speak": "The catch: if Swiggy moves to a new server, some users keep using the old address until their T T L runs out.",
+      "audio_path": "audio/e2011f04ae29d289.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "g1",
+      "scene": "Geo",
+      "text": "Big companies use DNS cleverly. A user in Mumbai and a user in Delhi can get different addresses, so each reaches the nearest data centre.",
+      "audio_path": "audio/ea0f5b1a3143c44b.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "g2",
+      "scene": "Geo",
+      "text": "And if DNS itself goes down? The website is still running... but nobody can find it.",
+      "audio_path": "audio/5cf9d6bd9a9576f8.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: DNS turns names into IP addresses, using a chain of servers and lots of caching. Next up: load balancers. Follow for part six.",
+      "speak": "Recap: D N S turns names into I P addresses, using a chain of servers and lots of caching. Next up: load balancers. Follow for part six.",
+      "audio_path": "audio/ac8ddc471c0f0e1f.wav",
+      "duration": 11.6
+    }
+  ]
+}

@@ -1,0 +1,533 @@
+{
+  "title": "Merge Two Sorted Lists (LeetCode 21)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 26,
+    "lc": 21,
+    "title": "Merge Two Sorted Lists",
+    "topic": "Linked List",
+    "diff": "Easy",
+    "hook": "The dummy node trick",
+    "follow": "Can you write it recursively\nin about five lines?",
+    "hint": "the smaller head + merge(the rest)",
+    "next": "Linked List Cycle (LeetCode 141)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode twenty one. Merge Two Sorted Lists.",
+      "speak": "LeetCode twenty one... Merge Two Sorted Lists.",
+      "audio_path": "audio/8550f665aa2dc8f2.wav",
+      "duration": 3.85
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The merge step from merge sort, on linked lists. Plus a trick that removes all the annoying edge cases.",
+      "audio_path": "audio/ffc2e5e8a51dc041.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get the heads of two sorted linked lists. Merge them into one sorted list, by splicing the nodes together, and return its head.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "list",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            4
+          ],
+          "y": 3.3,
+          "x": -0.8
+        },
+        {
+          "new": "list",
+          "id": "b",
+          "values": [
+            1,
+            3,
+            4
+          ],
+          "y": 2.1,
+          "x": -0.8,
+          "c": "purple"
+        },
+        {
+          "new": "list",
+          "id": "m",
+          "values": [
+            1,
+            1,
+            2,
+            3,
+            4,
+            4
+          ],
+          "y": 0.6,
+          "c": "green",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/e840504c1c4676e3.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: copy every value into an array, sort it, and build a brand new list.",
+      "do": [
+        {
+          "heading": "Brute force: collect + sort"
+        },
+        {
+          "new": "list",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            4
+          ],
+          "y": 3.3,
+          "x": -0.8
+        },
+        {
+          "new": "list",
+          "id": "b",
+          "values": [
+            1,
+            3,
+            4
+          ],
+          "y": 2.1,
+          "x": -0.8,
+          "c": "purple"
+        },
+        {
+          "new": "array",
+          "id": "v",
+          "values": [
+            1,
+            2,
+            4,
+            1,
+            3,
+            4
+          ],
+          "y": 0.7,
+          "index": false,
+          "at": 0.35
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            1,
+            1,
+            2,
+            3,
+            4,
+            4
+          ],
+          "y": -0.5,
+          "index": false,
+          "c": "yellow",
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/3a86aa17cc6465f5.wav",
+      "duration": 6.1
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Sorting costs O of n log n, plus O of n extra space. And it wastes the fact that both lists are already sorted.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "y": -1.5,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/108ab351819b994e.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Since both are sorted, the smallest remaining node is always at the front of one of the two lists. Compare the two fronts, take the smaller one, repeat.",
+      "do": [
+        {
+          "heading": "The idea"
+        },
+        {
+          "new": "list",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            4
+          ],
+          "y": 3.3,
+          "x": -0.8
+        },
+        {
+          "new": "list",
+          "id": "b",
+          "values": [
+            1,
+            3,
+            4
+          ],
+          "y": 2.1,
+          "x": -0.8,
+          "c": "purple"
+        },
+        {
+          "hl": "a",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.45
+        },
+        {
+          "hl": "b",
+          "i": 0,
+          "c": "yellow"
+        }
+      ],
+      "audio_path": "audio/ac3ebf50ef42b638.wav",
+      "duration": 10.275
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "And the dummy node trick: start the answer with a fake node. Then every real node is just attached after a tail, with no special case for the first one.",
+      "do": [
+        {
+          "new": "list",
+          "id": "d",
+          "values": [
+            "D"
+          ],
+          "y": 0.6,
+          "x": -2.4,
+          "null": false,
+          "c": "muted",
+          "at": 0.3
+        },
+        {
+          "new": "text",
+          "id": "t",
+          "text": "dummy  =  tail",
+          "c": "muted",
+          "y": -0.3,
+          "x": -2.1,
+          "size": 26,
+          "at": 0.5
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "return dummy.next",
+          "c": "green",
+          "y": -1.3,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/ff619ba87409c5e3.wav",
+      "duration": 10.75
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Compare one and one. Tie, take from the first list. Then one versus two: take one from the second list.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "list",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            4
+          ],
+          "y": 3.3,
+          "x": -0.8
+        },
+        {
+          "new": "list",
+          "id": "b",
+          "values": [
+            1,
+            3,
+            4
+          ],
+          "y": 1.9,
+          "x": -0.8,
+          "c": "purple"
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "p1",
+          "c": "blue"
+        },
+        {
+          "new": "ptr",
+          "id": "q",
+          "on": "b",
+          "i": 0,
+          "name": "p2",
+          "c": "purple",
+          "side": "down"
+        },
+        {
+          "new": "array",
+          "id": "m",
+          "values": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": -0.2,
+          "name": "merged",
+          "c": "green",
+          "index": false
+        },
+        {
+          "set": "m",
+          "i": 0,
+          "v": 1,
+          "at": 0.35
+        },
+        {
+          "hl": "a",
+          "i": 0,
+          "c": "muted",
+          "o": 0.6
+        },
+        {
+          "move": "p",
+          "i": 1
+        },
+        {
+          "set": "m",
+          "i": 1,
+          "v": 1,
+          "at": 0.75
+        },
+        {
+          "hl": "b",
+          "i": 0,
+          "c": "muted",
+          "o": 0.6
+        },
+        {
+          "move": "q",
+          "i": 1
+        }
+      ],
+      "audio_path": "audio/ca50e63f88d8ebb0.wav",
+      "duration": 7.45
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Two versus three: take two. Four versus three: take three. Four versus four: take either.",
+      "do": [
+        {
+          "set": "m",
+          "i": 2,
+          "v": 2,
+          "at": 0.1
+        },
+        {
+          "hl": "a",
+          "i": 1,
+          "c": "muted",
+          "o": 0.6
+        },
+        {
+          "move": "p",
+          "i": 2
+        },
+        {
+          "set": "m",
+          "i": 3,
+          "v": 3,
+          "at": 0.45
+        },
+        {
+          "hl": "b",
+          "i": 1,
+          "c": "muted",
+          "o": 0.6
+        },
+        {
+          "move": "q",
+          "i": 2
+        },
+        {
+          "set": "m",
+          "i": 4,
+          "v": 4,
+          "at": 0.75
+        },
+        {
+          "hl": "a",
+          "i": 2,
+          "c": "muted",
+          "o": 0.6
+        },
+        {
+          "out": "p"
+        }
+      ],
+      "audio_path": "audio/77d6bc7bdd8cb9df.wav",
+      "duration": 6.975
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "The first list is empty now. Just attach whatever remains of the other list in one step. Done.",
+      "do": [
+        {
+          "set": "m",
+          "i": 5,
+          "v": 4,
+          "at": 0.4
+        },
+        {
+          "hl": "b",
+          "i": 2,
+          "c": "muted",
+          "o": 0.6
+        },
+        {
+          "hl": "m",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/c930d8e5172b75d0.wav",
+      "duration": 7.0
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: create a dummy, and a tail pointing at it. While both lists have nodes, attach the smaller front and advance that list.",
+      "do": [
+        {
+          "heading": "Optimal: dummy + tail"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "dummy = tail = ListNode()\nwhile l1 and l2:\n  if l1.val <= l2.val:\n    tail.next, l1 = l1, l1.next\n  else:\n    tail.next, l2 = l2, l2.next\n  tail = tail.next\ntail.next = l1 or l2\nreturn dummy.next",
+          "y": 2.5,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.2
+        },
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/4523d963ca7d82ff.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Move the tail forward. When one list runs out, attach the other. Return dummy dot next.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 6
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": 8,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/1c9c0f20b303793f.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every node is visited once. Time O of n plus m. We only relink existing nodes, so space is O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n + m)",
+          "space": "O(1)",
+          "y": -0.9,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/dabce8b24e86a51e.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you write it recursively, in about five lines?",
+      "audio_path": "audio/a979e329ddd3a0c0.wav",
+      "duration": 4.4
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: the smaller head, followed by a merge of the rest. Comment your code... next up, Linked List Cycle.",
+      "audio_path": "audio/37fe9b48f7427761.wav",
+      "duration": 7.125
+    }
+  ]
+}

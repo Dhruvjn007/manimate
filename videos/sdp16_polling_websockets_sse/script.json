@@ -1,0 +1,81 @@
+{
+  "title": "Polling vs WebSockets vs Server-Sent Events",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You're following a live cricket score. A wicket falls. How does your phone find out instantly, without you pulling to refresh?",
+      "audio_path": "audio/9cef258bc174eda7.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "p1",
+      "scene": "Polling",
+      "text": "Option one: polling. Every few seconds, the app asks the server: anything new? Anything new?",
+      "audio_path": "audio/441596aaff68ac10.wav",
+      "duration": 6.85
+    },
+    {
+      "id": "p2",
+      "scene": "Polling",
+      "text": "Simple, but wasteful. Most answers are: nothing new. And updates can still show up seconds late.",
+      "audio_path": "audio/73e7af6a97e90ac2.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "p3",
+      "scene": "Polling",
+      "text": "Long polling is smarter. The app asks once, and the server holds the request open until something actually happens.",
+      "audio_path": "audio/c5c11b50303af8f3.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "w1",
+      "scene": "Sockets",
+      "text": "Option two: WebSockets. The app and server open one connection and keep it open. Now either side can send a message, any time.",
+      "speak": "Option two: web sockets. The app and server open one connection and keep it open. Now either side can send a message, any time.",
+      "audio_path": "audio/e870b924346f7b19.wav",
+      "duration": 9.675
+    },
+    {
+      "id": "w2",
+      "scene": "Sockets",
+      "text": "Perfect for two-way, real-time apps: chat, multiplayer games, live collaboration. The cost: the server must keep lakhs of connections open at once.",
+      "audio_path": "audio/4cfff6a39507b87e.wav",
+      "duration": 11.275
+    },
+    {
+      "id": "s1",
+      "scene": "SSE",
+      "text": "Option three: server-sent events. Also one open connection, but only the server talks. It streams updates down to the app.",
+      "audio_path": "audio/244bb1186fd9fdd3.wav",
+      "duration": 9.175
+    },
+    {
+      "id": "s2",
+      "scene": "SSE",
+      "text": "Simpler than WebSockets, and great for one-way feeds: scores, stock prices, notifications. It's also how ChatGPT streams its answer word by word.",
+      "speak": "Simpler than web sockets, and great for one-way feeds: scores, stock prices, notifications. It's also how Chat G P T streams its answer word by word.",
+      "audio_path": "audio/5b330c5fb1322257.wav",
+      "duration": 11.85
+    },
+    {
+      "id": "c1",
+      "scene": "Pick",
+      "text": "So: polling when updates are rare. Server-sent events for one-way live feeds. WebSockets when both sides need to talk.",
+      "speak": "So: polling when updates are rare. Server sent events for one-way live feeds. Web sockets when both sides need to talk.",
+      "audio_path": "audio/d849afd4032e3a4b.wav",
+      "duration": 8.9
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: polling keeps asking, server-sent events push one way, WebSockets talk both ways. Next up: message queues, and why UPI doesn't lose your payment. Follow for part seventeen.",
+      "speak": "Recap: polling keeps asking, server sent events push one way, web sockets talk both ways. Next up: message queues, and why U P I doesn't lose your payment. Follow for part seventeen.",
+      "audio_path": "audio/660b2b9756dc737a.wav",
+      "duration": 13.5
+    }
+  ]
+}

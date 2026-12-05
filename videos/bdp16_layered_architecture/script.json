@@ -1,0 +1,127 @@
+{
+  "title": "MVC and layered architecture",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Open the place order route in a young startup's code. Four hundred lines. Reading the request, discount rules, and raw SQL, all tangled together.",
+      "speak": "Open the place order route in a young startup's code. Four hundred lines. Reading the request, discount rules, and raw sequel, all tangled together.",
+      "audio_path": "audio/3287ff2df80df147.wav",
+      "duration": 10.85
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "You can't test the discount logic without a web server and a database. And the mobile team can't reuse any of it.",
+      "audio_path": "audio/ff6f27e0a8d59789.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "m1",
+      "scene": "MVC",
+      "text": "The classic fix is MVC: model, view, controller. The model is your data. The view is what the user sees. The controller connects the two.",
+      "speak": "The classic fix is M V C: model, view, controller. The model is your data. The view is what the user sees. The controller connects the two.",
+      "audio_path": "audio/8ed9f7ecb204674d.wav",
+      "duration": 11.025
+    },
+    {
+      "id": "m2",
+      "scene": "MVC",
+      "text": "In a backend API, the view is usually just the JSON you send back. So most teams split things a little further.",
+      "speak": "In a backend A P I, the view is usually just the Jason you send back. So most teams split things a little further.",
+      "audio_path": "audio/f76a859369d5ebe0.wav",
+      "duration": 8.375
+    },
+    {
+      "id": "l1",
+      "scene": "Layers",
+      "text": "Three layers. The controller speaks HTTP: it reads the request, and sends the response. Nothing else.",
+      "speak": "Three layers. The controller speaks H T T P: it reads the request, and sends the response. Nothing else.",
+      "audio_path": "audio/57c419b033f43b40.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "l2",
+      "scene": "Layers",
+      "text": "The service holds the business rules. Is the restaurant open? Apply the coupon. It doesn't know HTTP exists.",
+      "speak": "The service holds the business rules. Is the restaurant open? Apply the coupon. It doesn't know H T T P exists.",
+      "audio_path": "audio/67b7344bba65cbc4.wav",
+      "duration": 8.725
+    },
+    {
+      "id": "l3",
+      "scene": "Layers",
+      "text": "The repository talks to the database. Save this order, find that user. Each layer only calls the one below it.",
+      "audio_path": "audio/54c8158c20740a92.wav",
+      "duration": 8.375
+    },
+    {
+      "id": "f1",
+      "scene": "Folders",
+      "text": "In the project, that becomes folders. Controllers, services, repositories, and models for the data shapes.",
+      "audio_path": "audio/1456ec87002680c8.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "f2",
+      "scene": "Folders",
+      "text": "When a bug is about a discount, you know to open the order service. Nobody has to search four hundred lines.",
+      "audio_path": "audio/64b154a4a2cc917c.wav",
+      "duration": 7.8
+    },
+    {
+      "id": "c1",
+      "scene": "Snippets",
+      "text": "Here's the flow in code. The controller just pulls data from the request, and calls the service.",
+      "audio_path": "audio/d9d19bece71ce4ec.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "c2",
+      "scene": "Snippets",
+      "text": "The service applies the rules, then asks the repository to save. The repository is the only place with SQL.",
+      "speak": "The service applies the rules, then asks the repository to save. The repository is the only place with sequel.",
+      "audio_path": "audio/e67a2a94ba108457.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "c3",
+      "scene": "Snippets",
+      "text": "Now you can test the service with a fake repository, no database needed.",
+      "audio_path": "audio/c52c0695aa891eb0.wav",
+      "duration": 5.625
+    },
+    {
+      "id": "x1",
+      "scene": "Failure",
+      "text": "Two ways this goes wrong. A controller that sneaks in a quick SQL query skips the rules, and the layers slowly rot.",
+      "speak": "Two ways this goes wrong. A controller that sneaks in a quick sequel query skips the rules, and the layers slowly rot.",
+      "audio_path": "audio/7f6eaddbc1ba3332.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "x2",
+      "scene": "Failure",
+      "text": "Or the opposite: layers that just pass calls along, adding files but no value. Every layer should own a real job.",
+      "audio_path": "audio/f5f1ed3b5256c260.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "And a small script or a weekend prototype doesn't need four folders. Add layers when the code starts to hurt.",
+      "audio_path": "audio/954acdd13cbb5f59.wav",
+      "duration": 7.95
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: controllers speak HTTP, services hold the rules, repositories talk to the database. That's part three done. Next up: SQL versus NoSQL. Follow for part seventeen.",
+      "speak": "Recap: controllers speak H T T P, services hold the rules, repositories talk to the database. That's part three done. Next up: sequel versus no sequel. Follow for part seventeen.",
+      "audio_path": "audio/047f775f2f5c0e98.wav",
+      "duration": 14.55
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Microservices vs monolith",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Monolith",
+      "text": "Most food apps start as one app. One codebase, one database, deployed together. That's a monolith.",
+      "audio_path": "audio/89b47c27f4bd28f1.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "m1",
+      "scene": "Monolith",
+      "text": "And at the start, a monolith is great. Easy to build, easy to test, one thing to deploy. Most startups should begin here.",
+      "audio_path": "audio/6c75412a2040042c.wav",
+      "duration": 8.85
+    },
+    {
+      "id": "m2",
+      "scene": "Monolith",
+      "text": "But with hundreds of engineers, it starts to hurt. Every tiny change means redeploying the whole thing.",
+      "audio_path": "audio/720ad0113524048f.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "m3",
+      "scene": "Monolith",
+      "text": "One bug in the payments code can crash the entire app. And you can't scale just the busy part. You have to copy all of it.",
+      "audio_path": "audio/a22eb5e8a56d6ea4.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "s1",
+      "scene": "Micro",
+      "text": "So big companies split the app into microservices: small, independent services, each doing one job. Orders, payments, delivery, menus.",
+      "audio_path": "audio/9fb374d7a489edf9.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "s2",
+      "scene": "Micro",
+      "text": "Each team owns its service and its own database, and deploys whenever it wants.",
+      "audio_path": "audio/d2c173ef46b678c5.wav",
+      "duration": 5.85
+    },
+    {
+      "id": "s3",
+      "scene": "Micro",
+      "text": "Delivery tracking slammed at dinner time? Scale just that service. Payments crashed? Everything else keeps working.",
+      "audio_path": "audio/c89b1d5b8995d641.wav",
+      "duration": 7.95
+    },
+    {
+      "id": "c1",
+      "scene": "Costs",
+      "text": "But microservices aren't free. Services talk over the network, which is slower and can fail.",
+      "audio_path": "audio/149e511b760d47a2.wav",
+      "duration": 5.625
+    },
+    {
+      "id": "c2",
+      "scene": "Costs",
+      "text": "Tracing one request across ten services is hard, and you need serious tooling just to run it all.",
+      "audio_path": "audio/8dbe80045d39e1db.wav",
+      "duration": 7.15
+    },
+    {
+      "id": "w1",
+      "scene": "Rule",
+      "text": "The rule: start with a monolith. Split off services only when your team or your traffic truly demands it.",
+      "audio_path": "audio/30356e53333d4ba8.wav",
+      "duration": 7.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: a monolith is one app, simple but hard to grow. Microservices are many small apps, flexible but complex. Next up: rate limiting, and how Tatkal stops bots. Follow for part nineteen.",
+      "audio_path": "audio/a168d2a757e5bbf2.wav",
+      "duration": 13.35
+    }
+  ]
+}

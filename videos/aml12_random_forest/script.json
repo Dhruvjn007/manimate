@@ -1,0 +1,84 @@
+{
+  "title": "Random Forest and bagging",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "On KBC, when a contestant is stuck, they use the audience poll. Any one person in the audience might be wrong.",
+      "audio_path": "audio/2d3317284c985378.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "But the majority of hundreds of people? Usually right. Many weak guesses, combined, beat one guess. That's the idea behind random forests.",
+      "audio_path": "audio/85b5ca303b434f82.wav",
+      "duration": 10.325
+    },
+    {
+      "id": "p1",
+      "scene": "Problem",
+      "text": "Last video, we saw that one deep decision tree overfits. Change a few training rows, and you get a completely different tree. It's unstable. High variance.",
+      "audio_path": "audio/90f8ee179fd7dda5.wav",
+      "duration": 10.45
+    },
+    {
+      "id": "b1",
+      "scene": "Bagging",
+      "text": "So let's train many trees, each on a slightly different dataset. We make those datasets by bootstrapping: picking rows at random, with replacement.",
+      "audio_path": "audio/cfae1416b9db3d0c.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "b2",
+      "scene": "Bagging",
+      "text": "Some rows get picked twice, some not at all. Each tree sees its own version of the data. This is bagging, short for bootstrap aggregating.",
+      "audio_path": "audio/753ada1e3f38c195.wav",
+      "duration": 9.75
+    },
+    {
+      "id": "f1",
+      "scene": "Features",
+      "text": "Random forests add one more trick. At each split, a tree may only look at a random subset of the features. So no single strong feature makes every tree look the same.",
+      "audio_path": "audio/9d47e413dbb07469.wav",
+      "duration": 12.075
+    },
+    {
+      "id": "v1",
+      "scene": "Vote",
+      "text": "Now, to predict, every tree votes. For classes, take the majority. For numbers, take the average. The individual mistakes cancel out, and the forest is far more stable than any single tree.",
+      "audio_path": "audio/11c027d3b464e32d.wav",
+      "duration": 13.65
+    },
+    {
+      "id": "v2",
+      "scene": "Vote",
+      "text": "Bonus: the rows a tree never saw give you a free validation score, called out of bag error. And the forest tells you which features mattered most.",
+      "audio_path": "audio/866154cb69b33fe0.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "t1",
+      "scene": "Trade",
+      "text": "The price? Hundreds of trees are slower, and you lose the simple flowchart you could explain. But for tabular data, a random forest is one of the best first models to try.",
+      "audio_path": "audio/c95ecd40b70f12ea.wav",
+      "duration": 11.925
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Bootstrapped rows, random features, many trees, one vote.",
+      "audio_path": "audio/73876471ed8aa762.wav",
+      "duration": 4.85
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. If every tree used all the features, what would go wrong with the forest? Comment below. Next, gradient boosting and XGBoost.",
+      "audio_path": "audio/513a661bf7f0fc9a.wav",
+      "duration": 9.15
+    }
+  ]
+}

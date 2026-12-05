@@ -1,0 +1,81 @@
+{
+  "title": "Sharding: splitting a huge database",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your users table has grown to fifty crore rows. Even with indexes and replicas, one machine can't store it all, or keep up with every write.",
+      "audio_path": "audio/443414aa2996b422.wav",
+      "duration": 10.575
+    },
+    {
+      "id": "a1",
+      "scene": "Library",
+      "text": "Think of a library that's run out of shelves. You open a second building. Books A to M stay here. N to Z go there.",
+      "audio_path": "audio/68400118979e3a14.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "r1",
+      "scene": "Split",
+      "text": "Sharding splits one big database into smaller pieces, called shards. Each shard lives on its own machine, and holds some of the rows.",
+      "audio_path": "audio/bc839a819e3c2b65.wav",
+      "duration": 9.9
+    },
+    {
+      "id": "r2",
+      "scene": "Split",
+      "text": "A shard key decides where each row goes. For example, users by their user ID.",
+      "speak": "A shard key decides where each row goes. For example, users by their user I D.",
+      "audio_path": "audio/5388581770c7c59d.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "k1",
+      "scene": "Keys",
+      "text": "Range sharding: the first ten crore IDs go to shard one, the next ten crore to shard two. Simple... but every new user lands on the last shard.",
+      "speak": "Range sharding: the first ten crore I Ds go to shard one, the next ten crore to shard two. Simple... but every new user lands on the last shard.",
+      "audio_path": "audio/744e4bfc534433ed.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "k2",
+      "scene": "Keys",
+      "text": "Hash sharding: run the ID through a hash function, take the remainder, and rows spread evenly.",
+      "speak": "Hash sharding: run the I D through a hash function, take the remainder, and rows spread evenly.",
+      "audio_path": "audio/924203dc844d1c66.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "p1",
+      "scene": "Costs",
+      "text": "But sharding has real costs. A query that needs data from every shard has to ask them all, then combine the answers.",
+      "audio_path": "audio/aed1b3bff8517498.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "p2",
+      "scene": "Costs",
+      "text": "And a bad shard key creates a hot shard. Shard posts by author, and one celebrity's shard gets hammered.",
+      "audio_path": "audio/f7831fcd86ef78a6.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "So shard only when you must. Try indexes, caching and replicas first.",
+      "audio_path": "audio/65cd288c94983cd5.wav",
+      "duration": 5.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: sharding splits data across machines using a shard key. It scales storage and writes, at the cost of complexity. Next up: the CAP theorem, explained simply. Follow for part thirteen.",
+      "speak": "Recap: sharding splits data across machines using a shard key. It scales storage and writes, at the cost of complexity. Next up: the cap theorem, explained simply. Follow for part thirteen.",
+      "audio_path": "audio/b05ffd06c80535c6.wav",
+      "duration": 14.15
+    }
+  ]
+}

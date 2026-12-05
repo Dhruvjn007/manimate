@@ -1,0 +1,448 @@
+{
+  "title": "Kth Smallest Element in a BST (LeetCode 230)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 37,
+    "lc": 230,
+    "title": "Kth Smallest Element in a BST",
+    "topic": "Trees",
+    "diff": "Medium",
+    "hook": "In-order traversal is sorted order",
+    "follow": "The BST changes often and you query\nk often. How would you speed it up?",
+    "hint": "store subtree sizes in each node",
+    "next": "Lowest Common Ancestor of a BST (LeetCode 235)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two thirty. Kth Smallest Element in a BST.",
+      "speak": "LeetCode two thirty... K-th Smallest Element in a B S T.",
+      "audio_path": "audio/74d705bba55b895f.wav",
+      "duration": 4.7
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The single most useful fact about binary search trees, put to work.",
+      "audio_path": "audio/97012fcd0a00e87c.wav",
+      "duration": 5.05
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get the root of a binary search tree and a number k. Return the k-th smallest value in the tree.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            5,
+            3,
+            7,
+            2,
+            4,
+            6,
+            8
+          ],
+          "y": 2.8,
+          "w": 5.6,
+          "lh": 1.15
+        },
+        {
+          "new": "tag",
+          "id": "k",
+          "text": "k = 3",
+          "c": "yellow",
+          "y": 0.6,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/8b07ee7afcb08412.wav",
+      "duration": 6.975
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Sorted, the values are two, three, four, five, six, seven, eight. The third smallest is four.",
+      "do": [
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "y": -0.5,
+          "index": false,
+          "at": 0.2
+        },
+        {
+          "hl": "s",
+          "i": 2,
+          "c": "green",
+          "at": 0.75
+        },
+        {
+          "hl": "t",
+          "i": 4,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/32f9fad34a5c2ea7.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: collect every value into a list, sort it, and pick index k minus one.",
+      "do": [
+        {
+          "heading": "Brute force: collect + sort"
+        },
+        {
+          "new": "array",
+          "id": "v",
+          "values": [
+            5,
+            3,
+            2,
+            4,
+            7,
+            6,
+            8
+          ],
+          "y": 3.2,
+          "index": false,
+          "at": 0.3
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "y": 2.1,
+          "index": false,
+          "c": "yellow",
+          "at": 0.6
+        },
+        {
+          "hl": "s",
+          "i": 2,
+          "c": "green",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/da79d1fae23b2e35.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "That's O of n log n with O of n space, and it ignores the BST ordering we were handed for free.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "y": 0.9,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/f070c792c4a26d0f.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Here's the key fact. An in-order traversal of a BST, left, node, right, visits the values in sorted order.",
+      "do": [
+        {
+          "heading": "The idea: in-order = sorted"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            5,
+            3,
+            7,
+            2,
+            4,
+            6,
+            8
+          ],
+          "y": 2.8,
+          "w": 5.6,
+          "lh": 1.15
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "left  \u2192  node  \u2192  right",
+          "c": "yellow",
+          "y": 0.6,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/f49489917743596b.wav",
+      "duration": 8.7
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "So walk in-order and count. The k-th node you visit is the answer, and you can stop right there.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t3",
+          "text": "count visits, stop at k",
+          "c": "green",
+          "y": -0.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/a055f798d242e685.wav",
+      "duration": 6.85
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Go left as far as possible: five, three, two. Two has no left child, so visit it. Count one.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  k = 3"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            5,
+            3,
+            7,
+            2,
+            4,
+            6,
+            8
+          ],
+          "y": 2.8,
+          "w": 5.6,
+          "lh": 1.15
+        },
+        {
+          "new": "stack",
+          "id": "s",
+          "values": [],
+          "y": -1.3,
+          "x": -2.2,
+          "name": "stack",
+          "w": 1.0
+        },
+        {
+          "new": "eq",
+          "id": "c",
+          "text": "count = 0",
+          "y": -0.3,
+          "x": 1.5,
+          "size": 32
+        },
+        {
+          "push": "s",
+          "v": 5,
+          "at": 0.15
+        },
+        {
+          "push": "s",
+          "v": 3
+        },
+        {
+          "push": "s",
+          "v": 2
+        },
+        {
+          "pop": "s",
+          "at": 0.6
+        },
+        {
+          "hl": "t",
+          "i": 3,
+          "c": "blue"
+        },
+        {
+          "update": "c",
+          "text": "count = 1",
+          "c": "blue"
+        }
+      ],
+      "audio_path": "audio/9754b6c14f6eeb4d.wav",
+      "duration": 7.0
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Back up to three. Visit it. Count two. Then go to its right child, four.",
+      "do": [
+        {
+          "pop": "s",
+          "at": 0.15
+        },
+        {
+          "hl": "t",
+          "i": 1,
+          "c": "blue"
+        },
+        {
+          "update": "c",
+          "text": "count = 2",
+          "c": "blue",
+          "at": 0.35
+        },
+        {
+          "push": "s",
+          "v": 4,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/b91c784e742821c5.wav",
+      "duration": 5.45
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Four has no left child. Visit it. Count three. That's k. Return four, without touching the rest of the tree.",
+      "do": [
+        {
+          "pop": "s",
+          "at": 0.2
+        },
+        {
+          "hl": "t",
+          "i": 4,
+          "c": "green"
+        },
+        {
+          "update": "c",
+          "text": "count = 3 = k",
+          "c": "green",
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return 4",
+          "c": "green",
+          "y": -1.2,
+          "x": 1.5,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/c46970d0dbeabdf1.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code, an iterative in-order. Push left children onto a stack as far as possible.",
+      "do": [
+        {
+          "heading": "Optimal: iterative in-order"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "stack, node = [], root\nwhile True:\n  while node:\n    stack.append(node)\n    node = node.left\n  node = stack.pop()\n  k -= 1\n  if k == 0: return node.val\n  node = node.right",
+          "y": 2.6,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3,
+            4
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/84c63192dc23bfc0.wav",
+      "duration": 6.55
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Pop one: that's the next smallest. Decrease k. If k hits zero, return it. Otherwise move to the right child.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 5
+        },
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7
+          ],
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": 8,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/bc255b390a47dc88.wav",
+      "duration": 8.05
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "We go down the height once, then visit k nodes. Time O of h plus k. Space O of h.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(h + k)",
+          "space": "O(h)",
+          "y": -0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/86014e81b4fcdbbd.wav",
+      "duration": 6.775
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: if the tree changes often, and you need the k-th smallest often, how would you make each query fast?",
+      "audio_path": "audio/66b533a8d9a3e152.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: store the size of each subtree in its node. Comment your design... next up, Lowest Common Ancestor of a BST.",
+      "audio_path": "audio/29d415566ec520a2.wav",
+      "duration": 8.575
+    }
+  ]
+}

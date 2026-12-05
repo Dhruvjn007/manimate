@@ -1,0 +1,542 @@
+{
+  "title": "Word Ladder (LeetCode 127)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 59,
+    "lc": 127,
+    "title": "Word Ladder",
+    "topic": "Graphs",
+    "diff": "Hard",
+    "hook": "Shortest path = BFS",
+    "follow": "Speed it up by searching from\nBOTH ends at once.",
+    "hint": "bidirectional BFS, expand the smaller side",
+    "next": "Climbing Stairs (LeetCode 70)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one twenty seven. Word Ladder.",
+      "speak": "LeetCode one twenty seven... Word Ladder.",
+      "audio_path": "audio/18b7c34d5b4c4f69.wav",
+      "duration": 3.575
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "It looks like a word puzzle. It's really a shortest path problem on a hidden graph.",
+      "audio_path": "audio/77dbfa4e082213b5.wav",
+      "duration": 5.75
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Turn a begin word into an end word, changing one letter at a time. Every intermediate word must be in the word list. How many words are in the shortest such sequence?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "hit  \u2192  cog",
+          "c": "yellow",
+          "y": 3.4,
+          "size": 40
+        },
+        {
+          "new": "bag",
+          "id": "w",
+          "name": "word list",
+          "values": [
+            "hot",
+            "dot",
+            "dog",
+            "lot",
+            "log",
+            "cog"
+          ],
+          "y": 2.2,
+          "w": 6.0,
+          "h": 0.9,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/509dac4369e33722.wav",
+      "duration": 11.775
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Hit, hot, dot, dog, cog. Five words. If the end word can't be reached, return zero.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "p",
+          "text": "hit \u2192 hot \u2192 dot \u2192 dog \u2192 cog",
+          "c": "green",
+          "y": 0.6,
+          "at": 0.1
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "length = 5",
+          "c": "green",
+          "y": -0.2,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/8d84287e45bddeae.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: depth first search over every possible chain of words, keeping the shortest one that reaches the end.",
+      "do": [
+        {
+          "heading": "Brute force: try every chain"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "DFS all paths, keep the shortest",
+          "c": "yellow",
+          "y": 3.3,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/b5fc6dc0ffcbc0f2.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "The number of chains explodes exponentially. And DFS can't stop at the first answer it finds, since that answer may not be the shortest.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "exponential",
+          "space": "O(N)",
+          "y": 2.2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/d007d29d20d12be0.wav",
+      "duration": 9.8
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "See it as a graph. Each word is a node. Two words are connected if they differ by exactly one letter.",
+      "do": [
+        {
+          "heading": "The idea: BFS on a word graph"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "hit": [
+              -2.9,
+              0
+            ],
+            "hot": [
+              -1.5,
+              0
+            ],
+            "dot": [
+              0,
+              0.9
+            ],
+            "lot": [
+              0,
+              -0.9
+            ],
+            "dog": [
+              1.5,
+              0.9
+            ],
+            "log": [
+              1.5,
+              -0.9
+            ],
+            "cog": [
+              2.9,
+              0
+            ]
+          },
+          "edges": [
+            [
+              "hit",
+              "hot"
+            ],
+            [
+              "hot",
+              "dot"
+            ],
+            [
+              "hot",
+              "lot"
+            ],
+            [
+              "dot",
+              "lot"
+            ],
+            [
+              "dot",
+              "dog"
+            ],
+            [
+              "lot",
+              "log"
+            ],
+            [
+              "dog",
+              "log"
+            ],
+            [
+              "dog",
+              "cog"
+            ],
+            [
+              "log",
+              "cog"
+            ]
+          ],
+          "y": 2.5,
+          "r": 0.45,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/114ab81e9f46b8d3.wav",
+      "duration": 7.475
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Shortest path in an unweighted graph means breadth first search. The first time BFS reaches the end word, that's the shortest ladder.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "unweighted shortest path  \u2192  BFS",
+          "c": "green",
+          "y": 0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/e87d3ed778b2c144.wav",
+      "duration": 9.975
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "To find neighbours fast, try changing each letter to every letter a to z, and check the word set.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "h?t \u2192 hat, hbt, \u2026 hot \u2713",
+          "c": "yellow",
+          "y": -0.4,
+          "size": 30,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/6694faf6ec9d2c8f.wav",
+      "duration": 7.025
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Level one: hit. Level two: hot.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "hit": [
+              -2.9,
+              0
+            ],
+            "hot": [
+              -1.5,
+              0
+            ],
+            "dot": [
+              0,
+              0.9
+            ],
+            "lot": [
+              0,
+              -0.9
+            ],
+            "dog": [
+              1.5,
+              0.9
+            ],
+            "log": [
+              1.5,
+              -0.9
+            ],
+            "cog": [
+              2.9,
+              0
+            ]
+          },
+          "edges": [
+            [
+              "hit",
+              "hot"
+            ],
+            [
+              "hot",
+              "dot"
+            ],
+            [
+              "hot",
+              "lot"
+            ],
+            [
+              "dot",
+              "lot"
+            ],
+            [
+              "dot",
+              "dog"
+            ],
+            [
+              "lot",
+              "log"
+            ],
+            [
+              "dog",
+              "log"
+            ],
+            [
+              "dog",
+              "cog"
+            ],
+            [
+              "log",
+              "cog"
+            ]
+          ],
+          "y": 2.5,
+          "r": 0.45
+        },
+        {
+          "new": "eq",
+          "id": "l",
+          "text": "level 1",
+          "y": 0.3,
+          "size": 34
+        },
+        {
+          "hl": "g",
+          "i": "hit",
+          "c": "blue",
+          "at": 0.15
+        },
+        {
+          "update": "l",
+          "text": "level 2",
+          "at": 0.55
+        },
+        {
+          "hl": "g",
+          "i": "hot",
+          "c": "blue"
+        },
+        {
+          "edge": "g",
+          "e": "hit-hot",
+          "c": "blue"
+        }
+      ],
+      "audio_path": "audio/0660aa683126859c.wav",
+      "duration": 3.25
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Level three: dot and lot, both one change from hot. Level four: dog and log.",
+      "do": [
+        {
+          "update": "l",
+          "text": "level 3",
+          "at": 0.1
+        },
+        {
+          "hl": "g",
+          "i": [
+            "dot",
+            "lot"
+          ],
+          "c": "purple"
+        },
+        {
+          "edge": "g",
+          "e": "hot-dot",
+          "c": "purple"
+        },
+        {
+          "edge": "g",
+          "e": "hot-lot",
+          "c": "purple"
+        },
+        {
+          "update": "l",
+          "text": "level 4",
+          "at": 0.6
+        },
+        {
+          "hl": "g",
+          "i": [
+            "dog",
+            "log"
+          ],
+          "c": "yellow"
+        },
+        {
+          "edge": "g",
+          "e": "dot-dog",
+          "c": "yellow"
+        },
+        {
+          "edge": "g",
+          "e": "lot-log",
+          "c": "yellow"
+        }
+      ],
+      "audio_path": "audio/811be6485c0bae1a.wav",
+      "duration": 6.025
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Level five: cog. That's the end word, reached at level five. The answer is five.",
+      "do": [
+        {
+          "update": "l",
+          "text": "level 5  \u2192  answer 5",
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "hl": "g",
+          "i": "cog",
+          "c": "green"
+        },
+        {
+          "edge": "g",
+          "e": "dog-cog",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/d311146f528c53be.wav",
+      "duration": 6.075
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a word set, and a queue of word and level. Pop a word. If it's the end, return its level.",
+      "do": [
+        {
+          "heading": "Optimal: BFS"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "words = set(wordList)\nq = deque([(begin, 1)]); seen = {begin}\nwhile q:\n  w, d = q.popleft()\n  if w == end: return d\n  for i in range(len(w)):\n    for ch in 'abcdefghijklmnopqrstuvwxyz':\n      nw = w[:i] + ch + w[i+1:]\n      if nw in words and nw not in seen:\n        seen.add(nw); q.append((nw, d + 1))\nreturn 0",
+          "y": 2.4,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ],
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/03c21f219604c9fd.wav",
+      "duration": 7.45
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Otherwise, try every one-letter change. Any new valid word gets marked seen and queued at the next level.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            8,
+            9
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/981b18328a688f5c.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "N words, each with L positions and twenty six letters, plus building each new string. Time O of N times L squared times twenty six. Space O of N.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(N \u00b7 26 \u00b7 L\u00b2)",
+          "space": "O(N)",
+          "y": -1.3,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/c002c4e52278993f.wav",
+      "duration": 11.525
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you make it faster by searching from both ends at once?",
+      "audio_path": "audio/7e16f08183069a58.wav",
+      "duration": 4.825
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: bidirectional BFS, always expanding the smaller side. Comment below... next up, the Dynamic Programming section.",
+      "audio_path": "audio/6031afc9ddb2d801.wav",
+      "duration": 9.55
+    }
+  ]
+}

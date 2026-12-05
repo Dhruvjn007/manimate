@@ -1,0 +1,86 @@
+{
+  "title": "Design the Instagram feed",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You open Instagram, and posts from hundreds of accounts appear instantly. Where does that feed come from?",
+      "audio_path": "audio/d331ed01accb3d61.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "q1",
+      "scene": "Reqs",
+      "text": "Requirements: post photos, follow people, and see a fast feed of their latest posts. With over two billion users, mostly scrolling, not posting.",
+      "audio_path": "audio/cd41233d5abb0b4f.wav",
+      "duration": 10.625
+    },
+    {
+      "id": "s1",
+      "scene": "Reqs",
+      "text": "Photos go to object storage, and are served through a CDN. The post itself, the caption and the photo link, goes into a database.",
+      "speak": "Photos go to object storage, and are served through a C D N. The post itself, the caption and the photo link, goes into a database.",
+      "audio_path": "audio/c389d130b279cc06.wav",
+      "duration": 9.9
+    },
+    {
+      "id": "p1",
+      "scene": "Pull",
+      "text": "Now the feed. Option one: build it when you open the app. Find everyone you follow, fetch their recent posts, and sort them. That's called pull, or fan-out on read.",
+      "audio_path": "audio/dbcc65f66e4b417c.wav",
+      "duration": 11.3
+    },
+    {
+      "id": "p2",
+      "scene": "Pull",
+      "text": "Simple, but slow. Follow five hundred people, and that's five hundred lookups every time you open the app.",
+      "audio_path": "audio/d47aac8df17a692d.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "w1",
+      "scene": "Push",
+      "text": "Option two: push, or fan-out on write. When someone posts, the system instantly drops that post into every follower's feed, kept ready in a cache.",
+      "audio_path": "audio/59ac1c1a3eb8d4cd.wav",
+      "duration": 10.9
+    },
+    {
+      "id": "w2",
+      "scene": "Push",
+      "text": "Opening the app is now one quick read. But posting gets expensive.",
+      "audio_path": "audio/a8b9a62e47f27e2c.wav",
+      "duration": 5.175
+    },
+    {
+      "id": "c1",
+      "scene": "Push",
+      "text": "And celebrities break it. A cricketer with twenty five crore followers would trigger twenty five crore writes for a single post.",
+      "audio_path": "audio/33bdc188a65b0376.wav",
+      "duration": 8.225
+    },
+    {
+      "id": "y1",
+      "scene": "Hybrid",
+      "text": "So real feeds are hybrid. Push for normal accounts. For celebrities, pull their posts when you open the app, and merge them in.",
+      "audio_path": "audio/dce774117682c756.wav",
+      "duration": 8.75
+    },
+    {
+      "id": "r1",
+      "scene": "Hybrid",
+      "text": "Finally, a ranking model reorders everything by what you're likely to enjoy, not just by time.",
+      "audio_path": "audio/b97e950aec7fb9d6.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: photos on a CDN, posts in a database, push for normal users, pull for celebrities, then rank. Next up: Zomato and Swiggy delivery matching. Follow for part twenty eight.",
+      "speak": "Recap: photos on a C D N, posts in a database, push for normal users, pull for celebrities, then rank. Next up: Zomato and Swiggy delivery matching. Follow for part twenty eight.",
+      "audio_path": "audio/559e2f0420d13668.wav",
+      "duration": 12.725
+    }
+  ]
+}

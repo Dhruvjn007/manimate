@@ -1,0 +1,484 @@
+{
+  "title": "Binary Search (LeetCode 704)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 20,
+    "lc": 704,
+    "title": "Binary Search",
+    "topic": "Binary Search",
+    "diff": "Easy",
+    "hook": "Halve the search space every step",
+    "follow": "Target not found: can you return\nwhere it WOULD be inserted?",
+    "hint": "look at where lo ends up",
+    "next": "Search in Rotated Sorted Array (LeetCode 33)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode seven oh four. Binary Search.",
+      "speak": "LeetCode seven oh four... Binary Search.",
+      "audio_path": "audio/d6eb20d0a426437d.wav",
+      "duration": 3.525
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to the Binary Search section. Getting this template exactly right will save you in every problem after it.",
+      "audio_path": "audio/4c23f724a7bb04dd.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a sorted array and a target. Return the index of the target, or minus one if it's not there.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            -1,
+            0,
+            3,
+            5,
+            9,
+            12
+          ],
+          "y": 3.3,
+          "fs": 30
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "target = 9",
+          "c": "yellow",
+          "y": 2.0,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/aa4ec5ccbd6fe36c.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Nine sits at index four, so we return four. And the rule: it must run in O of log n time.",
+      "do": [
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return 4",
+          "c": "green",
+          "y": 1.1,
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "must be O(log n)",
+          "c": "red",
+          "y": 0.2,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/1a556bacdf1aab96.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "The brute force is a linear scan: check every element from left to right.",
+      "do": [
+        {
+          "heading": "Brute force: linear scan"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            -1,
+            0,
+            3,
+            5,
+            9,
+            12
+          ],
+          "y": 3.1,
+          "fs": 30
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "i",
+          "at": 0.4
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "rt": 0.3
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "rt": 0.3
+        },
+        {
+          "move": "p",
+          "i": 3,
+          "rt": 0.3
+        },
+        {
+          "move": "p",
+          "i": 4,
+          "rt": 0.3
+        },
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/95a3ba65c79b9a51.wav",
+      "duration": 5.45
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "That's O of n. For a billion sorted items, it could take a billion checks. And it completely ignores that the array is sorted.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": 1.3,
+          "at": 0.15
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "ignores the sorting!",
+          "c": "red",
+          "y": 0.3,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/a79515174008ddc5.wav",
+      "duration": 8.925
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Think of finding a word in a dictionary. You don't read page one. You open the middle, and decide: left half, or right half.",
+      "do": [
+        {
+          "heading": "The idea: halve it"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            -1,
+            0,
+            3,
+            5,
+            9,
+            12,
+            15,
+            20
+          ],
+          "y": 3.2,
+          "fs": 28
+        },
+        {
+          "hl": "a",
+          "i": 3,
+          "c": "yellow",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/6760630bcee026eb.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Look at the middle element. If it's the target, done. If it's too small, the target must be on the right. Too big, on the left.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "mid == target  \u2192  done",
+          "c": "green",
+          "y": 1.9,
+          "at": 0.25
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "mid < target  \u2192  go right",
+          "c": "blue",
+          "y": 1.1,
+          "at": 0.5
+        },
+        {
+          "new": "tag",
+          "id": "t3",
+          "text": "mid > target  \u2192  go left",
+          "c": "purple",
+          "y": 0.3,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/c970ae7437d496a8.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Each step throws away half. A billion items needs only about thirty steps.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "10\u2079 \u2192 30 steps",
+          "c": "green",
+          "y": -0.8,
+          "size": 40,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/a4108f7bcf29bdcc.wav",
+      "duration": 5.925
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Low at zero, high at five. Middle is index two, value three. Three is less than nine, so the target is on the right. Low moves to three.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  target = 9"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            -1,
+            0,
+            3,
+            5,
+            9,
+            12
+          ],
+          "y": 2.9,
+          "fs": 30
+        },
+        {
+          "new": "ptr",
+          "id": "lo",
+          "on": "a",
+          "i": 0,
+          "name": "lo",
+          "c": "blue",
+          "side": "down"
+        },
+        {
+          "new": "ptr",
+          "id": "hi",
+          "on": "a",
+          "i": 5,
+          "name": "hi",
+          "c": "purple",
+          "side": "down"
+        },
+        {
+          "new": "ptr",
+          "id": "m",
+          "on": "a",
+          "i": 2,
+          "name": "mid",
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "3 < 9  \u2192  go right",
+          "c": "blue",
+          "y": 0.4,
+          "size": 34,
+          "at": 0.5
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "muted",
+          "o": 0.6,
+          "at": 0.8
+        },
+        {
+          "move": "lo",
+          "i": 3
+        }
+      ],
+      "audio_path": "audio/36cbb7e7d53a19bf.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Now the middle of three to five is index four. Value nine. Found it! Return four.",
+      "do": [
+        {
+          "move": "m",
+          "i": 4,
+          "at": 0.2
+        },
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "green",
+          "at": 0.45
+        },
+        {
+          "update": "e",
+          "text": "9 == 9  \u2192  return 4",
+          "c": "green",
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/e9c6df59fa49ca98.wav",
+      "duration": 6.35
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "If low ever passes high, the range is empty, and the target isn't there. Return minus one.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "lo > hi  \u2192  return \u22121",
+          "c": "red",
+          "y": -0.7,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/532fa424a0e11683.wav",
+      "duration": 7.0
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "The code: low and high cover the whole array. Loop while low is at most high, and take the middle.",
+      "do": [
+        {
+          "heading": "Optimal: binary search"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "lo, hi = 0, len(nums) - 1\nwhile lo <= hi:\n  mid = (lo + hi) // 2\n  if nums[mid] == target: return mid\n  if nums[mid] < target: lo = mid + 1\n  else: hi = mid - 1\nreturn -1",
+          "y": 2.7,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/fa38d51c4caa430e.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Match, return. Too small, move low past mid. Too big, move high below mid. Never set them to mid itself, or you can loop forever.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 3
+        },
+        {
+          "focus": "c",
+          "i": 4,
+          "at": 0.2
+        },
+        {
+          "focus": "c",
+          "i": 5,
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "mid \u00b1 1, never just mid",
+          "c": "red",
+          "y": 0.0,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/163fbcd121847d62.wav",
+      "duration": 9.875
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of log n. Space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(log n)",
+          "space": "O(1)",
+          "y": -1.0,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/a859cb6318285c5d.wav",
+      "duration": 3.175
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: if the target isn't in the array, can you return the index where it should be inserted?",
+      "audio_path": "audio/3fa41316fa6c7ca6.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: look at where low ends up. Comment your answer... next up, Search in Rotated Sorted Array.",
+      "audio_path": "audio/ac7a4349e788c735.wav",
+      "duration": 7.1
+    }
+  ]
+}

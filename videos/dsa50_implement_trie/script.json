@@ -1,0 +1,520 @@
+{
+  "title": "Implement Trie (LeetCode 208)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 50,
+    "lc": 208,
+    "title": "Implement Trie (Prefix Tree)",
+    "topic": "Tries",
+    "diff": "Medium",
+    "hook": "One letter per level",
+    "follow": "Support search with '.' wildcards\nthat match any letter. (LeetCode 211)",
+    "hint": "on '.', try every child",
+    "next": "Word Search II (LeetCode 212)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two oh eight. Implement Trie.",
+      "speak": "LeetCode two oh eight... Implement Try.",
+      "audio_path": "audio/fef84c8a0ba0a70c.wav",
+      "duration": 3.45
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to Tries, also called prefix trees. They power autocomplete and spell checkers.",
+      "audio_path": "audio/1f5bb23f0453509d.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Build a structure with three operations. Insert adds a word. Search checks if a whole word was inserted. Starts with checks if any inserted word begins with a given prefix.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tag",
+          "id": "a",
+          "text": "insert(word)",
+          "c": "blue",
+          "y": 3.4
+        },
+        {
+          "new": "tag",
+          "id": "b",
+          "text": "search(word)",
+          "c": "green",
+          "y": 2.6,
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "startsWith(prefix)",
+          "c": "yellow",
+          "y": 1.8,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/9f93da47f67f06bd.wav",
+      "duration": 12.6
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Insert app and apple. Search app: true. Search ap: false, it's only a prefix. But starts with ap: true.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e1",
+          "text": "search(\"app\")  \u2192  true",
+          "c": "green",
+          "y": 0.7,
+          "size": 28,
+          "at": 0.3
+        },
+        {
+          "new": "eq",
+          "id": "e2",
+          "text": "search(\"ap\")  \u2192  false",
+          "c": "red",
+          "y": -0.1,
+          "size": 28,
+          "at": 0.55
+        },
+        {
+          "new": "eq",
+          "id": "e3",
+          "text": "startsWith(\"ap\")  \u2192  true",
+          "c": "yellow",
+          "y": -0.9,
+          "size": 28,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/0cad3e6c84139a1f.wav",
+      "duration": 7.475
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "The naive version: keep a plain list of words. Search compares against every word. Starts with checks every word's beginning.",
+      "do": [
+        {
+          "heading": "Naive: a list of words"
+        },
+        {
+          "new": "bag",
+          "id": "w",
+          "name": "words",
+          "values": [
+            "app",
+            "apple",
+            "ape",
+            "bat",
+            "ball"
+          ],
+          "y": 3.3,
+          "w": 6.4,
+          "h": 0.9,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/f1c7686e1a017f89.wav",
+      "duration": 9.075
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "With N words of length L, each query costs O of N times L. A dictionary with a million words makes that painful.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(N \u00b7 L) per query",
+          "space": "O(N \u00b7 L)",
+          "y": 1.8,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/fbb754ee26eebe5e.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "A trie shares prefixes. Each node is one letter, with up to twenty six children. Words that start the same share the same path.",
+      "do": [
+        {
+          "heading": "The idea: shared prefixes"
+        },
+        {
+          "new": "graph",
+          "id": "t",
+          "nodes": {
+            "r": [
+              0,
+              0
+            ],
+            "a": [
+              0,
+              -0.9
+            ],
+            "p1": [
+              0,
+              -1.8
+            ],
+            "p2": [
+              -1.2,
+              -2.7
+            ],
+            "e1": [
+              1.2,
+              -2.7
+            ],
+            "l": [
+              -1.2,
+              -3.6
+            ],
+            "e2": [
+              -1.2,
+              -4.5
+            ]
+          },
+          "labels": {
+            "r": "\u00b7",
+            "p1": "p",
+            "p2": "p",
+            "e1": "e",
+            "e2": "e"
+          },
+          "edges": [
+            [
+              "r",
+              "a"
+            ],
+            [
+              "a",
+              "p1"
+            ],
+            [
+              "p1",
+              "p2"
+            ],
+            [
+              "p1",
+              "e1"
+            ],
+            [
+              "p2",
+              "l"
+            ],
+            [
+              "l",
+              "e2"
+            ]
+          ],
+          "y": 4.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/9535f26b64b3d97d.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Each node also has an end of word flag. Here app, ape and apple all end at marked nodes, shown in green.",
+      "do": [
+        {
+          "hl": "t",
+          "i": [
+            "p2",
+            "e1",
+            "e2"
+          ],
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "new": "text",
+          "id": "f",
+          "text": "green = end of word",
+          "c": "green",
+          "y": -0.9,
+          "size": 26,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/85634f925a06ab2e.wav",
+      "duration": 8.175
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Search app: follow a, p, p. The node exists, and it's marked as an end. True.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "graph",
+          "id": "t",
+          "nodes": {
+            "r": [
+              0,
+              0
+            ],
+            "a": [
+              0,
+              -0.9
+            ],
+            "p1": [
+              0,
+              -1.8
+            ],
+            "p2": [
+              -1.2,
+              -2.7
+            ],
+            "e1": [
+              1.2,
+              -2.7
+            ],
+            "l": [
+              -1.2,
+              -3.6
+            ],
+            "e2": [
+              -1.2,
+              -4.5
+            ]
+          },
+          "labels": {
+            "r": "\u00b7",
+            "p1": "p",
+            "p2": "p",
+            "e1": "e",
+            "e2": "e"
+          },
+          "edges": [
+            [
+              "r",
+              "a"
+            ],
+            [
+              "a",
+              "p1"
+            ],
+            [
+              "p1",
+              "p2"
+            ],
+            [
+              "p1",
+              "e1"
+            ],
+            [
+              "p2",
+              "l"
+            ],
+            [
+              "l",
+              "e2"
+            ]
+          ],
+          "y": 4.2
+        },
+        {
+          "edge": "t",
+          "e": "r-a",
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "edge": "t",
+          "e": "a-p1",
+          "c": "yellow"
+        },
+        {
+          "edge": "t",
+          "e": "p1-p2",
+          "c": "yellow"
+        },
+        {
+          "hl": "t",
+          "i": "p2",
+          "c": "green",
+          "at": 0.6
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "search(app) \u2192 true",
+          "c": "green",
+          "x": 0,
+          "y": -1.0,
+          "size": 26,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/8cc5f5c94faaebb6.wav",
+      "duration": 6.025
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Search ap: follow a, then p. The path exists, but that p is not marked as an end of word. False. Yet starts with ap only needs the path to exist. True.",
+      "do": [
+        {
+          "hl": "t",
+          "i": "p1",
+          "c": "red",
+          "at": 0.3
+        },
+        {
+          "update": "e",
+          "text": "search(ap) \u2192 false",
+          "c": "red",
+          "at": 0.45
+        },
+        {
+          "hl": "t",
+          "i": "p1",
+          "c": "yellow",
+          "at": 0.75
+        },
+        {
+          "update": "e",
+          "text": "startsWith(ap) \u2192 true",
+          "c": "yellow"
+        }
+      ],
+      "audio_path": "audio/7b8a9e9cf9e578cf.wav",
+      "duration": 10.775
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Insert works the same way: walk the letters, creating any missing node, and mark the last one as an end.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "insert: create missing nodes, mark end",
+          "c": "blue",
+          "y": -1.7,
+          "at": 0.35
+        }
+      ],
+      "audio_path": "audio/dae3c663670313ca.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: each node holds a children map and an end flag. Insert walks the word, creating nodes as needed, and marks the end.",
+      "do": [
+        {
+          "heading": "Trie"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "class Node:\n  def __init__(self): self.kids, self.end = {}, False\ndef insert(word):\n  cur = root\n  for ch in word: cur = cur.kids.setdefault(ch, Node())\n  cur.end = True\ndef walk(s):\n  cur = root\n  for ch in s:\n    if ch not in cur.kids: return None\n    cur = cur.kids[ch]\n  return cur\ndef search(w): n = walk(w); return bool(n and n.end)\ndef startsWith(p): return walk(p) is not None",
+          "y": 2.2,
+          "size": 20
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.25
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/775768bbc9220682.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "A shared walk helper follows a string. Search needs the final node to be an end. Starts with only needs the node to exist.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 12,
+          "at": 0.5
+        },
+        {
+          "focus": "c",
+          "i": 13,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/52a55ae1ec1a5283.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every operation is O of L, the length of the word, no matter how many words are stored. Space is O of total characters inserted.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(L) per op",
+          "space": "O(total chars)",
+          "y": -1.4,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/5ccd1d65aa57ba2f.wav",
+      "duration": 9.85
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: support search with dots, where a dot matches any single letter.",
+      "audio_path": "audio/fd6dc9afafe8579f.wav",
+      "duration": 5.475
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: on a dot, try every child. Comment your code... next up, Word Search Two.",
+      "audio_path": "audio/ec42536d2bd617cb.wav",
+      "duration": 5.95
+    }
+  ]
+}

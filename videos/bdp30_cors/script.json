@@ -1,0 +1,103 @@
+{
+  "title": "CORS explained properly",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your API works perfectly in Postman. Then the frontend calls it from the browser, and the console turns red: blocked by CORS policy.",
+      "speak": "Your A P I works perfectly in Postman. Then the frontend calls it from the browser, and the console turns red: blocked by cors policy.",
+      "audio_path": "audio/af0a8c7adc7bbf9b.wav",
+      "duration": 9.8
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "The server did reply. The browser just refused to hand the reply to your code. Why?",
+      "audio_path": "audio/58f6854ac766541f.wav",
+      "duration": 6.325
+    },
+    {
+      "id": "g1",
+      "scene": "Origin",
+      "text": "Browsers group sites by origin: the scheme, the host, and the port together.",
+      "audio_path": "audio/75b6df035fd076be.wav",
+      "duration": 5.5
+    },
+    {
+      "id": "g2",
+      "scene": "Origin",
+      "text": "So app dot shop dot in and api dot shop dot in are different origins, even though it's your own company.",
+      "audio_path": "audio/fe8a86df3ed637cb.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "s1",
+      "scene": "SOP",
+      "text": "Here's why browsers care. You're logged into your bank. You open an evil website. Its JavaScript calls your bank's API, and your browser attaches your bank cookies automatically.",
+      "audio_path": "audio/ba8f2e009c00f0d5.wav",
+      "duration": 12.85
+    },
+    {
+      "id": "s2",
+      "scene": "SOP",
+      "text": "The same origin policy stops that script from reading the reply. Cross origin responses are locked by default.",
+      "audio_path": "audio/65dcafb121415669.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "c1",
+      "scene": "Headers",
+      "text": "CORS is how a server unlocks that, for origins it trusts. The browser sends an Origin header saying where the page came from.",
+      "speak": "Cors is how a server unlocks that, for origins it trusts. The browser sends an origin header saying where the page came from.",
+      "audio_path": "audio/e6b4a17d7a6d3705.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "c2",
+      "scene": "Headers",
+      "text": "If the server replies with access control allow origin, naming that exact origin, the browser lets your code read the response.",
+      "audio_path": "audio/b44d826ed5763e87.wav",
+      "duration": 9.75
+    },
+    {
+      "id": "p1",
+      "scene": "Preflight",
+      "text": "For riskier requests, like a PUT, a JSON body, or an Authorization header, the browser checks first. It sends an OPTIONS request: may I?",
+      "speak": "For riskier requests, like a put, a Jason body, or an authorization header, the browser checks first. It sends an options request: may I?",
+      "audio_path": "audio/e5afe6a97a68db0f.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "p2",
+      "scene": "Preflight",
+      "text": "The server answers with the allowed methods and headers, and how long to remember that answer. Only then does the browser send the real request.",
+      "audio_path": "audio/fe2fdc4fe95dc798.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Common mistakes. Allow origin star doesn't work with cookies, browsers reject it. And blindly echoing back whatever origin asked is the same as no protection at all.",
+      "audio_path": "audio/2a91570e8a1123e1.wav",
+      "duration": 12.1
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "And remember, CORS is enforced only by browsers. Curl and other servers ignore it completely. It's not a replacement for authentication.",
+      "speak": "And remember, cors is enforced only by browsers. Curl and other servers ignore it completely. It's not a replacement for authentication.",
+      "audio_path": "audio/2a01bad36d481002.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: browsers lock cross origin responses, servers unlock them with CORS headers, and preflights check risky requests first. Next up: SQL injection, XSS and CSRF. Follow for part thirty one.",
+      "speak": "Recap: browsers lock cross origin responses, servers unlock them with cors headers, and preflights check risky requests first. Next up: sequel injection, X S S, and C S R F. Follow for part thirty one.",
+      "audio_path": "audio/03095ff0c45fc5c1.wav",
+      "duration": 16.1
+    }
+  ]
+}

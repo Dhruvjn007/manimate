@@ -1,0 +1,121 @@
+{
+  "title": "HTTP/1.1 vs HTTP/2 vs HTTP/3",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Open Flipkart on your phone. That one home page needs around eighty files: images, scripts, styles, data.",
+      "audio_path": "audio/1d9005abaf8624ac.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "How fast those eighty files arrive depends a lot on which version of HTTP is carrying them.",
+      "speak": "How fast those eighty files arrive depends a lot on which version of H T T P is carrying them.",
+      "audio_path": "audio/a7129c1bf0fb3b2d.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "a1",
+      "scene": "HTTP1",
+      "text": "HTTP 1.1 is simple. On one connection, you send a request, wait for the full response, and only then send the next one.",
+      "speak": "H T T P one point one is simple. On one connection, you send a request, wait for the full response, and only then send the next one.",
+      "audio_path": "audio/c6b0605fbcc40df4.wav",
+      "duration": 10.225
+    },
+    {
+      "id": "a2",
+      "scene": "HTTP1",
+      "text": "One slow image blocks everything behind it. That's called head of line blocking.",
+      "audio_path": "audio/9c256cdef06c15b2.wav",
+      "duration": 5.875
+    },
+    {
+      "id": "a3",
+      "scene": "HTTP1",
+      "text": "Browsers cheat by opening six connections at once. Better, but eighty files still wait in six queues.",
+      "audio_path": "audio/b17742a0bf680a09.wav",
+      "duration": 7.475
+    },
+    {
+      "id": "b1",
+      "scene": "HTTP2",
+      "text": "HTTP 2 uses just one connection, but splits every file into small frames, and mixes frames from many files together.",
+      "speak": "H T T P two uses just one connection, but splits every file into small frames, and mixes frames from many files together.",
+      "audio_path": "audio/85f069794ecf3bb1.wav",
+      "duration": 10.125
+    },
+    {
+      "id": "b2",
+      "scene": "HTTP2",
+      "text": "This is called multiplexing. Nobody waits for a slow image. It also compresses the repeated headers, which saves a lot on every request.",
+      "audio_path": "audio/901b4f365c99b07e.wav",
+      "duration": 10.3
+    },
+    {
+      "id": "c1",
+      "scene": "TCPBlock",
+      "text": "But there's a catch underneath. HTTP 2 still runs on TCP, and TCP promises to deliver bytes in exact order.",
+      "speak": "But there's a catch underneath. H T T P two still runs on T C P, and T C P promises to deliver bytes in exact order.",
+      "audio_path": "audio/e5b97a33963b5c90.wav",
+      "duration": 10.125
+    },
+    {
+      "id": "c2",
+      "scene": "TCPBlock",
+      "text": "So if one packet is lost on a patchy mobile network, every file waits until it's resent. The blocking just moved lower.",
+      "audio_path": "audio/04a89f96ae170ab5.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "d1",
+      "scene": "HTTP3",
+      "text": "HTTP 3 drops TCP. It runs on a new protocol called QUIC, built on UDP, and each stream is delivered independently.",
+      "speak": "H T T P three drops T C P. It runs on a new protocol called quick, built on U D P, and each stream is delivered independently.",
+      "audio_path": "audio/98983cc397967997.wav",
+      "duration": 11.225
+    },
+    {
+      "id": "d2",
+      "scene": "HTTP3",
+      "text": "A lost packet now stalls only its own file. Everything else keeps flowing.",
+      "audio_path": "audio/aa9092eff445f1bb.wav",
+      "duration": 5.675
+    },
+    {
+      "id": "d3",
+      "scene": "HTTP3",
+      "text": "It also merges the connection and encryption handshakes into one round trip. And when your phone switches from Wi-Fi to 4G, the connection survives.",
+      "speak": "It also merges the connection and encryption handshakes into one round trip. And when your phone switches from wifi to four G, the connection survives.",
+      "audio_path": "audio/1c4b6528554a65d6.wav",
+      "duration": 10.125
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "So, always HTTP 3? Not quite. Some office firewalls block UDP, so browsers quietly fall back to HTTP 2.",
+      "speak": "So, always H T T P three? Not quite. Some office firewalls block U D P, so browsers quietly fall back to H T T P two.",
+      "audio_path": "audio/da877ac90e819087.wav",
+      "duration": 10.825
+    },
+    {
+      "id": "w2",
+      "scene": "WhenNot",
+      "text": "Between servers inside one data centre, the network is clean, and HTTP 2 is plenty. And usually this is a setting on your CDN or load balancer, not something in your app code.",
+      "speak": "Between servers inside one data centre, the network is clean, and H T T P two is plenty. And usually this is a setting on your C D N or load balancer, not something in your app code.",
+      "audio_path": "audio/001f8d720db97525.wav",
+      "duration": 14.325
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: 1.1 sends one at a time, 2 mixes everything on one connection, and 3 removes TCP's blocking. Next up: stateless versus stateful. Follow for part five.",
+      "speak": "Recap: one point one sends one at a time, two mixes everything on one connection, and three removes T C P's blocking. Next up: stateless versus stateful. Follow for part five.",
+      "audio_path": "audio/581819fb26b30c0f.wav",
+      "duration": 13.7
+    }
+  ]
+}

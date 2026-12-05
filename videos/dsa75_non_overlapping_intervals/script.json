@@ -1,0 +1,365 @@
+{
+  "title": "Non-overlapping Intervals (LeetCode 435)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 75,
+    "lc": 435,
+    "title": "Non-overlapping Intervals",
+    "topic": "Greedy & Intervals",
+    "diff": "Medium",
+    "hook": "Keep whatever ends earliest",
+    "follow": "Minimum arrows to burst all balloons?\n(LeetCode 452)",
+    "hint": "the exact same greedy",
+    "next": "Single Number (LeetCode 136)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode four thirty five. Non-overlapping Intervals.",
+      "speak": "LeetCode four thirty five... Non-overlapping Intervals.",
+      "audio_path": "audio/292337570095cd98.wav",
+      "duration": 4.575
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The classic greedy choice, and a neat reason why it's always right.",
+      "audio_path": "audio/13f8a64b563a1c70.wav",
+      "duration": 4.825
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a list of intervals. Remove the fewest intervals so that the rest don't overlap. Touching at an endpoint is fine.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "intervals",
+          "id": "iv",
+          "values": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "lo": 0,
+          "hi": 5,
+          "y": 1.6
+        }
+      ],
+      "audio_path": "audio/70ad1e16ff822615.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "One to three overlaps both one to two and two to three. Remove just it, and the other three fit side by side. Answer: one.",
+      "do": [
+        {
+          "hl": "iv",
+          "i": 3,
+          "c": "red",
+          "at": 0.15
+        },
+        {
+          "hl": "iv",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "green",
+          "at": 0.6
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "remove 1",
+          "c": "green",
+          "y": 0.4,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/00a424dbb2972dd7.wav",
+      "duration": 9.675
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: try every subset of intervals to keep, check that it has no overlaps, and keep the largest valid one.",
+      "do": [
+        {
+          "heading": "Brute force: all subsets"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(2\u207f \u00b7 n)",
+          "space": "O(n)",
+          "y": 3.3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/e914e217480d4a21.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Flip the question: keeping the most intervals means removing the fewest. That's the classic activity selection problem.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "keep the most  =  remove the fewest",
+          "c": "yellow",
+          "y": 2.1,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/3cbeb69105d9cc9b.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Greedy: sort by END time. Always keep the interval that finishes first. It leaves the most room for everything after it.",
+      "do": [
+        {
+          "heading": "The idea: earliest end wins"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "sort by end, keep the earliest finisher",
+          "c": "green",
+          "y": 3.3,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/e14fc82c888b56de.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Like booking a meeting room. Picking the meeting that ends soonest can never hurt your chances of fitting in more meetings later.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "overlaps the last kept?  remove it",
+          "c": "red",
+          "y": 2.4,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/f85e22eb4911acd9.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Sorted by end: one to two, then two to three and one to three, both ending at three, then three to four. Keep one to two. End is two.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "intervals",
+          "id": "iv",
+          "values": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "lo": 0,
+          "hi": 5,
+          "y": 1.6
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "end = \u2212\u221e   removed = 0",
+          "y": 0.3,
+          "size": 30
+        },
+        {
+          "hl": "iv",
+          "i": 0,
+          "c": "green",
+          "at": 0.75
+        },
+        {
+          "update": "e",
+          "text": "end = 2   removed = 0"
+        }
+      ],
+      "audio_path": "audio/7bfd06c3140d5a31.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Two to three starts at two, no overlap. Keep it, end is three. One to three starts at one, before three. Overlap! Remove it.",
+      "do": [
+        {
+          "hl": "iv",
+          "i": 1,
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "update": "e",
+          "text": "end = 3   removed = 0"
+        },
+        {
+          "hl": "iv",
+          "i": 2,
+          "c": "red",
+          "at": 0.6
+        },
+        {
+          "update": "e",
+          "text": "end = 3   removed = 1",
+          "c": "red",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/368974874b67eaaa.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Three to four starts at three. Fine, keep it. Total removed: one.",
+      "do": [
+        {
+          "hl": "iv",
+          "i": 3,
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "update": "e",
+          "text": "answer: removed = 1",
+          "c": "green",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/19a53e405dc425a8.wav",
+      "duration": 5.225
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: sort by end. Track the end of the last kept interval.",
+      "do": [
+        {
+          "heading": "Optimal: greedy by end time"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "intervals.sort(key=lambda x: x[1])\nend, removed = -inf, 0\nfor s, e in intervals:\n  if s >= end: end = e\n  else: removed += 1\nreturn removed",
+          "y": 2.7,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/446bcd1594813227.wav",
+      "duration": 5.175
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "If an interval starts at or after that end, keep it. Otherwise count it as removed.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 4,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/917d99564c323fcd.wav",
+      "duration": 6.025
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Sorting costs O of n log n. The sweep is O of n. Space O of one besides the sort.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(1)",
+          "y": 0.0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/bc4d3372594c06cd.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: balloons are intervals on a line. What's the minimum number of arrows to burst them all?",
+      "audio_path": "audio/32f61e3fdb6b5a22.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: the exact same greedy. Comment below... next up, the final section, Bit Manipulation.",
+      "audio_path": "audio/ac4db7be8dc2cabb.wav",
+      "duration": 6.975
+    }
+  ]
+}

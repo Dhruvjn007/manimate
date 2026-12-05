@@ -1,0 +1,81 @@
+{
+  "title": "Design Zomato/Swiggy delivery matching",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You order biryani. Within seconds a delivery partner is assigned, and you can watch them ride towards you. How does the app pick the right rider?",
+      "audio_path": "audio/a2ff86496e3d6a6c.wav",
+      "duration": 10.15
+    },
+    {
+      "id": "q1",
+      "scene": "Location",
+      "text": "Requirements: match each order to a nearby rider fast, track riders live, and survive lakhs of orders at dinner time.",
+      "audio_path": "audio/c3eea5a93163d567.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "l1",
+      "scene": "Location",
+      "text": "First, location. Every rider's phone sends its GPS position every few seconds. That's a firehose of updates, so it goes into a fast in-memory store, not a regular database.",
+      "speak": "First, location. Every rider's phone sends its G P S position every few seconds. That's a firehose of updates, so it goes into a fast in-memory store, not a regular database.",
+      "audio_path": "audio/db1739a187b7af55.wav",
+      "duration": 13.075
+    },
+    {
+      "id": "g1",
+      "scene": "Grid",
+      "text": "To find riders near a restaurant, you can't check every rider in the city. So the map is split into a grid of small cells, using schemes like geohash or H3.",
+      "speak": "To find riders near a restaurant, you can't check every rider in the city. So the map is split into a grid of small cells, using schemes like geohash or H 3.",
+      "audio_path": "audio/f37d26c06f93c0db.wav",
+      "duration": 11.1
+    },
+    {
+      "id": "g2",
+      "scene": "Grid",
+      "text": "Each rider is filed under their current cell. To find nearby riders, just look in the restaurant's cell and its neighbours. A tiny search.",
+      "audio_path": "audio/0dd12468316de95f.wav",
+      "duration": 9.175
+    },
+    {
+      "id": "m1",
+      "scene": "Match",
+      "text": "Then pick the best one. Not just the closest: the matcher weighs distance, whether the rider is free or finishing another drop, and when the food will actually be ready.",
+      "audio_path": "audio/141ce45b2419ade0.wav",
+      "duration": 11.35
+    },
+    {
+      "id": "m2",
+      "scene": "Match",
+      "text": "Why rush a rider who'll then wait ten minutes at the counter? Good matching times the arrival to the food.",
+      "audio_path": "audio/fe6c77d5122db106.wav",
+      "duration": 7.175
+    },
+    {
+      "id": "a1",
+      "scene": "Match",
+      "text": "The top rider gets an offer. If they decline, or don't answer within a few seconds, it moves to the next best.",
+      "audio_path": "audio/4ecb40ece4c648a8.wav",
+      "duration": 7.875
+    },
+    {
+      "id": "t1",
+      "scene": "Track",
+      "text": "Once accepted, the rider's location streams to your app over a WebSocket, and the little bike moves on your map.",
+      "speak": "Once accepted, the rider's location streams to your app over a web socket, and the little bike moves on your map.",
+      "audio_path": "audio/ac98c9409f6942f4.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: live GPS in a fast store, a grid to find nearby riders, smart scoring, offers with timeouts, and live tracking. Next up: YouTube and Hotstar streaming. Follow for part twenty nine.",
+      "speak": "Recap: live G P S in a fast store, a grid to find nearby riders, smart scoring, offers with timeouts, and live tracking. Next up: YouTube and Hotstar streaming. Follow for part twenty nine.",
+      "audio_path": "audio/35335f4ea67d6a4c.wav",
+      "duration": 14.25
+    }
+  ]
+}

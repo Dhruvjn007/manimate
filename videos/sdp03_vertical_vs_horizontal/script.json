@@ -1,0 +1,98 @@
+{
+  "title": "Vertical vs horizontal scaling",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your app runs on one server. Every day there are more users... and it's getting slower. What do you do?",
+      "audio_path": "audio/c0b41cdf082aa391.wav",
+      "duration": 7.275
+    },
+    {
+      "id": "v1",
+      "scene": "ScaleUp",
+      "text": "Option one: buy a bigger machine. More CPU, more RAM, faster disks. This is vertical scaling... scaling up.",
+      "audio_path": "audio/f36470ef2f6280b7.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "v2",
+      "scene": "ScaleUp",
+      "text": "It's simple. Your code doesn't change at all.",
+      "audio_path": "audio/db691fd4d3a19d68.wav",
+      "duration": 3.4
+    },
+    {
+      "id": "v3",
+      "scene": "ScaleUp",
+      "text": "But there's a ceiling. The biggest machine money can buy is still one machine, and its price grows much faster than its power.",
+      "audio_path": "audio/e94471be23053852.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "v4",
+      "scene": "ScaleUp",
+      "text": "And if that one machine dies... everything is down.",
+      "audio_path": "audio/7f223eb9c1a774e2.wav",
+      "duration": 3.975
+    },
+    {
+      "id": "z1",
+      "scene": "ScaleOut",
+      "text": "Option two: add more machines of the same size. This is horizontal scaling... scaling out.",
+      "audio_path": "audio/977cd3e2e8bb705d.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "z2",
+      "scene": "ScaleOut",
+      "text": "A load balancer spreads users across them. Need more power? Just add another server.",
+      "audio_path": "audio/42c0d03cd940d4a4.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "z3",
+      "scene": "ScaleOut",
+      "text": "If one dies, the others keep serving. That's how Flipkart survives the Big Billion Days sale.",
+      "audio_path": "audio/0bf8b5bb237296f6.wav",
+      "duration": 6.25
+    },
+    {
+      "id": "z4",
+      "scene": "Session",
+      "text": "But it's harder. Say server A remembers your cart. Your next click lands on server B... and your cart is empty.",
+      "audio_path": "audio/45061aa2899c7b75.wav",
+      "duration": 8.3
+    },
+    {
+      "id": "z5",
+      "scene": "Session",
+      "text": "The fix: servers keep nothing. Carts and logins go in a shared store that every server can read.",
+      "audio_path": "audio/db7c34a748081b48.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "c1",
+      "scene": "Compare",
+      "text": "So which one? Start vertical. It's cheap and simple for small apps.",
+      "audio_path": "audio/e42d27f8c5ea31e4.wav",
+      "duration": 4.925
+    },
+    {
+      "id": "c2",
+      "scene": "Compare",
+      "text": "Go horizontal when one machine isn't enough, or you can't afford downtime. Big systems do both: decent machines, and lots of them.",
+      "audio_path": "audio/c474b5a45216994a.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: vertical means a bigger machine. Horizontal means more machines. Next up: latency versus throughput. Follow for part four.",
+      "audio_path": "audio/a0607fef1c8c699d.wav",
+      "duration": 10.075
+    }
+  ]
+}

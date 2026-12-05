@@ -1,0 +1,36 @@
+# --- secrets -------------------------------------------------------------
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# --- local environment and caches (rebuild with: bash setup_env.sh) -------
+.venv/
+.conda_pkgs/
+.cache/
+__pycache__/
+*.py[cod]
+
+# --- generated per video (rebuild with common.tts / common.build) ---------
+videos/*/audio/
+videos/*/media/
+videos/*/output/
+media/
+
+# --- published videos (playlist folders made by publish_reel.sh) ----------
+*playlist/
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# --- logs, backups, editor and OS junk ------------------------------------
+*.log
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+videos/*/PUBLISHED

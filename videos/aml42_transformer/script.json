@@ -1,0 +1,91 @@
+{
+  "title": "Full Transformer architecture walkthrough",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "This diagram from 2017 is behind ChatGPT, Google Translate and almost every AI model you use. Let's walk through it, block by block.",
+      "audio_path": "audio/e5c1885ab683b57f.wav",
+      "duration": 11.45
+    },
+    {
+      "id": "i1",
+      "scene": "Inputs",
+      "text": "Start at the bottom. The sentence is split into tokens. Each token becomes an embedding vector, and a positional encoding is added, so the model knows the order.",
+      "audio_path": "audio/6b6f98a5e50bba85.wav",
+      "duration": 11.525
+    },
+    {
+      "id": "e1",
+      "scene": "Encoder",
+      "text": "The left tower is the encoder. Each block starts with multi head self attention, where every word looks at every other word.",
+      "audio_path": "audio/075e01e84c4be7b1.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "e2",
+      "scene": "Encoder",
+      "text": "Then add and norm: the block's input is added back, a skip connection, and layer norm keeps the numbers steady.",
+      "audio_path": "audio/cabfeeceaf6ab498.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "e3",
+      "scene": "Encoder",
+      "text": "Next, a feed forward network, a small two layer MLP applied to each word separately. Then add and norm again. Stack six of these blocks.",
+      "audio_path": "audio/aa25ee4fd0e5e3d0.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "d1",
+      "scene": "Decoder",
+      "text": "The right tower is the decoder. It generates the output, one token at a time.",
+      "audio_path": "audio/61e82643910fdcfb.wav",
+      "duration": 6.1
+    },
+    {
+      "id": "d2",
+      "scene": "Decoder",
+      "text": "Its first attention is masked. Each position can only look at earlier words, never at future ones, so it can't cheat by peeking ahead.",
+      "audio_path": "audio/33f286f9568798bf.wav",
+      "duration": 9.825
+    },
+    {
+      "id": "d3",
+      "scene": "Decoder",
+      "text": "Then cross attention. Here the queries come from the decoder, but the keys and values come from the encoder's output. This is where the decoder reads the source sentence.",
+      "audio_path": "audio/5b862aeee662729e.wav",
+      "duration": 11.55
+    },
+    {
+      "id": "d4",
+      "scene": "Decoder",
+      "text": "Then feed forward, with add and norm after every step, stacked six times.",
+      "audio_path": "audio/14b9ccffb864ded1.wav",
+      "duration": 5.55
+    },
+    {
+      "id": "o1",
+      "scene": "Head",
+      "text": "At the top, a linear layer and a softmax give a probability for every word in the vocabulary. Pick the next token, feed it back in, and repeat until done.",
+      "audio_path": "audio/5d83fe4502acfbae.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "r1",
+      "scene": "Outro",
+      "text": "Quick recap. Embeddings plus positions, then stacks of attention and feed forward blocks with skip connections and layer norm.",
+      "audio_path": "audio/e846af4a0d184355.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "r2",
+      "scene": "Outro",
+      "text": "Your turn. Why must the decoder's self attention be masked while training? Comment below. Next, BERT versus GPT versus T5.",
+      "audio_path": "audio/7c10d2e25df37c78.wav",
+      "duration": 11.05
+    }
+  ]
+}

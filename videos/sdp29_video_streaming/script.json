@@ -1,0 +1,86 @@
+{
+  "title": "Design YouTube/Hotstar streaming",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Every minute, hundreds of hours of video are uploaded. And crores of people press play at the same time. Let's design a video platform.",
+      "audio_path": "audio/f0750a89130aa2b8.wav",
+      "duration": 9.925
+    },
+    {
+      "id": "u1",
+      "scene": "Upload",
+      "text": "Upload first. The file is huge, so the app sends it in chunks to object storage. If one chunk fails, only that chunk retries.",
+      "audio_path": "audio/83de439ea5f65861.wav",
+      "duration": 9.475
+    },
+    {
+      "id": "t1",
+      "scene": "Upload",
+      "text": "Then transcoding. Workers convert the video into many versions: ten eighty p, seven twenty, four eighty, two forty. One for every screen and every network.",
+      "audio_path": "audio/000c688133844228.wav",
+      "duration": 11.95
+    },
+    {
+      "id": "t2",
+      "scene": "Upload",
+      "text": "Each version is cut into small segments, a few seconds long. It's heavy work, so a queue spreads it across many machines in parallel.",
+      "audio_path": "audio/25bcc9bd79711f35.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "c1",
+      "scene": "Upload",
+      "text": "The segments are pushed to CDN edge servers, close to viewers.",
+      "speak": "The segments are pushed to C D N edge servers, close to viewers.",
+      "audio_path": "audio/8dbbeceaff8d9131.wav",
+      "duration": 4.875
+    },
+    {
+      "id": "p1",
+      "scene": "Play",
+      "text": "Now playback. Your app first downloads a small playlist, called the manifest. It lists every quality, and every segment.",
+      "audio_path": "audio/6c97b6b1ca834cc0.wav",
+      "duration": 8.975
+    },
+    {
+      "id": "p2",
+      "scene": "Play",
+      "text": "The player fetches segments one by one from the nearest edge, keeping a few seconds buffered ahead.",
+      "audio_path": "audio/1cc7f864022d57fa.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "a1",
+      "scene": "Play",
+      "text": "Network slows down? The next segment comes in a lower quality, and the video keeps playing. That's adaptive bitrate streaming.",
+      "audio_path": "audio/8aa7a42c936778b4.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "l1",
+      "scene": "Live",
+      "text": "Live cricket works the same way, just with segments made in real time, and pushed to edges within seconds.",
+      "audio_path": "audio/b8a61092a50b6b64.wav",
+      "duration": 7.65
+    },
+    {
+      "id": "m1",
+      "scene": "Live",
+      "text": "Meanwhile, separate services handle views, likes, comments and recommendations, each with its own database.",
+      "audio_path": "audio/321758346e09c351.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: chunked upload, parallel transcoding, small segments on CDNs, a manifest, and adaptive bitrate. Next up: design UPI. Follow for part thirty.",
+      "speak": "Recap: chunked upload, parallel transcoding, small segments on C D Ns, a manifest, and adaptive bitrate. Next up: design U P I. Follow for part thirty.",
+      "audio_path": "audio/4a2603f253796446.wav",
+      "duration": 11.775
+    }
+  ]
+}

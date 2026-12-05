@@ -1,0 +1,402 @@
+{
+  "title": "House Robber (LeetCode 198)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 61,
+    "lc": 198,
+    "title": "House Robber",
+    "topic": "1D Dynamic Programming",
+    "diff": "Medium",
+    "hook": "Rob it, or skip it",
+    "follow": "The houses are in a CIRCLE: first\nand last are neighbours. (213)",
+    "hint": "solve two ranges, take the max",
+    "next": "Coin Change (LeetCode 322)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one ninety eight. House Robber.",
+      "speak": "LeetCode one ninety eight... House Robber.",
+      "audio_path": "audio/7ce6647ebf460681.wav",
+      "duration": 3.45
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The classic take it or leave it DP. Once you see it, you'll spot this shape everywhere.",
+      "audio_path": "audio/2062e953c28815f0.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Houses along a street each hold some money. You can't rob two adjacent houses, or the alarm goes off. What's the most you can take?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            2,
+            7,
+            9,
+            3,
+            1
+          ],
+          "y": 3.3,
+          "name": "money"
+        }
+      ],
+      "audio_path": "audio/3971ac31b1b2cf43.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Rob houses zero, two and four: two plus nine plus one is twelve. That's the best. Taking seven forces you to skip nine, which costs more.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            0,
+            2,
+            4
+          ],
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "2 + 9 + 1 = 12",
+          "c": "green",
+          "y": 2.0,
+          "size": 36,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/7bbfa60b69124917.wav",
+      "duration": 10.55
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: at each house, branch two ways. Rob it and jump two ahead, or skip it and move one ahead. Try every combination.",
+      "do": [
+        {
+          "heading": "Brute force: try every choice"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            "0",
+            "rob",
+            "skip",
+            "\u21922",
+            null,
+            "\u21922",
+            "\u21923"
+          ],
+          "y": 2.5,
+          "w": 5.0,
+          "lh": 1.1,
+          "r": 0.38,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/edad005c620565b5.wav",
+      "duration": 9.475
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "The same subproblems, like from house two onward, appear in many branches. That blows up to O of two to the n.",
+      "do": [
+        {
+          "hl": "t",
+          "i": [
+            3,
+            5
+          ],
+          "c": "red",
+          "at": 0.25
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(2\u207f)",
+          "space": "O(n)",
+          "y": 0.2,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/0ec7a0cd661630bc.wav",
+      "duration": 6.85
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Let best of i be the most money from the first i houses. At house i, there are only two options.",
+      "do": [
+        {
+          "heading": "The idea: best so far"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "skip house i:  best[i\u22121]",
+          "c": "blue",
+          "y": 3.3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/e28f05e503e97b1d.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Skip it, and keep the best up to the previous house. Or rob it, adding its money to the best from two houses back. Take the larger.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "rob house i:  best[i\u22122] + money[i]",
+          "c": "green",
+          "y": 2.5,
+          "at": 0.35
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "best[i] = max(skip, rob)",
+          "c": "yellow",
+          "y": 1.5,
+          "size": 32,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/b35e74231a8a189a.wav",
+      "duration": 8.75
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Best of house zero: two. House one: max of two, or seven. Seven. House two: max of seven, or two plus nine. Eleven.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            2,
+            7,
+            9,
+            3,
+            1
+          ],
+          "y": 3.3,
+          "name": "money"
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 1.9,
+          "name": "best",
+          "c": "green"
+        },
+        {
+          "set": "d",
+          "i": 0,
+          "v": 2,
+          "at": 0.15
+        },
+        {
+          "set": "d",
+          "i": 1,
+          "v": 7,
+          "at": 0.45
+        },
+        {
+          "hl": "d",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.7
+        },
+        {
+          "hl": "a",
+          "i": 2,
+          "c": "yellow"
+        },
+        {
+          "set": "d",
+          "i": 2,
+          "v": 11,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/50b15f9e6204543b.wav",
+      "duration": 9.1
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "House three: max of eleven, or seven plus three. Eleven. House four: max of eleven, or eleven plus one. Twelve.",
+      "do": [
+        {
+          "reset": "d"
+        },
+        {
+          "reset": "a"
+        },
+        {
+          "set": "d",
+          "i": 3,
+          "v": 11,
+          "at": 0.35
+        },
+        {
+          "hl": "d",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.6
+        },
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "yellow"
+        },
+        {
+          "set": "d",
+          "i": 4,
+          "v": 12,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/6efa2cb828064331.wav",
+      "duration": 8.925
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "The last entry is the answer: twelve. And again, we only ever looked two back.",
+      "do": [
+        {
+          "reset": "d"
+        },
+        {
+          "reset": "a"
+        },
+        {
+          "hl": "d",
+          "i": 4,
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "answer = 12",
+          "c": "green",
+          "y": 0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/1cd783e435fd953e.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "So two variables: prev two and prev one, the best two houses back and one house back.",
+      "do": [
+        {
+          "heading": "Optimal: two variables"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "prev2 = prev1 = 0\nfor x in nums:\n  prev2, prev1 = prev1, max(prev1, prev2 + x)\nreturn prev1",
+          "y": 2.8,
+          "size": 25
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/f355831c455be119.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For each house, the new best is the max of skipping it, or robbing it. Then slide the window forward.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 3,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/8ada5020dda517fe.wav",
+      "duration": 7.175
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of n. Space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": 0.8,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/d88df95d8704e973.wav",
+      "duration": 2.9
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if the houses are in a circle, so the first and last are neighbours?",
+      "audio_path": "audio/53ccc09b082bed6b.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: solve two ranges, and take the better one. Comment below... next up, Coin Change.",
+      "audio_path": "audio/e4e797ff7ac74897.wav",
+      "duration": 6.425
+    }
+  ]
+}

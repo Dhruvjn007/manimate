@@ -1,0 +1,554 @@
+{
+  "title": "Reverse Linked List (LeetCode 206)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 25,
+    "lc": 206,
+    "title": "Reverse Linked List",
+    "topic": "Linked List",
+    "diff": "Easy",
+    "hook": "prev, curr, next",
+    "follow": "Can you write it recursively?\nWhat's the space cost then?",
+    "hint": "reverse the rest, then fix one link",
+    "next": "Merge Two Sorted Lists (LeetCode 21)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two oh six. Reverse Linked List.",
+      "speak": "LeetCode two oh six... Reverse Linked List.",
+      "audio_path": "audio/df75733686880563.wav",
+      "duration": 3.725
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to the Linked List section. This three-pointer dance shows up inside many harder problems, so let's nail it.",
+      "audio_path": "audio/16c18b969374769c.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get the head of a singly linked list. Each node points to the next one. Reverse the list, and return the new head.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.2
+        },
+        {
+          "new": "text",
+          "id": "h",
+          "text": "head",
+          "c": "yellow",
+          "y": 2.3,
+          "x": -2.9,
+          "size": 26,
+          "at": 0.15
+        }
+      ],
+      "audio_path": "audio/e07b72814d98688d.wav",
+      "duration": 8.075
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "One, two, three, four, five becomes five, four, three, two, one. Five is the new head.",
+      "do": [
+        {
+          "new": "list",
+          "id": "r",
+          "values": [
+            5,
+            4,
+            3,
+            2,
+            1
+          ],
+          "y": 1.2,
+          "c": "green",
+          "at": 0.35
+        },
+        {
+          "hl": "r",
+          "i": 0,
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/9c58d304446cd25d.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: walk the list and push every value onto a stack, or into an array.",
+      "do": [
+        {
+          "heading": "Brute force: copy values"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.2
+        },
+        {
+          "new": "stack",
+          "id": "s",
+          "values": [],
+          "y": -1.2,
+          "name": "stack",
+          "w": 1.2
+        },
+        {
+          "push": "s",
+          "v": 1,
+          "at": 0.4,
+          "rt": 0.3
+        },
+        {
+          "push": "s",
+          "v": 2,
+          "rt": 0.3
+        },
+        {
+          "push": "s",
+          "v": 3,
+          "rt": 0.3
+        },
+        {
+          "push": "s",
+          "v": 4,
+          "rt": 0.3
+        },
+        {
+          "push": "s",
+          "v": 5,
+          "rt": 0.3
+        }
+      ],
+      "audio_path": "audio/06e8d3cde0ee705b.wav",
+      "duration": 6.175
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Then walk again, popping, and write the values back in reverse order. It works in O of n time, but needs O of n extra space.",
+      "do": [
+        {
+          "pop": "s",
+          "at": 0.15,
+          "rt": 0.3
+        },
+        {
+          "set": "l",
+          "i": 0,
+          "v": 5
+        },
+        {
+          "pop": "s",
+          "rt": 0.3
+        },
+        {
+          "set": "l",
+          "i": 1,
+          "v": 4
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "x": 1.4,
+          "y": 0.9,
+          "scale": 0.8,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/5eec87c850ce64e4.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Instead, flip the arrows themselves. Walk the list, and make each node point backwards to the previous one.",
+      "do": [
+        {
+          "heading": "The idea: flip the arrows"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.0
+        },
+        {
+          "arrow": "l",
+          "i": 1,
+          "to": 0,
+          "c": "yellow",
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/8aa91c7b793aac7b.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "The danger: once two points back to one, we've lost the path to three! So save next before flipping. That's three pointers: previous, current, and next.",
+      "do": [
+        {
+          "hl": "l",
+          "i": 2,
+          "c": "red",
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "save next first!",
+          "c": "red",
+          "y": 1.6,
+          "at": 0.45
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "prev \u00b7 curr \u00b7 next",
+          "c": "yellow",
+          "y": 0.7,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/5f776fc6515f8c9c.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Prev starts at null. Curr is one. Save next as two. Point one to null. Then prev becomes one, and curr becomes two.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 2.6
+        },
+        {
+          "new": "ptr",
+          "id": "c",
+          "on": "l",
+          "i": 0,
+          "name": "curr",
+          "c": "blue",
+          "side": "down"
+        },
+        {
+          "new": "ptr",
+          "id": "n",
+          "on": "l",
+          "i": 1,
+          "name": "next",
+          "c": "purple",
+          "at": 0.3
+        },
+        {
+          "arrow": "l",
+          "i": 0,
+          "to": null,
+          "null_hide": true,
+          "at": 0.5
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "l",
+          "i": 0,
+          "name": "prev",
+          "c": "yellow",
+          "at": 0.7
+        },
+        {
+          "move": "c",
+          "i": 1
+        },
+        {
+          "hl": "l",
+          "i": 0,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/71f0f60a851cff97.wav",
+      "duration": 8.225
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Repeat. Save three. Point two back to one. Move prev and curr forward.",
+      "do": [
+        {
+          "move": "n",
+          "i": 2,
+          "at": 0.1
+        },
+        {
+          "arrow": "l",
+          "i": 1,
+          "to": 0,
+          "c": "yellow",
+          "at": 0.35
+        },
+        {
+          "par": [
+            {
+              "move": "p",
+              "i": 1
+            },
+            {
+              "move": "c",
+              "i": 2
+            }
+          ],
+          "at": 0.7
+        },
+        {
+          "hl": "l",
+          "i": 1,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/49800ea4b88bde95.wav",
+      "duration": 4.975
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Same for three, four and five. When curr falls off the end, prev is sitting on five: the new head.",
+      "do": [
+        {
+          "move": "n",
+          "i": 3,
+          "rt": 0.3
+        },
+        {
+          "arrow": "l",
+          "i": 2,
+          "to": 1,
+          "c": "yellow",
+          "rt": 0.4
+        },
+        {
+          "par": [
+            {
+              "move": "p",
+              "i": 2
+            },
+            {
+              "move": "c",
+              "i": 3
+            }
+          ],
+          "rt": 0.4
+        },
+        {
+          "hl": "l",
+          "i": 2,
+          "c": "green",
+          "rt": 0.3
+        },
+        {
+          "move": "n",
+          "i": 4,
+          "rt": 0.3
+        },
+        {
+          "arrow": "l",
+          "i": 3,
+          "to": 2,
+          "c": "yellow",
+          "rt": 0.4
+        },
+        {
+          "par": [
+            {
+              "move": "p",
+              "i": 3
+            },
+            {
+              "move": "c",
+              "i": 4
+            }
+          ],
+          "rt": 0.4
+        },
+        {
+          "hl": "l",
+          "i": 3,
+          "c": "green",
+          "rt": 0.3
+        },
+        {
+          "out": "n"
+        },
+        {
+          "arrow": "l",
+          "i": 4,
+          "to": 3,
+          "c": "yellow",
+          "rt": 0.4
+        },
+        {
+          "move": "p",
+          "i": 4,
+          "rt": 0.4
+        },
+        {
+          "out": "c"
+        },
+        {
+          "hl": "l",
+          "i": 4,
+          "c": "green",
+          "at": 0.8
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return prev  (new head = 5)",
+          "c": "green",
+          "y": 0.6
+        }
+      ],
+      "audio_path": "audio/7f8f47f51f72cf42.wav",
+      "duration": 7.025
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: prev is None, curr is head. While curr exists, save its next.",
+      "do": [
+        {
+          "heading": "Optimal: iterative"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "prev, curr = None, head\nwhile curr:\n  nxt = curr.next\n  curr.next = prev\n  prev = curr\n  curr = nxt\nreturn prev",
+          "y": 2.7,
+          "size": 26
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": 2,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/8be0ed8f5f9e0fad.wav",
+      "duration": 5.025
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Flip the arrow, step prev forward, step curr forward. At the end, prev is the new head.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 3
+        },
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ],
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/10e2a511d0e75159.wav",
+      "duration": 6.175
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "One pass: O of n time. Three pointers: O of one space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": -0.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/ec30c7e4e07be794.wav",
+      "duration": 4.775
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you write this recursively? And what does recursion cost in space?",
+      "audio_path": "audio/67c758d319de3d4f.wav",
+      "duration": 5.825
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: reverse the rest of the list, then fix one link. Comment your code... next up, Merge Two Sorted Lists.",
+      "audio_path": "audio/4697a225ff59d860.wav",
+      "duration": 7.35
+    }
+  ]
+}

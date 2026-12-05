@@ -1,0 +1,562 @@
+{
+  "title": "Unique Paths (LeetCode 62)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 67,
+    "lc": 62,
+    "title": "Unique Paths",
+    "topic": "2D Dynamic Programming",
+    "diff": "Medium",
+    "hook": "From above + from the left",
+    "follow": "Some cells are blocked by obstacles.\nHow does the DP change? (63)",
+    "hint": "a blocked cell has 0 paths",
+    "next": "Longest Common Subsequence (LeetCode 1143)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode sixty two. Unique Paths.",
+      "speak": "LeetCode sixty two... Unique Paths.",
+      "audio_path": "audio/bc83d3e051dcde2e.wav",
+      "duration": 3.35
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to 2D dynamic programming. Same idea as before, but the table is a grid.",
+      "audio_path": "audio/4b69c7dd15214adb.wav",
+      "duration": 7.0
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "A robot starts at the top left of an m by n grid, and can only move right or down. How many different paths lead to the bottom right corner?",
+      "do": [
+        {
+          "heading": "The question  \u00b7  3 \u00d7 4"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              "S",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "E"
+            ]
+          ],
+          "y": 2.8,
+          "size": 1.0
+        },
+        {
+          "hl": "g",
+          "i": [
+            0,
+            0
+          ],
+          "c": "blue",
+          "at": 0.2
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            3
+          ],
+          "c": "green",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/2a7abaa014f3f2df.wav",
+      "duration": 10.15
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "For three rows and four columns, there are ten paths. For example: right, right, right, down, down.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "c": "yellow",
+          "at": 0.45
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "10 paths",
+          "c": "green",
+          "y": 0.6,
+          "at": 0.25
+        }
+      ],
+      "audio_path": "audio/276ab88f6394b43c.wav",
+      "duration": 7.075
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: recursively try going right and going down from every cell, counting the paths that reach the end.",
+      "do": [
+        {
+          "heading": "Brute force: recursion"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "paths(r, c) = paths(r+1, c) + paths(r, c+1)",
+          "c": "yellow",
+          "y": 3.3,
+          "size": 24,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/244f311fed005d6e.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Every call branches in two, and the same cells get recomputed many times. That's O of two to the m plus n.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(2^(m+n))",
+          "space": "O(m+n)",
+          "y": 2.1,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/07d8865d50a14acc.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Flip it around. You can only enter a cell from above or from the left. So the paths into a cell equal the paths into the cell above, plus the cell on the left.",
+      "do": [
+        {
+          "heading": "The idea: add above + left"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "3",
+              ""
+            ],
+            [
+              "",
+              "3",
+              "6",
+              ""
+            ]
+          ],
+          "y": 2.8,
+          "size": 1.0
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            2
+          ],
+          "c": "blue",
+          "at": 0.45
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            1
+          ],
+          "c": "purple",
+          "at": 0.6
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            2
+          ],
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/76312583fdce758f.wav",
+      "duration": 11.4
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "The top row and the left column have exactly one path each: straight along the edge.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "dp[r][c] = dp[r\u22121][c] + dp[r][c\u22121]",
+          "c": "yellow",
+          "y": 0.6,
+          "size": 28,
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "edges = 1",
+          "c": "blue",
+          "y": -0.3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/b396e3963287bdd5.wav",
+      "duration": 5.95
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Fill the top row and left column with ones. Then row one: one plus one is two, two plus one is three, three plus one is four.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "y": 2.8,
+          "size": 1.0
+        },
+        {
+          "par": [
+            {
+              "set": "g",
+              "i": [
+                0,
+                0
+              ],
+              "v": 1
+            },
+            {
+              "set": "g",
+              "i": [
+                0,
+                1
+              ],
+              "v": 1
+            },
+            {
+              "set": "g",
+              "i": [
+                0,
+                2
+              ],
+              "v": 1
+            },
+            {
+              "set": "g",
+              "i": [
+                0,
+                3
+              ],
+              "v": 1
+            },
+            {
+              "set": "g",
+              "i": [
+                1,
+                0
+              ],
+              "v": 1
+            },
+            {
+              "set": "g",
+              "i": [
+                2,
+                0
+              ],
+              "v": 1
+            }
+          ],
+          "at": 0.15
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "c": "blue"
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            1
+          ],
+          "v": 2,
+          "at": 0.55
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            2
+          ],
+          "v": 3,
+          "at": 0.7
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            3
+          ],
+          "v": 4,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/d79c8958e1430617.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Row two: two plus one is three, three plus three is six, and four plus six is ten. The corner holds the answer: ten.",
+      "do": [
+        {
+          "set": "g",
+          "i": [
+            2,
+            1
+          ],
+          "v": 3,
+          "at": 0.15
+        },
+        {
+          "set": "g",
+          "i": [
+            2,
+            2
+          ],
+          "v": 6,
+          "at": 0.4
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "c": "yellow",
+          "at": 0.6
+        },
+        {
+          "set": "g",
+          "i": [
+            2,
+            3
+          ],
+          "v": 10,
+          "at": 0.75
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            3
+          ],
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/b1c75f0b412dd3b6.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Each row only needs the row above it, so a single array that we update in place is enough.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "one row of memory is enough",
+          "c": "blue",
+          "y": 0.5,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/d52801b5192e348c.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: one row of n ones.",
+      "do": [
+        {
+          "heading": "Optimal: rolling row DP"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "row = [1] * n\nfor _ in range(1, m):\n  for c in range(1, n):\n    row[c] += row[c - 1]\nreturn row[-1]",
+          "y": 2.8,
+          "size": 26
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/a80e27d43102739a.wav",
+      "duration": 2.95
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For each next row, each cell adds the cell to its left. Before the update, row of c already holds the value from above. Return the last cell.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 4,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/eb1f87dd0a0f416f.wav",
+      "duration": 10.275
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of m times n. Space O of n.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(m \u00b7 n)",
+          "space": "O(n)",
+          "y": 0.3,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/37860d4a19ce8b8c.wav",
+      "duration": 3.4
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: some cells contain obstacles the robot can't enter. How does the DP change?",
+      "audio_path": "audio/14cd42ec49e2a768.wav",
+      "duration": 6.825
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: a blocked cell has zero paths. Comment below... next up, Longest Common Subsequence.",
+      "audio_path": "audio/b8d09c016b2ec977.wav",
+      "duration": 7.1
+    }
+  ]
+}

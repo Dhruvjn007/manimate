@@ -1,0 +1,406 @@
+{
+  "title": "Lowest Common Ancestor of a BST (LeetCode 235)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 38,
+    "lc": 235,
+    "title": "LCA of a Binary Search Tree",
+    "topic": "Trees",
+    "diff": "Medium",
+    "hook": "Follow both values until they split",
+    "follow": "What if it's a plain binary tree,\nnot a BST? (LeetCode 236)",
+    "hint": "ask both subtrees: did you find p or q?",
+    "next": "Construct Binary Tree from Preorder and Inorder (LeetCode 105)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two thirty five. Lowest Common Ancestor of a Binary Search Tree.",
+      "speak": "LeetCode two thirty five... Lowest Common Ancestor of a Binary Search Tree.",
+      "audio_path": "audio/7896e2d21784db13.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "In a regular tree this takes some work. In a BST, the ordering hands you the answer.",
+      "audio_path": "audio/2b7e2683c6c35edf.wav",
+      "duration": 6.325
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Given a BST and two nodes, p and q, find their lowest common ancestor: the deepest node that has both of them in its subtree. A node counts as its own ancestor.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            6,
+            2,
+            8,
+            0,
+            4,
+            7,
+            9
+          ],
+          "y": 2.8,
+          "w": 5.6,
+          "lh": 1.15
+        }
+      ],
+      "audio_path": "audio/e8b3b7fb08e1918d.wav",
+      "duration": 12.2
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "For two and eight, they sit on opposite sides of six. So the answer is six. For two and four, it's two itself.",
+      "do": [
+        {
+          "hl": "t",
+          "i": [
+            1,
+            2
+          ],
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "green",
+          "at": 0.4
+        },
+        {
+          "reset": "t",
+          "at": 0.6
+        },
+        {
+          "hl": "t",
+          "i": 4,
+          "c": "yellow"
+        },
+        {
+          "hl": "t",
+          "i": 1,
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/f26804377630461a.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: find the path from the root to p, and the path from the root to q. The last node the two paths share is the answer.",
+      "do": [
+        {
+          "heading": "Brute force: compare paths"
+        },
+        {
+          "new": "eq",
+          "id": "a",
+          "text": "path(2):  6 \u2192 2",
+          "c": "blue",
+          "y": 3.3,
+          "size": 32,
+          "at": 0.4
+        },
+        {
+          "new": "eq",
+          "id": "b",
+          "text": "path(4):  6 \u2192 2 \u2192 4",
+          "c": "purple",
+          "y": 2.4,
+          "size": 32,
+          "at": 0.6
+        },
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "last shared node: 2",
+          "c": "green",
+          "y": 1.4,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/e490b0a6623cbf95.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "On a general tree, finding those paths costs O of n, plus O of n memory to store them. But we have a BST!",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": 0.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/2e06c81a9237ac9a.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Start at the root. If both p and q are smaller than it, the answer must be in the left subtree. Both larger, in the right subtree.",
+      "do": [
+        {
+          "heading": "The idea: find the split point"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "both smaller  \u2192  go left",
+          "c": "blue",
+          "y": 3.3,
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "both larger  \u2192  go right",
+          "c": "purple",
+          "y": 2.5,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/d3c84c7285ffc32f.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Otherwise they split here, one on each side, or one of them IS this node. Either way, this node is the answer.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t3",
+          "text": "they split (or one is here)  \u2192  answer",
+          "c": "green",
+          "y": 1.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/4faad15214486126.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Like two friends sharing a taxi from the city centre. They ride together until their routes fork. The fork is the answer.",
+      "do": [],
+      "audio_path": "audio/cde6518dfb00ebfb.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Find the ancestor of three and five. At six, both are smaller. Go left.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  p = 3, q = 5"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            6,
+            2,
+            8,
+            0,
+            4,
+            7,
+            9,
+            null,
+            null,
+            3,
+            5
+          ],
+          "y": 2.6,
+          "w": 6.6,
+          "lh": 1.0,
+          "r": 0.3
+        },
+        {
+          "hl": "t",
+          "i": [
+            9,
+            10
+          ],
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "blue",
+          "at": 0.5
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "3, 5 < 6  \u2192  left",
+          "c": "blue",
+          "y": -0.6,
+          "size": 32
+        }
+      ],
+      "audio_path": "audio/8a411d9842469a44.wav",
+      "duration": 5.675
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "At two, both are larger. Go right.",
+      "do": [
+        {
+          "edge": "t",
+          "e": 1,
+          "c": "blue"
+        },
+        {
+          "hl": "t",
+          "i": 1,
+          "c": "blue",
+          "at": 0.2
+        },
+        {
+          "update": "e",
+          "text": "3, 5 > 2  \u2192  right",
+          "c": "purple",
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/ef5ac5f2129c524b.wav",
+      "duration": 2.875
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "At four, three is smaller and five is larger. They split here. The answer is four.",
+      "do": [
+        {
+          "edge": "t",
+          "e": 4,
+          "c": "purple"
+        },
+        {
+          "hl": "t",
+          "i": 4,
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "update": "e",
+          "text": "3 < 4 < 5  \u2192  split: answer 4",
+          "c": "green",
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/5044b2edcc99f034.wav",
+      "duration": 5.925
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "The code is a simple loop. Start at the root.",
+      "do": [
+        {
+          "heading": "Optimal: walk down the BST"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "node = root\nwhile node:\n  if p.val < node.val and q.val < node.val:\n    node = node.left\n  elif p.val > node.val and q.val > node.val:\n    node = node.right\n  else:\n    return node",
+          "y": 2.6,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/f57b5f6a25a69dfa.wav",
+      "duration": 3.625
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Both smaller, go left. Both larger, go right. Otherwise, return this node.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ],
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7
+          ],
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/5e147e34fc7ffbbd.wav",
+      "duration": 5.95
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "One path down: O of h time. A loop, no recursion: O of one space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(h)",
+          "space": "O(1)",
+          "y": -0.5,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/429dab76c6363ef1.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if it's a plain binary tree, with no ordering? How do you find the lowest common ancestor then?",
+      "audio_path": "audio/c1f2edb56e8faebe.wav",
+      "duration": 7.95
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: ask both subtrees whether they found p or q. Comment your code... next up, Construct Binary Tree from Preorder and Inorder.",
+      "audio_path": "audio/867e502625c6d107.wav",
+      "duration": 8.475
+    }
+  ]
+}

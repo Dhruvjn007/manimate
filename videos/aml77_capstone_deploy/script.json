@@ -1,0 +1,70 @@
+{
+  "title": "Capstone part 3: interface, deployment and series finale",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Final video. Our ask function answers college questions with citations. Now let's give it a face, and put it online for every student.",
+      "audio_path": "audio/e20ef47122ba88c1.wav",
+      "duration": 9.8
+    },
+    {
+      "id": "b1",
+      "scene": "Backend",
+      "text": "The backend is FastAPI. A slash ask endpoint takes a question and the chat history, and returns the answer with its sources. A protected slash ingest endpoint lets admins upload new circulars.",
+      "audio_path": "audio/c7b044b6caed3b96.wav",
+      "duration": 14.475
+    },
+    {
+      "id": "u1",
+      "scene": "Interface",
+      "text": "For the interface, Streamlit gives you a chat app in about twenty lines of Python. Show past messages, take a new question from the chat box, call ask, display the answer, and list the sources with page numbers underneath.",
+      "audio_path": "audio/989910265b951339.wav",
+      "duration": 14.7
+    },
+    {
+      "id": "d1",
+      "scene": "Deploy",
+      "text": "To deploy, package the API, the interface and the Chroma folder with Docker Compose, using a volume so the knowledge base survives restarts. Host it on a cloud service or a small virtual machine. Keys go in as secrets.",
+      "audio_path": "audio/f8aedf22b1b2e4a7.wav",
+      "duration": 16.775
+    },
+    {
+      "id": "g1",
+      "scene": "Guard",
+      "text": "Add guardrails. Limit requests per user. Refuse questions outside college matters. Never store personal data you don't need. And show a note: always confirm with the official notice.",
+      "audio_path": "audio/39d98e884d722f0e.wav",
+      "duration": 13.45
+    },
+    {
+      "id": "x1",
+      "scene": "Extend",
+      "text": "Ideas to take it further: answer questions asked in Hindi, add a WhatsApp bot, auto ingest new circulars every morning, and add thumbs up and down to improve it over time.",
+      "audio_path": "audio/099c073339f7047e.wav",
+      "duration": 12.65
+    },
+    {
+      "id": "f1",
+      "scene": "Finale",
+      "text": "And that's the series. Seventy seven videos: from linear regression and gradient descent, through neural networks, CNNs and transformers, to LLMs, agents and a real app you can ship. Thank you for learning with me.",
+      "audio_path": "audio/a15105ca7484ca5a.wav",
+      "duration": 15.775
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. A FastAPI backend, a Streamlit chat interface, Docker Compose to deploy, and guardrails for real users.",
+      "audio_path": "audio/587819218aa8a733.wav",
+      "duration": 8.625
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Last question: what feature would you add to this app first? Comment below, and keep building.",
+      "audio_path": "audio/69190685c236c48f.wav",
+      "duration": 6.425
+    }
+  ]
+}

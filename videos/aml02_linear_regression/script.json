@@ -1,0 +1,105 @@
+{
+  "title": "Linear Regression from scratch",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You're moving to Pune. A 600 square foot flat costs sixteen thousand a month. A 1000 square foot one, twenty four thousand.",
+      "audio_path": "audio/2956ee58c83d191b.wav",
+      "duration": 9.775
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "So what should an 850 square foot flat cost? Your brain is already drawing a line through the points. That line is linear regression.",
+      "audio_path": "audio/9eee6ea007e885de.wav",
+      "duration": 9.875
+    },
+    {
+      "id": "l1",
+      "scene": "Fit",
+      "text": "A line has just two numbers. The slope, w, says how much rent goes up for every extra square foot.",
+      "audio_path": "audio/fd2ed7dab9e961db.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "l2",
+      "scene": "Fit",
+      "text": "And the intercept, b, shifts the whole line up or down. Change w and b, and you get a different line.",
+      "audio_path": "audio/144ab721d9d1b81d.wav",
+      "duration": 7.375
+    },
+    {
+      "id": "l3",
+      "scene": "Fit",
+      "text": "So learning means one thing: find the w and b that fit the data best.",
+      "audio_path": "audio/904234ef2654d55b.wav",
+      "duration": 5.575
+    },
+    {
+      "id": "e1",
+      "scene": "Error",
+      "text": "How do we measure best? For each flat, compare the line's guess with the real rent. That gap is the error.",
+      "audio_path": "audio/ee30e94ed54f9c1b.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "e2",
+      "scene": "Error",
+      "text": "Square every error so negatives don't cancel out, then take the average. That's the mean squared error. Lower is better.",
+      "audio_path": "audio/63cfdfeb8319ec7c.wav",
+      "duration": 8.375
+    },
+    {
+      "id": "e3",
+      "scene": "Error",
+      "text": "Training starts with a bad line, then nudges w and b, step by step, in whichever direction makes the error smaller.",
+      "audio_path": "audio/830fe7859448fadc.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "Here's the whole thing in NumPy. Start with w and b at zero, and a small learning rate.",
+      "audio_path": "audio/102009036d2500c6.wav",
+      "duration": 6.25
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "In a loop, predict with w times x plus b, and find the error.",
+      "audio_path": "audio/215bd247e2d232b9.wav",
+      "duration": 5.325
+    },
+    {
+      "id": "c3",
+      "scene": "Code",
+      "text": "These two lines are the gradients. They say which way to move w and b, and how much. Subtract a small step, and repeat a thousand times.",
+      "audio_path": "audio/74605314652f1fcc.wav",
+      "duration": 10.0
+    },
+    {
+      "id": "c4",
+      "scene": "Code",
+      "text": "Run it, and the line settles. Now 850 square feet predicts about twenty one thousand rupees.",
+      "audio_path": "audio/820137fd3c535156.wav",
+      "duration": 7.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. A line is w and b. Mean squared error scores it. Small steps make it better.",
+      "audio_path": "audio/5639b722b832a713.wav",
+      "duration": 7.025
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. If our model learned a negative w, what would that say about rent and flat size? Comment below. Next, loss functions.",
+      "audio_path": "audio/f088167a6191d7a8.wav",
+      "duration": 9.8
+    }
+  ]
+}

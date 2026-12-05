@@ -1,0 +1,77 @@
+{
+  "title": "Design IRCTC Tatkal booking",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Ten AM. Tatkal opens. Lakhs of people try to grab a few hundred seats on the same train, in the same minute. Most systems would melt. Let's design one that doesn't.",
+      "audio_path": "audio/d7cbe9f3f103f88c.wav",
+      "duration": 11.9
+    },
+    {
+      "id": "q1",
+      "scene": "Problem",
+      "text": "The hard part isn't the traffic alone. It's that two people must never get the same seat, and nobody should pay for a seat that doesn't exist.",
+      "audio_path": "audio/4a221cbccd1a61bd.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "q2",
+      "scene": "Problem",
+      "text": "If two requests both read seat forty two as free, and both book it, you've sold one seat twice. That's a race condition.",
+      "audio_path": "audio/154a130e2e266254.wav",
+      "duration": 8.9
+    },
+    {
+      "id": "w1",
+      "scene": "Queue",
+      "text": "Step one: a virtual waiting room. Instead of letting everyone hammer the booking servers, users are put in a queue and let in at a steady rate.",
+      "audio_path": "audio/1ad86702b9ec3058.wav",
+      "duration": 10.125
+    },
+    {
+      "id": "w2",
+      "scene": "Queue",
+      "text": "Rate limits, logins and captchas keep bots out of that queue.",
+      "audio_path": "audio/c1b2be1876ce4283.wav",
+      "duration": 4.75
+    },
+    {
+      "id": "l1",
+      "scene": "Lock",
+      "text": "Step two: lock the seat. When you pick seat forty two, the system places a short hold on it, say ten minutes, using an atomic operation, so only one request can ever win.",
+      "audio_path": "audio/c71b76d6191050f4.wav",
+      "duration": 12.55
+    },
+    {
+      "id": "l2",
+      "scene": "Lock",
+      "text": "Everyone else sees it as taken. If you don't pay in time, the hold expires, and the seat goes back.",
+      "audio_path": "audio/4049191210fe804e.wav",
+      "duration": 6.825
+    },
+    {
+      "id": "p1",
+      "scene": "Pay",
+      "text": "Step three: payment, with an idempotency key, so a retry never charges twice. Only after payment succeeds is the hold turned into a confirmed ticket.",
+      "audio_path": "audio/7634c3650afbdaf2.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "p2",
+      "scene": "Pay",
+      "text": "When seats run out, the system says so immediately, and offers the waiting list, instead of letting lakhs of doomed requests through.",
+      "audio_path": "audio/2edb99affcfa066d.wav",
+      "duration": 9.05
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: a waiting room to control the flood, atomic holds so no seat is sold twice, timeouts to free unpaid seats, and safe payments. Next up: Uber and Ola ride matching. Follow for part thirty two.",
+      "audio_path": "audio/861618f968010fed.wav",
+      "duration": 14.5
+    }
+  ]
+}

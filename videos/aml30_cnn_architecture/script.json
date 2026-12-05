@@ -1,0 +1,91 @@
+{
+  "title": "CNN architecture: pooling, strides, padding",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "One convolution layer finds edges. Stack more, and they combine edges into textures, textures into parts like eyes and wheels, and parts into whole objects.",
+      "audio_path": "audio/0f9c5b8a0b9c625d.wav",
+      "duration": 11.525
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "To build that stack, we need three more tools: padding, stride, and pooling.",
+      "audio_path": "audio/a3ccbb3ed0f38fb2.wav",
+      "duration": 5.325
+    },
+    {
+      "id": "p1",
+      "scene": "Padding",
+      "text": "A three by three kernel can't centre itself on the border pixels, so a five by five image shrinks to three by three.",
+      "audio_path": "audio/c263ef5f8e54dc3c.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "p2",
+      "scene": "Padding",
+      "text": "Padding adds a ring of zeros around the edge. Now the kernel fits everywhere, and the output stays five by five.",
+      "audio_path": "audio/dacf97b3c0109e3c.wav",
+      "duration": 8.3
+    },
+    {
+      "id": "s1",
+      "scene": "Stride",
+      "text": "Stride is how far the kernel jumps each time. Stride one moves one pixel. Stride two skips every other position, and halves the output size.",
+      "audio_path": "audio/c0940353fcae6af5.wav",
+      "duration": 10.825
+    },
+    {
+      "id": "m1",
+      "scene": "Pool",
+      "text": "Pooling shrinks feature maps without any weights. Max pooling looks at each two by two block, and keeps only the biggest number.",
+      "audio_path": "audio/8f01de15634eb5db.wav",
+      "duration": 8.725
+    },
+    {
+      "id": "m2",
+      "scene": "Pool",
+      "text": "A four by four map becomes two by two. It keeps the strongest signals, and makes the network less sensitive to tiny shifts.",
+      "audio_path": "audio/52d619fd11734544.wav",
+      "duration": 8.925
+    },
+    {
+      "id": "f1",
+      "scene": "Formula",
+      "text": "Handy formula for the output size: input, plus two times padding, minus kernel, divided by stride, plus one.",
+      "audio_path": "audio/01ac2fe573d0c378.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "a1",
+      "scene": "Arch",
+      "text": "Put it together. Convolution, ReLU, pooling. Repeat. Each block makes the image smaller, but adds more channels. Thirty two pixels and three channels become eight pixels and sixty four channels.",
+      "audio_path": "audio/050cfed27c47129c.wav",
+      "duration": 14.7
+    },
+    {
+      "id": "a2",
+      "scene": "Arch",
+      "text": "Finally, flatten and pass through a dense layer to get class scores. That's the classic CNN.",
+      "audio_path": "audio/ee786a9bc2a9560b.wav",
+      "duration": 6.55
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Padding keeps size, stride skips, pooling shrinks. Stack conv, ReLU and pool blocks.",
+      "audio_path": "audio/6ad14bf4cdc08c1d.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Input thirty two by thirty two, kernel five, no padding, stride one. What's the output size? Comment below. Next, famous CNNs, from LeNet to ResNet.",
+      "audio_path": "audio/02b0404a36237f2a.wav",
+      "duration": 12.475
+    }
+  ]
+}

@@ -1,0 +1,628 @@
+{
+  "title": "N-Queens (LeetCode 51)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 49,
+    "lc": 51,
+    "title": "N-Queens",
+    "topic": "Backtracking",
+    "diff": "Hard",
+    "hook": "One queen per row, three sets",
+    "follow": "Only COUNT the solutions.\nCan bitmasks make it faster? (52)",
+    "hint": "store cols and diagonals as bits",
+    "next": "Implement Trie (LeetCode 208)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode fifty one. N-Queens.",
+      "speak": "LeetCode fifty one... N Queens.",
+      "audio_path": "audio/b143336640599569.wav",
+      "duration": 3.15
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The classic backtracking puzzle. Watch how fast pruning cuts down a huge search.",
+      "audio_path": "audio/7e380807793d1fc2.wav",
+      "duration": 5.55
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Place n queens on an n by n chessboard so that no two attack each other: no shared row, column, or diagonal. Return all such boards.",
+      "do": [
+        {
+          "heading": "The question  \u00b7  n = 4"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              "",
+              "Q",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "Q"
+            ],
+            [
+              "Q",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "Q",
+              ""
+            ]
+          ],
+          "y": 2.6,
+          "size": 0.9
+        }
+      ],
+      "audio_path": "audio/4c8f1674ac133552.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "For n equal to four, there are exactly two solutions. This is one. The other is its mirror image.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "2 solutions for n = 4",
+          "c": "green",
+          "y": 0.3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/0481288d4c8a73f9.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: try every way to put n queens on the n squared squares, and check each board. For n equal to eight, that's over four billion boards.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "C(64, 8) \u2248 4.4 billion",
+          "c": "red",
+          "y": 3.2,
+          "size": 34,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/36242c4e57666dc9.wav",
+      "duration": 10.625
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Even placing one queen per row, with any column, is n to the n. Still far too many.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u207f)",
+          "space": "O(n\u00b2)",
+          "y": 2.0,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/a8436d77a5e54bb0.wav",
+      "duration": 6.625
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Place queens row by row. For each row, only try columns that aren't attacked. If a row has no safe column, back up and move the previous queen.",
+      "do": [
+        {
+          "heading": "The idea: row by row"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "one queen per row",
+          "c": "blue",
+          "y": 3.3,
+          "at": 0.15
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "no safe column  \u2192  backtrack",
+          "c": "red",
+          "y": 2.5,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/1021c09f0c4a99f1.wav",
+      "duration": 10.475
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "To check safety in O of one, keep three sets: used columns, used diagonals where row minus column is constant, and anti-diagonals where row plus column is constant.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "s1",
+          "text": "cols",
+          "c": "yellow",
+          "y": 1.5,
+          "x": -2.3,
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "s2",
+          "text": "r \u2212 c",
+          "c": "yellow",
+          "y": 1.5,
+          "at": 0.55
+        },
+        {
+          "new": "tag",
+          "id": "s3",
+          "text": "r + c",
+          "c": "yellow",
+          "y": 1.5,
+          "x": 2.3,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/a1e564cbc6ec7b71.wav",
+      "duration": 12.375
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Row zero: queen in column zero. Row one: columns zero and one are attacked. Column two is safe.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  n = 4"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "y": 2.6,
+          "size": 0.9
+        },
+        {
+          "set": "g",
+          "i": [
+            0,
+            0
+          ],
+          "v": "Q",
+          "at": 0.15
+        },
+        {
+          "hl": "g",
+          "i": [
+            0,
+            0
+          ],
+          "c": "yellow"
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "c": "red",
+          "at": 0.45
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            2
+          ],
+          "v": "Q",
+          "at": 0.8
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            2
+          ],
+          "c": "yellow"
+        }
+      ],
+      "audio_path": "audio/e71a809d75b594b7.wav",
+      "duration": 7.4
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Row two: every column is attacked. Dead end. Back up: move row one's queen to column three. Row two gets column one. Row three: nothing safe. Back up again.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "c": "red",
+          "at": 0.1
+        },
+        {
+          "reset": "g",
+          "i": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "at": 0.3
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            2
+          ],
+          "v": ""
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            3
+          ],
+          "v": "Q"
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            3
+          ],
+          "c": "yellow"
+        },
+        {
+          "set": "g",
+          "i": [
+            2,
+            1
+          ],
+          "v": "Q",
+          "at": 0.6
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            1
+          ],
+          "c": "yellow"
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "c": "red",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/70024c8dfbca1250.wav",
+      "duration": 11.625
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Eventually, row zero's queen moves to column one. Then three, zero, two all fit. A full board! Record it.",
+      "do": [
+        {
+          "reset": "g",
+          "at": 0.05
+        },
+        {
+          "set": "g",
+          "i": [
+            0,
+            0
+          ],
+          "v": ""
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            3
+          ],
+          "v": ""
+        },
+        {
+          "set": "g",
+          "i": [
+            2,
+            1
+          ],
+          "v": ""
+        },
+        {
+          "set": "g",
+          "i": [
+            0,
+            1
+          ],
+          "v": "Q",
+          "at": 0.25
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            3
+          ],
+          "v": "Q",
+          "at": 0.45
+        },
+        {
+          "set": "g",
+          "i": [
+            2,
+            0
+          ],
+          "v": "Q",
+          "at": 0.55
+        },
+        {
+          "set": "g",
+          "i": [
+            3,
+            2
+          ],
+          "v": "Q",
+          "at": 0.65
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/dc84e421af56c493.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: the three sets, and a board. The DFS places a queen in row r. When r reaches n, record the board.",
+      "do": [
+        {
+          "heading": "Backtracking + 3 sets"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "cols, d1, d2 = set(), set(), set()\ndef dfs(r):\n  if r == n: res.append(snapshot(board)); return\n  for c in range(n):\n    if c in cols or r-c in d1 or r+c in d2: continue\n    cols.add(c); d1.add(r-c); d2.add(r+c); board[r][c] = 'Q'\n    dfs(r + 1)\n    cols.remove(c); d1.remove(r-c); d2.remove(r+c); board[r][c] = '.'\ndfs(0)",
+          "y": 2.5,
+          "size": 20
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/bd8cb385cf472b3e.wav",
+      "duration": 8.775
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Skip attacked columns. Otherwise place the queen, recurse into the next row, then remove it.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ],
+          "at": 0.4
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/42a31684d263bcc1.wav",
+      "duration": 6.125
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Pruning keeps it near O of n factorial. Space is O of n for the sets and recursion, plus the board.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n!)",
+          "space": "O(n\u00b2)",
+          "y": -1.0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/2d4a6cb76406718d.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: if you only need to count the solutions, can bitmasks make it even faster?",
+      "audio_path": "audio/5c74d701ec4b8045.wav",
+      "duration": 5.425
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: store columns and diagonals as bits. Comment your code... next up, the Tries section.",
+      "audio_path": "audio/c420249769ad3976.wav",
+      "duration": 6.825
+    }
+  ]
+}

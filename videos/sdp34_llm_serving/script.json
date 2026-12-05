@@ -1,0 +1,83 @@
+{
+  "title": "Design a ChatGPT-like system (LLM serving)",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You ask an AI chatbot a question, and words start streaming back within a second. Behind that is one of the most expensive systems ever built. Let's design it.",
+      "audio_path": "audio/c355af7649247868.wav",
+      "duration": 11.625
+    },
+    {
+      "id": "q1",
+      "scene": "Reqs",
+      "text": "Requirements: crores of users, answers that stream word by word, conversations that remember context... and GPUs that cost a fortune, so none can sit idle.",
+      "speak": "Requirements: crores of users, answers that stream word by word, conversations that remember context... and G P Us that cost a fortune, so none can sit idle.",
+      "audio_path": "audio/3a17864744a41c92.wav",
+      "duration": 11.975
+    },
+    {
+      "id": "f1",
+      "scene": "Front",
+      "text": "A request first hits an API gateway, which checks your login, your plan and your rate limit. Then a router sends it to a GPU cluster with free capacity.",
+      "speak": "A request first hits an A P I gateway, which checks your login, your plan and your rate limit. Then a router sends it to a G P U cluster with free capacity.",
+      "audio_path": "audio/c3f825c3fdc72fd3.wav",
+      "duration": 11.775
+    },
+    {
+      "id": "m1",
+      "scene": "Model",
+      "text": "The model is too big for one GPU. Its weights are split across several GPUs that work together on every single word.",
+      "speak": "The model is too big for one G P U. Its weights are split across several G P Us that work together on every single word.",
+      "audio_path": "audio/e7e3dd43aae3fa3d.wav",
+      "duration": 9.425
+    },
+    {
+      "id": "t1",
+      "scene": "Model",
+      "text": "Text is generated one token at a time, roughly one word piece. Each new token depends on all the tokens before it.",
+      "audio_path": "audio/57a8da6b433e8cb3.wav",
+      "duration": 8.975
+    },
+    {
+      "id": "k1",
+      "scene": "Model",
+      "text": "Recomputing everything for every token would be wasteful. So the model keeps a KV cache: its memory of the conversation so far, kept right on the GPU.",
+      "speak": "Recomputing everything for every token would be wasteful. So the model keeps a K V cache: its memory of the conversation so far, kept right on the G P U.",
+      "audio_path": "audio/6b2b605ab2d08502.wav",
+      "duration": 11.675
+    },
+    {
+      "id": "b1",
+      "scene": "Batch",
+      "text": "To keep GPUs busy, many requests are processed together in a batch. With continuous batching, new requests join and finished ones leave at every step, instead of everyone waiting for the slowest.",
+      "speak": "To keep G P Us busy, many requests are processed together in a batch. With continuous batching, new requests join and finished ones leave at every step, instead of everyone waiting for the slowest.",
+      "audio_path": "audio/869d12bc3dd52e66.wav",
+      "duration": 13.875
+    },
+    {
+      "id": "s1",
+      "scene": "Stream",
+      "text": "Each token is sent to your screen the moment it's ready, using server-sent events. That's why the answer appears word by word.",
+      "audio_path": "audio/06f036edc1b76842.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "c1",
+      "scene": "Stream",
+      "text": "Chat history goes into a database, repeated prompts can be cached, and safety filters check both questions and answers.",
+      "audio_path": "audio/f17defd5bd3c567c.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: a gateway with rate limits, routing to GPU clusters, models split across GPUs, a KV cache, continuous batching, and streamed tokens. And that's the end of the series. Thanks for watching all thirty four parts. Follow for more.",
+      "speak": "Recap: a gateway with rate limits, routing to G P U clusters, models split across G P Us, a K V cache, continuous batching, and streamed tokens. And that's the end of the series. Thanks for watching all thirty four parts. Follow for more.",
+      "audio_path": "audio/89b3434f0333d6b9.wav",
+      "duration": 17.7
+    }
+  ]
+}

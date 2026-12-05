@@ -1,0 +1,486 @@
+{
+  "title": "Merge Intervals (LeetCode 56)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 73,
+    "lc": 56,
+    "title": "Merge Intervals",
+    "topic": "Greedy & Intervals",
+    "diff": "Medium",
+    "hook": "Sort by start, then sweep",
+    "follow": "How many meeting rooms do these\nintervals need? (Meeting Rooms II)",
+    "hint": "sort starts and ends separately",
+    "next": "Insert Interval (LeetCode 57)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode fifty six. Merge Intervals.",
+      "speak": "LeetCode fifty six... Merge Intervals.",
+      "audio_path": "audio/809c258f8ad9d7b1.wav",
+      "duration": 3.4
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The first interval problem. Nearly every one of them starts the same way: sort.",
+      "audio_path": "audio/7cc22b0a5fdd74cc.wav",
+      "duration": 5.6
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a list of intervals, each a start and an end. Merge all the overlapping ones and return the result.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "intervals",
+          "id": "iv",
+          "values": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "lo": 0,
+          "hi": 18,
+          "y": 1.6
+        }
+      ],
+      "audio_path": "audio/bb1bb15868395c35.wav",
+      "duration": 7.45
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "One to three overlaps two to six, so they merge into one to six. Eight to ten and fifteen to eighteen stand alone.",
+      "do": [
+        {
+          "hl": "iv",
+          "i": [
+            0,
+            1
+          ],
+          "c": "yellow",
+          "at": 0.15
+        },
+        {
+          "new": "intervals",
+          "id": "r",
+          "values": [
+            [
+              1,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "lo": 0,
+          "hi": 18,
+          "y": -1.0,
+          "c": "green",
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/2ba07bf9132e82d2.wav",
+      "duration": 8.9
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: compare every pair of intervals. Whenever two overlap, merge them, and start comparing again from scratch.",
+      "do": [
+        {
+          "heading": "Brute force: compare all pairs"
+        },
+        {
+          "new": "intervals",
+          "id": "iv",
+          "values": [
+            [
+              8,
+              10
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "lo": 0,
+          "hi": 18,
+          "y": 1.6
+        },
+        {
+          "hl": "iv",
+          "i": [
+            0,
+            1
+          ],
+          "c": "red",
+          "at": 0.35,
+          "rt": 0.3
+        },
+        {
+          "reset": "iv",
+          "rt": 0.2
+        },
+        {
+          "hl": "iv",
+          "i": [
+            0,
+            2
+          ],
+          "c": "red",
+          "rt": 0.3
+        },
+        {
+          "reset": "iv",
+          "rt": 0.2
+        },
+        {
+          "hl": "iv",
+          "i": [
+            1,
+            3
+          ],
+          "c": "green",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/7c5699e9b2f0f290.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Every merge can trigger another round of n squared comparisons. Up to O of n cubed.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b3)",
+          "space": "O(n)",
+          "y": -0.9,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/3aa76f8e02162c5f.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Sort the intervals by start time. Now any interval that overlaps the current one must come right after it.",
+      "do": [
+        {
+          "heading": "The idea: sort, then sweep"
+        },
+        {
+          "new": "intervals",
+          "id": "iv",
+          "values": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "lo": 0,
+          "hi": 18,
+          "y": 1.8,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/76ddf2ee44dede84.wav",
+      "duration": 7.375
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Sweep once. If the next start is at most the current end, extend the end. Otherwise, close the current interval and start a new one.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "start \u2264 end  \u2192  end = max(end, e)",
+          "c": "yellow",
+          "y": -0.4,
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "else  \u2192  new interval",
+          "c": "blue",
+          "y": -1.2,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/f9239ac17b7e7fe9.wav",
+      "duration": 9.225
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Start with one to three. Next, two to six: two is at most three, overlap. Extend the end to six.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "intervals",
+          "id": "iv",
+          "values": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "lo": 0,
+          "hi": 18,
+          "y": 2.0
+        },
+        {
+          "new": "eq",
+          "id": "cur",
+          "text": "current = [1, 3]",
+          "c": "yellow",
+          "y": -0.3,
+          "size": 32
+        },
+        {
+          "hl": "iv",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.2
+        },
+        {
+          "hl": "iv",
+          "i": 1,
+          "c": "yellow",
+          "at": 0.45
+        },
+        {
+          "update": "cur",
+          "text": "current = [1, 6]",
+          "c": "yellow",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/d86614ca3d84d332.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Eight to ten: eight is past six. No overlap. Save one to six, and start fresh with eight to ten.",
+      "do": [
+        {
+          "hl": "iv",
+          "i": [
+            0,
+            1
+          ],
+          "c": "green",
+          "at": 0.25
+        },
+        {
+          "hl": "iv",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.5
+        },
+        {
+          "new": "tag",
+          "id": "o1",
+          "text": "[1, 6]",
+          "c": "green",
+          "y": -1.2,
+          "x": -2.3,
+          "at": 0.55
+        },
+        {
+          "update": "cur",
+          "text": "current = [8, 10]",
+          "c": "yellow",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/f7ee5d802b398a90.wav",
+      "duration": 7.4
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Fifteen to eighteen: no overlap again. Save eight to ten, then save fifteen to eighteen at the end.",
+      "do": [
+        {
+          "hl": "iv",
+          "i": 2,
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "o2",
+          "text": "[8, 10]",
+          "c": "green",
+          "y": -1.2,
+          "at": 0.35
+        },
+        {
+          "hl": "iv",
+          "i": 3,
+          "c": "green",
+          "at": 0.7
+        },
+        {
+          "new": "tag",
+          "id": "o3",
+          "text": "[15, 18]",
+          "c": "green",
+          "y": -1.2,
+          "x": 2.3
+        }
+      ],
+      "audio_path": "audio/e99208c8e87ddfaf.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: sort by start. For each interval, if it overlaps the last merged one, extend that one's end.",
+      "do": [
+        {
+          "heading": "Optimal: sort + sweep"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "intervals.sort()\nres = []\nfor s, e in intervals:\n  if res and s <= res[-1][1]:\n    res[-1][1] = max(res[-1][1], e)\n  else:\n    res.append([s, e])\nreturn res",
+          "y": 2.6,
+          "size": 25
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.2
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3,
+            4
+          ],
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/632a8d9138f7f9b6.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Otherwise append it as a new interval.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ]
+        }
+      ],
+      "audio_path": "audio/23dda9c10b20bbe2.wav",
+      "duration": 3.4
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Sorting dominates: O of n log n time. O of n space for the output.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "y": -0.5,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/d419b4633c09e1ab.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: if each interval is a meeting, what's the minimum number of rooms needed?",
+      "audio_path": "audio/fce5c0c217ab236f.wav",
+      "duration": 5.95
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: sort the starts and the ends separately. Comment below... next up, Insert Interval.",
+      "audio_path": "audio/def8660eeb1cac32.wav",
+      "duration": 6.45
+    }
+  ]
+}

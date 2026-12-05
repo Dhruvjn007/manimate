@@ -1,0 +1,84 @@
+{
+  "title": "RNNs: memory in networks",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Welcome to part four, sequence models. Finish this sentence: I grew up in Kerala, so I speak fluent... Malayalam.",
+      "audio_path": "audio/46282eab644577d7.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "You needed a word from way back to answer. A normal network sees a fixed input all at once, with no sense of order or memory. Recurrent neural networks add memory.",
+      "audio_path": "audio/036933e230bdb9e7.wav",
+      "duration": 11.925
+    },
+    {
+      "id": "r1",
+      "scene": "Cell",
+      "text": "An RNN reads one word at a time. Along with each word, it takes a hidden state, a small vector that acts as its memory of everything so far.",
+      "audio_path": "audio/0c234da2ea99ee4f.wav",
+      "duration": 10.825
+    },
+    {
+      "id": "r2",
+      "scene": "Cell",
+      "text": "It mixes the new word with the old memory, and produces a new memory. h t equals tanh of W x times the word, plus W h times the previous h, plus a bias.",
+      "audio_path": "audio/2240c5f8cec74911.wav",
+      "duration": 12.7
+    },
+    {
+      "id": "u1",
+      "scene": "Unroll",
+      "text": "Unroll it over time, and it looks like a chain. The same cell, with the same weights, applied at every step, passing its memory forward.",
+      "audio_path": "audio/540f5f2956b0b2bd.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "u2",
+      "scene": "Unroll",
+      "text": "It can output something at every step, like the next word, or just once at the end, like whether a review is positive.",
+      "audio_path": "audio/fc493803a989d39d.wav",
+      "duration": 8.375
+    },
+    {
+      "id": "t1",
+      "scene": "Trouble",
+      "text": "Training uses backpropagation through time: unroll the chain and backprop through every step.",
+      "audio_path": "audio/cf6e659c08a93b7a.wav",
+      "duration": 5.0
+    },
+    {
+      "id": "t2",
+      "scene": "Trouble",
+      "text": "But long chains mean lots of multiplications. The gradient from Malayalam fades before it reaches Kerala. So plain RNNs forget things from far back. Vanishing gradients again.",
+      "audio_path": "audio/ddae57ae0ee85f70.wav",
+      "duration": 13.6
+    },
+    {
+      "id": "t3",
+      "scene": "Trouble",
+      "text": "And because each step needs the previous one, an RNN can't process words in parallel. That makes it slow on long text.",
+      "audio_path": "audio/0c4bc325b573f381.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. An RNN reads a sequence step by step, carrying a hidden state as memory. Long-range memory and speed are its weak spots.",
+      "audio_path": "audio/e9422416451b9717.wav",
+      "duration": 10.35
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Besides text, name a problem where an RNN's step by step memory would help. Comment below. Next, LSTM and GRU gates.",
+      "audio_path": "audio/d5f442e3ea581726.wav",
+      "duration": 10.75
+    }
+  ]
+}

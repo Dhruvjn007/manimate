@@ -1,0 +1,77 @@
+{
+  "title": "Build a mini Transformer in PyTorch",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Let's build a tiny GPT. A decoder only transformer in about forty lines of PyTorch, that learns to write like any text file you give it.",
+      "audio_path": "audio/55657d14f5e8de59.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "b1",
+      "scene": "Block",
+      "text": "The heart is one block. Two layer norms, a multi head attention layer, and a feed forward network that widens to four times the size, with GELU in the middle.",
+      "audio_path": "audio/73c75fd3c16f9a8e.wav",
+      "duration": 11.375
+    },
+    {
+      "id": "b2",
+      "scene": "Block",
+      "text": "In forward, normalise, attend with the causal mask, and add the result back to x. Then normalise, feed forward, and add back again. Two skip connections.",
+      "audio_path": "audio/c8e41be58f3ed2a5.wav",
+      "duration": 10.975
+    },
+    {
+      "id": "m1",
+      "scene": "Model",
+      "text": "The model: a token embedding and a position embedding, added together. Then a stack of blocks, a final layer norm, and a linear head that scores every token in the vocabulary.",
+      "audio_path": "audio/c643c28cc6abf2f7.wav",
+      "duration": 12.8
+    },
+    {
+      "id": "m2",
+      "scene": "Model",
+      "text": "The causal mask is one line: an upper triangle of trues, so no position can see the future.",
+      "audio_path": "audio/7071bc3b7613b8c0.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "t1",
+      "scene": "Train",
+      "text": "Training data is free: take a chunk of text, and the targets are the same chunk shifted by one. Every position learns to predict the next token, using cross entropy loss.",
+      "audio_path": "audio/5fdfc72091ecc65c.wav",
+      "duration": 12.55
+    },
+    {
+      "id": "g1",
+      "scene": "Generate",
+      "text": "To generate, feed in a prompt, take the scores at the last position, sample one token, append it, and repeat.",
+      "audio_path": "audio/c4a4d59285c2d5f4.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "g2",
+      "scene": "Generate",
+      "text": "After a few minutes of training on a laptop, it produces text that looks like the original, made up but in the right style. GPT is this same recipe, scaled up enormously.",
+      "audio_path": "audio/b2f9817801fdd6eb.wav",
+      "duration": 12.775
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Embeddings, stacked attention and feed forward blocks, a causal mask, next token loss, and a sampling loop. That's part five done.",
+      "audio_path": "audio/7f6e764f5b32d592.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. What would go wrong if you forgot the causal mask while training? Comment below. Next, part six begins with tokenization.",
+      "audio_path": "audio/9d3d7de40a7fadaa.wav",
+      "duration": 8.375
+    }
+  ]
+}

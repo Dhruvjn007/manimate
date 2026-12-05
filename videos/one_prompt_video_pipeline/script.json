@@ -1,0 +1,256 @@
+{
+  "title": "How we built a one-prompt video pipeline",
+  "tts_provider": "local",
+  "segments": [
+    {
+      "id": "p1",
+      "scene": "Problem",
+      "text": "You want to explain how a load balancer works... in a five minute video. Sounds like an afternoon of work.",
+      "audio_path": "audio/49c110c2997ec3f2.wav",
+      "duration": 7.65
+    },
+    {
+      "id": "p2",
+      "scene": "Problem",
+      "text": "But then you write the script. Record the voice. Draw every diagram. Animate it. Line the pictures up with the words. And add subtitles.",
+      "audio_path": "audio/df7d528b1207b5b7.wav",
+      "duration": 9.725
+    },
+    {
+      "id": "p3",
+      "scene": "Problem",
+      "text": "One short video... and a week is gone. So we asked a different question. What if the whole thing started from one sentence?",
+      "audio_path": "audio/deccb51af6c192ac.wav",
+      "duration": 8.625
+    },
+    {
+      "id": "a1",
+      "scene": "Studio",
+      "text": "Think of a small film studio. A writer drafts the script. A voice actor reads it. An animator draws. An editor cuts it together. And a director checks the work between every step.",
+      "audio_path": "audio/2c0182099cb1f85a.wav",
+      "duration": 13.125
+    },
+    {
+      "id": "a2",
+      "scene": "Studio",
+      "text": "Our pipeline is that studio... except the whole crew is one AI agent, following a written playbook.",
+      "speak": "Our pipeline is that studio... except the whole crew is one A I agent, following a written playbook.",
+      "audio_path": "audio/4a1496bbad06cb81.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "m1",
+      "scene": "Pipeline",
+      "text": "It starts with a prompt. Just a topic, like... how a load balancer works.",
+      "audio_path": "audio/43b3b8c2b8174b3e.wav",
+      "duration": 5.35
+    },
+    {
+      "id": "m2",
+      "scene": "Pipeline",
+      "text": "First comes an outline. A list of scenes: the problem, an analogy, the mechanism, the failure case, and the trade-offs.",
+      "audio_path": "audio/c4885442f51a62a5.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "m3",
+      "scene": "Pipeline",
+      "text": "Then the script. Every line of narration, written out.",
+      "audio_path": "audio/012fe98eb0eef912.wav",
+      "duration": 3.875
+    },
+    {
+      "id": "m4",
+      "scene": "Pipeline",
+      "text": "The script becomes audio. The audio drives the animation. And a build step joins everything into one video, with subtitles.",
+      "audio_path": "audio/adc3e028cf02eaaa.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "m5",
+      "scene": "Pipeline",
+      "text": "Three times along the way, it stops and waits for a human. After the outline. After the script. And after the preview. Mistakes are cheap to fix early... and expensive to fix late.",
+      "audio_path": "audio/5148438f3dc91762.wav",
+      "duration": 12.65
+    },
+    {
+      "id": "s1",
+      "scene": "Script",
+      "text": "The script is the backbone. It is one small file, split into segments... and each segment is one beat of animation.",
+      "audio_path": "audio/a53eade404c12b03.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "s2",
+      "scene": "Script",
+      "text": "Every segment has an ID, the scene it belongs to, and the text. The subtitles come from this same text... so they can never drift from what is spoken.",
+      "speak": "Every segment has an I D, the scene it belongs to, and the text. The subtitles come from this same text... so they can never drift from what is spoken.",
+      "audio_path": "audio/83b28171353d23c7.wav",
+      "duration": 10.725
+    },
+    {
+      "id": "v1",
+      "scene": "Voice",
+      "text": "Next, each segment goes to a text to speech model, and comes back as an audio clip.",
+      "audio_path": "audio/ac1430f56c7ed304.wav",
+      "duration": 6.3
+    },
+    {
+      "id": "v2",
+      "scene": "Voice",
+      "text": "Two details matter here. First, we measure how long every clip is, and write that number back into the script.",
+      "audio_path": "audio/296264aae49c48aa.wav",
+      "duration": 8.05
+    },
+    {
+      "id": "v3",
+      "scene": "Voice",
+      "text": "Second, every clip is cached under a fingerprint of its text. Change one line... and only that one line is spoken again.",
+      "audio_path": "audio/85c978f5b1376f72.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "y1",
+      "scene": "Sync",
+      "text": "Now the heart of it. Most people animate first, then squeeze the voice in to fit. We flip that. The audio is the clock.",
+      "audio_path": "audio/5fe2184de2fd2562.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "y2",
+      "scene": "Sync",
+      "text": "Each line of narration opens a block. Inside it, the animation can say: wait until sixty percent of this line... now, turn the server red. That is how a picture lands exactly on its word.",
+      "audio_path": "audio/d78b301627b97545.wav",
+      "duration": 14.1
+    },
+    {
+      "id": "y3",
+      "scene": "Sync",
+      "text": "And if an animation runs longer than its line? The next line simply starts later. We never rush the picture to fit.",
+      "audio_path": "audio/860c5cbf0b668384.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "c1",
+      "scene": "Components",
+      "text": "The agent does not draw from scratch every time. It builds from a shared kit. Clients, servers, databases, caches, queues.",
+      "audio_path": "audio/8a70d738cf67f0e0.wav",
+      "duration": 9.4
+    },
+    {
+      "id": "c2",
+      "scene": "Components",
+      "text": "One theme decides the colors. Blue is normal. Green is success. Red is failure. Yellow is in progress. So every video looks like the same channel.",
+      "audio_path": "audio/0bec84fd35249d56.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "b1",
+      "scene": "Build",
+      "text": "Finally, the build. Every scene renders on its own... several at once. Then they are joined end to end.",
+      "audio_path": "audio/234dad2d0d9c9b59.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "b2",
+      "scene": "Build",
+      "text": "Each scene also records when its lines started, and that becomes the subtitle file. First comes a fast, low quality preview... and only after approval, the full 1080p render.",
+      "speak": "Each scene also records when its lines started, and that becomes the subtitle file. First comes a fast, low quality preview... and only after approval, the full ten eighty P render.",
+      "audio_path": "audio/6f4d4d7003b2f9c4.wav",
+      "duration": 13.675
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "So where did it break? The voice. We started with a free cloud speech API... and it allows about ten requests a day, per key.",
+      "speak": "So where did it break? The voice. We started with a free cloud speech A P I... and it allows about ten requests a day, per key.",
+      "audio_path": "audio/414df65cc1e6383e.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "Worse, when the limit hit, the library did not report an error. It quietly went to sleep, waiting for the quota to reset. For hours. A failure that looks exactly like slow progress.",
+      "audio_path": "audio/132fcf4982434c25.wav",
+      "duration": 12.9
+    },
+    {
+      "id": "k1",
+      "scene": "KeyPool",
+      "text": "One fix is to pool keys. In the secrets file, you stack them with numbers. Key one, key two, key three. The code finds however many are there.",
+      "audio_path": "audio/e64ebdad69b6753b.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "k2",
+      "scene": "KeyPool",
+      "text": "Every request takes the next key in the ring. If one runs dry, it is marked and skipped. If all of them run dry, the pipeline stops at once, and says when they reset.",
+      "audio_path": "audio/0e707fa89a6d6a0e.wav",
+      "duration": 11.875
+    },
+    {
+      "id": "k3",
+      "scene": "KeyPool",
+      "text": "One catch. Quota usually belongs to the account, not the key. So pooled keys must come from separate accounts... and the provider's terms have to allow it.",
+      "audio_path": "audio/451e4569fb0db6be.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "k4",
+      "scene": "KeyPool",
+      "text": "The better fix was to stop depending on anyone. A small open speech model, running on our own CPU. No keys. No quota. A whole video voiced in under a minute.",
+      "speak": "The better fix was to stop depending on anyone. A small open speech model, running on our own C P U. No keys. No quota. A whole video voiced in under a minute.",
+      "audio_path": "audio/6c4399eb4df6483f.wav",
+      "duration": 12.3
+    },
+    {
+      "id": "g1",
+      "scene": "Preflight",
+      "text": "The last lesson is about stopping. Before any work begins, a preflight check tests the tools, the font, the voice model, and every key... using only free calls.",
+      "audio_path": "audio/06c853ff5752e61e.wav",
+      "duration": 11.225
+    },
+    {
+      "id": "g2",
+      "scene": "Preflight",
+      "text": "If something would make the final video impossible, the pipeline stops right there. A perfect animation with no voice is just wasted time.",
+      "audio_path": "audio/b61a53c32baad756.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "t1",
+      "scene": "Tradeoffs",
+      "text": "This is not magic. It is great for diagram explainers, where boxes, arrows and motion carry the idea.",
+      "audio_path": "audio/7232e8783bec266b.wav",
+      "duration": 7.875
+    },
+    {
+      "id": "t2",
+      "scene": "Tradeoffs",
+      "text": "It is the wrong tool for live footage, for a hand crafted brand look, or for topics where one wrong fact is costly and nobody reviews the script.",
+      "audio_path": "audio/8c3263a51836d95c.wav",
+      "duration": 10.55
+    },
+    {
+      "id": "t3",
+      "scene": "Tradeoffs",
+      "text": "And the agent still has to look at its own frames. Overlapping labels and hidden parts only show up when you actually watch.",
+      "audio_path": "audio/0967d247d2b6fa7b.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "r1",
+      "scene": "Recap",
+      "text": "So, one prompt. An outline, a script, a voice, animation that follows the audio, and a build... with a human approving three times.",
+      "audio_path": "audio/78a15caf0421a7b9.wav",
+      "duration": 9.55
+    },
+    {
+      "id": "r2",
+      "scene": "Recap",
+      "text": "The real trick was never the animation. It was making every step small, cached, and checkable... so that when something fails, it fails fast, and you only redo that one piece.",
+      "audio_path": "audio/37a1fc231c5d6b73.wav",
+      "duration": 12.1
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Embeddings: words as vectors",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "King, minus man, plus woman, equals... queen. You can do arithmetic with meaning, once words become vectors. These vectors are called embeddings.",
+      "audio_path": "audio/f7795c65c2498a9c.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "o1",
+      "scene": "OneHot",
+      "text": "The naive way to turn a word into numbers is one hot: a vector as long as the whole vocabulary, all zeros, with a single one.",
+      "audio_path": "audio/cf18146f4b9fe7a8.wav",
+      "duration": 9.75
+    },
+    {
+      "id": "o2",
+      "scene": "OneHot",
+      "text": "The problem? Every word is equally far from every other. Cat is as different from dog as it is from carburettor.",
+      "audio_path": "audio/751c025227bef432.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "e1",
+      "scene": "Space",
+      "text": "An embedding is a short, dense vector, a few hundred numbers, learned from data. Words with similar meanings land close together.",
+      "audio_path": "audio/e232319886b605c1.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "e2",
+      "scene": "Space",
+      "text": "Animals cluster here. Cities cluster there. Foods over here. We measure closeness with cosine similarity: the angle between two vectors.",
+      "audio_path": "audio/b0fb8ab5e9ac3193.wav",
+      "duration": 10.325
+    },
+    {
+      "id": "l1",
+      "scene": "Learn",
+      "text": "How are they learned? From one idea: you shall know a word by the company it keeps. Words that appear in similar sentences get similar vectors. In an LLM, the embedding table is simply the first layer, learned during training.",
+      "audio_path": "audio/7c9f8275ff0f01d0.wav",
+      "duration": 16.075
+    },
+    {
+      "id": "a1",
+      "scene": "Arith",
+      "text": "Even directions mean something. The step from man to woman is roughly the same as from king to queen. And Paris minus France plus India lands near Delhi.",
+      "audio_path": "audio/d4dff8cd2be9cb8f.wav",
+      "duration": 11.35
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "Whole sentences can be embedded too. With sentence transformers, encode three sentences. I love chai, and tea is my favourite drink, score high. The stock market sentence scores low. This powers semantic search.",
+      "audio_path": "audio/8920cb74e64cea2c.wav",
+      "duration": 15.35
+    },
+    {
+      "id": "r1",
+      "scene": "Outro",
+      "text": "Quick recap. Embeddings are dense vectors where distance means difference in meaning. They're learned from context.",
+      "audio_path": "audio/ab9c1eff994bf3d6.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "r2",
+      "scene": "Outro",
+      "text": "Your turn. Tokyo, minus Japan, plus India, is close to what? Comment below. Next, how LLMs are trained.",
+      "audio_path": "audio/5e8025141ab2c9b8.wav",
+      "duration": 8.575
+    }
+  ]
+}

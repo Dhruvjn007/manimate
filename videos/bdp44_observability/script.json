@@ -1,0 +1,82 @@
+{
+  "title": "Logging, monitoring and tracing",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Sale day. Users are tweeting: checkout is so slow. Your team logs into servers one by one, searching text files. Two hours later, they find the cause.",
+      "audio_path": "audio/9ee6037d1602ac1f.wav",
+      "duration": 11.45
+    },
+    {
+      "id": "l1",
+      "scene": "Logs",
+      "text": "Observability has three pillars. First, logs: a record of what happened. Write them as structured JSON, not free text.",
+      "speak": "Observability has three pillars. First, logs: a record of what happened. Write them as structured Jason, not free text.",
+      "audio_path": "audio/c69221d768cfa30b.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "l2",
+      "scene": "Logs",
+      "text": "Each line has a level, a request id, the user, and how long it took. Ship them all to one central place, where you can search: every error for user forty two, in the last hour.",
+      "speak": "Each line has a level, a request I D, the user, and how long it took. Ship them all to one central place, where you can search: every error for user forty two, in the last hour.",
+      "audio_path": "audio/8dc9d37c76207b32.wav",
+      "duration": 13.0
+    },
+    {
+      "id": "m1",
+      "scene": "Metrics",
+      "text": "Second, metrics: numbers over time. For every service, watch three: request rate, error rate, and latency.",
+      "audio_path": "audio/02aa4c8caa0aa320.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "m2",
+      "scene": "Metrics",
+      "text": "Track latency as percentiles, not averages. p ninety nine is what your slowest one percent of users feel. Then alert when it crosses a line, like two seconds.",
+      "speak": "Track latency as percentiles, not averages. P ninety nine is what your slowest one percent of users feel. Then alert when it crosses a line, like two seconds.",
+      "audio_path": "audio/9793f65d56b694ed.wav",
+      "duration": 11.75
+    },
+    {
+      "id": "t1",
+      "scene": "Traces",
+      "text": "Third, traces. One checkout request passes through the gateway, the orders service, payments, and the database. A trace records every step, with timings.",
+      "audio_path": "audio/2ca96b0f5eb4616d.wav",
+      "duration": 11.075
+    },
+    {
+      "id": "t2",
+      "scene": "Traces",
+      "text": "Drawn as a waterfall, the answer jumps out. Payments took one point eight seconds, waiting on the bank. That's your slow checkout.",
+      "audio_path": "audio/a05190c892b4a156.wav",
+      "duration": 8.7
+    },
+    {
+      "id": "g1",
+      "scene": "Together",
+      "text": "They work best together. The metric alert tells you something's wrong. The trace shows where. The logs, linked by the same trace id, tell you why. OpenTelemetry is the standard way to collect all three.",
+      "speak": "They work best together. The metric alert tells you something's wrong. The trace shows where. The logs, linked by the same trace I D, tell you why. Open telemetry is the standard way to collect all three.",
+      "audio_path": "audio/2233709b2169d6f0.wav",
+      "duration": 14.45
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Mistakes to avoid. Logging passwords, tokens or card numbers. Logging everything at debug level, and paying a huge bill for it. And alerts that fire so often, everyone ignores them.",
+      "audio_path": "audio/1fa952d488cd2b9c.wav",
+      "duration": 13.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: logs tell you why, metrics tell you something is wrong, traces show where, and a shared trace id links them. Next up: error handling and graceful failures. Follow for part forty five.",
+      "speak": "Recap: logs tell you why, metrics tell you something is wrong, traces show where, and a shared trace I D links them. Next up: error handling and graceful failures. Follow for part forty five.",
+      "audio_path": "audio/843adaf9e8bc7092.wav",
+      "duration": 14.025
+    }
+  ]
+}

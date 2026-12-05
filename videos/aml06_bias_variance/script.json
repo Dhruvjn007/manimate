@@ -1,0 +1,84 @@
+{
+  "title": "Overfitting, underfitting, bias\u2013variance tradeoff",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A student memorises every answer from last year's JEE paper. In practice tests, a perfect score.",
+      "audio_path": "audio/7a3137dfef17d685.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Then the real exam has new questions... and the score crashes. They memorised, they didn't learn. Models do this too. It's called overfitting.",
+      "audio_path": "audio/0d063f59fb439f7b.wav",
+      "duration": 9.125
+    },
+    {
+      "id": "f1",
+      "scene": "Fits",
+      "text": "Here's some data with a gentle curve plus noise. First model: a straight line. Too simple. It misses the pattern even on the data it trained on. That's underfitting.",
+      "audio_path": "audio/4d539ec8648dec15.wav",
+      "duration": 11.725
+    },
+    {
+      "id": "f2",
+      "scene": "Fits",
+      "text": "Second model: a wild curve that passes through every single point. Zero training error! But it's learned the noise, and new points will land far off. That's overfitting.",
+      "audio_path": "audio/9fc5b1cb0ede059d.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "f3",
+      "scene": "Fits",
+      "text": "Third model: a smooth curve that follows the trend and ignores the noise. Just right.",
+      "audio_path": "audio/9427be509f2bd022.wav",
+      "duration": 6.325
+    },
+    {
+      "id": "e1",
+      "scene": "Errors",
+      "text": "You spot them by comparing errors on training data and on new test data. Underfit: both are high. Overfit: training is tiny, test is high. Good fit: both are low.",
+      "audio_path": "audio/ddaba5da9a943a2b.wav",
+      "duration": 11.025
+    },
+    {
+      "id": "b1",
+      "scene": "Darts",
+      "text": "This is the bias variance tradeoff. Bias is being consistently wrong in the same direction, like a simple model. Variance is being all over the place, like a model that changes wildly with every new dataset.",
+      "audio_path": "audio/9d673fa7375e2eb7.wav",
+      "duration": 15.25
+    },
+    {
+      "id": "b2",
+      "scene": "Darts",
+      "text": "As a model gets more complex, bias goes down but variance goes up. Test error is lowest at the sweet spot in the middle.",
+      "audio_path": "audio/22ef88c6690cafd3.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "x1",
+      "scene": "Fixes",
+      "text": "Underfitting? Use a bigger model or better features. Overfitting? Get more data, simplify the model, use regularization, or stop training early.",
+      "audio_path": "audio/e2257b459e2b41a5.wav",
+      "duration": 10.0
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Too simple underfits, too complex overfits, aim for the sweet spot.",
+      "audio_path": "audio/d8eba8fa898169f8.wav",
+      "duration": 4.875
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Your model scores ninety nine percent on training data, but sixty on test data. What's happening, and what would you try first? Comment below. Next, regularization.",
+      "audio_path": "audio/52db0e263aa1c8ac.wav",
+      "duration": 12.675
+    }
+  ]
+}

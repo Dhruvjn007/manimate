@@ -1,0 +1,88 @@
+{
+  "title": "CI/CD pipeline visualized",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Friday, six PM. A developer SSHes into the server, pulls the latest code, and restarts. They forgot to run the tests, and the database migration. The site is down all evening.",
+      "speak": "Friday, six P M. A developer S S Hs into the server, pulls the latest code, and restarts. They forgot to run the tests, and the database migration. The site is down all evening.",
+      "audio_path": "audio/38baf5006e263dbb.wav",
+      "duration": 13.675
+    },
+    {
+      "id": "p1",
+      "scene": "Pipeline",
+      "text": "A pipeline makes every change take the same path, automatically. You push code. It installs dependencies, checks style, and runs every test.",
+      "audio_path": "audio/a3f6ec5ffca75b9b.wav",
+      "duration": 10.5
+    },
+    {
+      "id": "p2",
+      "scene": "Pipeline",
+      "text": "Then it builds a Docker image, deploys it to staging, and, once that looks healthy, to production.",
+      "audio_path": "audio/46a9c912a4532ef5.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "p3",
+      "scene": "Pipeline",
+      "text": "If any step fails, say one test breaks, the pipeline stops right there. Broken code never reaches users.",
+      "audio_path": "audio/e97a2d90425bf130.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "t1",
+      "scene": "Terms",
+      "text": "CI, continuous integration, means everyone merges small changes often, and each one is checked automatically. CD means every green build is ready to deploy, or even deploys itself.",
+      "speak": "C I, continuous integration, means everyone merges small changes often, and each one is checked automatically. C D means every green build is ready to deploy, or even deploys itself.",
+      "audio_path": "audio/ca2522a55f80c8fb.wav",
+      "duration": 14.2
+    },
+    {
+      "id": "y1",
+      "scene": "YAML",
+      "text": "Here's a GitHub Actions workflow. On every push, run the test job: check out the code, install, and test.",
+      "audio_path": "audio/ca7d6df15540588b.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "y2",
+      "scene": "YAML",
+      "text": "The deploy job needs the test job to pass first, and only runs on the main branch. That's the whole safety net, in a few lines of YAML.",
+      "speak": "The deploy job needs the test job to pass first, and only runs on the main branch. That's the whole safety net, in a few lines of yammel.",
+      "audio_path": "audio/ae6252141f8c461b.wav",
+      "duration": 9.475
+    },
+    {
+      "id": "s1",
+      "scene": "Strategies",
+      "text": "How you roll out matters too. Rolling replaces servers a few at a time. Blue green runs the new version beside the old, and flips traffic at once.",
+      "audio_path": "audio/3be0f162256a7393.wav",
+      "duration": 10.7
+    },
+    {
+      "id": "s2",
+      "scene": "Strategies",
+      "text": "Canary sends just five percent of users to the new version first. If errors rise, roll back with one click. If not, go to a hundred percent.",
+      "audio_path": "audio/ce87e0669f595d54.wav",
+      "duration": 10.675
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Keep the pipeline healthy. If it takes forty minutes, people find ways to skip it. Fix flaky tests fast. And never print secrets in the build logs.",
+      "audio_path": "audio/b7ac84ee3042eed1.wav",
+      "duration": 10.5
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: every change takes the same automated path, failures stop it early, and careful rollouts limit the damage. That's part seven done. Next, the capstone: we build a URL shortener, end to end. Follow for part forty eight.",
+      "speak": "Recap: every change takes the same automated path, failures stop it early, and careful rollouts limit the damage. That's part seven done. Next, the capstone: we build a U R L shortener, end to end. Follow for part forty eight.",
+      "audio_path": "audio/f01393451b788966.wav",
+      "duration": 17.075
+    }
+  ]
+}

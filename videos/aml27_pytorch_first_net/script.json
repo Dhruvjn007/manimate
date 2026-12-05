@@ -1,0 +1,84 @@
+{
+  "title": "Building your first network in PyTorch",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Neurons, layers, activations, backprop, Adam. Everything from the last eight videos fits in about fifteen lines of PyTorch. Let's build a digit reader.",
+      "audio_path": "audio/819ec93cf7d96493.wav",
+      "duration": 10.75
+    },
+    {
+      "id": "t1",
+      "scene": "Tensors",
+      "text": "First, tensors. A tensor is like a NumPy array, with two superpowers. It can live on a GPU, and it remembers how it was computed, so PyTorch can run backprop for you.",
+      "audio_path": "audio/7393fdd280ad1e6f.wav",
+      "duration": 11.45
+    },
+    {
+      "id": "m1",
+      "scene": "Model",
+      "text": "A model is a class that inherits from n n dot Module. Inside, we stack layers with n n dot Sequential.",
+      "audio_path": "audio/fff390466284fa85.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "m2",
+      "scene": "Model",
+      "text": "Flatten turns the twenty eight by twenty eight image into seven hundred eighty four numbers. Then Linear layers with ReLU between them: seven eighty four to one twenty eight, to sixty four, to ten outputs.",
+      "audio_path": "audio/ce9477665e3ff91d.wav",
+      "duration": 14.175
+    },
+    {
+      "id": "m3",
+      "scene": "Model",
+      "text": "The forward method says how data flows through. That's it. PyTorch builds the backward pass automatically.",
+      "audio_path": "audio/600cb18b316772d6.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "l1",
+      "scene": "Setup",
+      "text": "Next, a loss and an optimizer. Cross entropy loss for classes. It applies softmax internally. And Adam, pointed at the model's parameters.",
+      "audio_path": "audio/f66bb57c5bbaf0b9.wav",
+      "duration": 9.05
+    },
+    {
+      "id": "l2",
+      "scene": "Setup",
+      "text": "A DataLoader serves the images in shuffled mini-batches of sixty four.",
+      "audio_path": "audio/adec8e3752533704.wav",
+      "duration": 5.525
+    },
+    {
+      "id": "s1",
+      "scene": "Step",
+      "text": "One training step is four lines. Run the model to get scores, compute the loss, call backward to fill in every gradient, and step the optimizer. Then clear the gradients for the next batch.",
+      "audio_path": "audio/8747e988e53347b5.wav",
+      "duration": 12.725
+    },
+    {
+      "id": "s2",
+      "scene": "Step",
+      "text": "Loop that over the data a few times, and this little network reads handwritten digits with about ninety seven percent accuracy.",
+      "audio_path": "audio/2ad3dc0ce8549f70.wav",
+      "duration": 8.75
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Tensors, an n n Module, a loss, an optimizer, and a four line step.",
+      "audio_path": "audio/ac6557df0762a926.wav",
+      "duration": 5.725
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why don't we add a softmax layer at the end of this model? Comment below. Next, the training loop explained.",
+      "audio_path": "audio/324e1855eb0cb770.wav",
+      "duration": 7.625
+    }
+  ]
+}

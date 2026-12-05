@@ -1,0 +1,104 @@
+{
+  "title": "GraphQL vs REST",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Look at a restaurant screen on Swiggy. Name, rating, top three dishes, and delivery time. Four small things.",
+      "audio_path": "audio/76bef2bde0248ea4.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "With a typical REST API, your app makes three separate calls to build it, and downloads forty fields to show four.",
+      "speak": "With a typical rest A P I, your app makes three separate calls to build it, and downloads forty fields to show four.",
+      "audio_path": "audio/2c997ac98942de57.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "r1",
+      "scene": "REST",
+      "text": "One call for the restaurant, one for its menu, one for the delivery estimate. Three round trips on a slow phone network.",
+      "audio_path": "audio/c8c268e6938d7a9d.wav",
+      "duration": 8.975
+    },
+    {
+      "id": "r2",
+      "scene": "REST",
+      "text": "Each reply carries everything the endpoint knows. That's over fetching. And needing many calls for one screen is under fetching.",
+      "audio_path": "audio/ab50e2ae84afd238.wav",
+      "duration": 8.7
+    },
+    {
+      "id": "g1",
+      "scene": "GraphQL",
+      "text": "GraphQL flips this around. There's one endpoint, and the client sends a query describing exactly the data it wants.",
+      "speak": "Graph Q L flips this around. There's one endpoint, and the client sends a query describing exactly the data it wants.",
+      "audio_path": "audio/6c0ccea81278b415.wav",
+      "duration": 8.725
+    },
+    {
+      "id": "g2",
+      "scene": "GraphQL",
+      "text": "The query looks like the screen. Restaurant forty two: its name, rating, the top three dishes with just their names, and the ETA.",
+      "speak": "The query looks like the screen. Restaurant forty two: its name, rating, the top three dishes with just their names, and the E T A.",
+      "audio_path": "audio/ec4cdc61cdf90e73.wav",
+      "duration": 9.325
+    },
+    {
+      "id": "g3",
+      "scene": "GraphQL",
+      "text": "The response has exactly the same shape. Nothing extra, and only one round trip.",
+      "audio_path": "audio/ddf6b6f1c98ea9f7.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "s1",
+      "scene": "Schema",
+      "text": "On the server, a schema defines every type and field that can be asked for.",
+      "audio_path": "audio/a2e7a01e4c19cbf1.wav",
+      "duration": 5.475
+    },
+    {
+      "id": "s2",
+      "scene": "Schema",
+      "text": "Each field has a resolver: a small function that fetches it, from the database, the menu service, or the delivery service.",
+      "audio_path": "audio/ae911d5911448582.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "But the flexibility has a cost. Ask for fifty restaurants with their dishes, and a naive server runs one query per restaurant. Fifty one queries for one request.",
+      "audio_path": "audio/1ed67771725109b1.wav",
+      "duration": 11.7
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "Every request is a post to the same URL, so normal HTTP caching doesn't work. And a client can send a very deep query that hammers your servers, so you need depth and cost limits.",
+      "speak": "Every request is a post to the same U R L, so normal H T T P caching doesn't work. And a client can send a very deep query that hammers your servers, so you need depth and cost limits.",
+      "audio_path": "audio/011e495007405260.wav",
+      "duration": 14.175
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "So for simple CRUD, public cacheable APIs, or file uploads, REST is simpler. When many apps need different slices of connected data, GraphQL shines.",
+      "speak": "So for simple crud, public cacheable A P Is, or file uploads, rest is simpler. When many apps need different slices of connected data, Graph Q L shines.",
+      "audio_path": "audio/8dfecdfc694b9180.wav",
+      "duration": 11.6
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: REST has many URLs with fixed shapes. GraphQL has one URL, and the client picks the fields. Next up: gRPC and protocol buffers. Follow for part nine.",
+      "speak": "Recap: rest has many U R Ls with fixed shapes. Graph Q L has one U R L, and the client picks the fields. Next up: G R P C and protocol buffers. Follow for part nine.",
+      "audio_path": "audio/b0fbad007b74029f.wav",
+      "duration": 13.7
+    }
+  ]
+}

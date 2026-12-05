@@ -1,0 +1,519 @@
+{
+  "title": "Longest Repeating Character Replacement (LeetCode 424)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 14,
+    "lc": 424,
+    "title": "Character Replacement",
+    "topic": "Sliding Window",
+    "diff": "Medium",
+    "hook": "window \u2212 most frequent \u2264 k",
+    "follow": "Why is it OK that maxf never\ndecreases when L moves?",
+    "hint": "only a bigger maxf can beat best",
+    "next": "Minimum Window Substring (LeetCode 76)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode four twenty four. Longest Repeating Character Replacement.",
+      "speak": "LeetCode four twenty four... Longest Repeating Character Replacement.",
+      "audio_path": "audio/cd6e7085fc739f4e.wav",
+      "duration": 5.3
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A sliding window with one clever validity check. Let's build it.",
+      "audio_path": "audio/f7c7f1e8e04bc71a.wav",
+      "duration": 4.925
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a string of uppercase letters and a number k. You can change at most k characters to any letter. What's the longest run of one repeated letter you can make?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "A",
+            "A",
+            "B",
+            "A",
+            "B",
+            "B",
+            "A"
+          ],
+          "y": 3.3
+        },
+        {
+          "new": "tag",
+          "id": "k",
+          "text": "k = 1",
+          "c": "yellow",
+          "y": 2.0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/9ce58d3a8b17bdc9.wav",
+      "duration": 11.1
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Take A A B A. Change that one B into an A, and you get four A's in a row. With k equal to one, four is the best.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            3
+          ],
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "hl": "a",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "set": "a",
+          "i": 2,
+          "v": "A",
+          "at": 0.45
+        },
+        {
+          "hl": "a",
+          "i": 2,
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "answer = 4",
+          "c": "green",
+          "y": 1.0,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/7ec99b3ea097a8d2.wav",
+      "duration": 8.825
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: check every substring. For each, count its letters. The characters we must change are the length minus the most common count.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "A",
+            "A",
+            "B",
+            "A",
+            "B",
+            "B",
+            "A"
+          ],
+          "y": 3.2
+        },
+        {
+          "hl": "a",
+          "i": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "changes = len \u2212 maxCount",
+          "c": "yellow",
+          "y": 1.7,
+          "size": 32,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/954764770fde0696.wav",
+      "duration": 9.425
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "If that's at most k, the substring works. There are n squared substrings, so time is O of n squared, times the alphabet.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e2",
+          "text": "4 \u2212 2 = 2 > k  \u2717",
+          "c": "red",
+          "y": 0.8,
+          "size": 32,
+          "at": 0.15
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2 \u00b7 26)",
+          "space": "O(26)",
+          "y": -0.3,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/4164822a3f89af3e.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "That check gives us the rule for a sliding window. A window is valid while its length minus its most frequent count is at most k.",
+      "do": [
+        {
+          "heading": "The idea"
+        },
+        {
+          "new": "big",
+          "id": "q",
+          "text": "len \u2212 maxf \u2264 k",
+          "c": "green",
+          "y": 3.3,
+          "size": 48,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/e3085a7c3f832929.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "So grow R, and update the letter counts. When the window becomes invalid, slide L forward by one.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "grow R, count letters",
+          "c": "blue",
+          "y": 1.9,
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "invalid?  move L by one",
+          "c": "red",
+          "y": 1.1,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/5bef1fec619152ca.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Like a spotlight: keep the most popular letter on stage, and allow at most k extras to be repainted.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t3",
+          "text": "at most k letters repainted",
+          "c": "yellow",
+          "y": 0.3,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/72d9e9958a1fcfa8.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "R walks A, A, B, A. Four letters, three A's. Four minus three is one, that's fine. Best is four.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  k = 1"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "A",
+            "A",
+            "B",
+            "A",
+            "B",
+            "B",
+            "A"
+          ],
+          "y": 3.1
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "a",
+          "i": 0,
+          "name": "L",
+          "c": "green"
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "a",
+          "i": 0,
+          "name": "R",
+          "c": "blue",
+          "side": "down"
+        },
+        {
+          "new": "eq",
+          "id": "st",
+          "text": "len 1, maxf 1",
+          "y": 0.9,
+          "size": 32
+        },
+        {
+          "new": "eq",
+          "id": "best",
+          "text": "best = 1",
+          "y": -0.1,
+          "size": 32
+        },
+        {
+          "move": "r",
+          "i": 1,
+          "rt": 0.35,
+          "at": 0.15
+        },
+        {
+          "move": "r",
+          "i": 2,
+          "rt": 0.35
+        },
+        {
+          "move": "r",
+          "i": 3,
+          "rt": 0.35
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "c": "green"
+        },
+        {
+          "update": "st",
+          "text": "len 4, maxf 3  \u2192  4\u22123 = 1 \u2713",
+          "c": "green",
+          "at": 0.6
+        },
+        {
+          "update": "best",
+          "text": "best = 4",
+          "c": "green",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/df6e825ae65a6927.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "R hits B. Now five letters, still three A's. Five minus three is two, more than k. Invalid, so L moves up one.",
+      "do": [
+        {
+          "move": "r",
+          "i": 4
+        },
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "red"
+        },
+        {
+          "update": "st",
+          "text": "len 5, maxf 3  \u2192  2 > k \u2717",
+          "c": "red",
+          "at": 0.45
+        },
+        {
+          "reset": "a",
+          "i": 0,
+          "at": 0.8
+        },
+        {
+          "move": "l",
+          "i": 1
+        },
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/035e23e8fea17683.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "The window slides like this to the end, never growing past four. So the answer is four.",
+      "do": [
+        {
+          "move": "r",
+          "i": 5
+        },
+        {
+          "reset": "a",
+          "i": 1
+        },
+        {
+          "move": "l",
+          "i": 2
+        },
+        {
+          "hl": "a",
+          "i": 5,
+          "c": "green"
+        },
+        {
+          "move": "r",
+          "i": 6
+        },
+        {
+          "reset": "a",
+          "i": 2
+        },
+        {
+          "move": "l",
+          "i": 3
+        },
+        {
+          "hl": "a",
+          "i": 6,
+          "c": "green"
+        },
+        {
+          "indicate": "best",
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/bf44834bc41130d1.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a count map, L, and the max frequency so far. For each R, count the letter and update max f.",
+      "do": [
+        {
+          "heading": "Optimal: sliding window"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "count = {}\nl = maxf = best = 0\nfor r, ch in enumerate(s):\n  count[ch] = count.get(ch, 0) + 1\n  maxf = max(maxf, count[ch])\n  if (r - l + 1) - maxf > k:\n    count[s[l]] -= 1\n    l += 1\n  best = max(best, r - l + 1)\nreturn best",
+          "y": 2.4,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3,
+            4
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/9237652e7afb7165.wav",
+      "duration": 8.175
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "If the window needs more than k changes, drop the left letter and move L. Then record the window length.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 8,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/b4a6a1f8ef7eecf9.wav",
+      "duration": 7.45
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each pointer moves at most n times. Time O of n, and space O of twenty six, which is O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": -1.0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/f6665f6f55bc2ab8.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: we never decrease max f when L moves, so it can get stale. Why does the answer still come out right?",
+      "audio_path": "audio/17b1bcd813a8268a.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: only a bigger max f can ever beat the best. Explain it in the comments... next up, Minimum Window Substring.",
+      "audio_path": "audio/a9d66f5a35b48016.wav",
+      "duration": 8.475
+    }
+  ]
+}

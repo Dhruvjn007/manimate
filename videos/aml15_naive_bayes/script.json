@@ -1,0 +1,91 @@
+{
+  "title": "Naive Bayes",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Congratulations! You won five lakh in a lottery, claim now. You know this SMS is spam before you finish reading it. How?",
+      "audio_path": "audio/1399de3c124a7e01.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Words like won, lottery and claim show up far more often in spam. Naive Bayes turns that gut feeling into maths.",
+      "audio_path": "audio/d8842020b100e507.wav",
+      "duration": 8.7
+    },
+    {
+      "id": "b1",
+      "scene": "Bayes",
+      "text": "Start with a prior. In our inbox, twenty percent of messages are spam. That's our belief before reading a single word.",
+      "audio_path": "audio/56510a2ef8dd45d1.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "b2",
+      "scene": "Bayes",
+      "text": "Then the evidence. From past messages, we count how often each word appears in spam and in normal messages. Won appears in thirty percent of spam, but only one percent of normal texts.",
+      "audio_path": "audio/a6e29ac52b378cad.wav",
+      "duration": 13.325
+    },
+    {
+      "id": "b3",
+      "scene": "Bayes",
+      "text": "Bayes' rule combines them. The chance of spam given the words is proportional to the prior, times the chance of seeing those words in spam.",
+      "audio_path": "audio/b637d546d3c578e8.wav",
+      "duration": 9.8
+    },
+    {
+      "id": "n1",
+      "scene": "Naive",
+      "text": "Here's the naive part. We pretend every word is independent of the others, so we can simply multiply their probabilities together.",
+      "audio_path": "audio/69fbf61fac1db39a.wav",
+      "duration": 9.725
+    },
+    {
+      "id": "n2",
+      "scene": "Naive",
+      "text": "Spam score: point two, times point three, times point two five, times point two. Normal score: much, much smaller. Spam wins by a mile.",
+      "audio_path": "audio/2f76e17af88df5d5.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "n3",
+      "scene": "Naive",
+      "text": "The independence assumption is clearly false in real language. But the ranking usually comes out right, and that's all we need.",
+      "audio_path": "audio/daa9a943c359d83c.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "z1",
+      "scene": "Zero",
+      "text": "One trap. If a word never appeared in normal messages, its probability is zero, and one zero wipes out the whole product. Fix it with Laplace smoothing: add one to every count.",
+      "audio_path": "audio/c331193aa46eac06.wav",
+      "duration": 12.525
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "In scikit-learn, turn messages into word counts, then fit a multinomial Naive Bayes. Alpha is the smoothing. It trains in milliseconds.",
+      "audio_path": "audio/25339d4e0b538548.wav",
+      "duration": 10.025
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Prior times likelihoods, assume independence, smooth the zeros.",
+      "audio_path": "audio/2e57682990343c78.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. In a review that says not good, why does the independence assumption break? Comment below. Next, k-means clustering.",
+      "audio_path": "audio/f6da265820754f95.wav",
+      "duration": 9.175
+    }
+  ]
+}

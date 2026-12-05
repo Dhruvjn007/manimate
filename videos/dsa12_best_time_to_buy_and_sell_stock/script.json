@@ -1,0 +1,460 @@
+{
+  "title": "Best Time to Buy and Sell Stock (LeetCode 121)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 12,
+    "lc": 121,
+    "title": "Best Time to Buy and Sell Stock",
+    "topic": "Sliding Window",
+    "diff": "Easy",
+    "hook": "Remember the cheapest day so far",
+    "follow": "What if you can buy and sell\nas many times as you like?",
+    "hint": "add every upward step",
+    "next": "Longest Substring Without Repeating Characters (LeetCode 3)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one twenty one. Best Time to Buy and Sell Stock.",
+      "speak": "LeetCode one twenty one... Best Time to Buy and Sell Stock.",
+      "audio_path": "audio/e9899b5f05e954a5.wav",
+      "duration": 4.725
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to Sliding Window. This first one is the gentlest window there is: buy low, sell high.",
+      "audio_path": "audio/5bd2f70afc0cf5ff.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get the price of a stock on each day. Buy on one day, sell on a later day. What's the maximum profit? If no profit is possible, return zero.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            7,
+            1,
+            5,
+            3,
+            6,
+            4
+          ],
+          "y": 1.2,
+          "unit": 0.42,
+          "w": 0.8
+        }
+      ],
+      "audio_path": "audio/4ad7f1f08b011816.wav",
+      "duration": 10.95
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Buy on day one at a price of one, sell on day four at six. Profit five. That's the best possible.",
+      "do": [
+        {
+          "hl": "b",
+          "i": 1,
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "hl": "b",
+          "i": 4,
+          "c": "yellow",
+          "at": 0.5
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "6 \u2212 1 = 5",
+          "c": "green",
+          "y": 0.3,
+          "size": 40,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/10de3c0ca60246da.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "Note: you can't sell before you buy. So seven then one is not a profit of six.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "sell must come after buy",
+          "c": "red",
+          "y": -0.7,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/561e39f638b8ba50.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: for every buy day, try every later sell day, and keep the biggest difference.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            7,
+            1,
+            5,
+            3,
+            6,
+            4
+          ],
+          "y": 3.1
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 0,
+          "name": "buy",
+          "at": 0.25
+        },
+        {
+          "new": "ptr",
+          "id": "j",
+          "on": "a",
+          "i": 1,
+          "name": "sell",
+          "side": "down",
+          "c": "blue"
+        },
+        {
+          "move": "j",
+          "i": 2,
+          "rt": 0.3,
+          "at": 0.55
+        },
+        {
+          "move": "j",
+          "i": 3,
+          "rt": 0.3
+        },
+        {
+          "move": "j",
+          "i": 4,
+          "rt": 0.3
+        },
+        {
+          "move": "j",
+          "i": 5,
+          "rt": 0.3
+        }
+      ],
+      "audio_path": "audio/15601884b8f2cb3c.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Two nested loops: O of n squared time, O of one space. With a hundred thousand days, that's five billion checks.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(1)",
+          "y": 0.8,
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "10\u2075 days \u2192 5 \u00d7 10\u2079 checks",
+          "c": "red",
+          "y": -0.2,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/7c0fb84b4b71f8e7.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Flip the view. For each day, imagine selling today. Which buy day is best? Simply the cheapest day before today.",
+      "do": [
+        {
+          "heading": "The idea"
+        },
+        {
+          "new": "big",
+          "id": "q",
+          "text": "sell today \u2192 buy at min so far",
+          "c": "green",
+          "y": 3.3,
+          "size": 36,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/c4db003b5238dd57.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "So walk left to right, and carry one number: the lowest price seen so far. Profit today is today's price minus that minimum.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "profit = price \u2212 min_so_far",
+          "c": "yellow",
+          "y": 1.9,
+          "size": 30,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/41cbfeb87404bcfc.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "As a window: the left edge is the buy day. When we find a new lower price, the window's left edge jumps there.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "new low  \u2192  move left edge",
+          "c": "blue",
+          "y": 0.7,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/99ba6f8ea10cb54c.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Start with seven as the minimum. Day one costs one, lower. New minimum, the buy day moves.",
+      "do": [
+        {
+          "heading": "One pass"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            7,
+            1,
+            5,
+            3,
+            6,
+            4
+          ],
+          "y": 3.1
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "a",
+          "i": 0,
+          "name": "buy",
+          "c": "green"
+        },
+        {
+          "new": "eq",
+          "id": "m",
+          "text": "min = 7",
+          "y": 1.5,
+          "x": -1.7,
+          "size": 34
+        },
+        {
+          "new": "eq",
+          "id": "p",
+          "text": "best = 0",
+          "y": 1.5,
+          "x": 1.7,
+          "size": 34
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "a",
+          "i": 1,
+          "name": "day",
+          "side": "down",
+          "c": "blue",
+          "at": 0.5
+        },
+        {
+          "move": "l",
+          "i": 1,
+          "at": 0.75
+        },
+        {
+          "update": "m",
+          "text": "min = 1",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/faacc90878679c4d.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Day two, price five. Five minus one is four. Best is four. Day three, price three, profit two. No change.",
+      "do": [
+        {
+          "move": "r",
+          "i": 2
+        },
+        {
+          "update": "p",
+          "text": "best = 4",
+          "c": "yellow",
+          "at": 0.35
+        },
+        {
+          "move": "r",
+          "i": 3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/372b29565cff908a.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Day four, price six. Six minus one is five. New best! Day five, price four, profit three. The answer is five.",
+      "do": [
+        {
+          "move": "r",
+          "i": 4
+        },
+        {
+          "update": "p",
+          "text": "best = 5",
+          "c": "green",
+          "at": 0.35
+        },
+        {
+          "hl": "a",
+          "i": [
+            1,
+            4
+          ],
+          "c": "green"
+        },
+        {
+          "move": "r",
+          "i": 5,
+          "at": 0.6
+        },
+        {
+          "indicate": "p",
+          "c": "green",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/31d58e1d560518f2.wav",
+      "duration": 8.75
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "The code is tiny. Start the minimum at infinity and the best at zero.",
+      "do": [
+        {
+          "heading": "Optimal: track the minimum"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "lo, best = float('inf'), 0\nfor p in prices:\n  lo = min(lo, p)\n  best = max(best, p - lo)\nreturn best",
+          "y": 2.8,
+          "size": 26
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/1bc78c88558376c6.wav",
+      "duration": 5.45
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For each price, update the minimum, then update the best profit if selling today beats it.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 3,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/13d99c556bb16433.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "One pass, two variables. Time O of n, space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": 0.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/656b6e0a4f5ec0f7.wav",
+      "duration": 5.05
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if you can buy and sell as many times as you want, holding at most one share at a time?",
+      "audio_path": "audio/1c37bd9d926c0398.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: it's even simpler than this one. Comment your idea... next up, Longest Substring Without Repeating Characters.",
+      "audio_path": "audio/3498ddd33fc1dde8.wav",
+      "duration": 8.4
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Designing good API endpoints",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your app calls get products. Simple. Except the catalogue now has two million products, and the endpoint returns all of them.",
+      "audio_path": "audio/84add9e9de67cb0b.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "The server runs out of memory, and the app freezes. Good endpoints are designed for growth from day one.",
+      "audio_path": "audio/37b72730f84ec3f2.wav",
+      "duration": 7.175
+    },
+    {
+      "id": "n1",
+      "scene": "Naming",
+      "text": "Start with names. No verbs in the path, and no random casing. Get products just becomes slash products, plural, lowercase.",
+      "audio_path": "audio/f826b3e506634b64.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "n2",
+      "scene": "Naming",
+      "text": "Filtering and sorting aren't new endpoints. They're query parameters: category equals shoes, sort by price. One endpoint, many views.",
+      "audio_path": "audio/daae26da2b0d47dd.wav",
+      "duration": 9.85
+    },
+    {
+      "id": "v1",
+      "scene": "Versioning",
+      "text": "Next, versioning. Millions of phones still run last year's app. You can't force them all to update.",
+      "audio_path": "audio/5bfc41d37a9dc455.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "v2",
+      "scene": "Versioning",
+      "text": "Rename one field, and every old app breaks. So breaking changes go into a new version, slash v2, while slash v1 keeps working.",
+      "speak": "Rename one field, and every old app breaks. So breaking changes go into a new version, slash v two, while slash v one keeps working.",
+      "audio_path": "audio/b50bcb27345f9100.wav",
+      "duration": 10.325
+    },
+    {
+      "id": "o1",
+      "scene": "Offset",
+      "text": "Now pagination. The obvious way: page three, twenty per page. The database skips the first forty rows and returns twenty.",
+      "audio_path": "audio/f8ae935d016cbd8b.wav",
+      "duration": 9.825
+    },
+    {
+      "id": "o2",
+      "scene": "Offset",
+      "text": "Two problems. On page ten thousand, the database still walks past two hundred thousand rows. Slow.",
+      "audio_path": "audio/955c8d023bc5e439.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "o3",
+      "scene": "Offset",
+      "text": "And if a new product is added while you scroll, everything shifts by one, and you see the same item twice.",
+      "audio_path": "audio/45893a016b449279.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "c1",
+      "scene": "Cursor",
+      "text": "The fix is a cursor. Instead of a page number, the server hands back a bookmark: the id of the last item you saw.",
+      "audio_path": "audio/38a760534c47a091.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "c2",
+      "scene": "Cursor",
+      "text": "The next request says: after this id, give me twenty. The database jumps straight there using the index. Fast on any page, and no duplicates.",
+      "audio_path": "audio/b44574a9bd67bfa9.wav",
+      "duration": 10.475
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "Cursors have a cost: you can't jump to page fifty. For a small admin table, plain page numbers are fine.",
+      "audio_path": "audio/abc30431727338c1.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "w2",
+      "scene": "WhenNot",
+      "text": "And adding a new field isn't breaking. Old apps just ignore it. Save new versions for real breaking changes.",
+      "audio_path": "audio/040f36b5a16f8658.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "x1",
+      "scene": "Outro",
+      "text": "Recap: plural nouns with query filters, new versions only for breaking changes, and cursors for big lists. Next up: GraphQL versus REST. Follow for part eight.",
+      "speak": "Recap: plural nouns with query filters, new versions only for breaking changes, and cursors for big lists. Next up: Graph Q L versus rest. Follow for part eight.",
+      "audio_path": "audio/d12ebac05f292183.wav",
+      "duration": 12.75
+    }
+  ]
+}

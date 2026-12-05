@@ -1,0 +1,85 @@
+{
+  "title": "Design a URL shortener (bit.ly)",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A link shortener turns a huge, ugly link into a tiny one. Billions of clicks a month. How would you design it?",
+      "audio_path": "audio/c3f4abea0039d800.wav",
+      "duration": 8.275
+    },
+    {
+      "id": "q1",
+      "scene": "Reqs",
+      "text": "Start with requirements. Paste a long link, get a short one. Open the short link, land on the long one. It must be fast, and never lose a link.",
+      "audio_path": "audio/a036f8e8162b837a.wav",
+      "duration": 9.95
+    },
+    {
+      "id": "q2",
+      "scene": "Reqs",
+      "text": "Quick estimate: ten crore new links a month, and about a hundred clicks for every link created. So this system is read-heavy.",
+      "audio_path": "audio/d1827e10d463843e.wav",
+      "duration": 8.85
+    },
+    {
+      "id": "a1",
+      "scene": "Api",
+      "text": "Two APIs. POST a long URL, and get back a short code. GET the short code, and get redirected to the long URL.",
+      "speak": "Two A P Is. POST a long U R L, and get back a short code. GET the short code, and get redirected to the long U R L.",
+      "audio_path": "audio/ea672ccdbce70544.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "c1",
+      "scene": "Codes",
+      "text": "The heart of it is the short code. Seven characters, from small letters, capital letters and digits. That's sixty two to the power seven: about three and a half lakh crore codes. Plenty.",
+      "audio_path": "audio/c0a047d25a8eca38.wav",
+      "duration": 12.85
+    },
+    {
+      "id": "c2",
+      "scene": "Codes",
+      "text": "How to make one? Hashing the link can collide. Simpler: a counter. Every new link gets the next number, written in base sixty two.",
+      "audio_path": "audio/c4783506525b6867.wav",
+      "duration": 9.125
+    },
+    {
+      "id": "c3",
+      "scene": "Codes",
+      "text": "One shared counter would be a bottleneck. So each server grabs a range of numbers in advance, and hands them out on its own.",
+      "audio_path": "audio/a615bf1ccc400175.wav",
+      "duration": 8.75
+    },
+    {
+      "id": "s1",
+      "scene": "Arch",
+      "text": "Storage is just code to link pairs. A key-value store fits perfectly: fast lookups, and easy to shard.",
+      "audio_path": "audio/a823810d2dc85206.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "s2",
+      "scene": "Arch",
+      "text": "For clicks, check a cache first. Popular links stay hot in Redis, so most redirects never touch the database.",
+      "audio_path": "audio/cd4e4ebe227b13e4.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "s3",
+      "scene": "Arch",
+      "text": "Then reply with a redirect. Three oh one is permanent, so browsers remember it. Three oh two is temporary, so every click comes back, handy for counting clicks.",
+      "audio_path": "audio/7526e716bd1cdfc1.wav",
+      "duration": 11.8
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: base sixty two codes from counter ranges, a key-value store, a cache for hot links, and redirects. Next up: design WhatsApp. Follow for part twenty six.",
+      "audio_path": "audio/9963ffd1f20287c5.wav",
+      "duration": 12.3
+    }
+  ]
+}

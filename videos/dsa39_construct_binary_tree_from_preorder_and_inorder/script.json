@@ -1,0 +1,546 @@
+{
+  "title": "Construct Binary Tree from Preorder and Inorder Traversal (LeetCode 105)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 39,
+    "lc": 105,
+    "title": "Tree from Preorder + Inorder",
+    "topic": "Trees",
+    "diff": "Medium",
+    "hook": "Preorder gives the root, inorder splits it",
+    "follow": "Can you rebuild it from inorder\nand POSTORDER instead? (106)",
+    "hint": "the root is now at the END",
+    "next": "Binary Tree Maximum Path Sum (LeetCode 124)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one oh five. Construct Binary Tree from Preorder and Inorder Traversal.",
+      "speak": "LeetCode one oh five... Construct Binary Tree from Preorder and Inorder Traversal.",
+      "audio_path": "audio/4d96c18588d2256d.wav",
+      "duration": 5.975
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Two traversals, each missing information on its own. Together, they pin down the tree exactly.",
+      "audio_path": "audio/64f621deaed666b6.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get the preorder and inorder traversals of a tree with unique values. Rebuild the tree.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "p",
+          "values": [
+            3,
+            9,
+            20,
+            15,
+            7
+          ],
+          "y": 3.3,
+          "name": "pre",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "n",
+          "values": [
+            9,
+            3,
+            15,
+            20,
+            7
+          ],
+          "y": 2.3,
+          "name": "in",
+          "index": false,
+          "c": "purple"
+        }
+      ],
+      "audio_path": "audio/ea46492185e3892f.wav",
+      "duration": 6.05
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The answer is three at the root, nine on the left, and twenty on the right with children fifteen and seven.",
+      "do": [
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            3,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ],
+          "y": 0.2,
+          "w": 4.6,
+          "lh": 1.0,
+          "c": "green",
+          "at": 0.2
+        }
+      ],
+      "audio_path": "audio/90e1264643a25e33.wav",
+      "duration": 6.925
+    },
+    {
+      "id": "o1",
+      "scene": "Brute",
+      "text": "Two facts. Preorder visits the root first, so its first value is always the root. Here, three.",
+      "do": [
+        {
+          "heading": "Two key facts"
+        },
+        {
+          "new": "array",
+          "id": "p",
+          "values": [
+            3,
+            9,
+            20,
+            15,
+            7
+          ],
+          "y": 3.3,
+          "name": "pre",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "n",
+          "values": [
+            9,
+            3,
+            15,
+            20,
+            7
+          ],
+          "y": 2.3,
+          "name": "in",
+          "index": false,
+          "c": "purple"
+        },
+        {
+          "hl": "p",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/b9e625a49b41c2e6.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "o2",
+      "scene": "Brute",
+      "text": "Inorder visits left subtree, root, right subtree. So finding three in the inorder splits it: nine is the left subtree, fifteen, twenty, seven is the right.",
+      "do": [
+        {
+          "hl": "n",
+          "i": 1,
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "hl": "n",
+          "i": 0,
+          "c": "blue",
+          "at": 0.6
+        },
+        {
+          "hl": "n",
+          "i": [
+            2,
+            3,
+            4
+          ],
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/362673ba57bf9bc9.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "o3",
+      "scene": "Brute",
+      "text": "The sizes of those parts tell us how to split the preorder too. Then recurse on each side. The simple version scans the inorder to find each root: O of n squared.",
+      "do": [
+        {
+          "hl": "p",
+          "i": 1,
+          "c": "blue",
+          "at": 0.2
+        },
+        {
+          "hl": "p",
+          "i": [
+            2,
+            3,
+            4
+          ],
+          "c": "green",
+          "at": 0.35
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2) with scans",
+          "space": "O(n)",
+          "y": 0.8,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/2c8c04d00e979e6b.wav",
+      "duration": 10.825
+    },
+    {
+      "id": "m1",
+      "scene": "OptimalIdea",
+      "text": "The fix is a hash map from each value to its inorder index. Now finding the root's position is O of one.",
+      "do": [
+        {
+          "heading": "Optimal: index map"
+        },
+        {
+          "new": "map",
+          "id": "m",
+          "title": "inorder index",
+          "headers": [
+            "val",
+            "idx"
+          ],
+          "y": 3.9,
+          "cw": 1.1,
+          "values": [
+            [
+              9,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              20,
+              3
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "at": 0.3
+        },
+        {
+          "flash": "m",
+          "k": 3,
+          "c": "yellow",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/3c9ee8d0013243f5.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "m2",
+      "scene": "OptimalIdea",
+      "text": "And instead of slicing arrays, we walk the preorder with one pointer, since roots appear in exactly the order we build them.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "preorder pointer: next root",
+          "c": "blue",
+          "y": -0.4,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/93e37e8cb7f5f4b5.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Take three, the root. Its inorder index is one. Left range is just index zero, right range is two to four.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "p",
+          "values": [
+            3,
+            9,
+            20,
+            15,
+            7
+          ],
+          "y": 3.3,
+          "name": "pre",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "n",
+          "values": [
+            9,
+            3,
+            15,
+            20,
+            7
+          ],
+          "y": 2.3,
+          "name": "in",
+          "c": "purple"
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "p",
+          "i": 0,
+          "name": "i"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            3,
+            null,
+            null
+          ],
+          "y": 0.4,
+          "w": 4.6,
+          "lh": 1.0,
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "hl": "n",
+          "i": 1,
+          "c": "yellow",
+          "at": 0.4
+        },
+        {
+          "hl": "n",
+          "i": 0,
+          "c": "blue",
+          "at": 0.6
+        },
+        {
+          "hl": "n",
+          "i": [
+            2,
+            3,
+            4
+          ],
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/c618f467b2bfef61.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Next in preorder, nine, builds the left side. It's alone in its range, so it's a leaf. Next, twenty, builds the right side.",
+      "do": [
+        {
+          "move": "i",
+          "i": 1
+        },
+        {
+          "out": "t"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            3,
+            9,
+            null
+          ],
+          "y": 0.4,
+          "w": 4.6,
+          "lh": 1.0,
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "move": "i",
+          "i": 2,
+          "at": 0.65
+        },
+        {
+          "out": "t"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            3,
+            9,
+            20
+          ],
+          "y": 0.4,
+          "w": 4.6,
+          "lh": 1.0,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/c8d37346af0ed9c3.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Twenty sits at inorder index three. Fifteen falls to its left, seven to its right. The tree is complete.",
+      "do": [
+        {
+          "move": "i",
+          "i": 3,
+          "at": 0.3
+        },
+        {
+          "out": "t"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            3,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ],
+          "y": 0.0,
+          "w": 4.6,
+          "lh": 1.0,
+          "c": "green",
+          "at": 0.5
+        },
+        {
+          "move": "i",
+          "i": 4
+        }
+      ],
+      "audio_path": "audio/839db41bc16a9d3b.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: build the index map. A helper builds the subtree for an inorder range.",
+      "do": [
+        {
+          "heading": "Optimal: recursion + map"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "idx = {v: i for i, v in enumerate(inorder)}\npre = iter(preorder)\ndef build(lo, hi):\n  if lo > hi: return None\n  root = TreeNode(next(pre))\n  mid = idx[root.val]\n  root.left = build(lo, mid - 1)\n  root.right = build(mid + 1, hi)\n  return root\nreturn build(0, n - 1)",
+          "y": 2.4,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ],
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/bd134bd4b46fe242.wav",
+      "duration": 5.15
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Take the next preorder value as the root, find its split point, build the left range, then the right range. Left first, matching preorder.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/8c3f41d1016e2581.wav",
+      "duration": 9.675
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each node is created once with an O of one lookup. Time O of n. Space O of n for the map.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -1.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/5c0d143fa86070ea.wav",
+      "duration": 7.075
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you rebuild the tree from inorder and postorder instead?",
+      "audio_path": "audio/bcb3faccee4b13a0.wav",
+      "duration": 3.7
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: in postorder, the root comes last. Comment what changes... next up, Binary Tree Maximum Path Sum.",
+      "audio_path": "audio/a516abe49f846d7d.wav",
+      "duration": 7.25
+    }
+  ]
+}

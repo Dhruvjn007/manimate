@@ -1,0 +1,476 @@
+{
+  "title": "Remove Nth Node From End of List (LeetCode 19)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 28,
+    "lc": 19,
+    "title": "Remove Nth Node From End",
+    "topic": "Linked List",
+    "diff": "Medium",
+    "hook": "Two pointers, n apart",
+    "follow": "How would you find the MIDDLE\nnode in one pass?",
+    "hint": "slow and fast again",
+    "next": "Reorder List (LeetCode 143)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode nineteen. Remove Nth Node From End of List.",
+      "speak": "LeetCode nineteen... Remove Nth Node From End of List.",
+      "audio_path": "audio/adbd81a6fd5102b4.wav",
+      "duration": 4.625
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Counting from the end of a singly linked list sounds impossible in one pass. A fixed gap makes it easy.",
+      "audio_path": "audio/24ed3deceaf0f0b7.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get the head of a linked list and a number n. Remove the n-th node counting from the end, and return the head.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.1
+        },
+        {
+          "new": "tag",
+          "id": "n",
+          "text": "n = 2",
+          "c": "yellow",
+          "y": 2.0,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/6b42d7fc103cc5f8.wav",
+      "duration": 7.6
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "With n equal to two, the second from the end is four. Remove it, and three now points straight to five.",
+      "do": [
+        {
+          "hl": "l",
+          "i": 3,
+          "c": "red",
+          "at": 0.3
+        },
+        {
+          "new": "list",
+          "id": "r",
+          "values": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "y": 0.8,
+          "c": "green",
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/170b71ec98033f0e.wav",
+      "duration": 7.0
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: two passes. First, walk the whole list to count its length. Five.",
+      "do": [
+        {
+          "heading": "Brute force: two passes"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.1
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "l",
+          "i": 0,
+          "name": "count",
+          "at": 0.3
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "rt": 0.25
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "rt": 0.25
+        },
+        {
+          "move": "p",
+          "i": 3,
+          "rt": 0.25
+        },
+        {
+          "move": "p",
+          "i": 4,
+          "rt": 0.25
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "length = 5",
+          "c": "yellow",
+          "y": 1.6,
+          "size": 34,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/769573afda328108.wav",
+      "duration": 5.85
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Then walk again to the node just before the target, at position length minus n, and unlink. It's O of n, but can we do it in one pass?",
+      "do": [
+        {
+          "move": "p",
+          "i": 0,
+          "rt": 0.3
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "rt": 0.5,
+          "at": 0.25
+        },
+        {
+          "new": "eq",
+          "id": "e2",
+          "text": "stop at 5 \u2212 2 = 3rd node",
+          "c": "yellow",
+          "y": 0.7,
+          "size": 30
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n), 2 passes",
+          "space": "O(1)",
+          "y": -0.4,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/b0e5ead85e9cb4f3.wav",
+      "duration": 10.0
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Use two pointers with a gap. Move fast n steps ahead first. Then move both together. When fast hits the end, slow is exactly n from the end.",
+      "do": [
+        {
+          "heading": "The idea: a fixed gap"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.0
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "gap of n  =  a ruler",
+          "c": "yellow",
+          "y": 1.5,
+          "at": 0.4
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "fast at end  \u2192  slow n from end",
+          "c": "green",
+          "y": 0.7,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/f995611eb46cf12e.wav",
+      "duration": 10.925
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "We want slow to stop just BEFORE the target, so we can unlink it. A dummy node in front also handles removing the head itself.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t3",
+          "text": "dummy  \u2192  removing the head is safe",
+          "c": "blue",
+          "y": -0.3,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/4f5036556ed0941e.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Add a dummy. Both start on it. Fast moves n plus one, so three steps ahead, onto node three.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  n = 2"
+        },
+        {
+          "new": "list",
+          "id": "l",
+          "values": [
+            "D",
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 2.7
+        },
+        {
+          "new": "ptr",
+          "id": "s",
+          "on": "l",
+          "i": 0,
+          "name": "slow",
+          "c": "blue"
+        },
+        {
+          "new": "ptr",
+          "id": "f",
+          "on": "l",
+          "i": 0,
+          "name": "fast",
+          "c": "red",
+          "side": "down"
+        },
+        {
+          "move": "f",
+          "i": 1,
+          "rt": 0.3,
+          "at": 0.45
+        },
+        {
+          "move": "f",
+          "i": 2,
+          "rt": 0.3
+        },
+        {
+          "move": "f",
+          "i": 3,
+          "rt": 0.3
+        }
+      ],
+      "audio_path": "audio/353ea26e48886260.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Now move both together. Fast to four, five, then off the end. Slow to one, two, three.",
+      "do": [
+        {
+          "par": [
+            {
+              "move": "s",
+              "i": 1
+            },
+            {
+              "move": "f",
+              "i": 4
+            }
+          ],
+          "at": 0.3
+        },
+        {
+          "par": [
+            {
+              "move": "s",
+              "i": 2
+            },
+            {
+              "move": "f",
+              "i": 5
+            }
+          ]
+        },
+        {
+          "par": [
+            {
+              "move": "s",
+              "i": 3
+            },
+            {
+              "out": "f"
+            }
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/3ef6f0ff11a4270c.wav",
+      "duration": 6.8
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Slow sits on three, right before four. Set slow's next to slow's next's next. Four is skipped. Return dummy dot next.",
+      "do": [
+        {
+          "hl": "l",
+          "i": 4,
+          "c": "red",
+          "at": 0.2
+        },
+        {
+          "arrow": "l",
+          "i": 3,
+          "to": 5,
+          "c": "green",
+          "at": 0.5
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "1 \u2192 2 \u2192 3 \u2192 5",
+          "c": "green",
+          "y": 0.6,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/a3b499f252ed47d1.wav",
+      "duration": 9.55
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a dummy before head. Fast moves n plus one steps.",
+      "do": [
+        {
+          "heading": "Optimal: one pass"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "dummy = ListNode(0, head)\nslow = fast = dummy\nfor _ in range(n + 1):\n  fast = fast.next\nwhile fast:\n  slow, fast = slow.next, fast.next\nslow.next = slow.next.next\nreturn dummy.next",
+          "y": 2.6,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.2
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/ac8ebe4cc0d3ded4.wav",
+      "duration": 5.325
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Move both until fast is null. Then skip the node after slow, and return dummy dot next.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.45
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/f1e5cee0c09a187f.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "One pass: O of n time, O of one space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": -0.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/9b159a45f0a1a265.wav",
+      "duration": 3.775
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: how would you find the middle node of a linked list in a single pass?",
+      "audio_path": "audio/c27a6e98ac506b36.wav",
+      "duration": 5.4
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: a slow and a fast pointer again. Comment your answer... next up, Reorder List.",
+      "audio_path": "audio/1ae3b032b6b58b38.wav",
+      "duration": 6.275
+    }
+  ]
+}

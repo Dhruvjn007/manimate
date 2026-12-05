@@ -1,0 +1,70 @@
+{
+  "title": "Multimodal LLMs: how vision + language models work",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Snap a photo of a restaurant bill, and type: split this between three of us, I didn't have the dessert. The chatbot reads the bill and does the maths. How does a language model see?",
+      "audio_path": "audio/2f2bcd6d9cdd78e0.wav",
+      "duration": 12.2
+    },
+    {
+      "id": "p1",
+      "scene": "Patches",
+      "text": "The image first goes to a vision encoder, usually a vision transformer. It cuts the image into small square patches, like fourteen by fourteen pixels each.",
+      "audio_path": "audio/828101ddf100eb73.wav",
+      "duration": 11.6
+    },
+    {
+      "id": "p2",
+      "scene": "Patches",
+      "text": "Each patch becomes a vector, just like a word becomes an embedding. The vision transformer lets the patches attend to each other, so each vector knows its context.",
+      "audio_path": "audio/4af5682ced021bb8.wav",
+      "duration": 11.725
+    },
+    {
+      "id": "j1",
+      "scene": "Projector",
+      "text": "Next, a small projector network translates those patch vectors into the language model's own token space. Now they're image tokens.",
+      "audio_path": "audio/579b13627ab97295.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "j2",
+      "scene": "Projector",
+      "text": "The image tokens are placed right next to the text tokens of your question. The LLM attends over all of them together, and writes the answer, one token at a time.",
+      "audio_path": "audio/fb35c1d40c7493e8.wav",
+      "duration": 11.5
+    },
+    {
+      "id": "t1",
+      "scene": "Training",
+      "text": "Training usually happens in stages. First, align the projector using millions of images with captions. Then instruction tune on questions about images: charts, receipts, screenshots, diagrams.",
+      "audio_path": "audio/fd1b46ba80c4d9fa.wav",
+      "duration": 14.85
+    },
+    {
+      "id": "n1",
+      "scene": "Notes",
+      "text": "Two things to know. One image can cost hundreds or thousands of tokens, which uses up the context window. And the newest models are trained on text, images and audio together from the start.",
+      "audio_path": "audio/d2e6be5b088d4c6d.wav",
+      "duration": 13.8
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Cut the image into patches, encode them, project into token space, and let the LLM read them alongside your words.",
+      "audio_path": "audio/ba7f67089080a439.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why might a multimodal model misread tiny text in a photo? Comment below. Next, speech to text with Whisper, and text to speech.",
+      "audio_path": "audio/25d46a320040e2fc.wav",
+      "duration": 10.675
+    }
+  ]
+}

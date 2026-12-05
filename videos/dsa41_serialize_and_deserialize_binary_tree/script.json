@@ -1,0 +1,441 @@
+{
+  "title": "Serialize and Deserialize Binary Tree (LeetCode 297)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 41,
+    "lc": 297,
+    "title": "Serialize & Deserialize Tree",
+    "topic": "Trees",
+    "diff": "Hard",
+    "hook": "Preorder + null markers",
+    "follow": "For a BST, can you serialize\nWITHOUT any null markers? (449)",
+    "hint": "the ordering rebuilds the shape",
+    "next": "Kth Largest Element in an Array (LeetCode 215)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two ninety seven. Serialize and Deserialize Binary Tree.",
+      "speak": "LeetCode two ninety seven... Serialize and Deserialize Binary Tree.",
+      "audio_path": "audio/c3ba947524e2015e.wav",
+      "duration": 4.725
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Turning a tree into a string and back. It's how trees get saved to disk or sent over a network.",
+      "audio_path": "audio/fef0b09d4c938d4d.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Design two functions. Serialize turns a binary tree into a string. Deserialize turns that string back into the exact same tree.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            1,
+            2,
+            3,
+            null,
+            null,
+            4,
+            5
+          ],
+          "y": 3.0,
+          "w": 4.6,
+          "lh": 1.1
+        },
+        {
+          "new": "tag",
+          "id": "s",
+          "text": "tree  \u21c4  string",
+          "c": "yellow",
+          "y": 0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/915e75f14a9582f9.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "The naive idea: just write the values in preorder: one, two, three, four, five.",
+      "do": [
+        {
+          "heading": "Naive: values only"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            1,
+            2,
+            3,
+            null,
+            null,
+            4,
+            5
+          ],
+          "y": 3.0,
+          "w": 4.6,
+          "lh": 1.1
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "\"1,2,3,4,5\"",
+          "c": "yellow",
+          "y": 0.7,
+          "size": 36,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/acbd9fea257e6ece.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "But that string fits many different trees. Is three the child of two, or of one? We lost the shape. Without the shape, deserialize is impossible.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "x",
+          "text": "ambiguous: shape is lost",
+          "c": "red",
+          "y": -0.3,
+          "at": 0.4
+        },
+        {
+          "new": "tree",
+          "id": "w",
+          "values": [
+            1,
+            2,
+            null,
+            3
+          ],
+          "y": -1.35,
+          "x": 2.6,
+          "w": 1.6,
+          "lh": 0.45,
+          "r": 0.2,
+          "c": "red",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/f1a8940bc83ad66e.wav",
+      "duration": 9.45
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "The fix: also write a marker for every empty child. Preorder with null markers describes exactly one tree.",
+      "do": [
+        {
+          "heading": "The idea: mark the nulls"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            1,
+            2,
+            3,
+            null,
+            null,
+            4,
+            5
+          ],
+          "y": 3.0,
+          "w": 4.6,
+          "lh": 1.1
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "1,2,#,#,3,4,#,#,5,#,#",
+          "c": "green",
+          "y": 0.7,
+          "size": 30,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/19323a62ca6e9f30.wav",
+      "duration": 8.45
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Reading it back, a marker tells us exactly when a branch ends, so we always know where the next value belongs.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "# = this branch stops here",
+          "c": "yellow",
+          "y": -0.3,
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/ab39905fd64dc576.wav",
+      "duration": 8.175
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Deserialize, reading left to right. One becomes the root. Two is its left child. Then two markers: two has no children.",
+      "do": [
+        {
+          "heading": "Rebuilding the tree"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            1,
+            2,
+            "#",
+            "#",
+            3,
+            4,
+            "#",
+            "#",
+            5,
+            "#",
+            "#"
+          ],
+          "y": 3.6,
+          "index": false,
+          "size": 0.6,
+          "fs": 26
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "s",
+          "i": 0,
+          "name": "read",
+          "side": "down",
+          "size": 22
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            1,
+            null,
+            null
+          ],
+          "y": 1.0,
+          "w": 4.6,
+          "lh": 1.1,
+          "c": "green",
+          "at": 0.25
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "at": 0.4
+        },
+        {
+          "out": "t"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            1,
+            2,
+            null
+          ],
+          "y": 1.0,
+          "w": 4.6,
+          "lh": 1.1,
+          "c": "green"
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "at": 0.7
+        },
+        {
+          "move": "p",
+          "i": 3
+        }
+      ],
+      "audio_path": "audio/5fac774f27a243b0.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Back at one, its right child is three. Three's left is four, which has two markers. Three's right is five, which also ends.",
+      "do": [
+        {
+          "move": "p",
+          "i": 4,
+          "at": 0.1
+        },
+        {
+          "out": "t"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "y": 1.0,
+          "w": 4.6,
+          "lh": 1.1,
+          "c": "green"
+        },
+        {
+          "move": "p",
+          "i": 5,
+          "at": 0.4
+        },
+        {
+          "move": "p",
+          "i": 7
+        },
+        {
+          "move": "p",
+          "i": 8,
+          "at": 0.65
+        },
+        {
+          "out": "t"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            1,
+            2,
+            3,
+            null,
+            null,
+            4,
+            5
+          ],
+          "y": 0.6,
+          "w": 4.6,
+          "lh": 1.1,
+          "c": "green"
+        },
+        {
+          "move": "p",
+          "i": 10
+        }
+      ],
+      "audio_path": "audio/1d59b19b1b394c4e.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "Serialize is a preorder walk that writes a hash mark for every null.",
+      "do": [
+        {
+          "heading": "Optimal: preorder with markers"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def ser(node):\n  if not node: return ['#']\n  return [str(node.val)] + ser(node.left) + ser(node.right)\n\ndef deser(tokens):              # tokens = iter(s.split(','))\n  t = next(tokens)\n  if t == '#': return None\n  node = TreeNode(int(t))\n  node.left = deser(tokens)\n  node.right = deser(tokens)\n  return node",
+          "y": 2.4,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/549d19e60bbf0cd8.wav",
+      "duration": 4.925
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Deserialize reads one token. A marker means null. Otherwise make the node, then build its left subtree, then its right, in the same preorder.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": [
+            8,
+            9,
+            10
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/493ea8d578812217.wav",
+      "duration": 8.7
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Both directions touch each node and each marker once. Time O of n, space O of n.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -1.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/066892c0e435a460.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: if the tree is a binary search tree, can you serialize it with no null markers at all?",
+      "audio_path": "audio/51ce8908b8ba794f.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: the ordering rebuilds the shape for you. Comment your idea... next up, the Heap section.",
+      "audio_path": "audio/3eb304bbc1911cd5.wav",
+      "duration": 6.275
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Multi-agent systems with LangGraph",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Ask one agent to research a topic, write an article, and fact check itself, and it often gets confused, or marks its own homework too kindly. So split the job, like a newsroom.",
+      "audio_path": "audio/2c6cf82d6de24095.wav",
+      "duration": 13.025
+    },
+    {
+      "id": "r1",
+      "scene": "Roles",
+      "text": "A researcher agent gathers facts with search tools. A writer agent turns the notes into a draft. A reviewer agent checks the draft against the sources.",
+      "audio_path": "audio/da77a40ba0523e21.wav",
+      "duration": 10.875
+    },
+    {
+      "id": "r2",
+      "scene": "Roles",
+      "text": "If the reviewer finds problems, the draft goes back to the writer, with comments. The loop continues until it's approved.",
+      "audio_path": "audio/c9820532c299fcc4.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "p1",
+      "scene": "Patterns",
+      "text": "Common patterns: a supervisor agent that routes work to specialists. A fixed pipeline, one after another. Or a critique loop, like ours.",
+      "audio_path": "audio/7c60825ee97943f9.wav",
+      "duration": 10.35
+    },
+    {
+      "id": "l1",
+      "scene": "Graph",
+      "text": "LangGraph lets you build these as a graph. Nodes are agents or functions. Edges say what runs next. And a shared state, like the topic, notes and draft, flows through every node.",
+      "audio_path": "audio/103554c460490e36.wav",
+      "duration": 12.5
+    },
+    {
+      "id": "l2",
+      "scene": "Graph",
+      "text": "Conditional edges create the loops: after review, go to the end if approved, otherwise back to the writer. It also supports checkpoints, and pausing for a human to approve.",
+      "audio_path": "audio/86d89190a85965a2.wav",
+      "duration": 12.125
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "In code: define the state, add three nodes, connect research to write to review, and add a conditional edge from review. Compile, and invoke with a topic.",
+      "audio_path": "audio/5bb2ab23c906a5bc.wav",
+      "duration": 10.875
+    },
+    {
+      "id": "t1",
+      "scene": "Trade",
+      "text": "One warning: every extra agent means more LLM calls, more cost and more delay. Start with one good agent, and split only when it clearly struggles.",
+      "audio_path": "audio/e83c69a5f7b19ba8.wav",
+      "duration": 11.075
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Give agents clear roles, connect them as a graph with shared state, and use conditional edges for review loops.",
+      "audio_path": "audio/77991883eee0db6a.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. When is one agent with good tools better than a team of agents? Comment below. Next, MCP, the Model Context Protocol.",
+      "audio_path": "audio/0b24d46a130da5bb.wav",
+      "duration": 10.4
+    }
+  ]
+}

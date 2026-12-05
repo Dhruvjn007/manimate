@@ -1,0 +1,316 @@
+{
+  "title": "Transformer architecture: how attention replaced reading word by word",
+  "tts_provider": "local",
+  "segments": [
+    {
+      "id": "p1",
+      "scene": "Problem",
+      "text": "Take this sentence. The animal didn't cross the street because it was tired. Quick question... what does it refer to? You know instantly. The animal.",
+      "audio_path": "audio/2598c07a4b563856.wav",
+      "duration": 10.0
+    },
+    {
+      "id": "p2",
+      "scene": "Problem",
+      "text": "Older language models, called RNNs, read like this. One word at a time, squeezing everything so far into one small memory.",
+      "speak": "Older language models, called R N Ns, read like this. One word at a time, squeezing everything so far into one small memory.",
+      "audio_path": "audio/c97c1a45b52f1d79.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "p3",
+      "scene": "Problem",
+      "text": "By the time they reach it, the word animal is a faded echo. Long sentences lose their beginnings.",
+      "audio_path": "audio/fba4215527a50777.wav",
+      "duration": 7.15
+    },
+    {
+      "id": "p4",
+      "scene": "Problem",
+      "text": "And there's a second problem. Each step waits for the one before it. So a GPU, built to do thousands of things at once, sits mostly idle.",
+      "speak": "And there's a second problem. Each step waits for the one before it. So a G P U, built to do thousands of things at once, sits mostly idle.",
+      "audio_path": "audio/5ec24848926eadf2.wav",
+      "duration": 10.375
+    },
+    {
+      "id": "a1",
+      "scene": "Analogy",
+      "text": "Think of the telephone game. A message passes from person to person, and by the end... it's garbled.",
+      "audio_path": "audio/9869f4b27040acbf.wav",
+      "duration": 7.45
+    },
+    {
+      "id": "a2",
+      "scene": "Analogy",
+      "text": "Now put everyone in one room, where anyone can just look at anyone else and ask directly. That's the idea behind the transformer. Every word can look at every other word.",
+      "audio_path": "audio/58205d41c38e0ed0.wav",
+      "duration": 12.1
+    },
+    {
+      "id": "e1",
+      "scene": "Embeddings",
+      "text": "First, the text is cut into tokens. Usually words, or pieces of words.",
+      "audio_path": "audio/a30df5cf16711488.wav",
+      "duration": 5.6
+    },
+    {
+      "id": "e2",
+      "scene": "Embeddings",
+      "text": "Each token becomes a vector... a list of numbers that captures its meaning. Similar words get similar numbers.",
+      "audio_path": "audio/c9e8c33a058516d1.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "e3",
+      "scene": "Embeddings",
+      "text": "But if every word is processed at the same time, the model loses track of order. So we add a position vector to each one. Now it knows which word came first.",
+      "audio_path": "audio/43c9029e76c44fd2.wav",
+      "duration": 11.4
+    },
+    {
+      "id": "t1",
+      "scene": "Attention",
+      "text": "Now the core trick. Attention. Let's follow the word it.",
+      "audio_path": "audio/8184ae3af1268b08.wav",
+      "duration": 4.0
+    },
+    {
+      "id": "t2",
+      "scene": "Attention",
+      "text": "It sends out a query. Think of it as a question: who in this sentence is relevant to me?",
+      "audio_path": "audio/b4434e05c8234556.wav",
+      "duration": 6.4
+    },
+    {
+      "id": "t3",
+      "scene": "Attention",
+      "text": "Every word holds up a key... a short description of what it has to offer.",
+      "audio_path": "audio/22e0d0faf8c5adf3.wav",
+      "duration": 5.325
+    },
+    {
+      "id": "t4",
+      "scene": "Attention",
+      "text": "The query is compared with each key, and that gives a score. Animal scores high. Street, not so much.",
+      "audio_path": "audio/c7cee3682a18f14b.wav",
+      "duration": 7.275
+    },
+    {
+      "id": "t5",
+      "scene": "Attention",
+      "text": "A step called softmax turns the scores into weights that add up to one.",
+      "audio_path": "audio/c49971171148b6f0.wav",
+      "duration": 4.575
+    },
+    {
+      "id": "t6",
+      "scene": "Attention",
+      "text": "Finally, each word also carries a value, the information it actually passes on. We blend the values using those weights. So the new version of it is now mostly... animal.",
+      "audio_path": "audio/ab8043f56e01287c.wav",
+      "duration": 12.425
+    },
+    {
+      "id": "t7",
+      "scene": "Attention",
+      "text": "It's like a library. The query is what you search for, the key is the title on the spine, and the value is what's inside the book. In code, it's one line.",
+      "audio_path": "audio/bf4b268a7e625ed9.wav",
+      "duration": 11.075
+    },
+    {
+      "id": "l1",
+      "scene": "AllAtOnce",
+      "text": "Here's the payoff. This doesn't happen for one word at a time. Every word asks its question at the same moment, which gives a grid of scores, every word against every word.",
+      "audio_path": "audio/c8e66eca80964f8f.wav",
+      "duration": 11.875
+    },
+    {
+      "id": "l2",
+      "scene": "AllAtOnce",
+      "text": "That's just a big matrix multiply. Exactly what GPUs are good at. Every lane is busy, and training gets dramatically faster.",
+      "speak": "That's just a big matrix multiply. Exactly what G P Us are good at. Every lane is busy, and training gets dramatically faster.",
+      "audio_path": "audio/2a083bb877624909.wav",
+      "duration": 10.15
+    },
+    {
+      "id": "m1",
+      "scene": "MultiHead",
+      "text": "One question per word isn't enough, though. So the model runs several attention heads side by side.",
+      "audio_path": "audio/eefe18e7c2e70135.wav",
+      "duration": 7.0
+    },
+    {
+      "id": "m2",
+      "scene": "MultiHead",
+      "text": "One head might track grammar, linking it to was. Another tracks meaning, linking it to animal. Another just looks at the neighbouring word.",
+      "audio_path": "audio/4d8a343fa61028e3.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "m3",
+      "scene": "MultiHead",
+      "text": "Nobody programs these roles. They're learned. The outputs of all the heads are joined back into one vector.",
+      "audio_path": "audio/d1467a668f78592b.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "b1",
+      "scene": "Block",
+      "text": "Now let's build one full transformer block. At the bottom, multi-head attention. This is where words talk to each other.",
+      "audio_path": "audio/e65bf7b373cdc2c4.wav",
+      "duration": 8.775
+    },
+    {
+      "id": "b2",
+      "scene": "Block",
+      "text": "Then add and norm. The input skips around the attention and gets added back in. This shortcut, called a residual connection, keeps the original signal from getting lost.",
+      "audio_path": "audio/a8da65dd050b9983.wav",
+      "duration": 12.3
+    },
+    {
+      "id": "b3",
+      "scene": "Block",
+      "text": "Next, a feed-forward network. Here each word thinks on its own, processing what it just heard.",
+      "audio_path": "audio/5b70de8ef2d62a4c.wav",
+      "duration": 7.0
+    },
+    {
+      "id": "b4",
+      "scene": "Block",
+      "text": "Another add and norm. And that's one block.",
+      "audio_path": "audio/4b4568191218e6a2.wav",
+      "duration": 3.55
+    },
+    {
+      "id": "b5",
+      "scene": "Block",
+      "text": "Then you stack them. Dozens of blocks, each one refining the meaning a little more. GPT-3 has ninety-six of them.",
+      "speak": "Then you stack them. Dozens of blocks, each one refining the meaning a little more. G P T 3 has ninety-six of them.",
+      "audio_path": "audio/15db3beae8e79efa.wav",
+      "duration": 9.125
+    },
+    {
+      "id": "g1",
+      "scene": "Generate",
+      "text": "So how does a chatbot write text? It predicts one next word at a time.",
+      "audio_path": "audio/e7bb8924286ae6b7.wav",
+      "duration": 5.4
+    },
+    {
+      "id": "g2",
+      "scene": "Generate",
+      "text": "During training, a word isn't allowed to look at words after it. That's the causal mask. No peeking at the answer.",
+      "audio_path": "audio/8190bab01540e463.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "g3",
+      "scene": "Generate",
+      "text": "At the top of the stack, the model gives a probability for every word it knows. It picks one, adds it to the input, and runs again.",
+      "audio_path": "audio/d6dc990797811745.wav",
+      "duration": 9.4
+    },
+    {
+      "id": "g4",
+      "scene": "Generate",
+      "text": "Word... by word... by word.",
+      "audio_path": "audio/2083680d1642066f.wav",
+      "duration": 2.8
+    },
+    {
+      "id": "g5",
+      "scene": "Generate",
+      "text": "To avoid redoing work, the keys and values from earlier words are saved and reused. That's the KV cache. It's why the second word comes out much faster than the first.",
+      "speak": "To avoid redoing work, the keys and values from earlier words are saved and reused. That's the K V cache. It's why the second word comes out much faster than the first.",
+      "audio_path": "audio/d8056bec46f8787a.wav",
+      "duration": 12.375
+    },
+    {
+      "id": "f1",
+      "scene": "Families",
+      "text": "The same block comes in three flavours. Encoder only, like BERT, reads text in both directions. Great for search and classification.",
+      "speak": "The same block comes in three flavours. Encoder only, like Bert, reads text in both directions. Great for search and classification.",
+      "audio_path": "audio/6f844c3e83728a41.wav",
+      "duration": 9.9
+    },
+    {
+      "id": "f2",
+      "scene": "Families",
+      "text": "Decoder only, like GPT and Llama, generates text. That's most chatbots today.",
+      "speak": "Decoder only, like G P T and Llama, generates text. That's most chatbots today.",
+      "audio_path": "audio/5b928ad1a2170463.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "f3",
+      "scene": "Families",
+      "text": "And encoder decoder, like the original transformer and T5, reads one sequence and writes another. Think translation.",
+      "speak": "And encoder decoder, like the original transformer and T 5, reads one sequence and writes another. Think translation.",
+      "audio_path": "audio/8230251d7dcc7a5d.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "q1",
+      "scene": "Quadratic",
+      "text": "Now the catch. Remember that grid of every word against every word?",
+      "audio_path": "audio/59e5eb6e2d4373b6.wav",
+      "duration": 5.175
+    },
+    {
+      "id": "q2",
+      "scene": "Quadratic",
+      "text": "Double the length of the text, and the grid doesn't double. It quadruples. The cost grows with the square of the length.",
+      "audio_path": "audio/53b82c1fa1632b97.wav",
+      "duration": 7.875
+    },
+    {
+      "id": "q3",
+      "scene": "Quadratic",
+      "text": "Memory fills up fast. That's why every model has a context window, a hard limit. Anything older falls off the edge.",
+      "audio_path": "audio/d1e482aa24ce2d96.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "q4",
+      "scene": "Quadratic",
+      "text": "Tricks like FlashAttention and sliding windows push that wall back. But the basic trade-off is still there.",
+      "audio_path": "audio/ca714864027a6c58.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "So when should you reach for a transformer? Language, code, images... anything with long-range patterns and lots of training data.",
+      "audio_path": "audio/ac0bd19bd1bad5f9.wav",
+      "duration": 9.075
+    },
+    {
+      "id": "w2",
+      "scene": "WhenNot",
+      "text": "And when not? With a small dataset, or a spreadsheet of numbers, simple tree models usually win, and train in seconds.",
+      "audio_path": "audio/10d2e216d3c2a868.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "w3",
+      "scene": "WhenNot",
+      "text": "On a tiny device with strict real-time limits, it's often too heavy. And for endless streams, like sensor data that never stops, models with a fixed-size memory, like RNNs or state space models, are a better fit.",
+      "speak": "On a tiny device with strict real-time limits, it's often too heavy. And for endless streams, like sensor data that never stops, models with a fixed-size memory, like R N Ns or state space models, are a better fit.",
+      "audio_path": "audio/a1fc6cd58721c2c3.wav",
+      "duration": 15.775
+    },
+    {
+      "id": "r1",
+      "scene": "Recap",
+      "text": "To recap. With attention, every word looks at every other word. It all happens in parallel, which makes training fast. And the price is memory that grows with the square of the length.",
+      "audio_path": "audio/96657dabe30c1cd6.wav",
+      "duration": 12.825
+    },
+    {
+      "id": "r2",
+      "scene": "Recap",
+      "text": "That one idea... is behind almost every AI model you use today.",
+      "audio_path": "audio/9d1b2b4974c5153b.wav",
+      "duration": 5.45
+    }
+  ]
+}

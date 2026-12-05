@@ -1,0 +1,77 @@
+{
+  "title": "Instruction tuning and SFT",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A freshly pretrained model is an autocomplete. Ask it a question, and it might reply with more questions. So how did it become a helpful assistant?",
+      "audio_path": "audio/fc2b9973f242081a.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Step one is supervised fine tuning, or SFT, also called instruction tuning.",
+      "audio_path": "audio/d326cf82a3c461a0.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "d1",
+      "scene": "Data",
+      "text": "Collect example conversations: a prompt, and an ideal answer. Explain photosynthesis to a ten year old. Write a polite leave application. Fix this Python bug. Each paired with a great response.",
+      "audio_path": "audio/05907eb37edec012.wav",
+      "duration": 14.65
+    },
+    {
+      "id": "d2",
+      "scene": "Data",
+      "text": "These are written by skilled people, or generated and checked using strong models. Tens of thousands, up to a few million examples.",
+      "audio_path": "audio/5f72f3b9e5afaf24.wav",
+      "duration": 9.35
+    },
+    {
+      "id": "t1",
+      "scene": "Template",
+      "text": "Each example is wrapped in a chat template, with special tokens marking the system message, the user, and the assistant. That's how the model learns whose turn it is.",
+      "audio_path": "audio/8980aabb4ae01ad2.wav",
+      "duration": 11.375
+    },
+    {
+      "id": "l1",
+      "scene": "Loss",
+      "text": "Training is the same next token prediction as before. But the loss is computed only on the assistant's answer tokens. The model learns to respond, not to imitate users.",
+      "audio_path": "audio/3dd8562b98ab814a.wav",
+      "duration": 12.7
+    },
+    {
+      "id": "s1",
+      "scene": "Small",
+      "text": "Compared to pretraining, this is tiny: thousands of examples instead of trillions of tokens, hours instead of months. SFT doesn't teach new knowledge. It teaches format and behaviour. One study found just a thousand very good examples went a long way.",
+      "audio_path": "audio/50a6b416f523c4dd.wav",
+      "duration": 18.025
+    },
+    {
+      "id": "x1",
+      "scene": "Limit",
+      "text": "But SFT only imitates. When many answers are acceptable, it can't learn which ones people actually prefer. That's what RLHF fixes.",
+      "audio_path": "audio/abb3643920efb406.wav",
+      "duration": 10.725
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. SFT trains on prompt and ideal answer pairs, in a chat template, with loss only on the answer. It turns autocomplete into an assistant.",
+      "audio_path": "audio/8dea040acd5d749d.wav",
+      "duration": 11.95
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why not compute the loss on the user's prompt tokens too? Comment below. Next, RLHF, DPO and alignment.",
+      "audio_path": "audio/c7d74fd8f6c68851.wav",
+      "duration": 9.75
+    }
+  ]
+}

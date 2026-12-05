@@ -1,0 +1,98 @@
+{
+  "title": "Logistic Regression and the sigmoid",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A bank wants to know: will this person repay their loan, or default? The answer is yes or no.",
+      "audio_path": "audio/15ee7f343bc4bf93.wav",
+      "duration": 7.075
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Try linear regression and you get answers like one point seven, or minus zero point four. Those aren't probabilities. We need something that stays between zero and one.",
+      "audio_path": "audio/dbbc4f87413c58a8.wav",
+      "duration": 12.35
+    },
+    {
+      "id": "s1",
+      "scene": "Sigmoid",
+      "text": "Meet the sigmoid. It takes any number and squashes it into the range zero to one, in a smooth S shape.",
+      "audio_path": "audio/af71c863fc7c4d34.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "s2",
+      "scene": "Sigmoid",
+      "text": "Big negative input, close to zero. Zero gives exactly a half. Big positive, close to one.",
+      "audio_path": "audio/fec270ebbe3e0f36.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "s3",
+      "scene": "Sigmoid",
+      "text": "So logistic regression is just two steps. First, a linear score, w times x plus b. Then pass it through the sigmoid to get a probability.",
+      "audio_path": "audio/670e80791e0f6358.wav",
+      "duration": 10.75
+    },
+    {
+      "id": "d1",
+      "scene": "Decide",
+      "text": "Here, each dot is a past customer. The x axis is missed EMI payments. Dots on top defaulted. Dots at the bottom repaid.",
+      "audio_path": "audio/e1211dc1ae7cb103.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "d2",
+      "scene": "Decide",
+      "text": "The model fits an S curve through them. A new customer with four missed payments gets a probability of default around eighty percent.",
+      "audio_path": "audio/046660093009462c.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "d3",
+      "scene": "Decide",
+      "text": "Pick a threshold, usually one half. Above it, predict default. That threshold is the decision boundary.",
+      "audio_path": "audio/889855a6879d71a0.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "t1",
+      "scene": "Code",
+      "text": "Training uses the cross-entropy loss from video three, with gradient descent from video four. Here it is in NumPy.",
+      "audio_path": "audio/a18495212d9a851b.wav",
+      "duration": 8.275
+    },
+    {
+      "id": "t2",
+      "scene": "Code",
+      "text": "The sigmoid is one line. Each step, predict probabilities, compare them with the real labels, and nudge w and b.",
+      "audio_path": "audio/525820ffafa59284.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "t3",
+      "scene": "Code",
+      "text": "Fun fact: despite the name, logistic regression is a classifier. And it's still everywhere in banking and medicine, because it's fast and easy to explain.",
+      "audio_path": "audio/37c9d9abae444a94.wav",
+      "duration": 11.0
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Linear score, then sigmoid, then a threshold.",
+      "audio_path": "audio/d6e4944681f81602.wav",
+      "duration": 4.775
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Logistic regression draws a straight boundary. What kind of data would it fail on? Comment below. Next, overfitting and underfitting.",
+      "audio_path": "audio/147f3a4e479df8e8.wav",
+      "duration": 9.25
+    }
+  ]
+}

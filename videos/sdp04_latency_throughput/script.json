@@ -1,0 +1,100 @@
+{
+  "title": "Latency vs throughput",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your team says: our system is fast. Fast how? There are two very different kinds of fast.",
+      "audio_path": "audio/15dee97b91fce77f.wav",
+      "duration": 6.25
+    },
+    {
+      "id": "a1",
+      "scene": "Highway",
+      "text": "Think of the Delhi to Jaipur highway.",
+      "audio_path": "audio/860dd2f7b5639c7b.wav",
+      "duration": 2.9
+    },
+    {
+      "id": "a2",
+      "scene": "Highway",
+      "text": "Latency is how long one car takes to make the trip. Say, four hours.",
+      "audio_path": "audio/821f66d10ceafc9b.wav",
+      "duration": 5.65
+    },
+    {
+      "id": "a3",
+      "scene": "Highway",
+      "text": "Throughput is how many cars arrive every hour. Add more lanes, and throughput goes up... but each car still takes four hours.",
+      "audio_path": "audio/2b4efb007f9ed28c.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "r1",
+      "scene": "Real",
+      "text": "In software, latency is the time for one request. You tap, and the answer comes back. It's measured in milliseconds.",
+      "audio_path": "audio/a2e0b1bcc000d243.wav",
+      "duration": 8.85
+    },
+    {
+      "id": "r2",
+      "scene": "Real",
+      "text": "Throughput is how many requests the system finishes every second.",
+      "audio_path": "audio/2feeb36e226fea42.wav",
+      "duration": 4.85
+    },
+    {
+      "id": "k1",
+      "scene": "Knobs",
+      "text": "They're different knobs. Adding servers raises throughput, but it doesn't make a single request any faster.",
+      "audio_path": "audio/dc4b83588e10f174.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "k2",
+      "scene": "Knobs",
+      "text": "Sometimes they even fight. Batching ten requests together raises throughput... but the first one waits for the other nine.",
+      "audio_path": "audio/8cfc4ddc7a756673.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "k3",
+      "scene": "Knobs",
+      "text": "And overload hurts both. Requests pile up in a queue, and every one of them waits longer.",
+      "audio_path": "audio/35531a6e6f02ad92.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "p1",
+      "scene": "Percentiles",
+      "text": "One more thing: don't trust the average. If ninety nine requests take fifty milliseconds and one takes five seconds, the average looks fine...",
+      "audio_path": "audio/e92dfcb9290842a2.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "p2",
+      "scene": "Percentiles",
+      "text": "but that one user is furious. So engineers track p99: the time that ninety nine percent of requests beat.",
+      "speak": "but that one user is furious. So engineers track P ninety nine: the time that ninety nine percent of requests beat.",
+      "audio_path": "audio/45ab7a99b43e134d.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "w1",
+      "scene": "Which",
+      "text": "Which matters more? For a UPI payment or an online game, latency. For processing videos, or sending crores of notifications overnight, throughput.",
+      "speak": "Which matters more? For a U P I payment or an online game, latency. For processing videos, or sending crores of notifications overnight, throughput.",
+      "audio_path": "audio/0aa6f264bc5371b5.wav",
+      "duration": 10.875
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: latency is how long one request takes. Throughput is how many get done per second. Next up: DNS, how a domain finds its server. Follow for part five.",
+      "audio_path": "audio/27bb693da73d2e4c.wav",
+      "duration": 12.35
+    }
+  ]
+}

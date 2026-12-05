@@ -1,0 +1,363 @@
+{
+  "title": "Counting Bits (LeetCode 338)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 78,
+    "lc": 338,
+    "title": "Counting Bits",
+    "topic": "Bit Manipulation",
+    "diff": "Easy",
+    "hook": "Bits meet dynamic programming",
+    "follow": "Write the DP with i & (i \u2212 1)\ninstead of i >> 1.",
+    "hint": "drop the lowest set bit, add one",
+    "next": null
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode three thirty eight. Counting Bits.",
+      "speak": "LeetCode three thirty eight... Counting Bits.",
+      "audio_path": "audio/72735e9541e96332.wav",
+      "duration": 3.5
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The final video of the playlist, and a perfect finish: bits and dynamic programming together.",
+      "audio_path": "audio/492391de9e03390c.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Given n, return an array where entry i is the number of ones in the binary form of i, for every i from zero to n.",
+      "do": [
+        {
+          "heading": "The question  \u00b7  n = 5"
+        },
+        {
+          "new": "array",
+          "id": "i",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 3.3,
+          "name": "i",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "100",
+            "101"
+          ],
+          "y": 2.2,
+          "name": "bin",
+          "index": false,
+          "c": "muted",
+          "fs": 26,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/13a0de73e1cc42d5.wav",
+      "duration": 8.9
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The answer for five is zero, one, one, two, one, two.",
+      "do": [
+        {
+          "new": "array",
+          "id": "r",
+          "values": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            2
+          ],
+          "y": 1.1,
+          "name": "ones",
+          "index": false,
+          "c": "green",
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/06c1f2e2bb617dca.wav",
+      "duration": 4.25
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: run the bit counting trick from the last video on every number from zero to n.",
+      "do": [
+        {
+          "heading": "Brute force: count each number"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "for i in 0..n: popcount(i)",
+          "c": "yellow",
+          "y": 3.3,
+          "size": 30,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/219c9bbe78ba862d.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Each count takes up to log n steps. O of n log n total. Can we reuse earlier answers instead?",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(1) extra",
+          "y": 2.2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/66ae45ecb45e5de4.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Shifting i right by one drops its last bit. So i has the same ones as i over two, plus one if i is odd.",
+      "do": [
+        {
+          "heading": "The idea: reuse i / 2"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "bits[i] = bits[i >> 1] + (i & 1)",
+          "c": "green",
+          "y": 3.3,
+          "size": 30,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/7358ce5654cc0256.wav",
+      "duration": 8.45
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Five is one zero one. Shift it right: one zero, which is two. Two has one set bit. Five is odd, so add one. Two.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "x",
+          "text": "101  \u2192  10  (+1, odd)",
+          "c": "yellow",
+          "y": 2.2,
+          "size": 34,
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "bits[5] = bits[2] + 1 = 2",
+          "c": "green",
+          "y": 1.2,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/e2c07a143b30a269.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Zero has zero. One: bits of zero plus one, one. Two: bits of one plus zero, one. Three: bits of one plus one, two.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            0,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 3.0,
+          "name": "bits"
+        },
+        {
+          "set": "d",
+          "i": 1,
+          "v": 1,
+          "at": 0.25
+        },
+        {
+          "hl": "d",
+          "i": 0,
+          "c": "yellow"
+        },
+        {
+          "set": "d",
+          "i": 2,
+          "v": 1,
+          "at": 0.5
+        },
+        {
+          "reset": "d"
+        },
+        {
+          "hl": "d",
+          "i": 1,
+          "c": "yellow"
+        },
+        {
+          "set": "d",
+          "i": 3,
+          "v": 2,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/311f21678988e11e.wav",
+      "duration": 9.8
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Four: bits of two, plus zero, one. Five: bits of two, plus one, two. Every entry built from one we already have.",
+      "do": [
+        {
+          "reset": "d"
+        },
+        {
+          "hl": "d",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "set": "d",
+          "i": 4,
+          "v": 1,
+          "at": 0.25
+        },
+        {
+          "set": "d",
+          "i": 5,
+          "v": 2,
+          "at": 0.55
+        },
+        {
+          "hl": "d",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/76cafc603dbfcab1.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "The code: an array of n plus one zeros.",
+      "do": [
+        {
+          "heading": "Optimal: DP on bits"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "bits = [0] * (n + 1)\nfor i in range(1, n + 1):\n  bits[i] = bits[i >> 1] + (i & 1)\nreturn bits",
+          "y": 2.8,
+          "size": 26
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/f4dcd3aaa7366d94.wav",
+      "duration": 3.6
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Each entry is half of i's count, plus its last bit.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ]
+        }
+      ],
+      "audio_path": "audio/43e79fcd284678b2.wav",
+      "duration": 4.275
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "One pass. Time O of n, space O of n for the output.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": 0.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/f21bfb060ee85d03.wav",
+      "duration": 4.875
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: write the same DP using i AND i minus one, instead of the shift.",
+      "audio_path": "audio/94b4d5e4753bfd35.wav",
+      "duration": 6.25
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Comment your version below. And that's the end of the playlist: seventy eight problems. Thanks for watching, and good luck in your interviews!",
+      "audio_path": "audio/ef21b849b485c07a.wav",
+      "duration": 9.275
+    }
+  ]
+}

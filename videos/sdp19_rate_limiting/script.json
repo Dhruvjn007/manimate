@@ -1,0 +1,79 @@
+{
+  "title": "Rate limiting: how Tatkal stops bots",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Ten AM. Tatkal booking opens. Lakhs of real people are trying to book a seat... and so are bots, firing hundreds of requests a second.",
+      "audio_path": "audio/2e9a42c2b8dff221.wav",
+      "duration": 9.45
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Let everyone through, and the bots grab the seats while the site crashes for everyone else.",
+      "audio_path": "audio/d5b7b436f2252400.wav",
+      "duration": 6.1
+    },
+    {
+      "id": "a1",
+      "scene": "Limit",
+      "text": "A rate limiter is like a bouncer at the door. It counts how many requests each user sends, and blocks anyone who crosses the limit.",
+      "audio_path": "audio/c9e58084fc806d80.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "r1",
+      "scene": "Limit",
+      "text": "Say the rule is ten requests per minute per user. A real person, refreshing and booking, stays well under it.",
+      "audio_path": "audio/dc53ebce0c38b81f.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "r2",
+      "scene": "Limit",
+      "text": "A bot sending two hundred a minute is cut off after ten. The server replies: four two nine, too many requests.",
+      "audio_path": "audio/b3c7a7332ef88884.wav",
+      "duration": 8.225
+    },
+    {
+      "id": "t1",
+      "scene": "Bucket",
+      "text": "A popular way to count is the token bucket. Every user gets a bucket of tokens, and each request spends one.",
+      "audio_path": "audio/72f50bbe8b0ffa81.wav",
+      "duration": 8.375
+    },
+    {
+      "id": "t2",
+      "scene": "Bucket",
+      "text": "Tokens refill at a steady rate. A short burst is fine... but nobody can keep blasting forever.",
+      "audio_path": "audio/33631e53682fd4cf.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "k1",
+      "scene": "Keys",
+      "text": "Limit by what? User ID, IP address, or API key. Bots keep switching IPs, so booking sites also lean on logins, captchas and OTPs.",
+      "speak": "Limit by what? User I D, I P address, or A P I key. Bots keep switching I Ps, so booking sites also lean on logins, captchas and O T Ps.",
+      "audio_path": "audio/b4e4026ab0485327.wav",
+      "duration": 10.8
+    },
+    {
+      "id": "d1",
+      "scene": "Shared",
+      "text": "And with many servers, the counts must be shared, usually in a fast store like Redis. Otherwise a bot dodges the limit by hitting different servers.",
+      "audio_path": "audio/9c949411b441c085.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: rate limiting caps requests per user, often with a token bucket, and replies four two nine when you cross the line. Next up: API gateway and reverse proxy. Follow for part twenty.",
+      "speak": "Recap: rate limiting caps requests per user, often with a token bucket, and replies four two nine when you cross the line. Next up: A P I gateway and reverse proxy. Follow for part twenty.",
+      "audio_path": "audio/9d6adbce3f84de1b.wav",
+      "duration": 14.475
+    }
+  ]
+}

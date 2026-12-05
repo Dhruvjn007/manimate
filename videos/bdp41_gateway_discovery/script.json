@@ -1,0 +1,96 @@
+{
+  "title": "API gateway and service discovery",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your mobile app talks to six microservices directly. It knows six different URLs, and every service checks login tokens and rate limits in its own slightly different way.",
+      "speak": "Your mobile app talks to six microservices directly. It knows six different U R Ls, and every service checks login tokens and rate limits in its own slightly different way.",
+      "audio_path": "audio/643a566cdc7f351c.wav",
+      "duration": 11.225
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Then you move one service. Every old version of the app, on millions of phones, breaks.",
+      "audio_path": "audio/79fc32c18e27e618.wav",
+      "duration": 6.175
+    },
+    {
+      "id": "g1",
+      "scene": "Gateway",
+      "text": "An API gateway gives you one front door. The app only knows api dot app dot in.",
+      "speak": "An A P I gateway gives you one front door. The app only knows A P I dot app dot in.",
+      "audio_path": "audio/d44822345c4f1649.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "g2",
+      "scene": "Gateway",
+      "text": "The gateway routes each request by path. Slash orders goes to the orders service, slash menu to the menu service. Services can move freely behind it.",
+      "audio_path": "audio/dd4fa8891780923f.wav",
+      "duration": 11.2
+    },
+    {
+      "id": "j1",
+      "scene": "Jobs",
+      "text": "And it handles shared work once, at the edge: checking tokens, rate limiting, TLS, and logging. Services behind it can stay simple.",
+      "speak": "And it handles shared work once, at the edge: checking tokens, rate limiting, T L S, and logging. Services behind it can stay simple.",
+      "audio_path": "audio/d0627f794c52bb63.wav",
+      "duration": 10.0
+    },
+    {
+      "id": "j2",
+      "scene": "Jobs",
+      "text": "Some gateways also combine several service calls into one response, shaped for a particular app.",
+      "audio_path": "audio/5ad86a02755e4167.wav",
+      "duration": 7.175
+    },
+    {
+      "id": "d1",
+      "scene": "Discovery",
+      "text": "Behind the gateway, there's a second problem. The orders service might run on three machines now, eight during a sale, with new IP addresses each time. Hard coded addresses go stale fast.",
+      "speak": "Behind the gateway, there's a second problem. The orders service might run on three machines now, eight during a sale, with new I P addresses each time. Hard coded addresses go stale fast.",
+      "audio_path": "audio/c958a1c436ca9666.wav",
+      "duration": 13.5
+    },
+    {
+      "id": "r1",
+      "scene": "Registry",
+      "text": "Service discovery solves it. Every instance registers itself in a registry when it starts, and sends a heartbeat every few seconds.",
+      "audio_path": "audio/e7d2ad9bd48eff90.wav",
+      "duration": 9.45
+    },
+    {
+      "id": "r2",
+      "scene": "Registry",
+      "text": "To call orders, you ask the registry for healthy instances, and get a fresh list. If an instance stops sending heartbeats, it's removed automatically.",
+      "audio_path": "audio/d172152844adad4d.wav",
+      "duration": 10.825
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Careful though. Every request now passes through the gateway, so if it goes down, everything goes down. Run several copies. And keep business logic out of it, or it becomes a new monolith.",
+      "audio_path": "audio/01470c852df63ed2.wav",
+      "duration": 13.325
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "With a monolith or two services, a plain load balancer is enough. And in Kubernetes, discovery comes built in: services just find each other by name, through DNS.",
+      "speak": "With a monolith or two services, a plain load balancer is enough. And in Kubernetes, discovery comes built in: services just find each other by name, through D N S.",
+      "audio_path": "audio/b8e4843649b1c5d7.wav",
+      "duration": 11.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: a gateway is one front door that handles shared concerns, and service discovery keeps track of where services live. Next up: Docker for backend developers. Follow for part forty two.",
+      "audio_path": "audio/465fd862d6e03dc7.wav",
+      "duration": 14.625
+    }
+  ]
+}

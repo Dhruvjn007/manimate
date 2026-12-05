@@ -1,0 +1,106 @@
+{
+  "title": "Isolation levels and race conditions",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "One seat left for the first day first show. Asha and Ravi tap book at the same moment.",
+      "audio_path": "audio/19ac8096a2311644.wav",
+      "duration": 5.95
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Both requests read one seat left. Both say great, and both book it. Two tickets, one seat. That's a race condition.",
+      "audio_path": "audio/f4487ab920e2a2a3.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "d1",
+      "scene": "Dirty",
+      "text": "When transactions overlap, three strange things can happen. First, a dirty read. Transaction one marks the seat as booked, but hasn't committed yet.",
+      "audio_path": "audio/98ec4976e8559fe2.wav",
+      "duration": 10.8
+    },
+    {
+      "id": "d2",
+      "scene": "Dirty",
+      "text": "Transaction two reads it, and sees booked. Then transaction one rolls back. Transaction two acted on data that never really existed.",
+      "audio_path": "audio/ff599cc5cd74b0cc.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "n1",
+      "scene": "NonRepeat",
+      "text": "Second, a non repeatable read. Transaction two reads the price: two hundred. Meanwhile, transaction one changes it to two fifty, and commits.",
+      "audio_path": "audio/30bf84e0edf58c8c.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "n2",
+      "scene": "NonRepeat",
+      "text": "Transaction two reads the same row again, and gets a different answer, inside the same transaction.",
+      "audio_path": "audio/346f6aac18449c78.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "p1",
+      "scene": "Phantom",
+      "text": "Third, a phantom read. Transaction two counts free seats: five. Transaction one adds a new row of seats.",
+      "audio_path": "audio/c60269b68246989a.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "p2",
+      "scene": "Phantom",
+      "text": "Count again: six. A row appeared out of nowhere, like a phantom.",
+      "audio_path": "audio/63a0ac705a3859cf.wav",
+      "duration": 4.95
+    },
+    {
+      "id": "l1",
+      "scene": "Levels",
+      "text": "Isolation levels let you choose which of these to block. Read uncommitted blocks nothing. Read committed stops dirty reads, and it's the Postgres default.",
+      "audio_path": "audio/dcec05224337568e.wav",
+      "duration": 10.075
+    },
+    {
+      "id": "l2",
+      "scene": "Levels",
+      "text": "Repeatable read also stops non repeatable reads. And serializable stops all three, acting as if transactions ran one at a time.",
+      "audio_path": "audio/542622c2c4cae245.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "f1",
+      "scene": "Fix",
+      "text": "And our double booked seat? Lock the row while you check it, with select for update. The second request waits until the first one finishes.",
+      "speak": "And our double booked seat? Lock the row while you check it, with select, for update. The second request waits until the first one finishes.",
+      "audio_path": "audio/13a42918b4e382a3.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "f2",
+      "scene": "Fix",
+      "text": "Or skip the read entirely. One atomic update: decrease seats left, only where seats left is above zero. If no row changed, it's sold out.",
+      "audio_path": "audio/0829d952a6643e7b.wav",
+      "duration": 10.525
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "Stronger isolation isn't free. It means more waiting and more retries. Use it where money or inventory is at stake, and keep the default elsewhere.",
+      "audio_path": "audio/e4b0f3c4e2fd453b.wav",
+      "duration": 11.225
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: overlapping transactions cause dirty, non repeatable and phantom reads, isolation levels choose what to block, and row locks fix check-then-act races. Next up: normalization versus denormalization. Follow for part twenty one.",
+      "audio_path": "audio/0fcb145f2f2a4a72.wav",
+      "duration": 16.325
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "title": "Decode Ways (LeetCode 91)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 65,
+    "lc": 91,
+    "title": "Decode Ways",
+    "topic": "1D Dynamic Programming",
+    "diff": "Medium",
+    "hook": "One digit or two digits",
+    "follow": "Add '*' as a wildcard for 1-9.\nNow count the ways. (LeetCode 639)",
+    "hint": "same DP, more cases",
+    "next": "Longest Palindromic Substring (LeetCode 5)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode ninety one. Decode Ways.",
+      "speak": "LeetCode ninety one... Decode Ways.",
+      "audio_path": "audio/364ad9572dba9e4e.wav",
+      "duration": 3.4
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Climbing Stairs in disguise, with a few rules about zeros.",
+      "audio_path": "audio/7576aafa9526ef7e.wav",
+      "duration": 4.675
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Letters are encoded as numbers: A is one, B is two, all the way to Z, twenty six. Given a digit string, how many ways can it be decoded?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "1",
+            "2",
+            "2",
+            "6"
+          ],
+          "y": 3.3,
+          "index": false
+        },
+        {
+          "new": "text",
+          "id": "m",
+          "text": "A=1  B=2 \u2026 Z=26",
+          "c": "muted",
+          "y": 2.2,
+          "size": 26,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/a260f18e743d326d.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "One two two six can be read five ways. For example one, twenty two, six is A V F. And twelve, twenty six is L Z.",
+      "do": [
+        {
+          "new": "bag",
+          "id": "w",
+          "name": "decodings",
+          "values": [
+            "1 2 2 6",
+            "12 2 6",
+            "1 22 6",
+            "1 2 26",
+            "12 26"
+          ],
+          "y": 1.15,
+          "w": 6.6,
+          "h": 1.2,
+          "at": 0.2
+        }
+      ],
+      "audio_path": "audio/dfe5418d477d38f9.wav",
+      "duration": 9.775
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "Watch out for zeros. Zero alone means nothing. It must be part of ten or twenty.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "z",
+          "text": "'0' alone is invalid, '06' too",
+          "c": "red",
+          "y": -0.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/1b30bc1c86649a14.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: at each position, either take one digit, or take two digits if they form ten to twenty six. Recurse on the rest and add up the counts.",
+      "do": [
+        {
+          "heading": "Brute force: recursion"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "ways(i) = ways(i+1) + ways(i+2)",
+          "c": "yellow",
+          "y": 3.3,
+          "size": 28,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/b47a10405e231449.wav",
+      "duration": 10.025
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "It's the Climbing Stairs recursion again, recomputing the same suffixes. O of two to the n.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(2\u207f)",
+          "space": "O(n)",
+          "y": 2.1,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/7b643ecbd10c756f.wav",
+      "duration": 6.825
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Let d p of i be the number of ways to decode the first i digits. The last letter used either one digit, or two.",
+      "do": [
+        {
+          "heading": "The idea: dp over prefixes"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "last digit 1\u20139  \u2192  + dp[i\u22121]",
+          "c": "blue",
+          "y": 3.3,
+          "at": 0.5
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "last two 10\u201326  \u2192  + dp[i\u22122]",
+          "c": "purple",
+          "y": 2.5,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/53477919b2146ad1.wav",
+      "duration": 8.75
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Start with d p of zero equal to one: the empty string has one way, decode nothing.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "dp[0] = 1",
+          "c": "green",
+          "y": 1.4,
+          "size": 34,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/069709bc4b79f57b.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "d p of one: digit one is valid. One way. d p of two: two is valid, plus twelve is valid. One plus one, two ways.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  \"1226\""
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "1",
+            "2",
+            "2",
+            "6"
+          ],
+          "y": 3.3,
+          "index": false,
+          "name": "s"
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            1,
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 2.0,
+          "name": "dp"
+        },
+        {
+          "set": "d",
+          "i": 1,
+          "v": 1,
+          "at": 0.25
+        },
+        {
+          "hl": "d",
+          "i": 1,
+          "c": "green"
+        },
+        {
+          "hl": "d",
+          "i": [
+            0,
+            1
+          ],
+          "c": "yellow",
+          "at": 0.55
+        },
+        {
+          "set": "d",
+          "i": 2,
+          "v": 2,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/3e0916e96ec6c838.wav",
+      "duration": 9.775
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "d p of three: two is valid, twenty two is valid. Two plus one, three. d p of four: six is valid, twenty six is valid. Three plus two, five.",
+      "do": [
+        {
+          "reset": "d"
+        },
+        {
+          "hl": "d",
+          "i": [
+            1,
+            2
+          ],
+          "c": "yellow",
+          "at": 0.15
+        },
+        {
+          "set": "d",
+          "i": 3,
+          "v": 3,
+          "at": 0.4
+        },
+        {
+          "reset": "d"
+        },
+        {
+          "hl": "d",
+          "i": [
+            2,
+            3
+          ],
+          "c": "yellow",
+          "at": 0.6
+        },
+        {
+          "set": "d",
+          "i": 4,
+          "v": 5,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/4913e0a6ad7aebc4.wav",
+      "duration": 11.75
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "The answer is the last entry: five ways.",
+      "do": [
+        {
+          "reset": "d"
+        },
+        {
+          "hl": "d",
+          "i": 4,
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "answer = 5",
+          "c": "green",
+          "y": 0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/248bee36a69a5681.wav",
+      "duration": 3.625
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code, with two rolling variables. A single digit counts only if it isn't zero.",
+      "do": [
+        {
+          "heading": "Optimal: rolling DP"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "prev2, prev1 = 1, 1 if s[0] != '0' else 0\nfor i in range(1, len(s)):\n  cur = 0\n  if s[i] != '0': cur += prev1\n  if 10 <= int(s[i-1:i+1]) <= 26: cur += prev2\n  prev2, prev1 = prev1, cur\nreturn prev1",
+          "y": 2.7,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": 3,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/2fb555fbf35f6fa5.wav",
+      "duration": 6.375
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "A pair counts if it's between ten and twenty six. Then roll the window forward.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 4
+        },
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ],
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/66ba02782ca1b93a.wav",
+      "duration": 6.05
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of n. Space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": 0.0,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/d88df95d8704e973.wav",
+      "duration": 2.9
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: now a star can stand for any digit from one to nine. How many decodings then?",
+      "audio_path": "audio/a431ce5c4d566e0b.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: the same DP with more cases. Comment below... next up, Longest Palindromic Substring.",
+      "audio_path": "audio/772bc6cf4b7900db.wav",
+      "duration": 7.65
+    }
+  ]
+}

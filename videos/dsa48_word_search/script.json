@@ -1,0 +1,602 @@
+{
+  "title": "Word Search (LeetCode 79)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 48,
+    "lc": 79,
+    "title": "Word Search",
+    "topic": "Backtracking",
+    "diff": "Medium",
+    "hook": "DFS on a grid, undo as you return",
+    "follow": "Search for MANY words at once\non the same board?",
+    "hint": "a trie (coming up in Word Search II)",
+    "next": "N-Queens (LeetCode 51)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode seventy nine. Word Search.",
+      "speak": "LeetCode seventy nine... Word Search.",
+      "audio_path": "audio/aa16eef8991cf4d8.wav",
+      "duration": 3.275
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Backtracking moves onto a grid. The same choose, explore, undo pattern, in four directions.",
+      "audio_path": "audio/195af926c5305939.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a grid of letters and a word. Can the word be traced through adjacent cells, up, down, left or right, without reusing a cell?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              "A",
+              "B",
+              "C",
+              "E"
+            ],
+            [
+              "S",
+              "F",
+              "C",
+              "S"
+            ],
+            [
+              "A",
+              "D",
+              "E",
+              "E"
+            ]
+          ],
+          "y": 2.8,
+          "size": 0.95
+        },
+        {
+          "new": "tag",
+          "id": "w",
+          "text": "word = ABCCED",
+          "c": "yellow",
+          "y": 0.6,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/479cb94cb912a807.wav",
+      "duration": 9.25
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "A, B, C across the top. Down to the second C. Down to E. Left to D. Found! So true.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            0,
+            0
+          ],
+          "c": "green",
+          "at": 0.05
+        },
+        {
+          "hl": "g",
+          "i": [
+            0,
+            1
+          ],
+          "c": "green",
+          "at": 0.12
+        },
+        {
+          "hl": "g",
+          "i": [
+            0,
+            2
+          ],
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            2
+          ],
+          "c": "green",
+          "at": 0.4
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            2
+          ],
+          "c": "green",
+          "at": 0.55
+        },
+        {
+          "hl": "g",
+          "i": [
+            2,
+            1
+          ],
+          "c": "green",
+          "at": 0.7
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return true",
+          "c": "green",
+          "y": -0.3,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/e3c6145822d199f3.wav",
+      "duration": 6.45
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: from every cell, list every possible path of the word's length, and then check if any spells the word.",
+      "do": [
+        {
+          "heading": "Brute force: every path"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              "A",
+              "B",
+              "C",
+              "E"
+            ],
+            [
+              "S",
+              "F",
+              "C",
+              "S"
+            ],
+            [
+              "A",
+              "D",
+              "E",
+              "E"
+            ]
+          ],
+          "y": 2.8,
+          "size": 0.95
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "c": "muted",
+          "o": 0.6,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/5bd6398ec206c8e9.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Each step branches up to four ways. With a length L word, that's m times n times four to the L paths, most of them hopeless from the very first letter.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(m\u00b7n\u00b74\u1d38)",
+          "space": "O(L)",
+          "y": 0.5,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/1e9adac1e965a887.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Backtracking fixes the waste: build the path one letter at a time, and the moment a cell doesn't match the next letter, abandon that branch.",
+      "do": [
+        {
+          "heading": "The idea: DFS + pruning"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "mismatch  \u2192  stop this branch",
+          "c": "red",
+          "y": 3.3,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/7e79a9ce73c5a134.wav",
+      "duration": 9.625
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "To avoid reusing a cell, mark it as visited while it's on the path, and unmark it when we return. Like dropping breadcrumbs, then picking them up as you walk back.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "mark visited  \u2192  explore  \u2192  unmark",
+          "c": "yellow",
+          "y": 2.4,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/150d07da07b6040a.wav",
+      "duration": 10.55
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Start at A, it matches. Mark it. Neighbours: B matches the next letter. Mark it. Then C.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  ABCCED"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              "A",
+              "B",
+              "C",
+              "E"
+            ],
+            [
+              "S",
+              "F",
+              "C",
+              "S"
+            ],
+            [
+              "A",
+              "D",
+              "E",
+              "E"
+            ]
+          ],
+          "y": 2.6,
+          "size": 0.95
+        },
+        {
+          "new": "array",
+          "id": "w",
+          "values": [
+            "A",
+            "B",
+            "C",
+            "C",
+            "E",
+            "D"
+          ],
+          "y": 0.4,
+          "index": false,
+          "size": 0.7
+        },
+        {
+          "par": [
+            {
+              "hl": "g",
+              "i": [
+                0,
+                0
+              ],
+              "c": "yellow"
+            },
+            {
+              "hl": "w",
+              "i": 0,
+              "c": "green"
+            }
+          ],
+          "at": 0.15
+        },
+        {
+          "par": [
+            {
+              "hl": "g",
+              "i": [
+                0,
+                1
+              ],
+              "c": "yellow"
+            },
+            {
+              "hl": "w",
+              "i": 1,
+              "c": "green"
+            }
+          ],
+          "at": 0.55
+        },
+        {
+          "par": [
+            {
+              "hl": "g",
+              "i": [
+                0,
+                2
+              ],
+              "c": "yellow"
+            },
+            {
+              "hl": "w",
+              "i": 2,
+              "c": "green"
+            }
+          ],
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/349e3ef843ddb39d.wav",
+      "duration": 6.35
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Next we need C. Right is E, no. Down is C, yes. Then E: down. Then D: left. All six letters matched.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            0,
+            3
+          ],
+          "c": "red",
+          "at": 0.2
+        },
+        {
+          "reset": "g",
+          "i": [
+            [
+              0,
+              3
+            ]
+          ],
+          "at": 0.32
+        },
+        {
+          "par": [
+            {
+              "hl": "g",
+              "i": [
+                1,
+                2
+              ],
+              "c": "yellow"
+            },
+            {
+              "hl": "w",
+              "i": 3,
+              "c": "green"
+            }
+          ],
+          "at": 0.4
+        },
+        {
+          "par": [
+            {
+              "hl": "g",
+              "i": [
+                2,
+                2
+              ],
+              "c": "yellow"
+            },
+            {
+              "hl": "w",
+              "i": 4,
+              "c": "green"
+            }
+          ],
+          "at": 0.6
+        },
+        {
+          "par": [
+            {
+              "hl": "g",
+              "i": [
+                2,
+                1
+              ],
+              "c": "yellow"
+            },
+            {
+              "hl": "w",
+              "i": 5,
+              "c": "green"
+            }
+          ],
+          "at": 0.75
+        },
+        {
+          "hl": "g",
+          "i": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "c": "green",
+          "at": 0.9
+        }
+      ],
+      "audio_path": "audio/2a43f0930a63d83c.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "If any branch had failed, we'd unmark its cells on the way back, so other paths could still use them.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "fail  \u2192  unmark on return",
+          "c": "yellow",
+          "y": -0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/37f35f02098b8ba7.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a DFS on cell r, c and position k in the word. If k reaches the end, we found it. Out of bounds or mismatch, fail.",
+      "do": [
+        {
+          "heading": "Backtracking on a grid"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def dfs(r, c, k):\n  if k == len(word): return True\n  if not (0 <= r < m and 0 <= c < n): return False\n  if board[r][c] != word[k]: return False\n  tmp, board[r][c] = board[r][c], '#'  # mark\n  found = (dfs(r+1, c, k+1) or dfs(r-1, c, k+1) or\n           dfs(r, c+1, k+1) or dfs(r, c-1, k+1))\n  board[r][c] = tmp  # unmark\n  return found",
+          "y": 2.5,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3
+          ],
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/622375d65639b027.wav",
+      "duration": 10.15
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Mark the cell, try all four neighbours with the next letter, then restore it. Run this from every cell.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 4
+        },
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/bcd8279e4d326bc7.wav",
+      "duration": 7.225
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Worst case O of m times n times three to the L, since we never step back where we came from. Space O of L for the recursion.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(m\u00b7n\u00b73\u1d38)",
+          "space": "O(L)",
+          "y": -1.2,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/ddf49a02caabdec7.wav",
+      "duration": 9.55
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if you must search for many words on the same board? Running this once per word is slow.",
+      "audio_path": "audio/ddedf8d3bd414840.wav",
+      "duration": 6.675
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: a trie, which we'll meet in Word Search Two. Comment your idea... next up, N-Queens.",
+      "audio_path": "audio/0c02506c07ed2f6f.wav",
+      "duration": 6.05
+    }
+  ]
+}

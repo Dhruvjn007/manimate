@@ -1,0 +1,101 @@
+{
+  "title": "Blocking vs non-blocking I/O, with Python asyncio",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You build a price comparison endpoint. It asks Amazon, Flipkart and Myntra for the price of the same shoe.",
+      "audio_path": "audio/29a8504a78084766.wav",
+      "duration": 6.625
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Each store takes one second to reply. Your endpoint takes three. Why, when all three could be asked at once?",
+      "audio_path": "audio/50485faa26ae6ac1.wav",
+      "duration": 7.65
+    },
+    {
+      "id": "t1",
+      "scene": "Terms",
+      "text": "Two words matter here. A blocking call stops your code until the answer arrives. Like standing at the stove, staring at the chai until it boils.",
+      "audio_path": "audio/ffae630ce7ed060a.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "t2",
+      "scene": "Terms",
+      "text": "A non blocking call starts the work and hands control back right away. You set a timer, and go make toast meanwhile.",
+      "audio_path": "audio/b3471fe09965da6a.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "s1",
+      "scene": "SyncCode",
+      "text": "Here's the synchronous version in Python. Three requests dot get calls, one after the other.",
+      "speak": "Here's the synchronous version in Python. Three requests dot get calls, one after the other.",
+      "audio_path": "audio/b0dbf4bb55e57596.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "s2",
+      "scene": "SyncCode",
+      "text": "Each one blocks. The second can't even start until the first finishes. One plus one plus one: three seconds.",
+      "audio_path": "audio/7e596dfe1be22d03.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "a1",
+      "scene": "AsyncCode",
+      "text": "Now the async version. The function is marked async def, and each call is awaited, using an async HTTP client like httpx.",
+      "speak": "Now the async version. The function is marked async def, and each call is awaited, using an async H T T P client, like H T T P X.",
+      "audio_path": "audio/1241cc768aa650eb.wav",
+      "duration": 10.9
+    },
+    {
+      "id": "a2",
+      "scene": "AsyncCode",
+      "text": "await means: pause this function here, and let the event loop run other work until the answer comes.",
+      "audio_path": "audio/68c6adc5363bd5ee.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "a3",
+      "scene": "AsyncCode",
+      "text": "And asyncio dot gather starts all three together. They wait in parallel, so the total is just one second.",
+      "speak": "And async I O dot gather starts all three together. They wait in parallel, so the total is just one second.",
+      "audio_path": "audio/86e48f8cac024e34.wav",
+      "duration": 8.05
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "The classic mistake: calling a blocking function inside async code. A time dot sleep, or the normal requests library.",
+      "audio_path": "audio/82cdd945bc53addb.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "It doesn't just slow that request. It freezes the whole event loop, and every other user waits too. Async has to go all the way down.",
+      "audio_path": "audio/30a02cdf36ab3cb6.wav",
+      "duration": 9.775
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "And async only helps with waiting. It won't make heavy calculations faster. If your handler makes one quick database call, plain sync code is simpler and perfectly fine.",
+      "audio_path": "audio/f879360e746840c2.wav",
+      "duration": 12.425
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: blocking calls wait in line, non blocking calls wait together, and one blocking call can freeze async code. Next up: middleware and the request pipeline. Follow for part fifteen.",
+      "audio_path": "audio/5aa890c45c01b124.wav",
+      "duration": 13.375
+    }
+  ]
+}

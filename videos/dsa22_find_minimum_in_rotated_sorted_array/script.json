@@ -1,0 +1,449 @@
+{
+  "title": "Find Minimum in Rotated Sorted Array (LeetCode 153)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 22,
+    "lc": 153,
+    "title": "Find Minimum in Rotated Array",
+    "topic": "Binary Search",
+    "diff": "Medium",
+    "hook": "Compare mid with the right end",
+    "follow": "Why compare with nums[hi]\nand not with nums[lo]?",
+    "hint": "try an array that isn't rotated",
+    "next": "Koko Eating Bananas (LeetCode 875)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one fifty three. Find Minimum in Rotated Sorted Array.",
+      "speak": "LeetCode one fifty three... Find Minimum in Rotated Sorted Array.",
+      "audio_path": "audio/280650b69305b7cb.wav",
+      "duration": 5.4
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The rotation point is exactly where the minimum hides. Binary search can find it.",
+      "audio_path": "audio/06bb246cc751a580.wav",
+      "duration": 5.95
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "A sorted array of unique numbers was rotated some number of times. Find the minimum element in O of log n time.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            3,
+            4,
+            5,
+            1,
+            2
+          ],
+          "y": 3.3
+        },
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "O(log n)",
+          "c": "red",
+          "y": 2.0,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/95859dadb2371043.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Three, four, five, one, two. The array climbs, drops off a cliff, and climbs again. The minimum, one, sits right after the cliff.",
+      "do": [
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            3,
+            4,
+            5,
+            1,
+            2
+          ],
+          "y": -1.0,
+          "unit": 0.45,
+          "w": 0.8,
+          "at": 0.25
+        },
+        {
+          "hl": "b",
+          "i": 3,
+          "c": "green",
+          "at": 0.7
+        },
+        {
+          "hl": "a",
+          "i": 3,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/7e4b00489fd26c71.wav",
+      "duration": 9.125
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: scan everything and keep the smallest. Or spot the one place where a number is bigger than the next one.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            3,
+            4,
+            5,
+            1,
+            2
+          ],
+          "y": 3.1
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "i",
+          "at": 0.2
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "rt": 0.3
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "rt": 0.3
+        },
+        {
+          "move": "p",
+          "i": 3,
+          "rt": 0.3
+        },
+        {
+          "hl": "a",
+          "i": [
+            2,
+            3
+          ],
+          "c": "yellow",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/dc4b58b5bcd68ecf.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Either way, that's O of n time. We need logarithmic.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": 1.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/2711bca31b626caf.wav",
+      "duration": 4.25
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Compare the middle with the LAST element. If the middle is bigger than the last, the cliff is somewhere to the right of mid.",
+      "do": [
+        {
+          "heading": "The idea"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            3,
+            4,
+            5,
+            1,
+            2
+          ],
+          "y": 1.0,
+          "unit": 0.5,
+          "w": 0.9
+        },
+        {
+          "hl": "b",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "hl": "b",
+          "i": 4,
+          "c": "blue",
+          "at": 0.4
+        },
+        {
+          "new": "eq",
+          "id": "e1",
+          "text": "mid > last  \u2192  min is right of mid",
+          "c": "yellow",
+          "y": -0.4,
+          "size": 28,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/1974c877d5656972.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Otherwise, from mid to the end is sorted, so the minimum is mid itself, or something to its left.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e2",
+          "text": "mid \u2264 last  \u2192  min is mid or left",
+          "c": "blue",
+          "y": -1.2,
+          "size": 28,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/50db668e05638ca8.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Low zero, high four. Mid is five. Five is bigger than the last, two. So the minimum is to the right. Low moves past mid.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            3,
+            4,
+            5,
+            1,
+            2
+          ],
+          "y": 2.9
+        },
+        {
+          "new": "ptr",
+          "id": "lo",
+          "on": "a",
+          "i": 0,
+          "name": "lo",
+          "c": "blue",
+          "side": "down"
+        },
+        {
+          "new": "ptr",
+          "id": "hi",
+          "on": "a",
+          "i": 4,
+          "name": "hi",
+          "c": "purple",
+          "side": "down"
+        },
+        {
+          "new": "ptr",
+          "id": "m",
+          "on": "a",
+          "i": 2,
+          "name": "mid",
+          "at": 0.2
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "5 > 2  \u2192  lo = mid + 1",
+          "c": "yellow",
+          "y": 0.5,
+          "size": 32,
+          "at": 0.45
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "muted",
+          "o": 0.6,
+          "at": 0.8
+        },
+        {
+          "move": "lo",
+          "i": 3
+        }
+      ],
+      "audio_path": "audio/bf0d6ac741bc6c75.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Now low is three, high is four. Mid is one. One is not bigger than two, so the minimum is mid or left. High moves to mid.",
+      "do": [
+        {
+          "move": "m",
+          "i": 3,
+          "at": 0.25
+        },
+        {
+          "update": "e",
+          "text": "1 \u2264 2  \u2192  hi = mid",
+          "c": "blue",
+          "at": 0.5
+        },
+        {
+          "move": "hi",
+          "i": 3,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/973dcdc797044f1d.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Low equals high. The search space is one element. That's the minimum: one.",
+      "do": [
+        {
+          "hl": "a",
+          "i": 3,
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "update": "e",
+          "text": "return 1",
+          "c": "green",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/b837f28007806bb6.wav",
+      "duration": 5.75
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: loop while low is strictly less than high. Find mid.",
+      "do": [
+        {
+          "heading": "Optimal: binary search"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "lo, hi = 0, len(nums) - 1\nwhile lo < hi:\n  mid = (lo + hi) // 2\n  if nums[mid] > nums[hi]:\n    lo = mid + 1\n  else:\n    hi = mid\nreturn nums[lo]",
+          "y": 2.7,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/b6ae6bef38301c6d.wav",
+      "duration": 4.85
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "If mid is bigger than the high end, low jumps past mid. Otherwise, high becomes mid, keeping mid as a candidate. Return the value at low.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ],
+          "at": 0.4
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/5fcdd44518aff904.wav",
+      "duration": 10.6
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Halving each step: O of log n time, O of one space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(log n)",
+          "space": "O(1)",
+          "y": -0.8,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/1607c143d49dc654.wav",
+      "duration": 4.55
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: why do we compare mid with the high end, and not with the low end?",
+      "audio_path": "audio/f6fe28ffb1e655fc.wav",
+      "duration": 5.425
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: try it on an array that isn't rotated at all. Comment what you find... next up, Koko Eating Bananas.",
+      "audio_path": "audio/d69d16c630f1c43a.wav",
+      "duration": 7.4
+    }
+  ]
+}

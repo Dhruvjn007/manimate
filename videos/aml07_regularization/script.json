@@ -1,0 +1,91 @@
+{
+  "title": "Regularization: L1 vs L2",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Remember the wild curve that overfit? Look inside it, and the weights are huge. Plus three hundred, minus five hundred. Huge weights let a model twist itself around every noisy point.",
+      "audio_path": "audio/729bdffcecd640be.wav",
+      "duration": 12.3
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Regularization is a simple fix. Make big weights cost something.",
+      "audio_path": "audio/a4ebb44d4a5d5d37.wav",
+      "duration": 5.15
+    },
+    {
+      "id": "p1",
+      "scene": "Penalty",
+      "text": "The new loss is the usual error, plus lambda times a penalty on the weights. Lambda is a knob. It sets how much we care about keeping weights small.",
+      "audio_path": "audio/2bb2c0b4ba1e0f43.wav",
+      "duration": 10.675
+    },
+    {
+      "id": "p2",
+      "scene": "Penalty",
+      "text": "Now the model has to balance two things: fit the data, and stay simple. The wiggles get expensive, so they go away.",
+      "audio_path": "audio/1e6f369e29d2b290.wav",
+      "duration": 8.3
+    },
+    {
+      "id": "l2a",
+      "scene": "L2",
+      "text": "L2 regularization, also called Ridge, adds up the squared weights. It shrinks every weight smoothly towards zero, but almost never all the way to zero.",
+      "audio_path": "audio/079279253c7723f9.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "l1a",
+      "scene": "L1",
+      "text": "L1 regularization, also called Lasso, adds up the absolute values. It behaves differently. It pushes many weights to exactly zero.",
+      "audio_path": "audio/8751b0af914ac668.wav",
+      "duration": 10.55
+    },
+    {
+      "id": "l1b",
+      "scene": "L1",
+      "text": "A zero weight means that feature is switched off. So L1 also does feature selection for free. Out of fifty features, maybe only eight survive.",
+      "audio_path": "audio/2ca87f7279da3b16.wav",
+      "duration": 10.375
+    },
+    {
+      "id": "g1",
+      "scene": "Geometry",
+      "text": "Why the difference? Picture the allowed region for two weights. For L2 it's a circle. For L1 it's a diamond, with sharp corners sitting on the axes.",
+      "audio_path": "audio/7f461ef238effe75.wav",
+      "duration": 10.725
+    },
+    {
+      "id": "g2",
+      "scene": "Geometry",
+      "text": "The loss contours usually touch the diamond at a corner, where one weight is exactly zero. A circle has no corners, so weights just get small.",
+      "audio_path": "audio/a05bc160371f1e49.wav",
+      "duration": 10.5
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "In scikit-learn it's one line each. Alpha is the lambda knob. Too big, and you underfit. Too small, and you're back to overfitting.",
+      "audio_path": "audio/aba567f802893596.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Penalise big weights. L2 shrinks them, L1 zeroes some out.",
+      "audio_path": "audio/36165a3a15ee85c4.wav",
+      "duration": 5.925
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. You have five hundred features, and you suspect most are useless. L1 or L2? Comment below. Next, train, validation and test splits.",
+      "audio_path": "audio/003568489c6fc043.wav",
+      "duration": 11.175
+    }
+  ]
+}

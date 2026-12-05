@@ -1,0 +1,100 @@
+{
+  "title": "Build a URL shortener, part 1: API and database",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Capstone time. We'll build a URL shortener, using everything from this series. A long, ugly product link goes in. A short one like sho dot r t slash a Z three k nine x two comes out.",
+      "speak": "Capstone time. We'll build a U R L shortener, using everything from this series. A long, ugly product link goes in. A short one, like sho dot R T slash a Z 3 k 9 x 2, comes out.",
+      "audio_path": "audio/54e2204f8fd52869.wav",
+      "duration": 14.775
+    },
+    {
+      "id": "a1",
+      "scene": "API",
+      "text": "Start with the API. Two endpoints. Post to slash urls, with the long link, creates a short code and returns 201.",
+      "speak": "Start with the A P I. Two endpoints. Post to slash U R Ls, with the long link, creates a short code and returns two oh one.",
+      "audio_path": "audio/c5aba20022a3fe31.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "a2",
+      "scene": "API",
+      "text": "Get slash code redirects to the original. And notice the shape: links are clicked about a hundred times for every one created. This system is read heavy.",
+      "audio_path": "audio/c38b266cd5e98156.wav",
+      "duration": 10.95
+    },
+    {
+      "id": "s1",
+      "scene": "Schema",
+      "text": "One table is enough. An auto incrementing id, the short code, the long URL, and when it was created.",
+      "speak": "One table is enough. An auto incrementing I D, the short code, the long U R L, and when it was created.",
+      "audio_path": "audio/ced63954c9e68f45.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "s2",
+      "scene": "Schema",
+      "text": "The code column is unique, which also gives it an index. Every redirect looks up by code, so that lookup must be fast.",
+      "audio_path": "audio/b0471c56ec577113.wav",
+      "duration": 9.1
+    },
+    {
+      "id": "c1",
+      "scene": "Codes",
+      "text": "How do we make codes? Take the row's id, and write it in base sixty two: digits, lowercase and uppercase letters. Id one twenty five becomes two one.",
+      "speak": "How do we make codes? Take the row's I D, and write it in base sixty two: digits, lowercase and uppercase letters. I D one twenty five becomes two, one.",
+      "audio_path": "audio/be41a2f856cab214.wav",
+      "duration": 11.625
+    },
+    {
+      "id": "c2",
+      "scene": "Codes",
+      "text": "Seven characters gives three and a half trillion codes. Plenty. One catch: sequential ids are guessable, so people can walk through everyone's links. Shuffle the id first, or use random codes with a collision check.",
+      "audio_path": "audio/181e3add167bd679.wav",
+      "duration": 15.1
+    },
+    {
+      "id": "p1",
+      "scene": "CreateLink",
+      "text": "The create handler. First, validate: only allow http and https links, nothing like javascript colon.",
+      "speak": "The create handler. First, validate: only allow H T T P and H T T P S links, nothing like javascript colon.",
+      "audio_path": "audio/29bfe4eb9e2739b1.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "p2",
+      "scene": "CreateLink",
+      "text": "Insert the row, encode its id into a code, save it, and return 201 with the short link.",
+      "speak": "Insert the row, encode its I D into a code, save it, and return two oh one with the short link.",
+      "audio_path": "audio/6cbede7c1cc60c62.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "r1",
+      "scene": "Redirect",
+      "text": "The redirect handler looks up the code. Not found? 404. Found? Redirect with status 302.",
+      "speak": "The redirect handler looks up the code. Not found? Four oh four. Found? Redirect with status three oh two.",
+      "audio_path": "audio/903ddb61f6736768.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "r2",
+      "scene": "Redirect",
+      "text": "Why not 301, permanent? Browsers cache 301s forever, so you'd never see repeat clicks, and could never change where a link points.",
+      "speak": "Why not three oh one, permanent? Browsers cache three oh ones forever, so you'd never see repeat clicks, and could never change where a link points.",
+      "audio_path": "audio/8f4d17d3671724f4.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: two endpoints, one indexed table, base sixty two codes, and 302 redirects. Next, part two: making it fast with caching, and safe with rate limiting. Follow for part forty nine.",
+      "speak": "Recap: two endpoints, one indexed table, base sixty two codes, and three oh two redirects. Next, part two: making it fast with caching, and safe with rate limiting. Follow for part forty nine.",
+      "audio_path": "audio/f8227fc5ae56382a.wav",
+      "duration": 14.025
+    }
+  ]
+}

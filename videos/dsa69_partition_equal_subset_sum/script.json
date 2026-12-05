@@ -1,0 +1,384 @@
+{
+  "title": "Partition Equal Subset Sum (LeetCode 416)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 69,
+    "lc": 416,
+    "title": "Partition Equal Subset Sum",
+    "topic": "2D Dynamic Programming",
+    "diff": "Medium",
+    "hook": "0/1 knapsack on reachable sums",
+    "follow": "Count how many ways to assign +/\u2212\nto hit a target. (Target Sum, 494)",
+    "hint": "it reduces to this same DP",
+    "next": "Edit Distance (LeetCode 72)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode four sixteen. Partition Equal Subset Sum.",
+      "speak": "LeetCode four sixteen... Partition Equal Subset Sum.",
+      "audio_path": "audio/6ea0dfd0546ae605.wav",
+      "duration": 4.725
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "This is the zero one knapsack pattern in its cleanest form.",
+      "audio_path": "audio/5f35149971529930.wav",
+      "duration": 4.45
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array of positive numbers. Can you split it into two groups with equal sums?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            5,
+            11,
+            5
+          ],
+          "y": 3.3
+        }
+      ],
+      "audio_path": "audio/1917eabdb7e84ddc.wav",
+      "duration": 6.1
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The total is twenty two, so each group needs eleven. One plus five plus five is eleven, and eleven alone is eleven. True.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "total 22  \u2192  target 11",
+          "c": "yellow",
+          "y": 2.1,
+          "size": 32,
+          "at": 0.15
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            3
+          ],
+          "c": "blue",
+          "at": 0.5
+        },
+        {
+          "hl": "a",
+          "i": 2,
+          "c": "purple",
+          "at": 0.75
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "true",
+          "c": "green",
+          "y": 1.0,
+          "at": 0.9
+        }
+      ],
+      "audio_path": "audio/4da9d6acbcc60dd2.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "So the real question is: is there a subset that sums to exactly half the total? If the total is odd, it's impossible right away.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "find a subset summing to total / 2",
+          "c": "blue",
+          "y": 0.0,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/ff04d81585808f1e.wav",
+      "duration": 9.475
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: try all two to the n subsets, and check if any sums to the target.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(2\u207f)",
+          "space": "O(n)",
+          "y": 3.3,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/1bcc20b39326905a.wav",
+      "duration": 6.15
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "With two hundred numbers, that's more subsets than atoms in the universe. But the sums themselves are small: at most the target.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "but sums are \u2264 target!",
+          "c": "green",
+          "y": 2.2,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/0fe48853342d179d.wav",
+      "duration": 8.725
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Track which sums are reachable. Start with only zero. For each number x, every reachable sum s also makes s plus x reachable.",
+      "do": [
+        {
+          "heading": "The idea: reachable sums"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "reach[s] = reach[s] or reach[s \u2212 x]",
+          "c": "yellow",
+          "y": 3.3,
+          "size": 28,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/6190dece145c1b63.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Each number can be used once, so update sums from high to low, so a number isn't counted twice in the same round.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "loop s from target down to x",
+          "c": "red",
+          "y": 2.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/8ec3cc8eb3301d6d.wav",
+      "duration": 8.375
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Start: only zero. Add one: now one. Add five: five and six.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  target 11"
+        },
+        {
+          "new": "array",
+          "id": "r",
+          "values": [
+            "T",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "y": 2.9,
+          "size": 0.58,
+          "fs": 24
+        },
+        {
+          "set": "r",
+          "i": 1,
+          "v": "T",
+          "at": 0.3
+        },
+        {
+          "hl": "r",
+          "i": 1,
+          "c": "green"
+        },
+        {
+          "set": "r",
+          "i": 5,
+          "v": "T",
+          "at": 0.7
+        },
+        {
+          "set": "r",
+          "i": 6,
+          "v": "T"
+        },
+        {
+          "hl": "r",
+          "i": [
+            5,
+            6
+          ],
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/c322d320e87ef216.wav",
+      "duration": 5.1
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Add eleven: eleven itself becomes reachable. That's the target. We can stop: true.",
+      "do": [
+        {
+          "set": "r",
+          "i": 11,
+          "v": "T",
+          "at": 0.35
+        },
+        {
+          "hl": "r",
+          "i": 11,
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "ok",
+          "text": "reach[11] = true",
+          "c": "green",
+          "y": 1.4,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/828a62ee280b1e3d.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Even without eleven, the last five would reach six plus five, eleven. Either way, the answer is true.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "6 + 5 = 11",
+          "c": "yellow",
+          "y": 0.4,
+          "size": 32,
+          "at": 0.35
+        }
+      ],
+      "audio_path": "audio/65fc607a9c09a1dd.wav",
+      "duration": 7.325
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: if the total is odd, return false. A boolean array of size target plus one, with zero reachable.",
+      "do": [
+        {
+          "heading": "Optimal: 1D knapsack"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "total = sum(nums)\nif total % 2: return False\ntarget = total // 2\nreach = [True] + [False] * target\nfor x in nums:\n  for s in range(target, x - 1, -1):\n    reach[s] = reach[s] or reach[s - x]\nreturn reach[target]",
+          "y": 2.6,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/04b6ed09d6765721.wav",
+      "duration": 8.45
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For each number, sweep sums downward, marking new reachable ones. Return whether the target is reachable.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/c8c978d8767cb725.wav",
+      "duration": 7.475
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of n times the target. Space O of the target.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n \u00b7 target)",
+          "space": "O(target)",
+          "y": -0.5,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/7a7536a7427d90cb.wav",
+      "duration": 4.6
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: put a plus or minus before each number. How many ways hit a given target?",
+      "audio_path": "audio/c570749acc7ef59e.wav",
+      "duration": 6.175
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: it reduces to this same DP. Comment below... next up, Edit Distance.",
+      "audio_path": "audio/cafa25ff16ae0eb4.wav",
+      "duration": 6.125
+    }
+  ]
+}

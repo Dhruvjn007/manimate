@@ -1,0 +1,84 @@
+{
+  "title": "Object detection basics with YOLO",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A traffic camera at a Bengaluru junction doesn't just need to say, there's a car. It needs every car, auto and bike, and exactly where each one is.",
+      "audio_path": "audio/c8dffd7f7c05638e.wav",
+      "duration": 10.65
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "That's object detection: find every object, draw a box around it, and name it.",
+      "audio_path": "audio/b46acb58c4bcaa4e.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "d1",
+      "scene": "Detect",
+      "text": "Classification gives one label for the whole image. Detection gives a list. Each item is a box, given by its centre, width and height, plus a class, and a confidence score.",
+      "audio_path": "audio/8abe952d1c3dd120.wav",
+      "duration": 12.375
+    },
+    {
+      "id": "d2",
+      "scene": "Detect",
+      "text": "The old way: slide a window over every position and size, and run a classifier each time. Thousands of runs per image. Far too slow for live video.",
+      "audio_path": "audio/c62c15a01b91eac9.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "y1",
+      "scene": "YOLO",
+      "text": "YOLO, short for You Only Look Once, does it in a single pass. It splits the image into a grid.",
+      "audio_path": "audio/468a8e00048551cd.wav",
+      "duration": 7.15
+    },
+    {
+      "id": "y2",
+      "scene": "YOLO",
+      "text": "Each grid cell predicts a few boxes for objects whose centre falls inside it, with a confidence and class probabilities. One forward pass gives every prediction at once, fast enough for real time.",
+      "audio_path": "audio/28eb599860dc4458.wav",
+      "duration": 14.075
+    },
+    {
+      "id": "n1",
+      "scene": "NMS",
+      "text": "But you get many overlapping boxes for the same car. To clean up, measure overlap with IoU: the area where two boxes intersect, divided by the area they cover together.",
+      "audio_path": "audio/939074a2b7223e4b.wav",
+      "duration": 13.0
+    },
+    {
+      "id": "n2",
+      "scene": "NMS",
+      "text": "Then non maximum suppression. Keep the most confident box, delete any box that overlaps it too much, and repeat. One clean box per object.",
+      "audio_path": "audio/d87b0a73957a3402.wav",
+      "duration": 10.3
+    },
+    {
+      "id": "v1",
+      "scene": "Versions",
+      "text": "Since the first YOLO in 2016, there have been many versions, and today you can run a modern YOLO in three lines of Python with the Ultralytics library, on a laptop or even a phone.",
+      "audio_path": "audio/649f96628d2b1b6c.wav",
+      "duration": 12.975
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Detection means boxes plus labels. YOLO predicts them all in one pass over a grid. IoU and non max suppression remove duplicates.",
+      "audio_path": "audio/26d293af2dd162ef.wav",
+      "duration": 11.3
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Two cars overlap heavily in a photo. What could non max suppression get wrong? Comment below. Next, image segmentation with U-Net.",
+      "audio_path": "audio/ea1947e6ef9c4053.wav",
+      "duration": 10.625
+    }
+  ]
+}

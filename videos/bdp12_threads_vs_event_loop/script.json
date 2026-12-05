@@ -1,0 +1,108 @@
+{
+  "title": "Threads vs event loop: how servers handle many requests",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Three requests hit your server at once. It picks up the first one, and asks the database for data.",
+      "audio_path": "audio/e0ce36878f5475cd.wav",
+      "duration": 7.15
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Then it just... waits. Two hundred milliseconds, doing nothing, while the other two requests sit in line.",
+      "audio_path": "audio/6c1948fe1dbbc71f.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "w1",
+      "scene": "Waiting",
+      "text": "This is the key fact about backends. Most of a request's time isn't computing. It's waiting: for the database, another API, or the disk.",
+      "audio_path": "audio/8da647505c7859a3.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "w2",
+      "scene": "Waiting",
+      "text": "So the real question is: what does your server do while it waits? There are two classic answers.",
+      "audio_path": "audio/1aa092d10b1957e1.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "t1",
+      "scene": "Threads",
+      "text": "Answer one: threads. Like a restaurant that gives every table its own waiter. Each request gets a thread, and that thread can happily block and wait.",
+      "audio_path": "audio/ade866abd2539ee3.wav",
+      "duration": 10.625
+    },
+    {
+      "id": "t2",
+      "scene": "Threads",
+      "text": "The code is simple and reads top to bottom. But every thread costs memory, often around a megabyte, and switching between thousands of them costs CPU.",
+      "audio_path": "audio/d430fd4b147fd210.wav",
+      "duration": 11.125
+    },
+    {
+      "id": "t3",
+      "scene": "Threads",
+      "text": "Ten thousand open connections means ten thousand waiters, mostly standing around.",
+      "audio_path": "audio/0fbac0ecf12b68a4.wav",
+      "duration": 6.025
+    },
+    {
+      "id": "e1",
+      "scene": "EventLoop",
+      "text": "Answer two: an event loop. One waiter who never waits. Take an order, hand it to the kitchen, and immediately move to the next table.",
+      "audio_path": "audio/15ab1f2d8cfb6378.wav",
+      "duration": 9.475
+    },
+    {
+      "id": "e2",
+      "scene": "EventLoop",
+      "text": "When the kitchen rings the bell, the waiter picks up that dish and serves it. The kitchen here is the operating system, doing the actual waiting on the network.",
+      "audio_path": "audio/cd4d44d7be639821.wav",
+      "duration": 10.55
+    },
+    {
+      "id": "e3",
+      "scene": "EventLoop",
+      "text": "One thread can juggle thousands of connections this way. That's how Node.js and nginx work.",
+      "speak": "One thread can juggle thousands of connections this way. That's how Node J S and engine X work.",
+      "audio_path": "audio/e1d7a99162dbc38e.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Each has a failure mode. If the single waiter starts cooking, say resizing a big image, every other table freezes. Never block the event loop.",
+      "audio_path": "audio/cbcc4bcea99056ad.wav",
+      "duration": 11.1
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "With threads, if the database gets slow, every thread ends up stuck waiting, the pool runs out, and new requests are refused.",
+      "audio_path": "audio/b91f0f3fffbebb14.wav",
+      "duration": 8.85
+    },
+    {
+      "id": "c1",
+      "scene": "Choose",
+      "text": "So: lots of connections, mostly waiting on I/O? Event loop. Heavy number crunching? Threads or separate processes. And modern runtimes like Go blend both, giving you cheap threads on top of an event loop.",
+      "speak": "So: lots of connections, mostly waiting on I O? Event loop. Heavy number crunching? Threads, or separate processes. And modern runtimes like Go blend both, giving you cheap threads on top of an event loop.",
+      "audio_path": "audio/9c20d2837fd0fd42.wav",
+      "duration": 14.675
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: requests mostly wait. Threads wait in parallel, an event loop never waits. Next up: the Node.js event loop, visualized. Follow for part thirteen.",
+      "speak": "Recap: requests mostly wait. Threads wait in parallel, an event loop never waits. Next up: the Node J S event loop, visualized. Follow for part thirteen.",
+      "audio_path": "audio/5ff4d09dd81689de.wav",
+      "duration": 12.1
+    }
+  ]
+}

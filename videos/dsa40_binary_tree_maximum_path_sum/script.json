@@ -1,0 +1,449 @@
+{
+  "title": "Binary Tree Maximum Path Sum (LeetCode 124)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 40,
+    "lc": 124,
+    "title": "Binary Tree Max Path Sum",
+    "topic": "Trees",
+    "diff": "Hard",
+    "hook": "Return one branch, record both",
+    "follow": "Find the tree's DIAMETER: the\nlongest path, counted in edges.",
+    "hint": "the exact same pattern",
+    "next": "Serialize and Deserialize Binary Tree (LeetCode 297)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one twenty four. Binary Tree Maximum Path Sum.",
+      "speak": "LeetCode one twenty four... Binary Tree Maximum Path Sum.",
+      "audio_path": "audio/cd22f02fa051c4a5.wav",
+      "duration": 4.8
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A hard tree problem with a subtle twist: what you return to your parent isn't what you record as an answer.",
+      "audio_path": "audio/1e162dcea8f98607.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "A path is any chain of connected nodes, used at most once each. It doesn't have to pass through the root. Find the largest possible sum of a path.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            -10,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ],
+          "y": 2.7,
+          "w": 5.0,
+          "lh": 1.2
+        }
+      ],
+      "audio_path": "audio/335adc2321c29d62.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Here, fifteen, twenty, seven gives forty two. Going up through minus ten would only make it worse.",
+      "do": [
+        {
+          "hl": "t",
+          "i": [
+            2,
+            5,
+            6
+          ],
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "edge": "t",
+          "e": 5,
+          "c": "green"
+        },
+        {
+          "edge": "t",
+          "e": 6,
+          "c": "green"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "15 + 20 + 7 = 42",
+          "c": "green",
+          "y": -0.6,
+          "size": 36,
+          "at": 0.4
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "red",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/2f513e9729a3e192.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: treat every node as the top of the path. For each, compute the best downward path on its left and on its right, by exploring its whole subtree.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            -10,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ],
+          "y": 2.7,
+          "w": 5.0,
+          "lh": 1.2
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "hl": "t",
+          "i": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "c": "blue",
+          "at": 0.55
+        },
+        {
+          "reset": "t",
+          "at": 0.75
+        },
+        {
+          "hl": "t",
+          "i": 2,
+          "c": "yellow"
+        },
+        {
+          "hl": "t",
+          "i": [
+            5,
+            6
+          ],
+          "c": "blue"
+        }
+      ],
+      "audio_path": "audio/b5068218affb00ce.wav",
+      "duration": 10.725
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Re-exploring subtrees for every node costs O of n squared. The same downward sums get recomputed again and again.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(h)",
+          "y": -0.5,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/32d878002dd3f51f.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Do it in one bottom-up pass. Each node asks its children: what's the best sum of a path that starts at you and goes down?",
+      "do": [
+        {
+          "heading": "The idea: gains, bottom up"
+        },
+        {
+          "new": "eq",
+          "id": "g",
+          "text": "gain(node) = val + max(gainL, gainR)",
+          "c": "blue",
+          "y": 3.4,
+          "size": 26,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/be4309589330b16c.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Negative gains are useless, so clip them to zero. Then at each node, the best path that bends there is: node, plus left gain, plus right gain. Record it.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "gain < 0  \u2192  use 0",
+          "c": "red",
+          "y": 2.4,
+          "at": 0.15
+        },
+        {
+          "new": "eq",
+          "id": "b",
+          "text": "best = max(best, val + gainL + gainR)",
+          "c": "green",
+          "y": 1.4,
+          "size": 26,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/431221eeb38e55eb.wav",
+      "duration": 11.225
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "The twist: a parent can only continue ONE branch, so we return val plus the larger gain, not both.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "record both branches \u00b7 return one",
+          "c": "yellow",
+          "y": 0.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/e6fd5214ed2bd0ae.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Leaves first. Nine, fifteen and seven return their own values as gains.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            -10,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ],
+          "y": 2.7,
+          "w": 5.0,
+          "lh": 1.2
+        },
+        {
+          "hl": "t",
+          "i": [
+            1,
+            5,
+            6
+          ],
+          "c": "blue",
+          "at": 0.4
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "gains: 9, 15, 7",
+          "c": "blue",
+          "y": -0.3,
+          "size": 32
+        },
+        {
+          "new": "eq",
+          "id": "best",
+          "text": "best = 15",
+          "y": -1.3,
+          "size": 32
+        }
+      ],
+      "audio_path": "audio/e161f71fccc338de.wav",
+      "duration": 5.675
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "At twenty: the path bending here is fifteen plus twenty plus seven, forty two. New best. But it returns twenty plus fifteen, thirty five, to its parent.",
+      "do": [
+        {
+          "hl": "t",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "update": "e",
+          "text": "20: bend = 15 + 20 + 7 = 42",
+          "c": "green",
+          "at": 0.25
+        },
+        {
+          "update": "best",
+          "text": "best = 42",
+          "c": "green",
+          "at": 0.45
+        },
+        {
+          "update": "e",
+          "text": "20 returns 20 + 15 = 35",
+          "c": "yellow",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/afc6d52311c35010.wav",
+      "duration": 11.525
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "At minus ten: nine plus minus ten plus thirty five is thirty four. Less than forty two. The answer stays forty two.",
+      "do": [
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "red",
+          "at": 0.1
+        },
+        {
+          "update": "e",
+          "text": "\u221210: 9 \u2212 10 + 35 = 34",
+          "c": "red",
+          "at": 0.25
+        },
+        {
+          "indicate": "best",
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/e5bb990bc2579a09.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a best variable, starting at minus infinity. The DFS returns zero for an empty node.",
+      "do": [
+        {
+          "heading": "Optimal: one DFS"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "best = -inf\ndef gain(node):\n  nonlocal best\n  if not node: return 0\n  l = max(gain(node.left), 0)\n  r = max(gain(node.right), 0)\n  best = max(best, node.val + l + r)\n  return node.val + max(l, r)\ngain(root); return best",
+          "y": 2.6,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/fb8c5f8e7838b471.wav",
+      "duration": 8.05
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Get each child's gain, clipped at zero. Record the bent path through this node. Return the node plus the better single branch.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.45
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/fd0a814b0eb1d8ed.wav",
+      "duration": 9.075
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every node once: O of n time, O of h space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(h)",
+          "y": -0.9,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/4fd38b0649638b49.wav",
+      "duration": 4.35
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: find the diameter of a binary tree, the longest path between any two nodes, counted in edges.",
+      "audio_path": "audio/97eab58c75770920.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: it's the exact same pattern. Comment your code... next up, Serialize and Deserialize Binary Tree.",
+      "audio_path": "audio/f69712916c888a0e.wav",
+      "duration": 6.9
+    }
+  ]
+}

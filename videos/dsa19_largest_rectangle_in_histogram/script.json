@@ -1,0 +1,502 @@
+{
+  "title": "Largest Rectangle in Histogram (LeetCode 84)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 19,
+    "lc": 84,
+    "title": "Largest Rectangle in Histogram",
+    "topic": "Stack",
+    "diff": "Hard",
+    "hook": "A bar's rectangle ends at a shorter bar",
+    "follow": "Use this to find the largest\nrectangle of 1s in a 0/1 matrix.",
+    "hint": "one histogram per row",
+    "next": "Binary Search (LeetCode 704)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode eighty four. Largest Rectangle in Histogram.",
+      "speak": "LeetCode eighty four... Largest Rectangle in Histogram.",
+      "audio_path": "audio/9ba9ccfd3170232b.wav",
+      "duration": 4.75
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A hard problem, and the most elegant use of a monotonic stack you'll see.",
+      "audio_path": "audio/14b8e3875328f51f.wav",
+      "duration": 5.55
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get bar heights of a histogram, each bar one unit wide. Find the area of the largest rectangle that fits inside it.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            2,
+            1,
+            5,
+            6,
+            2,
+            3
+          ],
+          "y": 0.8,
+          "unit": 0.5,
+          "w": 0.85
+        }
+      ],
+      "audio_path": "audio/12bfb856124c5754.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The bars of height five and six together hold a rectangle of height five and width two. Area ten. That's the biggest.",
+      "do": [
+        {
+          "hl": "b",
+          "i": [
+            2,
+            3
+          ],
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "5 \u00d7 2 = 10",
+          "c": "green",
+          "y": -0.3,
+          "size": 40,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/11b27302295b9285.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: treat each bar as the shortest bar of the rectangle. Stretch left and right while the neighbours are at least as tall.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            2,
+            1,
+            5,
+            6,
+            2,
+            3
+          ],
+          "y": 1.2,
+          "unit": 0.5,
+          "w": 0.85
+        },
+        {
+          "hl": "b",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "hl": "b",
+          "i": 3,
+          "c": "green",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/84dc7416d214a372.wav",
+      "duration": 8.925
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Height times width gives that bar's best. But each stretch can cover the whole array. O of n squared time.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "area = h[i] \u00d7 width",
+          "c": "yellow",
+          "y": 0.0,
+          "size": 32,
+          "at": 0.15
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(1)",
+          "y": -1.0,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/ca4642a90e96b471.wav",
+      "duration": 7.6
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Key insight: a bar's rectangle can keep stretching to the right until it meets a SHORTER bar. That shorter bar ends it.",
+      "do": [
+        {
+          "heading": "The idea"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            2,
+            1,
+            5,
+            6,
+            2,
+            3
+          ],
+          "y": 1.6,
+          "unit": 0.5,
+          "w": 0.85
+        },
+        {
+          "hl": "b",
+          "i": [
+            2,
+            3
+          ],
+          "c": "yellow",
+          "at": 0.35
+        },
+        {
+          "hl": "b",
+          "i": 4,
+          "c": "red",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/57a5240471d49144.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "So keep a stack of bars with increasing heights. When a shorter bar arrives, the taller bars on top are finished. Pop them, and compute their areas.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "stack: heights increasing",
+          "c": "blue",
+          "y": 0.5,
+          "at": 0.25
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "shorter bar  \u2192  pop + measure",
+          "c": "red",
+          "y": -0.3,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/b4f2c8caca3f5a4a.wav",
+      "duration": 10.375
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "The width of a popped bar runs from where it started to the current index.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "width = i \u2212 start",
+          "c": "yellow",
+          "y": -1.2,
+          "size": 32,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/f1120bdc8f72cf96.wav",
+      "duration": 5.075
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Push two. Then one arrives, shorter. Pop two: area two. One inherits two's starting point, index zero.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "bars",
+          "id": "b",
+          "values": [
+            2,
+            1,
+            5,
+            6,
+            2,
+            3
+          ],
+          "y": 2.1,
+          "unit": 0.4,
+          "w": 0.85
+        },
+        {
+          "new": "stack",
+          "id": "s",
+          "values": [],
+          "y": -1.4,
+          "x": -1.5,
+          "name": "(start, h)",
+          "w": 1.7
+        },
+        {
+          "new": "eq",
+          "id": "best",
+          "text": "best = 0",
+          "x": 1.8,
+          "y": 0.2,
+          "size": 32
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "b",
+          "i": 0,
+          "name": "i",
+          "side": "down"
+        },
+        {
+          "push": "s",
+          "v": "(0, 2)",
+          "at": 0.15
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "at": 0.3
+        },
+        {
+          "pop": "s",
+          "at": 0.45
+        },
+        {
+          "update": "best",
+          "text": "best = 2",
+          "c": "yellow"
+        },
+        {
+          "push": "s",
+          "v": "(0, 1)",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/1c7f6274a0b55dfd.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Five and six are taller, so push them. Then two arrives. Pop six: width one, area six. Pop five: width two, area ten! New best.",
+      "do": [
+        {
+          "move": "p",
+          "i": 2
+        },
+        {
+          "push": "s",
+          "v": "(2, 5)"
+        },
+        {
+          "move": "p",
+          "i": 3
+        },
+        {
+          "push": "s",
+          "v": "(3, 6)"
+        },
+        {
+          "move": "p",
+          "i": 4,
+          "at": 0.35
+        },
+        {
+          "pop": "s",
+          "at": 0.45
+        },
+        {
+          "hl": "b",
+          "i": 3,
+          "c": "yellow"
+        },
+        {
+          "pop": "s",
+          "at": 0.65
+        },
+        {
+          "hl": "b",
+          "i": [
+            2,
+            3
+          ],
+          "c": "green"
+        },
+        {
+          "update": "best",
+          "text": "best = 10",
+          "c": "green"
+        },
+        {
+          "push": "s",
+          "v": "(2, 2)",
+          "at": 0.9
+        }
+      ],
+      "audio_path": "audio/23cb0d648d205e54.wav",
+      "duration": 10.125
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Push three. At the end, pop everything left: areas three, eight and six. None beats ten.",
+      "do": [
+        {
+          "reset": "b"
+        },
+        {
+          "move": "p",
+          "i": 5
+        },
+        {
+          "push": "s",
+          "v": "(5, 3)"
+        },
+        {
+          "pop": "s",
+          "at": 0.45
+        },
+        {
+          "pop": "s",
+          "at": 0.6
+        },
+        {
+          "pop": "s",
+          "at": 0.75
+        },
+        {
+          "indicate": "best",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/9148670332cdf151.wav",
+      "duration": 6.7
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a stack of start and height pairs. For each bar, set start to the current index.",
+      "do": [
+        {
+          "heading": "Optimal: monotonic stack"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "stack, best = [], 0\nfor i, h in enumerate(heights + [0]):\n  start = i\n  while stack and stack[-1][1] > h:\n    s, sh = stack.pop()\n    best = max(best, sh * (i - s))\n    start = s\n  stack.append((start, h))\nreturn best",
+          "y": 2.5,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/4d25a504deb34e44.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "While the top is taller, pop it, measure its area, and pull our start back to its start. Adding a zero at the end flushes the stack.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7
+          ],
+          "at": 0.5
+        },
+        {
+          "focus": "c",
+          "i": 1,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/3923048e3f04084f.wav",
+      "duration": 9.175
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every bar is pushed and popped once: O of n time, O of n space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -0.7,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/efb2eb787bf8efc2.wav",
+      "duration": 5.25
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: given a matrix of zeros and ones, use this to find the largest rectangle made only of ones.",
+      "audio_path": "audio/34602c97a86912b3.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: build one histogram per row. Comment your plan... next up, the Binary Search section.",
+      "audio_path": "audio/52b74ba4261fe224.wav",
+      "duration": 6.7
+    }
+  ]
+}

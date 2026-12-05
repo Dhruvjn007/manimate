@@ -1,0 +1,111 @@
+{
+  "title": "Caching layers: browser, CDN, Redis, database",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Sale day. One product page is requested a lakh times a minute. And every time, the database rebuilds exactly the same answer.",
+      "audio_path": "audio/948e649bd503448b.wav",
+      "duration": 9.725
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "The database melts, doing the same work over and over. Caching means: remember the answer, and reuse it.",
+      "audio_path": "audio/003f8973d9e6b24f.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "l1",
+      "scene": "Layers",
+      "text": "Caches live in layers. Closest to the user: the browser cache. If the page was fetched a minute ago, it doesn't even leave the phone.",
+      "audio_path": "audio/679dba5300546a33.wav",
+      "duration": 9.425
+    },
+    {
+      "id": "l2",
+      "scene": "Layers",
+      "text": "Next, the CDN: servers in many cities that keep copies near users. Then your app's own cache, usually Redis, in memory.",
+      "speak": "Next, the C D N: servers in many cities that keep copies near users. Then your app's own cache, usually Reddis, in memory.",
+      "audio_path": "audio/f110bbaee1cadcfe.wav",
+      "duration": 9.1
+    },
+    {
+      "id": "l3",
+      "scene": "Layers",
+      "text": "And even the database caches hot data in RAM. Each layer catches some requests, so fewer travel all the way down.",
+      "audio_path": "audio/fcf9fa3276e418a8.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "c1",
+      "scene": "Headers",
+      "text": "The browser and CDN layers are controlled with HTTP headers. Cache control, max age sixty, public: anyone can reuse this for sixty seconds.",
+      "speak": "The browser and C D N layers are controlled with H T T P headers. Cache control, max age sixty, public: anyone can reuse this for sixty seconds.",
+      "audio_path": "audio/4e6942bb4a27482f.wav",
+      "duration": 12.425
+    },
+    {
+      "id": "c2",
+      "scene": "Headers",
+      "text": "After that, the browser can ask: has it changed? using an ETag. If not, the server replies 304, not modified, with no body.",
+      "speak": "After that, the browser can ask: has it changed? using an E tag. If not, the server replies three oh four, not modified, with no body.",
+      "audio_path": "audio/7e0a7dbb0604f940.wav",
+      "duration": 10.425
+    },
+    {
+      "id": "a1",
+      "scene": "Aside",
+      "text": "In your app, the most common pattern is cache aside. First, try Redis with the product's key.",
+      "speak": "In your app, the most common pattern is cache aside. First, try Reddis with the product's key.",
+      "audio_path": "audio/3d7a783145681ca3.wav",
+      "duration": 6.35
+    },
+    {
+      "id": "a2",
+      "scene": "Aside",
+      "text": "On a miss, read the database, store the result in Redis with an expiry, say five minutes, and return it. The next request is a hit.",
+      "speak": "On a miss, read the database, store the result in Reddis with an expiry, say five minutes, and return it. The next request is a hit.",
+      "audio_path": "audio/e94cf85bc8b2a865.wav",
+      "duration": 9.25
+    },
+    {
+      "id": "r1",
+      "scene": "HitRate",
+      "text": "The number to watch is hit rate. At ninety five percent, the database only sees one request in twenty.",
+      "audio_path": "audio/e8117b37a302bdb7.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "But caches can lie. The price drops for the sale, and the cache keeps serving the old price until it expires.",
+      "audio_path": "audio/1eac3a8c561a1b2a.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "And when a very hot key expires, thousands of requests miss at the same moment, and all hit the database together. That's a cache stampede.",
+      "audio_path": "audio/437469ea7c3129a6.wav",
+      "duration": 10.0
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "Never put one user's private data in a shared cache like a CDN. And don't cache things that are cheap to compute, or change every second. The cache just adds bugs.",
+      "audio_path": "audio/555ec409d5e3b1fd.wav",
+      "duration": 11.975
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: browser, CDN, app and database caches each catch traffic, cache aside is the everyday pattern, and stale data is the price. Next up: cache invalidation. Follow for part thirty four.",
+      "speak": "Recap: browser, C D N, app, and database caches each catch traffic, cache aside is the everyday pattern, and stale data is the price. Next up: cache invalidation. Follow for part thirty four.",
+      "audio_path": "audio/a9b93d2d852e3716.wav",
+      "duration": 15.025
+    }
+  ]
+}

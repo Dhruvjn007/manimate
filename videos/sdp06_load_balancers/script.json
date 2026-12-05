@@ -1,0 +1,92 @@
+{
+  "title": "Load balancers: how traffic gets split",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Midnight. The Flipkart sale goes live, and lakhs of people tap Buy in the same second. One server would melt.",
+      "audio_path": "audio/20857c410f7c60ed.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "So you run fifty servers. But how does each request know which one to go to?",
+      "audio_path": "audio/839f437433215dad.wav",
+      "duration": 5.45
+    },
+    {
+      "id": "a1",
+      "scene": "Toll",
+      "text": "Think of a toll plaza. A guard waves each car to an open booth, so no single booth gets a long queue.",
+      "audio_path": "audio/7de567f6e9796f9a.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "r1",
+      "scene": "Real",
+      "text": "A load balancer does exactly this. Every request hits it first, and it forwards the request to one of the servers behind it.",
+      "audio_path": "audio/21b53ee10e5efedb.wav",
+      "duration": 8.925
+    },
+    {
+      "id": "r2",
+      "scene": "Real",
+      "text": "Users only ever see one address. Servers behind it can be added or removed at any time.",
+      "audio_path": "audio/5ddf2cbd2319404c.wav",
+      "duration": 7.1
+    },
+    {
+      "id": "g1",
+      "scene": "Algorithms",
+      "text": "How does it choose? The simplest way is round robin: one, two, three... one, two, three.",
+      "audio_path": "audio/6e716223441aebf5.wav",
+      "duration": 6.625
+    },
+    {
+      "id": "g2",
+      "scene": "Algorithms",
+      "text": "But some requests are heavy. Least connections sends the next request to whichever server is least busy right now.",
+      "audio_path": "audio/54d5d08789fb54b2.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "g3",
+      "scene": "Algorithms",
+      "text": "And IP hash always sends the same user to the same server. Handy when a server remembers something about you.",
+      "speak": "And I P hash always sends the same user to the same server. Handy when a server remembers something about you.",
+      "audio_path": "audio/7994ec80a13c823c.wav",
+      "duration": 7.9
+    },
+    {
+      "id": "c1",
+      "scene": "Health",
+      "text": "It also runs health checks. Every few seconds, it pings each server.",
+      "audio_path": "audio/70270febf12dc22f.wav",
+      "duration": 5.15
+    },
+    {
+      "id": "c2",
+      "scene": "Health",
+      "text": "If one stops answering, it's taken out of rotation... and users never notice.",
+      "audio_path": "audio/c88d7bced09d44b2.wav",
+      "duration": 5.75
+    },
+    {
+      "id": "f1",
+      "scene": "Backup",
+      "text": "But now the load balancer is the one thing everyone depends on. So in practice you run two. If the main one dies, the backup takes over.",
+      "audio_path": "audio/630e2dd4182855dc.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: a load balancer spreads requests, picks servers with an algorithm, and skips unhealthy ones. Next up: caching, and why the second load is faster. Follow for part seven.",
+      "audio_path": "audio/1044520f6f06408a.wav",
+      "duration": 13.325
+    }
+  ]
+}

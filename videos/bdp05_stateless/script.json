@@ -1,0 +1,115 @@
+{
+  "title": "Stateless vs stateful: why HTTP forgets you",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You're booking movie tickets. You pick two seats, and the server keeps them in its memory.",
+      "audio_path": "audio/aead39b459c4ce7e.wav",
+      "duration": 5.975
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "You tap pay... but this time the load balancer sends you to a different server. It's never heard of you. Your seats are gone.",
+      "audio_path": "audio/21af32eedcc0138b.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "a1",
+      "scene": "Analogy",
+      "text": "Think of a chai stall. The owner remembers you, and knows your usual order. That's stateful. Nice, but only that one person knows.",
+      "audio_path": "audio/06401eeea65600b6.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "a2",
+      "scene": "Analogy",
+      "text": "Now a busy canteen counter. You show your token every time, and any staff member can serve you. That's stateless.",
+      "audio_path": "audio/119fc4161f0f6b81.wav",
+      "duration": 8.225
+    },
+    {
+      "id": "s1",
+      "scene": "Stateless",
+      "text": "HTTP works like the canteen. Every request must carry everything the server needs to understand it.",
+      "speak": "H T T P works like the canteen. Every request must carry everything the server needs to understand it.",
+      "audio_path": "audio/57be6db4a16322e5.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "s2",
+      "scene": "Stateless",
+      "text": "The server answers... and forgets. The next request starts from zero. That's what stateless means.",
+      "audio_path": "audio/85a17da3050b57d4.wav",
+      "duration": 7.275
+    },
+    {
+      "id": "y1",
+      "scene": "Why",
+      "text": "Why design it that way? Because then any server can answer any request. The load balancer can send you anywhere.",
+      "audio_path": "audio/668d1d36f165b33f.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "y2",
+      "scene": "Why",
+      "text": "If a server crashes, nothing is lost. And when traffic spikes, you just add more servers.",
+      "audio_path": "audio/c6d5857952a5d00e.wav",
+      "duration": 6.55
+    },
+    {
+      "id": "m1",
+      "scene": "MoveState",
+      "text": "But apps clearly remember you. The trick is that state moves out of the server. Your request carries a cookie or token that says who you are.",
+      "audio_path": "audio/8a8fd0fbfab4c018.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "m2",
+      "scene": "MoveState",
+      "text": "And your seats live in a shared store, like Redis or the database, that every server can reach. Now server B finds them instantly.",
+      "speak": "And your seats live in a shared store, like Reddis or the database, that every server can reach. Now server B finds them instantly.",
+      "audio_path": "audio/cfc557e29fa0b640.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "k1",
+      "scene": "Sticky",
+      "text": "There's a shortcut called sticky sessions: always send the same user to the same server. It works... until that server dies.",
+      "audio_path": "audio/b316a3372d8edfe1.wav",
+      "duration": 9.15
+    },
+    {
+      "id": "k2",
+      "scene": "Sticky",
+      "text": "Then everyone stuck to it loses their session at once. And one busy server can't hand its users to the idle ones.",
+      "audio_path": "audio/316369017e033548.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "Some things are stateful by nature: a live WebSocket chat, a multiplayer game server, and of course the database itself.",
+      "audio_path": "audio/5b17b11e0fe92e7e.wav",
+      "duration": 9.075
+    },
+    {
+      "id": "w2",
+      "scene": "WhenNot",
+      "text": "That's fine. Just keep that state in a few clear places, and keep your web servers forgetful.",
+      "audio_path": "audio/7fea0be690b59a12.wav",
+      "duration": 6.55
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: HTTP servers forget, each request carries who you are, and shared state lives in a store every server can reach. Next up: what makes an API RESTful. Follow for part six.",
+      "speak": "Recap: H T T P servers forget, each request carries who you are, and shared state lives in a store every server can reach. Next up: what makes an A P I restful. Follow for part six.",
+      "audio_path": "audio/abc24fede82aa6a3.wav",
+      "duration": 14.15
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Advanced RAG: chunking, reranking, hybrid search",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your basic RAG demo works on five questions. Then real students use it, and answers go wrong. Usually the model isn't the problem. Retrieval is. Here are the fixes that matter most.",
+      "audio_path": "audio/e7ccac532c9c573c.wav",
+      "duration": 13.475
+    },
+    {
+      "id": "c1",
+      "scene": "Chunking",
+      "text": "Fix one: smarter chunking. Cutting every four hundred words can split a rule in half, or tear a table apart.",
+      "audio_path": "audio/a5d12a387c77152f.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "c2",
+      "scene": "Chunking",
+      "text": "Instead, split along headings and sections, keep tables whole, and attach metadata like the document title, section and date. Another trick: search small chunks, but hand the model the bigger parent section around them.",
+      "audio_path": "audio/61a9126802551e70.wav",
+      "duration": 14.775
+    },
+    {
+      "id": "y1",
+      "scene": "Hybrid",
+      "text": "Fix two: hybrid search. Vectors understand meaning, but they're fuzzy with exact things, like a roll number, a course code, or section four point two.",
+      "audio_path": "audio/912e986dc8dec15a.wav",
+      "duration": 10.75
+    },
+    {
+      "id": "y2",
+      "scene": "Hybrid",
+      "text": "Classic keyword search, called BM25, nails exact matches. Run both, and merge the two ranked lists, often with reciprocal rank fusion.",
+      "audio_path": "audio/fd927666a8947ba5.wav",
+      "duration": 11.35
+    },
+    {
+      "id": "r1",
+      "scene": "Rerank",
+      "text": "Fix three: reranking. First retrieve fifty candidates quickly. Then a cross encoder reads the question and each chunk together, and scores how well they really match.",
+      "audio_path": "audio/a90562e68e97b7bc.wav",
+      "duration": 11.75
+    },
+    {
+      "id": "r2",
+      "scene": "Rerank",
+      "text": "It's much more accurate, but too slow to run on the whole database. So it only reorders the shortlist, and you keep the top five.",
+      "audio_path": "audio/1e4c6698bdd32bb9.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "q1",
+      "scene": "Rewrite",
+      "text": "Fix four: rewrite the query. A follow up like, and what about hostel students? means nothing alone. Have the LLM rewrite it into a full standalone question before searching.",
+      "audio_path": "audio/10a22c470d65de30.wav",
+      "duration": 11.75
+    },
+    {
+      "id": "e1",
+      "scene": "Eval",
+      "text": "And measure. Check whether the right chunk appears in the top k, and whether the answer actually sticks to the retrieved text.",
+      "audio_path": "audio/6b5917918b966dbd.wav",
+      "duration": 8.15
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Chunk by structure, combine keyword and vector search, rerank a shortlist, rewrite queries, and measure.",
+      "audio_path": "audio/bb3d393f09057f45.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why is a cross encoder too slow to run over the whole database? Comment below. Next, function calling and tool use.",
+      "audio_path": "audio/385327ffdecf6291.wav",
+      "duration": 9.775
+    }
+  ]
+}

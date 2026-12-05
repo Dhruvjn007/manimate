@@ -1,0 +1,86 @@
+{
+  "title": "Design WhatsApp",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "WhatsApp carries over a hundred billion messages a day. You hit send, and your friend sees it in under a second. How?",
+      "audio_path": "audio/0ed65888e2ea67bc.wav",
+      "duration": 8.225
+    },
+    {
+      "id": "q1",
+      "scene": "Reqs",
+      "text": "Requirements: one-on-one and group chats, instant delivery, ticks for sent, delivered and read, messages that wait if your friend is offline, and end-to-end encryption.",
+      "audio_path": "audio/8a926beef0f5085e.wav",
+      "duration": 11.85
+    },
+    {
+      "id": "c1",
+      "scene": "Connect",
+      "text": "First, the connection. Every online phone keeps a WebSocket open to a chat server, so messages can be pushed instantly, both ways.",
+      "speak": "First, the connection. Every online phone keeps a web socket open to a chat server, so messages can be pushed instantly, both ways.",
+      "audio_path": "audio/72fb2b9625d5bccd.wav",
+      "duration": 10.0
+    },
+    {
+      "id": "c2",
+      "scene": "Connect",
+      "text": "With crores of people online, there are thousands of chat servers. A fast directory remembers which server each user is connected to.",
+      "audio_path": "audio/8dc0e6585c64acaa.wav",
+      "duration": 9.6
+    },
+    {
+      "id": "f1",
+      "scene": "Flow",
+      "text": "Now you send hi to Priya. Your chat server saves the message, and you see one grey tick: sent.",
+      "audio_path": "audio/e430f7e1ae7b42e3.wav",
+      "duration": 6.45
+    },
+    {
+      "id": "f2",
+      "scene": "Flow",
+      "text": "It looks up Priya's server in the directory and forwards the message. Her phone acknowledges it, and you see two ticks: delivered.",
+      "audio_path": "audio/5651a1542232ea8b.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "f3",
+      "scene": "Flow",
+      "text": "When she opens the chat, a read receipt flows back, and the ticks turn blue.",
+      "audio_path": "audio/70921ff423104e12.wav",
+      "duration": 5.375
+    },
+    {
+      "id": "o1",
+      "scene": "Offline",
+      "text": "What if Priya is offline? The message waits in storage, and a push notification nudges her phone. When she reconnects, every pending message is delivered.",
+      "audio_path": "audio/98408336248570e9.wav",
+      "duration": 10.625
+    },
+    {
+      "id": "g1",
+      "scene": "Offline",
+      "text": "Groups: the server fans the message out to every member, one copy each. That's one reason groups have a size limit.",
+      "audio_path": "audio/9551e24b48ae7167.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "e1",
+      "scene": "Offline",
+      "text": "And with end-to-end encryption, messages are locked on your phone and unlocked only on Priya's. The servers just carry sealed envelopes.",
+      "audio_path": "audio/5207af0cfae1251f.wav",
+      "duration": 9.175
+    },
+    {
+      "id": "z1",
+      "scene": "Outro",
+      "text": "Recap: open WebSockets, a directory of who's where, stored messages for offline users, acks for ticks, and fan-out for groups. Next up: design the Instagram feed. Follow for part twenty seven.",
+      "speak": "Recap: open web sockets, a directory of who's where, stored messages for offline users, acks for ticks, and fan-out for groups. Next up: design the Instagram feed. Follow for part twenty seven.",
+      "audio_path": "audio/60ad3154256241e1.wav",
+      "duration": 14.1
+    }
+  ]
+}

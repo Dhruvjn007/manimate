@@ -1,0 +1,701 @@
+{
+  "title": "Permutations (LeetCode 46)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 46,
+    "lc": 46,
+    "title": "Permutations",
+    "topic": "Backtracking",
+    "diff": "Medium",
+    "hook": "Choose, explore, un-choose",
+    "follow": "With DUPLICATE numbers, return only\nunique permutations. (LeetCode 47)",
+    "hint": "sort, and skip a repeat unless its twin is used",
+    "next": "Combination Sum (LeetCode 39)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode forty six. Permutations.",
+      "speak": "LeetCode forty six... Permutations.",
+      "audio_path": "audio/aeb141ebfea8ca45.wav",
+      "duration": 3.5
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Same backtracking skeleton as Subsets, with one change: now order matters.",
+      "audio_path": "audio/3ac006d6a8360db9.wav",
+      "duration": 5.925
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array of distinct numbers. Return every possible ordering of them.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "y": 3.3
+        }
+      ],
+      "audio_path": "audio/0575cb5feaa34716.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "One, two, three has six orderings. In general, n factorial: n choices for the first spot, n minus one for the next, and so on.",
+      "do": [
+        {
+          "new": "bag",
+          "id": "s",
+          "name": "permutations",
+          "values": [
+            "123",
+            "132",
+            "213",
+            "231",
+            "312",
+            "321"
+          ],
+          "y": 1.9,
+          "w": 6.0,
+          "h": 0.9,
+          "at": 0.15
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "3! = 3 \u00d7 2 \u00d7 1 = 6",
+          "c": "yellow",
+          "y": 0.4,
+          "size": 36,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/a657078fad3f3dca.wav",
+      "duration": 9.925
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: fill each of the n positions with any of the n numbers, giving n to the n sequences, then throw away the ones with repeats.",
+      "do": [
+        {
+          "heading": "Brute force: generate + filter"
+        },
+        {
+          "new": "bag",
+          "id": "s",
+          "name": "all 3\u00b3 = 27 sequences",
+          "values": [
+            "111",
+            "112",
+            "113",
+            "121",
+            "122",
+            "123",
+            "\u2026"
+          ],
+          "y": 3.3,
+          "w": 6.6,
+          "h": 0.9,
+          "at": 0.4
+        },
+        {
+          "flash": "s",
+          "k": "123",
+          "c": "green",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/9258d36827e9e36a.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Most are wasted. For n equal to eight, that's sixteen million sequences to find just forty thousand permutations. O of n to the n.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u207f \u00b7 n)",
+          "space": "O(n)",
+          "y": 1.8,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/d12a8eb73165a047.wav",
+      "duration": 9.925
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Instead, only ever pick numbers that aren't used yet. At the first level, choose any of three. Then any of the two left. Then the last one.",
+      "do": [
+        {
+          "heading": "The idea: pick unused numbers"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "\u2205": [
+              0,
+              0
+            ],
+            "1": [
+              -2.4,
+              -1.1
+            ],
+            "2": [
+              0,
+              -1.1
+            ],
+            "3": [
+              2.4,
+              -1.1
+            ],
+            "12": [
+              -3.0,
+              -2.2
+            ],
+            "13": [
+              -1.8,
+              -2.2
+            ],
+            "21": [
+              -0.6,
+              -2.2
+            ],
+            "23": [
+              0.6,
+              -2.2
+            ],
+            "31": [
+              1.8,
+              -2.2
+            ],
+            "32": [
+              3.0,
+              -2.2
+            ],
+            "123": [
+              -3.0,
+              -3.3
+            ],
+            "132": [
+              -1.8,
+              -3.3
+            ],
+            "213": [
+              -0.6,
+              -3.3
+            ],
+            "231": [
+              0.6,
+              -3.3
+            ],
+            "312": [
+              1.8,
+              -3.3
+            ],
+            "321": [
+              3.0,
+              -3.3
+            ]
+          },
+          "edges": [
+            [
+              "\u2205",
+              "1"
+            ],
+            [
+              "\u2205",
+              "2"
+            ],
+            [
+              "\u2205",
+              "3"
+            ],
+            [
+              "1",
+              "12"
+            ],
+            [
+              "1",
+              "13"
+            ],
+            [
+              "2",
+              "21"
+            ],
+            [
+              "2",
+              "23"
+            ],
+            [
+              "3",
+              "31"
+            ],
+            [
+              "3",
+              "32"
+            ],
+            [
+              "12",
+              "123"
+            ],
+            [
+              "13",
+              "132"
+            ],
+            [
+              "21",
+              "213"
+            ],
+            [
+              "23",
+              "231"
+            ],
+            [
+              "31",
+              "312"
+            ],
+            [
+              "32",
+              "321"
+            ]
+          ],
+          "y": 3.9,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/9b6865cd9f6d6dbf.wav",
+      "duration": 10.0
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Each leaf is a full permutation. And after exploring a branch, we un-choose that number, so the next branch can use it.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            "123",
+            "132",
+            "213",
+            "231",
+            "312",
+            "321"
+          ],
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "choose \u2192 explore \u2192 un-choose",
+          "c": "yellow",
+          "y": -0.3,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/e1bd07332a61b158.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Choose one. Then two. Then three. Full: record one, two, three.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "\u2205": [
+              0,
+              0
+            ],
+            "1": [
+              -2.4,
+              -1.1
+            ],
+            "2": [
+              0,
+              -1.1
+            ],
+            "3": [
+              2.4,
+              -1.1
+            ],
+            "12": [
+              -3.0,
+              -2.2
+            ],
+            "13": [
+              -1.8,
+              -2.2
+            ],
+            "21": [
+              -0.6,
+              -2.2
+            ],
+            "23": [
+              0.6,
+              -2.2
+            ],
+            "31": [
+              1.8,
+              -2.2
+            ],
+            "32": [
+              3.0,
+              -2.2
+            ],
+            "123": [
+              -3.0,
+              -3.3
+            ],
+            "132": [
+              -1.8,
+              -3.3
+            ],
+            "213": [
+              -0.6,
+              -3.3
+            ],
+            "231": [
+              0.6,
+              -3.3
+            ],
+            "312": [
+              1.8,
+              -3.3
+            ],
+            "321": [
+              3.0,
+              -3.3
+            ]
+          },
+          "edges": [
+            [
+              "\u2205",
+              "1"
+            ],
+            [
+              "\u2205",
+              "2"
+            ],
+            [
+              "\u2205",
+              "3"
+            ],
+            [
+              "1",
+              "12"
+            ],
+            [
+              "1",
+              "13"
+            ],
+            [
+              "2",
+              "21"
+            ],
+            [
+              "2",
+              "23"
+            ],
+            [
+              "3",
+              "31"
+            ],
+            [
+              "3",
+              "32"
+            ],
+            [
+              "12",
+              "123"
+            ],
+            [
+              "13",
+              "132"
+            ],
+            [
+              "21",
+              "213"
+            ],
+            [
+              "23",
+              "231"
+            ],
+            [
+              "31",
+              "312"
+            ],
+            [
+              "32",
+              "321"
+            ]
+          ],
+          "y": 3.9
+        },
+        {
+          "new": "bag",
+          "id": "out",
+          "name": "result",
+          "values": [],
+          "y": -0.6,
+          "w": 6.0,
+          "h": 0.8
+        },
+        {
+          "hl": "g",
+          "i": "1",
+          "c": "yellow",
+          "at": 0.15
+        },
+        {
+          "edge": "g",
+          "e": "\u2205-1",
+          "c": "yellow"
+        },
+        {
+          "hl": "g",
+          "i": "12",
+          "c": "yellow",
+          "at": 0.35
+        },
+        {
+          "edge": "g",
+          "e": "1-12",
+          "c": "yellow"
+        },
+        {
+          "hl": "g",
+          "i": "123",
+          "c": "green",
+          "at": 0.55
+        },
+        {
+          "edge": "g",
+          "e": "12-123",
+          "c": "green"
+        },
+        {
+          "push": "out",
+          "v": "123",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/fc815b47f3c3b14e.wav",
+      "duration": 5.0
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Un-choose three, un-choose two. Now choose three, then two: one, three, two.",
+      "do": [
+        {
+          "hl": "g",
+          "i": "13",
+          "c": "yellow",
+          "at": 0.45
+        },
+        {
+          "edge": "g",
+          "e": "1-13",
+          "c": "yellow"
+        },
+        {
+          "hl": "g",
+          "i": "132",
+          "c": "green",
+          "at": 0.7
+        },
+        {
+          "edge": "g",
+          "e": "13-132",
+          "c": "green"
+        },
+        {
+          "push": "out",
+          "v": "132"
+        }
+      ],
+      "audio_path": "audio/9260173c042b4e10.wav",
+      "duration": 5.125
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Then un-choose one, and do the same starting with two, and with three. Six permutations.",
+      "do": [
+        {
+          "hl": "g",
+          "i": [
+            "2",
+            "21",
+            "23"
+          ],
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "hl": "g",
+          "i": [
+            "213",
+            "231"
+          ],
+          "c": "green"
+        },
+        {
+          "push": "out",
+          "v": "213"
+        },
+        {
+          "push": "out",
+          "v": "231"
+        },
+        {
+          "hl": "g",
+          "i": [
+            "3",
+            "31",
+            "32"
+          ],
+          "c": "yellow",
+          "at": 0.55
+        },
+        {
+          "hl": "g",
+          "i": [
+            "312",
+            "321"
+          ],
+          "c": "green"
+        },
+        {
+          "push": "out",
+          "v": "312"
+        },
+        {
+          "push": "out",
+          "v": "321"
+        }
+      ],
+      "audio_path": "audio/86e33342bf826334.wav",
+      "duration": 6.025
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a path and a used set. When the path has n numbers, record a copy.",
+      "do": [
+        {
+          "heading": "Backtracking"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "res, path, used = [], [], set()\ndef dfs():\n  if len(path) == len(nums):\n    res.append(path[:]); return\n  for x in nums:\n    if x in used: continue\n    path.append(x); used.add(x)  # choose\n    dfs()  # explore\n    path.pop(); used.remove(x)  # undo\ndfs(); return res",
+          "y": 2.5,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/056ded31668a3044.wav",
+      "duration": 6.125
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Otherwise, try each unused number: choose it, explore deeper, then un-choose it.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.55
+        },
+        {
+          "focus": "c",
+          "i": 8,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/b61e800ae0eebc97.wav",
+      "duration": 5.625
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "There are n factorial permutations, each built in O of n. Time O of n times n factorial. Space O of n, plus the output.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n \u00b7 n!)",
+          "space": "O(n) + output",
+          "y": -1.1,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/2b2353a022293632.wav",
+      "duration": 10.35
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: if the array has duplicate numbers, how do you return only the unique permutations?",
+      "audio_path": "audio/567167c1f8d9f1eb.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: sort, then skip a repeat unless its twin is already used. Comment below... next up, Combination Sum.",
+      "audio_path": "audio/8d6643525b0d4ded.wav",
+      "duration": 8.15
+    }
+  ]
+}

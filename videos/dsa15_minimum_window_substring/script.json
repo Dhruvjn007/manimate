@@ -1,0 +1,555 @@
+{
+  "title": "Minimum Window Substring (LeetCode 76)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 15,
+    "lc": 76,
+    "title": "Minimum Window Substring",
+    "topic": "Sliding Window",
+    "diff": "Hard",
+    "hook": "Expand to satisfy, shrink to optimise",
+    "follow": "s is huge but only a few characters\nare in t. Can you speed it up?",
+    "hint": "filter s down to useful positions",
+    "next": "Valid Parentheses (LeetCode 20)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode seventy six. Minimum Window Substring.",
+      "speak": "LeetCode seventy six... Minimum Window Substring.",
+      "audio_path": "audio/2537b77fc2d574b3.wav",
+      "duration": 4.075
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The hardest window problem in this section. It uses the same two moves: expand, then shrink.",
+      "audio_path": "audio/7f95b7eb2e242f81.wav",
+      "duration": 7.075
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get two strings, s and t. Find the shortest substring of s that contains every character of t, including duplicates.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "A",
+            "D",
+            "O",
+            "B",
+            "E",
+            "C",
+            "O",
+            "D",
+            "E",
+            "B",
+            "A",
+            "N",
+            "C"
+          ],
+          "y": 3.3,
+          "name": "s"
+        },
+        {
+          "new": "array",
+          "id": "t",
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "y": 2.0,
+          "name": "t",
+          "index": false,
+          "c": "yellow",
+          "at": 0.35
+        }
+      ],
+      "audio_path": "audio/c1b07baba24f1bbc.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "A D O B E C contains A, B and C, but it's six long. B A N C, near the end, is only four. That's the answer.",
+      "do": [
+        {
+          "hl": "s",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "c": "yellow",
+          "at": 0.05
+        },
+        {
+          "reset": "s",
+          "at": 0.5
+        },
+        {
+          "hl": "s",
+          "i": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "\"BANC\"  (length 4)",
+          "c": "green",
+          "y": 0.8,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/3a6267b48558d9da.wav",
+      "duration": 9.675
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: check every substring of s, and test whether it covers t with a letter count. Keep the shortest that does.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "A",
+            "D",
+            "O",
+            "B",
+            "E",
+            "C",
+            "O",
+            "D",
+            "E",
+            "B",
+            "A",
+            "N",
+            "C"
+          ],
+          "y": 3.1
+        },
+        {
+          "hl": "s",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "red",
+          "at": 0.3
+        },
+        {
+          "reset": "s",
+          "rt": 0.2
+        },
+        {
+          "hl": "s",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "c": "red",
+          "rt": 0.3
+        },
+        {
+          "reset": "s",
+          "rt": 0.2
+        },
+        {
+          "hl": "s",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "c": "green",
+          "rt": 0.3
+        }
+      ],
+      "audio_path": "audio/de2d8105ec9f1351.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "There are n squared substrings, and each check costs time. That's O of n squared or worse. Too slow for long strings.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2 \u00b7 m)",
+          "space": "O(m)",
+          "y": 1.4,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/81ce98055491b4c9.wav",
+      "duration": 8.55
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Use a window with two phases. Phase one: move R right until the window covers all of t.",
+      "do": [
+        {
+          "heading": "The idea: expand, then shrink"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "1. expand R until it covers t",
+          "c": "blue",
+          "y": 3.4,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/933dc473a98832ab.wav",
+      "duration": 6.925
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Phase two: while it still covers t, move L right to make it as small as possible, recording the best. Then expand again.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "2. shrink L while still valid",
+          "c": "green",
+          "y": 2.5,
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "t3",
+          "text": "record the shortest",
+          "c": "yellow",
+          "y": 1.6,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/d06961b445be382a.wav",
+      "duration": 8.75
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "To check coverage in O of one, count how many of t's characters are satisfied. Call it have, versus need.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "valid  \u21d4  have == need",
+          "c": "yellow",
+          "y": 0.4,
+          "size": 34,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/f17d438912335d9b.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "R expands to C at index five. Now A, B and C are all in. Valid, length six. Best so far.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  t = ABC"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            "A",
+            "D",
+            "O",
+            "B",
+            "E",
+            "C",
+            "O",
+            "D",
+            "E",
+            "B",
+            "A",
+            "N",
+            "C"
+          ],
+          "y": 3.0
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "s",
+          "i": 0,
+          "name": "L",
+          "c": "green"
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "s",
+          "i": 0,
+          "name": "R",
+          "c": "blue",
+          "side": "down"
+        },
+        {
+          "new": "eq",
+          "id": "best",
+          "text": "best = \u221e",
+          "y": 0.6,
+          "size": 34
+        },
+        {
+          "move": "r",
+          "i": 5,
+          "rt": 1.0,
+          "at": 0.2
+        },
+        {
+          "hl": "s",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "c": "green"
+        },
+        {
+          "update": "best",
+          "text": "best = ADOBEC (6)",
+          "c": "green",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/26d273d25ccae5e9.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Shrink: dropping A breaks it. So expand again. R runs to the next A at index ten, then L shrinks past D, O, B, E, to C. Length six again.",
+      "do": [
+        {
+          "reset": "s",
+          "i": 0,
+          "at": 0.1
+        },
+        {
+          "move": "l",
+          "i": 1
+        },
+        {
+          "move": "r",
+          "i": 10,
+          "rt": 1.0,
+          "at": 0.3
+        },
+        {
+          "hl": "s",
+          "i": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "c": "green"
+        },
+        {
+          "reset": "s",
+          "i": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "at": 0.6
+        },
+        {
+          "move": "l",
+          "i": 5,
+          "rt": 0.8
+        }
+      ],
+      "audio_path": "audio/8e9127f9ee91ea15.wav",
+      "duration": 11.0
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Drop C, expand R to the last C. Then shrink past O, D, E. The window is B A N C. Length four. New best!",
+      "do": [
+        {
+          "reset": "s",
+          "i": 5
+        },
+        {
+          "move": "l",
+          "i": 6
+        },
+        {
+          "move": "r",
+          "i": 12,
+          "rt": 0.7,
+          "at": 0.25
+        },
+        {
+          "hl": "s",
+          "i": [
+            11,
+            12
+          ],
+          "c": "green"
+        },
+        {
+          "reset": "s",
+          "i": [
+            6,
+            7,
+            8
+          ],
+          "at": 0.5
+        },
+        {
+          "move": "l",
+          "i": 9,
+          "rt": 0.6
+        },
+        {
+          "update": "best",
+          "text": "best = BANC (4)",
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/ec94e42508381fd3.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: count what t needs. Expand R, and when a character's count is met, increase have.",
+      "do": [
+        {
+          "heading": "Optimal: sliding window"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "need = Counter(t); win = {}\nhave, l, best = 0, 0, (inf, 0, 0)\nfor r, ch in enumerate(s):\n  win[ch] = win.get(ch, 0) + 1\n  if ch in need and win[ch] == need[ch]: have += 1\n  while have == len(need):\n    best = min(best, (r - l + 1, l, r))\n    win[s[l]] -= 1\n    if s[l] in need and win[s[l]] < need[s[l]]: have -= 1\n    l += 1",
+          "y": 2.3,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.2
+        },
+        {
+          "focus": "c",
+          "i": [
+            2,
+            3,
+            4
+          ],
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/4d3938e1ed93b58c.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "While the window is valid, record it, then drop the left character, and lower have if that breaks a requirement.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            7,
+            8,
+            9
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/9b87b6b9a9397607.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each pointer crosses s once. Time O of n plus m, and space for the counts.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n + m)",
+          "space": "O(alphabet)",
+          "y": -0.9,
+          "at": 0.35
+        }
+      ],
+      "audio_path": "audio/869acbccf9e59ed5.wav",
+      "duration": 6.125
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: if s is huge but only a few of its characters appear in t, can you make this faster in practice?",
+      "audio_path": "audio/64ee656daee5150f.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: skip the useless characters entirely. Comment your idea... next up, the Stack section, starting with Valid Parentheses.",
+      "audio_path": "audio/faae37139e8eb35d.wav",
+      "duration": 9.0
+    }
+  ]
+}

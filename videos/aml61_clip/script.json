@@ -1,0 +1,77 @@
+{
+  "title": "CLIP: connecting images and text",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Search your phone gallery for dog on a beach at sunset, and the right photo pops up, even though nobody ever tagged it. Models like CLIP make that possible.",
+      "audio_path": "audio/87390f452011e7d0.wav",
+      "duration": 11.15
+    },
+    {
+      "id": "e1",
+      "scene": "Encoders",
+      "text": "CLIP, from OpenAI in 2021, has two encoders. An image encoder turns a picture into a vector. A text encoder turns a sentence into a vector.",
+      "audio_path": "audio/7884b27d835140b4.wav",
+      "duration": 11.9
+    },
+    {
+      "id": "e2",
+      "scene": "Encoders",
+      "text": "The key: both land in the same shared space. A photo of a dog and the words a photo of a dog end up as nearby points.",
+      "audio_path": "audio/5d9071b51eae8a03.wav",
+      "duration": 9.05
+    },
+    {
+      "id": "c1",
+      "scene": "Contrastive",
+      "text": "It was trained on four hundred million image and caption pairs from the internet. Take a batch: N images and their N captions.",
+      "audio_path": "audio/4f580f53d7985f13.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "c2",
+      "scene": "Contrastive",
+      "text": "Compute the similarity of every image with every caption. The matching pairs sit on the diagonal. Training pushes the diagonal up, and everything else down. This is contrastive learning.",
+      "audio_path": "audio/17d39e9a5fa99a6a.wav",
+      "duration": 13.25
+    },
+    {
+      "id": "z1",
+      "scene": "ZeroShot",
+      "text": "Now, a party trick: classify images with zero training. Write captions like a photo of a cat, a photo of a dog, a photo of an auto rickshaw. Encode them, encode the image, and pick the closest caption.",
+      "audio_path": "audio/b6cea0fd5263ed20.wav",
+      "duration": 14.2
+    },
+    {
+      "id": "u1",
+      "scene": "Uses",
+      "text": "CLIP style models power image search, act as the text encoder inside Stable Diffusion, help with content moderation, and form the vision side of many multimodal chatbots.",
+      "audio_path": "audio/1b6268e706af54ec.wav",
+      "duration": 13.175
+    },
+    {
+      "id": "l1",
+      "scene": "Uses",
+      "text": "Limits: it picks up biases from web data, and it's weak at counting objects or understanding exact positions.",
+      "audio_path": "audio/44574a610c6672dc.wav",
+      "duration": 8.05
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Two encoders, one shared space, trained by matching images with their captions. Zero shot classification for free.",
+      "audio_path": "audio/1a2228d089fb5f5d.wav",
+      "duration": 9.825
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. How would you use CLIP to sort photos into food, selfies and documents, without training anything? Comment below. Next, multimodal LLMs.",
+      "audio_path": "audio/0c0f49543a62e56a.wav",
+      "duration": 11.575
+    }
+  ]
+}

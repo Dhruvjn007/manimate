@@ -1,0 +1,560 @@
+{
+  "title": "Valid Parentheses (LeetCode 20)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 16,
+    "lc": 20,
+    "title": "Valid Parentheses",
+    "topic": "Stack",
+    "diff": "Easy",
+    "hook": "Last opened, first closed",
+    "follow": "Only round brackets ( ) ?\nCan you do it in O(1) space?",
+    "hint": "a single counter",
+    "next": "Min Stack (LeetCode 155)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode twenty. Valid Parentheses.",
+      "speak": "LeetCode twenty... Valid Parentheses.",
+      "audio_path": "audio/61403b53cbb2c23e.wav",
+      "duration": 3.625
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to the Stack section. This problem shows exactly why stacks exist.",
+      "audio_path": "audio/495229aa03ed2791.wav",
+      "duration": 5.55
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a string made only of brackets: round, square and curly. Is it valid? Every opener must be closed by the same type, in the right order.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "{",
+            "[",
+            "(",
+            ")",
+            "]",
+            "}"
+          ],
+          "y": 3.3,
+          "index": false
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "valid",
+          "c": "green",
+          "y": 2.2,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/3f0435534ca8a945.wav",
+      "duration": 10.475
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Curly, square, round, then closing round, square, curly. Perfectly nested, so true.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            2,
+            3
+          ],
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "hl": "a",
+          "i": [
+            1,
+            4
+          ],
+          "c": "green",
+          "at": 0.55
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            5
+          ],
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/f50695a388f932fc.wav",
+      "duration": 6.325
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "But round, square, closing round, closing square is false. The round bracket closes while the square one is still open inside it.",
+      "do": [
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            "(",
+            "[",
+            ")",
+            "]"
+          ],
+          "y": 0.9,
+          "index": false
+        },
+        {
+          "hl": "b",
+          "i": [
+            1,
+            2
+          ],
+          "c": "red",
+          "at": 0.5
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "invalid: crossed pairs",
+          "c": "red",
+          "y": -0.2,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/b0f647f1510068b9.wav",
+      "duration": 9.625
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: the innermost pairs are always adjacent, like round open, round close. So repeatedly delete any adjacent matching pair.",
+      "do": [
+        {
+          "heading": "Brute force: delete pairs"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "{",
+            "[",
+            "(",
+            ")",
+            "]",
+            "}"
+          ],
+          "y": 3.2,
+          "index": false
+        },
+        {
+          "hl": "a",
+          "i": [
+            2,
+            3
+          ],
+          "c": "red",
+          "at": 0.5
+        },
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            "{",
+            "[",
+            "]",
+            "}"
+          ],
+          "y": 2.1,
+          "index": false,
+          "at": 0.75
+        },
+        {
+          "hl": "b",
+          "i": [
+            1,
+            2
+          ],
+          "c": "red"
+        }
+      ],
+      "audio_path": "audio/bd5b0e6d47532715.wav",
+      "duration": 10.5
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Keep going until nothing changes. If the string ends up empty, it was valid.",
+      "do": [
+        {
+          "new": "array",
+          "id": "c",
+          "values": [
+            "{",
+            "}"
+          ],
+          "y": 1.0,
+          "index": false
+        },
+        {
+          "hl": "c",
+          "i": [
+            0,
+            1
+          ],
+          "c": "red"
+        },
+        {
+          "new": "tag",
+          "id": "e",
+          "text": "empty  \u2192  valid",
+          "c": "green",
+          "y": 0.0,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/d03319d062bdcb6b.wav",
+      "duration": 5.975
+    },
+    {
+      "id": "b3",
+      "scene": "Brute",
+      "text": "Each round scans the string and removes just a pair. Up to n over two rounds, so O of n squared time.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(n)",
+          "y": -1.0,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/b5ff5b058f8f3482.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Notice: the bracket that closes must match the MOST RECENT unclosed opener. Last in, first out. That's a stack.",
+      "do": [
+        {
+          "heading": "The idea: a stack"
+        },
+        {
+          "new": "big",
+          "id": "q",
+          "text": "close the most recent opener",
+          "c": "green",
+          "y": 3.3,
+          "size": 38,
+          "at": 0.4
+        },
+        {
+          "new": "stack",
+          "id": "s",
+          "values": [
+            "{",
+            "[",
+            "("
+          ],
+          "y": -1.3,
+          "name": "stack",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/f65f3e59470062a2.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Like a stack of plates. You can only take the top one. Openers get pushed. A closer must match the top, which gets popped.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "opener  \u2192  push",
+          "c": "blue",
+          "y": 1.9,
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "closer  \u2192  must match top, pop",
+          "c": "yellow",
+          "y": 1.1,
+          "at": 0.65
+        },
+        {
+          "indicate": "s",
+          "i": 2,
+          "c": "yellow"
+        }
+      ],
+      "audio_path": "audio/151a78be748c2730.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Walk curly, square, round. All openers, so push, push, push.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "{",
+            "[",
+            "(",
+            ")",
+            "]",
+            "}"
+          ],
+          "y": 3.2,
+          "index": false
+        },
+        {
+          "new": "stack",
+          "id": "s",
+          "values": [],
+          "y": -1.2,
+          "name": "stack"
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "ch",
+          "side": "down"
+        },
+        {
+          "push": "s",
+          "v": "{",
+          "at": 0.35
+        },
+        {
+          "par": [
+            {
+              "move": "p",
+              "i": 1
+            },
+            {
+              "push": "s",
+              "v": "["
+            }
+          ]
+        },
+        {
+          "par": [
+            {
+              "move": "p",
+              "i": 2
+            },
+            {
+              "push": "s",
+              "v": "("
+            }
+          ]
+        }
+      ],
+      "audio_path": "audio/3494b89f51b44e42.wav",
+      "duration": 4.925
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Closing round. The top is round. Match! Pop. Closing square matches square. Pop. Closing curly matches curly. Pop.",
+      "do": [
+        {
+          "move": "p",
+          "i": 3
+        },
+        {
+          "indicate": "s",
+          "i": 2,
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "pop": "s"
+        },
+        {
+          "hl": "a",
+          "i": [
+            2,
+            3
+          ],
+          "c": "green"
+        },
+        {
+          "move": "p",
+          "i": 4,
+          "at": 0.45
+        },
+        {
+          "pop": "s"
+        },
+        {
+          "hl": "a",
+          "i": [
+            1,
+            4
+          ],
+          "c": "green"
+        },
+        {
+          "move": "p",
+          "i": 5,
+          "at": 0.75
+        },
+        {
+          "pop": "s"
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            5
+          ],
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/b30031411beb891a.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "End of string, and the stack is empty. Valid! A mismatch, or leftovers in the stack, would mean invalid.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "stack empty  \u2192  true",
+          "c": "green",
+          "y": 1.3,
+          "at": 0.2
+        },
+        {
+          "new": "text",
+          "id": "n",
+          "text": "mismatch or leftovers  \u2192  false",
+          "c": "red",
+          "y": 0.5,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/2e29882d88d91993.wav",
+      "duration": 7.65
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a map from each closer to its opener, and an empty stack.",
+      "do": [
+        {
+          "heading": "Optimal: stack"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "pairs = {')': '(', ']': '[', '}': '{'}\nstack = []\nfor ch in s:\n  if ch in pairs:\n    if not stack or stack.pop() != pairs[ch]:\n      return False\n  else:\n    stack.append(ch)\nreturn not stack",
+          "y": 2.5,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/7bd76302b50894a9.wav",
+      "duration": 5.275
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For a closer, the stack must be non-empty and its popped top must match. Openers get pushed. At the end, the stack must be empty.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7
+          ],
+          "at": 0.55
+        },
+        {
+          "focus": "c",
+          "i": 8,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/5f55a823101e59b0.wav",
+      "duration": 9.2
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "One pass: O of n time. In the worst case, all openers: O of n space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)",
+          "y": -0.9,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/907c8bed0318fdf4.wav",
+      "duration": 5.825
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: if the string has only round brackets, can you solve it in O of one space?",
+      "audio_path": "audio/8e0fe5ce013ecfcb.wav",
+      "duration": 6.125
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: you don't need a stack at all. Comment your trick... next up, Min Stack.",
+      "audio_path": "audio/2dcfbb0e52843960.wav",
+      "duration": 5.05
+    }
+  ]
+}

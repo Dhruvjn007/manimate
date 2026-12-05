@@ -1,0 +1,478 @@
+{
+  "title": "Find Median from Data Stream (LeetCode 295)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 44,
+    "lc": 295,
+    "title": "Find Median from Data Stream",
+    "topic": "Heap / Priority Queue",
+    "diff": "Hard",
+    "hook": "Two heaps, back to back",
+    "follow": "If every number is between 0 and 100,\ncan you make it even faster?",
+    "hint": "101 counting buckets",
+    "next": "Subsets (LeetCode 78)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two ninety five. Find Median from Data Stream.",
+      "speak": "LeetCode two ninety five... Find Median from Data Stream.",
+      "audio_path": "audio/05ab52fcaf47ce95.wav",
+      "duration": 4.675
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Numbers keep arriving, and you must report the middle one at any moment. Two heaps make it fast.",
+      "audio_path": "audio/f80651ee9b2efe70.wav",
+      "duration": 6.975
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Design a class with two operations. Add num adds a number from the stream. Find median returns the median of everything added so far.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tag",
+          "id": "a",
+          "text": "addNum(x)",
+          "c": "blue",
+          "y": 3.4
+        },
+        {
+          "new": "tag",
+          "id": "f",
+          "text": "findMedian()",
+          "c": "yellow",
+          "y": 2.6,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/bddbccdc5511a5c7.wav",
+      "duration": 10.525
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The median is the middle value of the sorted numbers. With an even count, it's the average of the two middle values.",
+      "do": [
+        {
+          "new": "array",
+          "id": "o",
+          "values": [
+            1,
+            2,
+            5,
+            8
+          ],
+          "y": 1.5,
+          "index": false,
+          "at": 0.2
+        },
+        {
+          "hl": "o",
+          "i": [
+            1,
+            2
+          ],
+          "c": "green",
+          "at": 0.6
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "(2 + 5) / 2 = 3.5",
+          "c": "green",
+          "y": 0.4,
+          "size": 34,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/7c05f1b1eed465b7.wav",
+      "duration": 8.275
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: keep a sorted list. Each new number is inserted in its place, shifting the others over.",
+      "do": [
+        {
+          "heading": "Brute force: sorted list"
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            1,
+            2,
+            5,
+            8
+          ],
+          "y": 3.2,
+          "index": false
+        },
+        {
+          "new": "eq",
+          "id": "i",
+          "text": "insert 4  \u2192  shift 5, 8",
+          "c": "yellow",
+          "y": 2.0,
+          "size": 32,
+          "at": 0.5
+        },
+        {
+          "new": "array",
+          "id": "s2",
+          "values": [
+            1,
+            2,
+            4,
+            5,
+            8
+          ],
+          "y": 0.9,
+          "index": false,
+          "c": "yellow",
+          "at": 0.75
+        },
+        {
+          "hl": "s2",
+          "i": 2,
+          "c": "yellow"
+        }
+      ],
+      "audio_path": "audio/dc1d108d42effaf4.wav",
+      "duration": 7.475
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Finding the median is O of one, but every insert costs O of n. With a hundred thousand numbers, that adds up.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "add O(n)",
+          "space": "O(n)",
+          "y": -0.3,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/5cb6371d52b0d35b.wav",
+      "duration": 8.275
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "We only ever need the middle. So split the numbers into a smaller half and a larger half.",
+      "do": [
+        {
+          "heading": "The idea: two heaps"
+        },
+        {
+          "new": "bag",
+          "id": "lo",
+          "name": "small (max-heap)",
+          "values": [
+            1,
+            2
+          ],
+          "y": 3.0,
+          "x": -1.8,
+          "w": 3.3,
+          "h": 1.0,
+          "at": 0.4
+        },
+        {
+          "new": "bag",
+          "id": "hi",
+          "name": "large (min-heap)",
+          "values": [
+            5,
+            8
+          ],
+          "y": 3.0,
+          "x": 1.8,
+          "w": 3.3,
+          "h": 1.0,
+          "c": "purple"
+        }
+      ],
+      "audio_path": "audio/5ce7d197dd5769d6.wav",
+      "duration": 6.325
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Keep the small half in a max-heap, so its biggest is on top. Keep the large half in a min-heap, so its smallest is on top. The median lives at those two tops.",
+      "do": [
+        {
+          "flash": "lo",
+          "k": 2,
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "flash": "hi",
+          "k": 5,
+          "c": "green",
+          "at": 0.55
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "median = from the two tops",
+          "c": "green",
+          "y": 1.3,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/5240e87687388a7b.wav",
+      "duration": 11.225
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Two rules: every small number is at most every large number, and the sizes differ by at most one.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r1",
+          "text": "max(small) \u2264 min(large)",
+          "c": "yellow",
+          "y": 0.4,
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "r2",
+          "text": "sizes differ by \u2264 1",
+          "c": "yellow",
+          "y": -0.4,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/fef91ce9a096c524.wav",
+      "duration": 7.6
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Add five: it goes to the small half. Median five. Add two: it's smaller, so five moves up to the large half. Median: two and five, three point five.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "bag",
+          "id": "lo",
+          "name": "small (max-heap)",
+          "values": [],
+          "y": 3.0,
+          "x": -1.8,
+          "w": 3.3,
+          "h": 1.0
+        },
+        {
+          "new": "bag",
+          "id": "hi",
+          "name": "large (min-heap)",
+          "values": [],
+          "y": 3.0,
+          "x": 1.8,
+          "w": 3.3,
+          "h": 1.0,
+          "c": "purple"
+        },
+        {
+          "new": "eq",
+          "id": "m",
+          "text": "median = \u2014",
+          "y": 0.8,
+          "size": 34
+        },
+        {
+          "push": "lo",
+          "v": 5,
+          "at": 0.1
+        },
+        {
+          "update": "m",
+          "text": "median = 5",
+          "c": "green"
+        },
+        {
+          "push": "lo",
+          "v": 2,
+          "at": 0.4
+        },
+        {
+          "pop": "lo",
+          "v": 5,
+          "at": 0.55
+        },
+        {
+          "push": "hi",
+          "v": 5
+        },
+        {
+          "update": "m",
+          "text": "median = (2 + 5) / 2 = 3.5",
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/38d1432f764dfb6e.wav",
+      "duration": 11.15
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Add eight: it belongs in the large half. Now the large half is bigger, so its smallest, five, moves down. Median five.",
+      "do": [
+        {
+          "push": "hi",
+          "v": 8,
+          "at": 0.25
+        },
+        {
+          "pop": "hi",
+          "v": 5,
+          "at": 0.55
+        },
+        {
+          "push": "lo",
+          "v": 5
+        },
+        {
+          "update": "m",
+          "text": "median = 5",
+          "c": "green",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/0a517e03d51ce05a.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Add one: small half, which is now too big, so five moves up again. Median: two and five, three point five.",
+      "do": [
+        {
+          "push": "lo",
+          "v": 1,
+          "at": 0.15
+        },
+        {
+          "pop": "lo",
+          "v": 5,
+          "at": 0.4
+        },
+        {
+          "push": "hi",
+          "v": 5
+        },
+        {
+          "update": "m",
+          "text": "median = (2 + 5) / 2 = 3.5",
+          "c": "green",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/507fa2c5f8e040df.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: push into the small half, then move its biggest to the large half, so the ordering rule holds.",
+      "do": [
+        {
+          "heading": "Optimal: two heaps"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def addNum(x):\n  heappush(small, -x)\n  heappush(large, -heappop(small))\n  if len(large) > len(small):\n    heappush(small, -heappop(large))\ndef findMedian():\n  if len(small) > len(large): return -small[0]\n  return (-small[0] + large[0]) / 2",
+          "y": 2.5,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/d5707298065026f3.wav",
+      "duration": 7.475
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "If the large half got bigger, move its smallest back. For the median, read one top, or average the two.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6,
+            7
+          ],
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/653bc11e97a08566.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Add num is O of log n, a few heap operations. Find median is O of one. Space O of n.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "add O(log n), find O(1)",
+          "space": "O(n)",
+          "y": -0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/51dd8fc922dc099b.wav",
+      "duration": 7.825
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: if every number is between zero and a hundred, can you make it even faster?",
+      "audio_path": "audio/6245508eb6ab7e84.wav",
+      "duration": 6.25
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: a hundred and one counting buckets. Comment your design... next up, the Backtracking section.",
+      "audio_path": "audio/f5b9f613a7f14dde.wav",
+      "duration": 6.95
+    }
+  ]
+}

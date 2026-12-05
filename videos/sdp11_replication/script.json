@@ -1,0 +1,77 @@
+{
+  "title": "Replication: keeping copies of your data",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Your whole database lives on one machine. One night, its disk dies... and every order, every user account, is gone.",
+      "audio_path": "audio/a6756e4f97b9b442.wav",
+      "duration": 8.575
+    },
+    {
+      "id": "a1",
+      "scene": "Copies",
+      "text": "Think of your important documents. You don't keep just one copy. You keep photocopies, one at home and one with your parents.",
+      "audio_path": "audio/67b982c7b8c6435e.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "r1",
+      "scene": "Leader",
+      "text": "Replication means keeping copies of your database on several machines, called replicas.",
+      "audio_path": "audio/1394a0680cf9bf0c.wav",
+      "duration": 6.55
+    },
+    {
+      "id": "r2",
+      "scene": "Leader",
+      "text": "Usually one of them is the leader. All writes go to the leader, and it sends every change to the followers.",
+      "audio_path": "audio/fbcd29c5bde8a1cb.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "r3",
+      "scene": "Leader",
+      "text": "Reads can go to any follower. Apps like Instagram read far more than they write, so followers share that load.",
+      "audio_path": "audio/64b6061dc1eb687a.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "r4",
+      "scene": "Leader",
+      "text": "And if the leader dies, a follower is promoted to be the new leader. The app keeps running.",
+      "audio_path": "audio/a6deb9f79e1ebcbf.wav",
+      "duration": 6.25
+    },
+    {
+      "id": "s1",
+      "scene": "SyncAsync",
+      "text": "But there's a choice. Synchronous replication waits until followers confirm each write. Safe, but slower.",
+      "audio_path": "audio/2b223f505dfadf2c.wav",
+      "duration": 7.5
+    },
+    {
+      "id": "s2",
+      "scene": "SyncAsync",
+      "text": "Asynchronous replication says done right away, and copies a moment later. Fast, but followers can lag behind.",
+      "audio_path": "audio/569089a21a0bd2da.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "g1",
+      "scene": "Lag",
+      "text": "That lag causes weird bugs. You post a comment, refresh... and it's missing. Your read hit a follower that hasn't caught up yet.",
+      "audio_path": "audio/c6b3d914e591a700.wav",
+      "duration": 9.45
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: replication keeps copies on several machines, for safety and faster reads. The leader takes writes, followers serve reads, and lag is the catch. Next up: sharding. Follow for part twelve.",
+      "audio_path": "audio/7fc8b9a0b088eba4.wav",
+      "duration": 14.225
+    }
+  ]
+}

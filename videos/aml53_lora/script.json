@@ -1,0 +1,84 @@
+{
+  "title": "Fine-tuning with LoRA and QLoRA",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You want a seven billion parameter model to answer in the style of your college's notices. Fully fine tuning it needs weights, gradients and optimizer states for every parameter: over a hundred gigabytes of GPU memory.",
+      "audio_path": "audio/a468a7f42cc0ee85.wav",
+      "duration": 15.0
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Most of us don't have that. LoRA makes it possible on a single GPU.",
+      "audio_path": "audio/f9e3c91de77596e7.wav",
+      "duration": 5.45
+    },
+    {
+      "id": "l1",
+      "scene": "Idea",
+      "text": "LoRA stands for low rank adaptation. Freeze the original weight matrix W completely. Don't touch it.",
+      "audio_path": "audio/71446e36aa7cea25.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "l2",
+      "scene": "Idea",
+      "text": "Instead, learn a small update made of two thin matrices, B and A, with a tiny inner size called the rank, say eight. The output becomes W x, plus B A x.",
+      "audio_path": "audio/3d2d08074b05d738.wav",
+      "duration": 12.625
+    },
+    {
+      "id": "l3",
+      "scene": "Idea",
+      "text": "For a four thousand by four thousand matrix, that's sixteen million frozen weights, but only about sixty five thousand trainable ones. Less than half a percent.",
+      "audio_path": "audio/b0a7b303230b8604.wav",
+      "duration": 11.8
+    },
+    {
+      "id": "m1",
+      "scene": "Merge",
+      "text": "After training, B times A can be added straight into W, so there's no extra slowdown. And the adapter is just a few megabytes, so you can keep one per task and swap them in.",
+      "audio_path": "audio/fa41b548120ca0a3.wav",
+      "duration": 12.85
+    },
+    {
+      "id": "q1",
+      "scene": "QLoRA",
+      "text": "QLoRA goes further. Load the frozen base model in four bit precision, shrinking it about four times, and train LoRA adapters on top. Now a seven billion model can be fine tuned on a free Colab GPU.",
+      "audio_path": "audio/0746656feb3014fc.wav",
+      "duration": 14.975
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "With Hugging Face PEFT: define a LoRA config with the rank, a scaling alpha, and which layers to adapt, like the query and value projections. Wrap the model.",
+      "audio_path": "audio/95bea51418c3a317.wav",
+      "duration": 11.55
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "Print trainable parameters, and it's a tiny fraction of the model. For QLoRA, just load the base model with a four bit config first.",
+      "audio_path": "audio/f2d9866554aeb7e7.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Freeze W, learn a low rank update B A. Tiny, mergeable, swappable. QLoRA adds a four bit base.",
+      "audio_path": "audio/9d7ea9ce3f8dd452.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why can a LoRA adapter be merged into the base weights with zero extra latency? Comment below. Next, quantization: running LLMs on your laptop.",
+      "audio_path": "audio/6e3c3d0b8f96b3ef.wav",
+      "duration": 12.475
+    }
+  ]
+}

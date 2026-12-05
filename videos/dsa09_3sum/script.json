@@ -1,0 +1,593 @@
+{
+  "title": "3Sum (LeetCode 15)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 9,
+    "lc": 15,
+    "title": "3Sum",
+    "topic": "Two Pointers",
+    "diff": "Medium",
+    "hook": "Fix one, two-pointer the rest",
+    "follow": "Can you extend this to 4Sum?\nWhat's the time then?",
+    "hint": "fix two numbers, then two pointers",
+    "next": "Container With Most Water (LeetCode 11)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode fifteen. Three Sum.",
+      "speak": "LeetCode fifteen... Three Sum.",
+      "audio_path": "audio/63ad0526358e0630.wav",
+      "duration": 2.9
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "One of the most asked medium problems, and the classic combo of sorting plus two pointers.",
+      "audio_path": "audio/d8857344004909d7.wav",
+      "duration": 6.275
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array of numbers. Find all the unique triplets that add up to zero.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            -1,
+            0,
+            1,
+            2,
+            -1,
+            -4
+          ],
+          "y": 3.3,
+          "fs": 30
+        }
+      ],
+      "audio_path": "audio/ef850842a0469f6f.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Minus one, zero and one sum to zero. So do minus one, minus one and two. Those are the two answers.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "green",
+          "at": 0.05
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "[-1, 0, 1]",
+          "c": "green",
+          "y": 2.0,
+          "at": 0.3
+        },
+        {
+          "reset": "a",
+          "at": 0.45
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            4,
+            3
+          ],
+          "c": "yellow"
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "[-1, -1, 2]",
+          "c": "yellow",
+          "y": 1.2,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/a34b30e87e8c903d.wav",
+      "duration": 7.8
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "The tricky part: no duplicate triplets. Minus one, zero, one using the other minus one is the same triplet, so it counts only once.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "no duplicate triplets!",
+          "c": "red",
+          "y": 0.1,
+          "at": 0.25
+        }
+      ],
+      "audio_path": "audio/317ddc4cf76e25ab.wav",
+      "duration": 10.025
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: three nested loops try every triplet, and a set removes the duplicates.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            -1,
+            0,
+            1,
+            2,
+            -1,
+            -4
+          ],
+          "y": 3.1,
+          "fs": 30
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 0,
+          "name": "i",
+          "at": 0.3
+        },
+        {
+          "new": "ptr",
+          "id": "j",
+          "on": "a",
+          "i": 1,
+          "name": "j",
+          "c": "blue"
+        },
+        {
+          "new": "ptr",
+          "id": "k",
+          "on": "a",
+          "i": 2,
+          "name": "k",
+          "c": "purple"
+        },
+        {
+          "move": "k",
+          "i": 3,
+          "rt": 0.3,
+          "at": 0.6
+        },
+        {
+          "move": "k",
+          "i": 4,
+          "rt": 0.3
+        },
+        {
+          "move": "k",
+          "i": 5,
+          "rt": 0.3
+        }
+      ],
+      "audio_path": "audio/74a4e67d57f5779f.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "That's n cubed triplets. For three thousand numbers, that's billions of checks. Time O of n cubed.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b3)",
+          "space": "O(n)",
+          "y": 1.4,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/63d96d76e40ee05b.wav",
+      "duration": 7.575
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "First, sort the array. Then fix one number, and the problem becomes Two Sum on the rest.",
+      "do": [
+        {
+          "heading": "The idea"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            -4,
+            -1,
+            -1,
+            0,
+            1,
+            2
+          ],
+          "y": 3.3,
+          "fs": 30,
+          "name": "sorted"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "fix a  \u2192  find b + c = \u2212a",
+          "c": "yellow",
+          "y": 2.0,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/ba5fe27b2e325236.wav",
+      "duration": 6.3
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "And in a sorted array, Two Sum is easy with two pointers. If the sum is too small, move the left pointer right. Too big, move the right pointer left.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "s",
+          "text": "sum < 0  \u2192  L moves right",
+          "c": "blue",
+          "y": 0.9,
+          "at": 0.45
+        },
+        {
+          "new": "tag",
+          "id": "b",
+          "text": "sum > 0  \u2192  R moves left",
+          "c": "purple",
+          "y": 0.1,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/045cb8519f927d0a.wav",
+      "duration": 10.45
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Sorting also makes duplicates sit side by side, so we can skip them easily.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            1,
+            2
+          ],
+          "c": "yellow",
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "d",
+          "text": "same as previous?  skip",
+          "c": "yellow",
+          "y": -0.8,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/7bfdee4c378b72f2.wav",
+      "duration": 5.825
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Fix minus four. We need the other two to add to four, but the biggest pair is one plus two. Nothing works. Move on.",
+      "do": [
+        {
+          "heading": "Sort, fix, squeeze"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            -4,
+            -1,
+            -1,
+            0,
+            1,
+            2
+          ],
+          "y": 2.9,
+          "fs": 30
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 0,
+          "name": "i",
+          "c": "yellow"
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "a",
+          "i": 1,
+          "name": "L",
+          "c": "blue",
+          "side": "down"
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "a",
+          "i": 5,
+          "name": "R",
+          "c": "purple",
+          "side": "down"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "need 4",
+          "c": "yellow",
+          "y": 0.7,
+          "size": 34,
+          "at": 0.3
+        },
+        {
+          "move": "l",
+          "i": 2,
+          "rt": 0.3,
+          "at": 0.65
+        },
+        {
+          "move": "l",
+          "i": 3,
+          "rt": 0.3
+        },
+        {
+          "move": "l",
+          "i": 4,
+          "rt": 0.3
+        }
+      ],
+      "audio_path": "audio/7164cb7efd1a16e8.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Fix minus one. L on minus one, R on two. Minus one, minus one, two. Zero! Record it.",
+      "do": [
+        {
+          "par": [
+            {
+              "move": "i",
+              "i": 1
+            },
+            {
+              "move": "l",
+              "i": 2
+            },
+            {
+              "move": "r",
+              "i": 5
+            }
+          ]
+        },
+        {
+          "update": "e",
+          "text": "-1 + -1 + 2 = 0",
+          "c": "green",
+          "at": 0.6
+        },
+        {
+          "hl": "a",
+          "i": [
+            1,
+            2,
+            5
+          ],
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r1",
+          "text": "[-1, -1, 2]",
+          "c": "green",
+          "y": -0.3
+        }
+      ],
+      "audio_path": "audio/b8c77f28090cef73.wav",
+      "duration": 7.525
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Move both pointers in. Minus one, zero, one. Zero again! Record it. The pointers cross, so we're done with this i.",
+      "do": [
+        {
+          "reset": "a"
+        },
+        {
+          "par": [
+            {
+              "move": "l",
+              "i": 3
+            },
+            {
+              "move": "r",
+              "i": 4
+            }
+          ],
+          "at": 0.1
+        },
+        {
+          "update": "e",
+          "text": "-1 + 0 + 1 = 0",
+          "c": "green",
+          "at": 0.35
+        },
+        {
+          "hl": "a",
+          "i": [
+            1,
+            3,
+            4
+          ],
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r2",
+          "text": "[-1, 0, 1]",
+          "c": "green",
+          "y": -1.0
+        }
+      ],
+      "audio_path": "audio/200dd34f58940cd2.wav",
+      "duration": 8.7
+    },
+    {
+      "id": "w4",
+      "scene": "Walk",
+      "text": "Next i is minus one again, same as before, so skip it. That's how duplicates never sneak in.",
+      "do": [
+        {
+          "reset": "a"
+        },
+        {
+          "move": "i",
+          "i": 2
+        },
+        {
+          "hl": "a",
+          "i": 2,
+          "c": "red",
+          "at": 0.3
+        },
+        {
+          "update": "e",
+          "text": "same as previous \u2192 skip",
+          "c": "red",
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/105efb3b84f556a2.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: sort. Loop i over the array, skipping a value equal to the previous one.",
+      "do": [
+        {
+          "heading": "Optimal: sort + two pointers"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "nums.sort()\nfor i in range(n):\n  if i > 0 and nums[i] == nums[i-1]: continue\n  l, r = i + 1, n - 1\n  while l < r:\n    s = nums[i] + nums[l] + nums[r]\n    if s < 0: l += 1\n    elif s > 0: r -= 1\n    else:\n      res.append([nums[i], nums[l], nums[r]])\n      l += 1\n      while l < r and nums[l] == nums[l-1]: l += 1",
+          "y": 2.2,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.15
+        },
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ],
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/4f371fb53ded79ca.wav",
+      "duration": 6.375
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Then two pointers. Too small, L moves right. Too big, R moves left. On a hit, record it, and skip duplicate values for L.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            6,
+            7
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/ab289a526680b5b6.wav",
+      "duration": 9.6
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Sorting is n log n, and for each i the pointers do one linear sweep. So time is O of n squared, with O of one extra space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(1) extra",
+          "y": -1.25,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/a6acdf9bbb45acfb.wav",
+      "duration": 10.25
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: how would you extend this to Four Sum? And what would the time complexity be?",
+      "audio_path": "audio/91b048fd834dec11.wav",
+      "duration": 5.9
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: fix two numbers instead of one. Comment your answer... next up, Container With Most Water.",
+      "audio_path": "audio/02114520a1c71f6a.wav",
+      "duration": 7.05
+    }
+  ]
+}

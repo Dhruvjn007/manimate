@@ -1,0 +1,84 @@
+{
+  "title": "GANs: generator vs discriminator animated",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "In 2019, a website showed a new face every time you refreshed it. Photorealistic people who never existed. They were made by two neural networks fighting each other.",
+      "audio_path": "audio/33eb62d0ab792333.wav",
+      "duration": 11.15
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "That's a GAN, a generative adversarial network.",
+      "audio_path": "audio/367c12b16213e536.wav",
+      "duration": 4.45
+    },
+    {
+      "id": "p1",
+      "scene": "Players",
+      "text": "Player one, the generator. It takes random noise and turns it into an image. At first, its images are blurry nonsense.",
+      "audio_path": "audio/be376708c1423edc.wav",
+      "duration": 9.0
+    },
+    {
+      "id": "p2",
+      "scene": "Players",
+      "text": "Player two, the discriminator. It looks at an image and says real or fake, as a probability.",
+      "audio_path": "audio/0cc45094dc58f12a.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "g1",
+      "scene": "Game",
+      "text": "Think of a counterfeiter printing fake notes, and a bank inspector checking them. The inspector learns to catch the fakes. The counterfeiter learns from every rejection, and prints better fakes.",
+      "audio_path": "audio/6b487c65502be758.wav",
+      "duration": 12.95
+    },
+    {
+      "id": "g2",
+      "scene": "Game",
+      "text": "Training alternates. First, train the discriminator on real images labelled real, and generated ones labelled fake. Then train the generator to make the discriminator say real.",
+      "audio_path": "audio/11df23a8ee7cbd64.wav",
+      "duration": 12.7
+    },
+    {
+      "id": "g3",
+      "scene": "Game",
+      "text": "Round after round, both get better. In the ideal end, the fakes are so good that the discriminator can only guess: fifty fifty.",
+      "audio_path": "audio/1108e266211ce7a9.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "x1",
+      "scene": "Trouble",
+      "text": "GANs are famously tricky to train. The balance can tip, and training falls apart. Or the generator finds one face that fools the judge, and makes only that. That's called mode collapse.",
+      "audio_path": "audio/f78638daa43cc68b.wav",
+      "duration": 13.85
+    },
+    {
+      "id": "u1",
+      "scene": "Uses",
+      "text": "GANs gave us StyleGAN faces, photo to painting translation, sharper upscaled images, and also deepfakes, which raise serious ethical questions. For text to image, diffusion models have now mostly taken over.",
+      "audio_path": "audio/afddd77f5ff2fc34.wav",
+      "duration": 16.55
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. A generator makes fakes, a discriminator judges them, and the competition makes both better.",
+      "audio_path": "audio/3839f592349e1552.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. If the discriminator becomes perfect too quickly, why does the generator stop learning? Comment below. Next, diffusion models.",
+      "audio_path": "audio/15e09cacdebc41f0.wav",
+      "duration": 10.1
+    }
+  ]
+}

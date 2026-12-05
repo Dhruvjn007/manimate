@@ -1,0 +1,100 @@
+{
+  "title": "ORMs: what they hide from you",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You want to show how many orders a user has. One short line: length of user dot orders. Looks harmless.",
+      "audio_path": "audio/14f83d2a0c3f71e6.wav",
+      "duration": 8.1
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "But under the hood, the ORM loads all ten thousand orders into your app's memory, builds ten thousand objects, and then counts them.",
+      "speak": "But under the hood, the O R M loads all ten thousand orders into your app's memory, builds ten thousand objects, and then counts them.",
+      "audio_path": "audio/b31a18a908bd331a.wav",
+      "duration": 9.65
+    },
+    {
+      "id": "m1",
+      "scene": "Map",
+      "text": "An ORM, an object relational mapper, lets you treat database rows as normal objects in your code.",
+      "speak": "An O R M, an object relational mapper, lets you treat database rows as normal objects in your code.",
+      "audio_path": "audio/6fe70e759cf808a6.wav",
+      "duration": 8.225
+    },
+    {
+      "id": "m2",
+      "scene": "Map",
+      "text": "It writes the SQL for you, tracks what you changed, and saves it back. Prisma, SQLAlchemy, Django, Hibernate all work this way.",
+      "speak": "It writes the sequel for you, tracks what you changed, and saves it back. Prisma, sequel alchemy, Django, Hibernate all work this way.",
+      "audio_path": "audio/efd2c2153e1b9447.wav",
+      "duration": 8.2
+    },
+    {
+      "id": "s1",
+      "scene": "Same",
+      "text": "Here's Prisma. Find many orders, where user id is forty two and status is paid, take twenty.",
+      "speak": "Here's Prisma. Find many orders, where user I D is forty two and status is paid, take twenty.",
+      "audio_path": "audio/44fc803277c44cc4.wav",
+      "duration": 7.0
+    },
+    {
+      "id": "s2",
+      "scene": "Same",
+      "text": "And here's the SQL it actually sends. Pretty much what you'd write yourself. For simple queries, ORMs do a great job.",
+      "speak": "And here's the sequel it actually sends. Pretty much what you'd write yourself. For simple queries, O R Ms do a great job.",
+      "audio_path": "audio/e1bfba148a6ea159.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "x1",
+      "scene": "Hidden",
+      "text": "The problems come from what you don't see. Select star, fetching every column when you needed two. Lazy loads that turn into N plus one.",
+      "audio_path": "audio/9cd832fc8cc70c46.wav",
+      "duration": 9.825
+    },
+    {
+      "id": "x2",
+      "scene": "Hidden",
+      "text": "Filtering and counting in app memory instead of in the database. And transactions the ORM opens and holds for you.",
+      "audio_path": "audio/5de2ba07369055e7.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "f1",
+      "scene": "Fix",
+      "text": "The fix for our count: ask the database to count. A count query becomes select count star, and only one number comes back.",
+      "speak": "The fix for our count: ask the database to count. A count query becomes select count star, and only one number comes back.",
+      "audio_path": "audio/336e3167a97b1202.wav",
+      "duration": 8.975
+    },
+    {
+      "id": "f2",
+      "scene": "Fix",
+      "text": "And turn on SQL logging in development, like echo equals true. Read what your ORM sends. It's the fastest way to learn.",
+      "speak": "And turn on sequel logging in development, like echo equals true. Read what your O R M sends. It's the fastest way to learn.",
+      "audio_path": "audio/4907b1c45b7996b7.wav",
+      "duration": 9.625
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "Use the ORM for everyday CRUD. Drop to raw SQL for reports, bulk updates, and tricky queries. Every ORM lets you do both.",
+      "speak": "Use the O R M for everyday crud. Drop to raw sequel for reports, bulk updates, and tricky queries. Every O R M lets you do both.",
+      "audio_path": "audio/87b699d3cecb3683.wav",
+      "duration": 10.725
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: ORMs write SQL for you, but hide its cost, so read the SQL they send and push work into the database. Next up: connection pooling. Follow for part twenty four.",
+      "speak": "Recap: O R Ms write sequel for you, but hide its cost, so read the sequel they send, and push work into the database. Next up: connection pooling. Follow for part twenty four.",
+      "audio_path": "audio/0aeebfdec594b467.wav",
+      "duration": 12.9
+    }
+  ]
+}

@@ -1,0 +1,563 @@
+{
+  "title": "Group Anagrams (LeetCode 49)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 4,
+    "lc": 49,
+    "title": "Group Anagrams",
+    "topic": "Arrays & Hashing",
+    "diff": "Medium",
+    "hook": "The power of a good key",
+    "follow": "Can you build the key without sorting,\nin O(k) per word?",
+    "hint": "a tuple of 26 letter counts",
+    "next": "Top K Frequent Elements (LeetCode 347)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode forty nine. Group Anagrams.",
+      "speak": "LeetCode forty nine... Group Anagrams.",
+      "audio_path": "audio/8f5cc6dfc81ecf18.wav",
+      "duration": 3.575
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Last time we checked if two words are anagrams. Now we sort a whole crowd of words into anagram families.",
+      "audio_path": "audio/2cba5b33fe459b5d.wav",
+      "duration": 7.925
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a list of strings. Group together the words that are anagrams of each other, and return the groups in any order.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "eat",
+            "tea",
+            "tan",
+            "ate",
+            "nat",
+            "bat"
+          ],
+          "y": 3.3,
+          "size": 1.05,
+          "fs": 28
+        }
+      ],
+      "audio_path": "audio/d6b3d39f9d10f8b0.wav",
+      "duration": 8.075
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Eat, tea and ate use the same letters, so they go together. Tan and nat form a pair. And bat sits alone.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            3
+          ],
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "hl": "a",
+          "i": [
+            2,
+            4
+          ],
+          "c": "yellow",
+          "at": 0.5
+        },
+        {
+          "hl": "a",
+          "i": 5,
+          "c": "blue",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/ed72c9e6255f5ab9.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "So the output is three groups.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "g1",
+          "text": "[eat, tea, ate]",
+          "c": "green",
+          "y": 1.8
+        },
+        {
+          "new": "tag",
+          "id": "g2",
+          "text": "[tan, nat]",
+          "c": "yellow",
+          "y": 1.0
+        },
+        {
+          "new": "tag",
+          "id": "g3",
+          "text": "[bat]",
+          "c": "blue",
+          "y": 0.2
+        }
+      ],
+      "audio_path": "audio/0b4aacbd8060e8af.wav",
+      "duration": 2.525
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: take each word, and compare it with every other word using the anagram check from last video.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "eat",
+            "tea",
+            "tan",
+            "ate",
+            "nat",
+            "bat"
+          ],
+          "y": 3.1,
+          "size": 1.05,
+          "fs": 28
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 0,
+          "name": "i",
+          "at": 0.3
+        },
+        {
+          "new": "ptr",
+          "id": "j",
+          "on": "a",
+          "i": 1,
+          "name": "j",
+          "side": "down",
+          "c": "blue",
+          "at": 0.5
+        },
+        {
+          "move": "j",
+          "i": 2,
+          "rt": 0.4,
+          "at": 0.65
+        },
+        {
+          "move": "j",
+          "i": 3,
+          "rt": 0.4
+        },
+        {
+          "move": "j",
+          "i": 4,
+          "rt": 0.4
+        }
+      ],
+      "audio_path": "audio/bd21ad01b659a0df.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "With n words of length k, that's n squared pairs, and each check costs k. So O of n squared times k. Way too slow for ten thousand words.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "n\u00b2 pairs \u00d7 k per check",
+          "c": "red",
+          "y": 0.7,
+          "size": 34,
+          "at": 0.25
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2 \u00b7 k)",
+          "space": "O(n\u00b7k)",
+          "y": -0.5,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/adc068bfe904091f.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Here's the key insight. Anagrams look different... but if you sort their letters, they all become the same word.",
+      "do": [
+        {
+          "heading": "The idea: a shared key"
+        },
+        {
+          "new": "array",
+          "id": "w",
+          "values": [
+            "eat",
+            "tea",
+            "ate"
+          ],
+          "y": 3.2,
+          "size": 1.1,
+          "fs": 28,
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "k",
+          "values": [
+            "aet",
+            "aet",
+            "aet"
+          ],
+          "y": 1.8,
+          "size": 1.1,
+          "fs": 28,
+          "index": false,
+          "c": "green",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/bdb5a55ec8cad872.wav",
+      "duration": 7.375
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Eat, tea and ate all sort to a e t. That sorted word is a perfect label for the whole family.",
+      "do": [
+        {
+          "hl": "k",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "green",
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "lbl",
+          "text": "sorted letters = family label",
+          "c": "green",
+          "y": 0.6,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/6b473c3c5c1500a2.wav",
+      "duration": 7.3
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Like sorting letters into post office boxes by pin code. So we use a hash map, from the sorted key to the list of words.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "m",
+          "text": "map:  key  \u2192  list of words",
+          "c": "blue",
+          "y": -0.5,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/339e33d6f6ba253e.wav",
+      "duration": 9.3
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Let's walk it. Eat sorts to a e t. New key, new group.",
+      "do": [
+        {
+          "heading": "One pass with a map"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "eat",
+            "tea",
+            "tan",
+            "ate",
+            "nat",
+            "bat"
+          ],
+          "y": 3.1,
+          "size": 1.05,
+          "fs": 28
+        },
+        {
+          "new": "map",
+          "id": "m",
+          "title": "groups",
+          "headers": [
+            "key",
+            "words"
+          ],
+          "cw": 2.5,
+          "y": 1.6
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "w",
+          "at": 0.3
+        },
+        {
+          "new": "eq",
+          "id": "key",
+          "text": "key = aet",
+          "c": "yellow",
+          "y": -1.1,
+          "size": 34
+        },
+        {
+          "put": "m",
+          "k": "aet",
+          "v": "eat",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/621564ec5babdceb.wav",
+      "duration": 4.2
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Tea, also a e t. Same box. Tan sorts to a n t, a new group.",
+      "do": [
+        {
+          "move": "p",
+          "i": 1
+        },
+        {
+          "put": "m",
+          "k": "aet",
+          "v": "eat, tea",
+          "at": 0.25
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "at": 0.5
+        },
+        {
+          "update": "key",
+          "text": "key = ant"
+        },
+        {
+          "put": "m",
+          "k": "ant",
+          "v": "tan",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/2222785185f15174.wav",
+      "duration": 5.475
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Ate joins a e t. Nat joins a n t. And bat gets its own key, a b t.",
+      "do": [
+        {
+          "par": [
+            {
+              "move": "p",
+              "i": 3
+            },
+            {
+              "update": "key",
+              "text": "key = aet"
+            }
+          ]
+        },
+        {
+          "put": "m",
+          "k": "aet",
+          "v": "eat, tea, ate",
+          "at": 0.15
+        },
+        {
+          "par": [
+            {
+              "move": "p",
+              "i": 4
+            },
+            {
+              "update": "key",
+              "text": "key = ant"
+            }
+          ],
+          "at": 0.35
+        },
+        {
+          "put": "m",
+          "k": "ant",
+          "v": "tan, nat"
+        },
+        {
+          "par": [
+            {
+              "move": "p",
+              "i": 5
+            },
+            {
+              "update": "key",
+              "text": "key = abt"
+            }
+          ],
+          "at": 0.65
+        },
+        {
+          "put": "m",
+          "k": "abt",
+          "v": "bat"
+        }
+      ],
+      "audio_path": "audio/8929734fc2d845b4.wav",
+      "duration": 5.525
+    },
+    {
+      "id": "w4",
+      "scene": "Walk",
+      "text": "Done in one pass. The answer is simply all the values of the map.",
+      "do": [
+        {
+          "flash": "m",
+          "k": "aet"
+        },
+        {
+          "flash": "m",
+          "k": "ant"
+        },
+        {
+          "flash": "m",
+          "k": "abt"
+        },
+        {
+          "update": "key",
+          "text": "return map.values()",
+          "c": "green",
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/f5684edefc90531e.wav",
+      "duration": 5.1
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "Here's the code. A map where every missing key starts as an empty list.",
+      "do": [
+        {
+          "heading": "Optimal: sorted key"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "groups = defaultdict(list)\nfor w in strs:\n  key = ''.join(sorted(w))\n  groups[key].append(w)\nreturn list(groups.values())",
+          "y": 2.9,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/b21d7060a8267a7f.wav",
+      "duration": 5.2
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "For each word, build its key by sorting its letters. Append the word to that key's list. Return all the lists.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 3,
+          "at": 0.5
+        },
+        {
+          "focus": "c",
+          "i": 4,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/71898313ac12735e.wav",
+      "duration": 7.8
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each word costs k log k to sort, so time is O of n times k log k. Space is O of n times k, to store every word in the map.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n \u00b7 k log k)",
+          "space": "O(n\u00b7k)",
+          "y": 0.2,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/603be15589c7d751.wav",
+      "duration": 10.8
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you build the key without sorting at all, in O of k time per word?",
+      "audio_path": "audio/b7a64e661468328c.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: think back to the counting trick from Valid Anagram. Comment your key below... next up, Top K Frequent Elements.",
+      "audio_path": "audio/43dc9ab3f758e82b.wav",
+      "duration": 8.45
+    }
+  ]
+}

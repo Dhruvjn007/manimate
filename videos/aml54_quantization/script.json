@@ -1,0 +1,84 @@
+{
+  "title": "Quantization: running LLMs on your laptop",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "A seven billion parameter model stored in sixteen bit numbers needs about fourteen gigabytes. Your laptop has eight. It won't even load.",
+      "audio_path": "audio/76daa491689167f9.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Squeeze each weight into four bits instead, and it shrinks to about four gigabytes, and runs right on your laptop. That's quantization.",
+      "audio_path": "audio/4a373305d686a1c0.wav",
+      "duration": 9.25
+    },
+    {
+      "id": "b1",
+      "scene": "Bits",
+      "text": "Each weight is a number. In thirty two bit float, it takes four bytes. Sixteen bit takes two. Eight bit integer takes one byte. Four bit takes half a byte.",
+      "audio_path": "audio/10c4fb1ebc2df353.wav",
+      "duration": 10.9
+    },
+    {
+      "id": "b2",
+      "scene": "Bits",
+      "text": "Memory is easy to estimate: parameters, times bits, divided by eight. Seven billion at four bits is three and a half gigabytes, plus a little overhead.",
+      "audio_path": "audio/53981c648e82711e.wav",
+      "duration": 11.425
+    },
+    {
+      "id": "s1",
+      "scene": "Snap",
+      "text": "How do you fit a weight into four bits? Four bits give only sixteen possible levels. Take a small block of weights, find their range, and snap each one to the nearest level.",
+      "audio_path": "audio/880f99c0d3db8cb4.wav",
+      "duration": 12.0
+    },
+    {
+      "id": "s2",
+      "scene": "Snap",
+      "text": "Store the tiny integers plus one scale number per block. To use a weight, multiply back by the scale. You lose a little precision, but not much meaning.",
+      "audio_path": "audio/39b94a96bb5c08c9.wav",
+      "duration": 10.6
+    },
+    {
+      "id": "q1",
+      "scene": "Quality",
+      "text": "Eight bit is almost lossless. Four bit loses a little quality, usually worth it. Below three bits, the model starts getting noticeably worse.",
+      "audio_path": "audio/2cc0f03338fad7f4.wav",
+      "duration": 10.35
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "The easiest way to try it is Ollama. One command downloads a ready made four bit model, and starts a chat.",
+      "audio_path": "audio/38a231c31cf77112.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "With llama dot cpp, you can quantize a model yourself into the GGUF format, then run it on your CPU. Other popular formats include GPTQ and AWQ for GPUs.",
+      "audio_path": "audio/ea9a7e8ed370bd8b.wav",
+      "duration": 14.175
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Fewer bits per weight means less memory and faster inference, with a small quality cost. Memory is parameters times bits over eight.",
+      "audio_path": "audio/0dc1bcf366a64b4d.wav",
+      "duration": 10.7
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Roughly how much memory does a seventy billion parameter model need at four bits? Comment below. Next, mixture of experts.",
+      "audio_path": "audio/e07237f2f237a45e.wav",
+      "duration": 10.5
+    }
+  ]
+}

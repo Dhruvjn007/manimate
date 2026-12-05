@@ -1,0 +1,532 @@
+{
+  "title": "Longest Common Subsequence (LeetCode 1143)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 68,
+    "lc": 1143,
+    "title": "Longest Common Subsequence",
+    "topic": "2D Dynamic Programming",
+    "diff": "Medium",
+    "hook": "Match: diagonal + 1. Else: max",
+    "follow": "Print the actual common\nsubsequence, not just its length.",
+    "hint": "walk back from the corner",
+    "next": "Partition Equal Subset Sum (LeetCode 416)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode eleven forty three. Longest Common Subsequence.",
+      "speak": "LeetCode eleven forty three... Longest Common Subsequence.",
+      "audio_path": "audio/2ab820b606a7d881.wav",
+      "duration": 4.675
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "The grandfather of string DP. It's behind diff tools and DNA comparison.",
+      "audio_path": "audio/a6d07b0c2102512c.wav",
+      "duration": 6.325
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get two strings. Find the length of their longest common subsequence: letters appearing in both, in the same order, not necessarily next to each other.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ],
+          "y": 3.3,
+          "name": "s1",
+          "index": false
+        },
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            "a",
+            "c",
+            "e"
+          ],
+          "y": 2.2,
+          "name": "s2",
+          "index": false,
+          "c": "purple"
+        }
+      ],
+      "audio_path": "audio/c7eb8e3029dd8e76.wav",
+      "duration": 10.825
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "A, c, e appears in both, in order. Length three.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            0,
+            2,
+            4
+          ],
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "hl": "b",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "LCS = \"ace\"  \u2192  3",
+          "c": "green",
+          "y": 1.0,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/eccbb0060b09cc91.wav",
+      "duration": 4.0
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: list every subsequence of the shorter string, two to the n of them, and check each against the other string.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "bag",
+          "id": "s",
+          "name": "subsequences of \"ace\"",
+          "values": [
+            "\u2205",
+            "a",
+            "c",
+            "e",
+            "ac",
+            "ae",
+            "ce",
+            "ace"
+          ],
+          "y": 3.3,
+          "w": 6.4,
+          "h": 0.9,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/b8903cf67104dca7.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Each check costs O of m. Total: O of two to the n times m. Exponential.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(2\u207f \u00b7 m)",
+          "space": "O(n)",
+          "y": 1.8,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/8500aa76b7cc8c3a.wav",
+      "duration": 5.9
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Let d p of i, j be the LCS of the first i letters of s1 and the first j letters of s2. Compare the last letters.",
+      "do": [
+        {
+          "heading": "The idea: a 2D table"
+        },
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "match  \u2192  dp[i\u22121][j\u22121] + 1",
+          "c": "green",
+          "y": 3.3,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/91c75c392532b30d.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "If they match, they extend the answer from the diagonal: plus one. If not, drop one letter from either string, and take the better of the two.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "no match  \u2192  max(up, left)",
+          "c": "yellow",
+          "y": 2.5,
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/bcc6b4b7deff7e7c.wav",
+      "duration": 9.6
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Row a: a matches a, so the diagonal zero plus one gives one. Across the rest of the row it stays one.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "grid",
+          "id": "g",
+          "rows": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              "",
+              "",
+              ""
+            ],
+            [
+              0,
+              "",
+              "",
+              ""
+            ],
+            [
+              0,
+              "",
+              "",
+              ""
+            ],
+            [
+              0,
+              "",
+              "",
+              ""
+            ],
+            [
+              0,
+              "",
+              "",
+              ""
+            ]
+          ],
+          "rlabels": [
+            "",
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ],
+          "clabels": [
+            "",
+            "a",
+            "c",
+            "e"
+          ],
+          "y": 1.9,
+          "size": 0.72
+        },
+        {
+          "hl": "g",
+          "i": [
+            1,
+            1
+          ],
+          "c": "green",
+          "at": 0.2
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            1
+          ],
+          "v": 1
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            2
+          ],
+          "v": 1,
+          "at": 0.65
+        },
+        {
+          "set": "g",
+          "i": [
+            1,
+            3
+          ],
+          "v": 1
+        }
+      ],
+      "audio_path": "audio/1b3856e564a0c827.wav",
+      "duration": 8.075
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Row b: no matches, it copies the max from above or left. Row c: c matches c, diagonal one plus one is two.",
+      "do": [
+        {
+          "set": "g",
+          "i": [
+            2,
+            1
+          ],
+          "v": 1,
+          "at": 0.15,
+          "rt": 0.3
+        },
+        {
+          "set": "g",
+          "i": [
+            2,
+            2
+          ],
+          "v": 1,
+          "rt": 0.3
+        },
+        {
+          "set": "g",
+          "i": [
+            2,
+            3
+          ],
+          "v": 1,
+          "rt": 0.3
+        },
+        {
+          "set": "g",
+          "i": [
+            3,
+            1
+          ],
+          "v": 1,
+          "at": 0.55,
+          "rt": 0.3
+        },
+        {
+          "hl": "g",
+          "i": [
+            3,
+            2
+          ],
+          "c": "green"
+        },
+        {
+          "set": "g",
+          "i": [
+            3,
+            2
+          ],
+          "v": 2
+        },
+        {
+          "set": "g",
+          "i": [
+            3,
+            3
+          ],
+          "v": 2,
+          "rt": 0.3
+        }
+      ],
+      "audio_path": "audio/71a8827265d12e6e.wav",
+      "duration": 8.775
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Row d copies. Row e: e matches e, diagonal two plus one is three. The bottom right corner is the answer: three.",
+      "do": [
+        {
+          "set": "g",
+          "i": [
+            4,
+            1
+          ],
+          "v": 1,
+          "at": 0.05,
+          "rt": 0.25
+        },
+        {
+          "set": "g",
+          "i": [
+            4,
+            2
+          ],
+          "v": 2,
+          "rt": 0.25
+        },
+        {
+          "set": "g",
+          "i": [
+            4,
+            3
+          ],
+          "v": 2,
+          "rt": 0.25
+        },
+        {
+          "set": "g",
+          "i": [
+            5,
+            1
+          ],
+          "v": 1,
+          "at": 0.35,
+          "rt": 0.25
+        },
+        {
+          "set": "g",
+          "i": [
+            5,
+            2
+          ],
+          "v": 2,
+          "rt": 0.25
+        },
+        {
+          "hl": "g",
+          "i": [
+            5,
+            3
+          ],
+          "c": "green",
+          "at": 0.5
+        },
+        {
+          "set": "g",
+          "i": [
+            5,
+            3
+          ],
+          "v": 3
+        }
+      ],
+      "audio_path": "audio/db89b58d38de474c.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: an m plus one by n plus one table of zeros.",
+      "do": [
+        {
+          "heading": "Optimal: 2D DP"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "dp = [[0] * (n + 1) for _ in range(m + 1)]\nfor i in range(1, m + 1):\n  for j in range(1, n + 1):\n    if s1[i-1] == s2[j-1]:\n      dp[i][j] = dp[i-1][j-1] + 1\n    else:\n      dp[i][j] = max(dp[i-1][j], dp[i][j-1])\nreturn dp[m][n]",
+          "y": 2.6,
+          "size": 22
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/dafcf651efa0c632.wav",
+      "duration": 5.0
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Fill row by row. A match takes the diagonal plus one. Otherwise, the larger of up and left.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ],
+          "at": 0.35
+        },
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ],
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/df9807223c70d1fe.wav",
+      "duration": 7.275
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of m times n. Space O of m times n, or O of n with two rolling rows.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(m \u00b7 n)",
+          "space": "O(m \u00b7 n)",
+          "y": -0.7,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/7d3580a75e98d2e4.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: print the actual common subsequence, not just its length.",
+      "audio_path": "audio/1303e13fa9fc595b.wav",
+      "duration": 4.925
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: walk back from the bottom right corner. Comment below... next up, Partition Equal Subset Sum.",
+      "audio_path": "audio/585860cddc6d3301.wav",
+      "duration": 7.5
+    }
+  ]
+}

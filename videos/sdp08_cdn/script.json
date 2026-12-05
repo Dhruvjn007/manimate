@@ -1,0 +1,93 @@
+{
+  "title": "CDNs: how Hotstar streams to crores of people",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "IPL final. Crores of people are watching on Hotstar at the same moment.",
+      "audio_path": "audio/c4e23e899ac3cdc6.wav",
+      "duration": 5.2
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "If every one of them pulled video from a single data centre in Mumbai, the pipes would choke in seconds.",
+      "audio_path": "audio/3fbadb721a712887.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "a1",
+      "scene": "Amul",
+      "text": "Think of Amul. They don't ship every packet of butter from one factory in Gujarat to your door.",
+      "audio_path": "audio/c9ad63d83e328729.wav",
+      "duration": 6.175
+    },
+    {
+      "id": "a2",
+      "scene": "Amul",
+      "text": "They stock shops in every city. You just buy it round the corner.",
+      "audio_path": "audio/380c56a9e530e2e0.wav",
+      "duration": 4.8
+    },
+    {
+      "id": "r1",
+      "scene": "Edges",
+      "text": "A CDN, or content delivery network, does this for data. It's thousands of edge servers, spread across cities.",
+      "speak": "A C D N, or content delivery network, does this for data. It's thousands of edge servers, spread across cities.",
+      "audio_path": "audio/1721178b429a9722.wav",
+      "duration": 8.4
+    },
+    {
+      "id": "r2",
+      "scene": "Edges",
+      "text": "They keep copies of videos and images close to users. A viewer in Chennai streams from a Chennai edge, not from Mumbai.",
+      "audio_path": "audio/77ad7935a9b11917.wav",
+      "duration": 8.6
+    },
+    {
+      "id": "r3",
+      "scene": "Edges",
+      "text": "Shorter distance means lower latency. And the main servers, called the origin, see only a tiny slice of the traffic.",
+      "audio_path": "audio/57dc9b517541d40f.wav",
+      "duration": 8.525
+    },
+    {
+      "id": "m1",
+      "scene": "Miss",
+      "text": "If an edge doesn't have a file yet, it fetches it from the origin once... then serves everyone nearby from its copy.",
+      "audio_path": "audio/38be836f21ae8bda.wav",
+      "duration": 8.35
+    },
+    {
+      "id": "l1",
+      "scene": "Live",
+      "text": "For live cricket, the video is cut into small chunks of a few seconds. Each chunk spreads to the edges, and your app keeps grabbing the next one.",
+      "audio_path": "audio/53cf1c2ef9a8d5fb.wav",
+      "duration": 9.75
+    },
+    {
+      "id": "l2",
+      "scene": "Live",
+      "text": "If your network slows down, the app switches to a lower quality chunk instead of buffering. That's adaptive bitrate.",
+      "audio_path": "audio/2d9c22f2ee73d917.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "n1",
+      "scene": "WhenNot",
+      "text": "CDNs are perfect for content that's the same for everyone. Personal data, like your cart or your balance, still comes from the origin.",
+      "audio_path": "audio/fbf0f6be93c5aed4.wav",
+      "duration": 9.95
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: a CDN copies content to edge servers near users, so it loads fast and the origin stays calm. That wraps up the basics. Next, part two of the series: SQL versus NoSQL. Follow for part nine.",
+      "speak": "Recap: a C D N copies content to edge servers near users, so it loads fast and the origin stays calm. That wraps up the basics. Next, part two of the series: sequel versus no sequel. Follow for part nine.",
+      "audio_path": "audio/db6bb531876a7d73.wav",
+      "duration": 16.2
+    }
+  ]
+}

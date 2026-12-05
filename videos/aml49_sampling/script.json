@@ -1,0 +1,84 @@
+{
+  "title": "Sampling: temperature, top-k, top-p",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Ask a chatbot for a tagline for a chai stall, twice, and you get two different answers. Why? Because the model doesn't output a word. It outputs probabilities, and we sample from them.",
+      "audio_path": "audio/f81f28ec73a01b42.wav",
+      "duration": 12.325
+    },
+    {
+      "id": "g1",
+      "scene": "Greedy",
+      "text": "Here are the scores for the next word. The simplest choice, greedy decoding, always picks the top one. Safe, but repetitive. It can even get stuck in loops, repeating the same phrase.",
+      "audio_path": "audio/98caa56f506b1c66.wav",
+      "duration": 12.575
+    },
+    {
+      "id": "t1",
+      "scene": "Temp",
+      "text": "Temperature controls randomness. Divide the scores by the temperature before the softmax.",
+      "audio_path": "audio/349cf41e8cd2c251.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "t2",
+      "scene": "Temp",
+      "text": "Low temperature sharpens the distribution: the top word dominates, answers are focused and predictable. High temperature flattens it: rare words get a real chance, so answers get creative, and sometimes weird.",
+      "audio_path": "audio/52555549f3c604ea.wav",
+      "duration": 14.775
+    },
+    {
+      "id": "k1",
+      "scene": "TopK",
+      "text": "Top k sampling keeps only the k most likely words, say three, throws away the rest, and samples among them. No more absurd picks from the long tail.",
+      "audio_path": "audio/f4e725825d0caeed.wav",
+      "duration": 11.575
+    },
+    {
+      "id": "p1",
+      "scene": "TopP",
+      "text": "Top p, or nucleus sampling, is smarter. Keep the smallest set of words whose probabilities add up to p, say ninety percent.",
+      "audio_path": "audio/dfbde3cf0b7b39b0.wav",
+      "duration": 9.375
+    },
+    {
+      "id": "p2",
+      "scene": "TopP",
+      "text": "When the model is confident, that might be just one or two words. When it's unsure, it might be twenty. The set adapts automatically.",
+      "audio_path": "audio/1a7b407f437ea8ed.wav",
+      "duration": 9.525
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "In code: scale by temperature, mask everything outside the top k, keep the nucleus up to top p, renormalise, and sample.",
+      "audio_path": "audio/633dd01d0c768868.wav",
+      "duration": 8.425
+    },
+    {
+      "id": "s1",
+      "scene": "Settings",
+      "text": "Typical settings: for code and facts, temperature near zero. For creative writing, around point eight, with top p of point nine.",
+      "audio_path": "audio/a3cee1e9dd69e6e2.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Greedy picks the max. Temperature sets randomness. Top k and top p trim the tail before sampling.",
+      "audio_path": "audio/9c60d570c8dc6524.wav",
+      "duration": 8.825
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. An LLM writes SQL queries for a bank's database. What temperature would you pick, and why? Comment below. Next, context windows and the KV cache.",
+      "audio_path": "audio/5673b678bc2fde95.wav",
+      "duration": 12.25
+    }
+  ]
+}

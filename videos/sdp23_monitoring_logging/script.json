@@ -1,0 +1,78 @@
+{
+  "title": "Monitoring and logging: how companies catch outages",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Saturday night. Payments start failing for one in every ten users. How long until the company even notices?",
+      "audio_path": "audio/f4769ee4ff5228a3.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Without monitoring, the first alert is a pile of angry tweets.",
+      "audio_path": "audio/da0f58e70dfdc1b6.wav",
+      "duration": 4.75
+    },
+    {
+      "id": "m1",
+      "scene": "Metrics",
+      "text": "Monitoring is your system's health dashboard. It tracks numbers over time, called metrics.",
+      "audio_path": "audio/d9ca72428f135f70.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "m2",
+      "scene": "Metrics",
+      "text": "Watch four of them: traffic, how many requests come in. Errors, how many fail. Latency, how long they take. And saturation, how full your servers are.",
+      "audio_path": "audio/6449ed18fac0d6e9.wav",
+      "duration": 10.5
+    },
+    {
+      "id": "a1",
+      "scene": "Alert",
+      "text": "Then set alerts. If errors stay above two percent for five minutes, the on-call engineer's phone rings. Even at 2 AM.",
+      "audio_path": "audio/5aede8962b4cb57b.wav",
+      "duration": 9.025
+    },
+    {
+      "id": "l1",
+      "scene": "Logs",
+      "text": "Metrics tell you something is wrong. Logs tell you what. Every service writes a line for each important event: the time, the user, and what happened.",
+      "audio_path": "audio/cc66689f3dd649ba.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "l2",
+      "scene": "Logs",
+      "text": "Logs from every server are shipped to one place, so engineers can search all of them at once.",
+      "audio_path": "audio/53b92a0b359471cf.wav",
+      "duration": 6.8
+    },
+    {
+      "id": "t1",
+      "scene": "Trace",
+      "text": "And with microservices, one request can touch ten services. Tracing tags the request with an ID, so you can follow its whole journey and see exactly which step was slow.",
+      "speak": "And with microservices, one request can touch ten services. Tracing tags the request with an I D, so you can follow its whole journey and see exactly which step was slow.",
+      "audio_path": "audio/58817b761f9e532e.wav",
+      "duration": 11.45
+    },
+    {
+      "id": "w1",
+      "scene": "Trace",
+      "text": "The goal: spot problems before users do, and find the cause in minutes, not hours.",
+      "audio_path": "audio/1b3881dac81d1ca3.wav",
+      "duration": 6.4
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: metrics show something's wrong, logs explain what, and traces show where. Alerts wake the right person. Next up: idempotency, and why a payment doesn't get charged twice. Follow for part twenty four.",
+      "audio_path": "audio/26f716a42dcc0485.wav",
+      "duration": 13.95
+    }
+  ]
+}

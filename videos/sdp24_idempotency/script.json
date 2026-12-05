@@ -1,0 +1,79 @@
+{
+  "title": "Idempotency: why a payment doesn't get charged twice",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You tap Pay. The spinner keeps spinning... the network dropped. Did it go through? You tap Pay again.",
+      "audio_path": "audio/60b05d31639b5f4d.wav",
+      "duration": 6.5
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "Without protection, you'd be charged twice. It's one of the scariest bugs in payments.",
+      "audio_path": "audio/065c0949b1ff8e52.wav",
+      "duration": 6.2
+    },
+    {
+      "id": "d1",
+      "scene": "Lift",
+      "text": "The fix is called idempotency. A fancy word for a simple idea: doing something twice has the same effect as doing it once.",
+      "audio_path": "audio/8d6a115dce2a156c.wav",
+      "duration": 8.375
+    },
+    {
+      "id": "a1",
+      "scene": "Lift",
+      "text": "Like a lift button. Press it once, the lift comes. Press it ten more times... it still comes just once.",
+      "audio_path": "audio/95c922d43ffe507d.wav",
+      "duration": 7.1
+    },
+    {
+      "id": "k1",
+      "scene": "Key",
+      "text": "Here's how payments do it. When checkout opens, the app creates a unique ID for this payment, called an idempotency key.",
+      "speak": "Here's how payments do it. When checkout opens, the app creates a unique I D for this payment, called an idempotency key.",
+      "audio_path": "audio/bb035a909db33a8f.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "k2",
+      "scene": "Key",
+      "text": "Every attempt sends the same key. The first time, the server charges you, and saves the key along with the result.",
+      "audio_path": "audio/f54a95d27232e506.wav",
+      "duration": 8.175
+    },
+    {
+      "id": "k3",
+      "scene": "Key",
+      "text": "When the same key arrives again, the server doesn't charge again. It just returns the saved result: already paid.",
+      "audio_path": "audio/26d3e4d903bbbb21.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "w1",
+      "scene": "Where",
+      "text": "Retries happen everywhere: flaky networks, timeouts, queues that deliver a message twice. Idempotency makes all of them safe.",
+      "audio_path": "audio/7d76a28f335df9fc.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "n1",
+      "scene": "Where",
+      "text": "Some actions are naturally idempotent, like setting your address. Others, like add money or place order, need a key.",
+      "audio_path": "audio/51f023a50952c2b5.wav",
+      "duration": 8.45
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: idempotency means repeating a request is harmless. Send a unique key, store it, and replay the saved result. Next, part five, the real-world designs: a URL shortener. Follow for part twenty five.",
+      "speak": "Recap: idempotency means repeating a request is harmless. Send a unique key, store it, and replay the saved result. Next, part five, the real-world designs: a U R L shortener. Follow for part twenty five.",
+      "audio_path": "audio/624871163b3c0232.wav",
+      "duration": 14.825
+    }
+  ]
+}

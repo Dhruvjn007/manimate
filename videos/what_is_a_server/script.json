@@ -1,0 +1,34 @@
+{
+  "title": "What is a server?",
+  "tts_provider": "gemini",
+  "segments": [
+    {
+      "id": "ask",
+      "scene": "Ask",
+      "text": "When you open a website, your phone is quietly asking another computer for something.",
+      "audio_path": "audio/99e611b4cc79e6b7.wav",
+      "duration": 5.0
+    },
+    {
+      "id": "answer",
+      "scene": "Ask",
+      "text": "That other computer is a server. It waits for a request, does the work, and sends back an answer.",
+      "audio_path": "audio/e18558179c394bc7.wav",
+      "duration": 6.32
+    },
+    {
+      "id": "crowd",
+      "scene": "Crowd",
+      "text": "But one server can only handle so much at once.",
+      "audio_path": "audio/3202b391cea119ee.wav",
+      "duration": 3.16
+    },
+    {
+      "id": "overload",
+      "scene": "Crowd",
+      "text": "Send it too many requests, and it slows down... or stops answering completely.",
+      "audio_path": "audio/998f9a9cfcffd427.wav",
+      "duration": 5.56
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "title": "Min Stack (LeetCode 155)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 17,
+    "lc": 155,
+    "title": "Min Stack",
+    "topic": "Stack",
+    "diff": "Medium",
+    "hook": "Remember the minimum at every level",
+    "follow": "Can you do it with ONE stack\nand O(1) extra per element?",
+    "hint": "store (value, min so far) pairs",
+    "next": "Daily Temperatures (LeetCode 739)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one fifty five. Min Stack.",
+      "speak": "LeetCode one fifty five... Min Stack.",
+      "audio_path": "audio/567974708f13de31.wav",
+      "duration": 3.525
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A design problem: build a stack that always knows its smallest element, instantly.",
+      "audio_path": "audio/0038aa8f62a913f0.wav",
+      "duration": 6.075
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Design a stack with push, pop and top, plus one extra operation: get min, which returns the smallest element in the stack.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tag",
+          "id": "o1",
+          "text": "push(x)   pop()   top()",
+          "c": "blue",
+          "y": 3.4
+        },
+        {
+          "new": "tag",
+          "id": "o2",
+          "text": "getMin()",
+          "c": "yellow",
+          "y": 2.6,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/e85534fbc9bd76d8.wav",
+      "duration": 9.175
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The catch: every operation, including get min, must run in O of one time.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "all operations O(1)",
+          "c": "red",
+          "y": 1.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/83eb70f00d006c9e.wav",
+      "duration": 6.075
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "The naive version: a normal stack, and for get min, scan every element to find the smallest.",
+      "do": [
+        {
+          "heading": "Naive: scan for the min"
+        },
+        {
+          "new": "stack",
+          "id": "s",
+          "values": [
+            5,
+            3,
+            7,
+            2
+          ],
+          "y": 0.0,
+          "name": "stack"
+        },
+        {
+          "hl": "s",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.6,
+          "rt": 0.25
+        },
+        {
+          "hl": "s",
+          "i": 1,
+          "c": "yellow",
+          "rt": 0.25
+        },
+        {
+          "hl": "s",
+          "i": 2,
+          "c": "yellow",
+          "rt": 0.25
+        },
+        {
+          "hl": "s",
+          "i": 3,
+          "c": "green",
+          "rt": 0.25
+        }
+      ],
+      "audio_path": "audio/e9ed38886b0f0832.wav",
+      "duration": 6.9
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Push and pop are O of one, but get min is O of n. And tracking just one min variable breaks too: when you pop the minimum, what's the new one?",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "getMin O(n)",
+          "space": "O(n)",
+          "y": -1.2,
+          "at": 0.3
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "pop the min \u2192 new min = ?",
+          "c": "red",
+          "y": 3.6,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/ac8f5c0eafbdfb6a.wav",
+      "duration": 10.35
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "The fix: a second stack that stores the minimum at each level. Every time we push, we also push the min so far.",
+      "do": [
+        {
+          "heading": "The idea: a min stack"
+        },
+        {
+          "new": "stack",
+          "id": "s",
+          "values": [],
+          "y": -0.8,
+          "x": -1.6,
+          "name": "stack"
+        },
+        {
+          "new": "stack",
+          "id": "m",
+          "values": [],
+          "y": -0.8,
+          "x": 1.6,
+          "name": "mins",
+          "c": "yellow",
+          "at": 0.25
+        }
+      ],
+      "audio_path": "audio/2b118c446df60038.wav",
+      "duration": 8.45
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "So the top of the min stack is always the minimum of everything below it. Popping both together keeps them in sync.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "top of mins = current min",
+          "c": "yellow",
+          "y": 3.3,
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "pop both together",
+          "c": "blue",
+          "y": 2.5,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/92f589b82d8d4257.wav",
+      "duration": 8.075
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Push five. Min so far is five. Push three. Min is three. Push seven. Min stays three.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "stack",
+          "id": "s",
+          "values": [],
+          "y": -1.0,
+          "x": -1.6,
+          "name": "stack"
+        },
+        {
+          "new": "stack",
+          "id": "m",
+          "values": [],
+          "y": -1.0,
+          "x": 1.6,
+          "name": "mins",
+          "c": "yellow"
+        },
+        {
+          "par": [
+            {
+              "push": "s",
+              "v": 5
+            },
+            {
+              "push": "m",
+              "v": 5,
+              "c": "yellow"
+            }
+          ],
+          "at": 0.1
+        },
+        {
+          "par": [
+            {
+              "push": "s",
+              "v": 3
+            },
+            {
+              "push": "m",
+              "v": 3,
+              "c": "yellow"
+            }
+          ],
+          "at": 0.4
+        },
+        {
+          "par": [
+            {
+              "push": "s",
+              "v": 7
+            },
+            {
+              "push": "m",
+              "v": 3,
+              "c": "yellow"
+            }
+          ],
+          "at": 0.72
+        }
+      ],
+      "audio_path": "audio/7bb7d9e574a33928.wav",
+      "duration": 6.625
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Push two. New min, two. Now get min just reads the top of the min stack: two. Instantly.",
+      "do": [
+        {
+          "par": [
+            {
+              "push": "s",
+              "v": 2
+            },
+            {
+              "push": "m",
+              "v": 2,
+              "c": "yellow"
+            }
+          ],
+          "at": 0.1
+        },
+        {
+          "indicate": "m",
+          "i": 3,
+          "c": "green",
+          "at": 0.6
+        },
+        {
+          "new": "tag",
+          "id": "g",
+          "text": "getMin() = 2",
+          "c": "green",
+          "y": 3.4
+        }
+      ],
+      "audio_path": "audio/9e6cc1fdfa3b8e4d.wav",
+      "duration": 6.95
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Pop. Both stacks lose their top. Now get min reads three. Correct, without any scanning.",
+      "do": [
+        {
+          "par": [
+            {
+              "pop": "s"
+            },
+            {
+              "pop": "m"
+            }
+          ],
+          "at": 0.15
+        },
+        {
+          "indicate": "m",
+          "i": 2,
+          "c": "green",
+          "at": 0.5
+        },
+        {
+          "update": "g",
+          "text": "getMin() = 3",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/b0c7a0f99337c4c4.wav",
+      "duration": 6.6
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: two lists. Push appends the value, and the smaller of the value and the current min.",
+      "do": [
+        {
+          "heading": "Optimal: two stacks"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def push(x):\n  stack.append(x)\n  m = min(x, mins[-1]) if mins else x\n  mins.append(m)\ndef pop():\n  stack.pop(); mins.pop()\ndef top(): return stack[-1]\ndef getMin(): return mins[-1]",
+          "y": 2.5,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/ed2705b214a42c65.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Pop removes from both. Top reads the main stack. Get min reads the min stack.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            4,
+            5
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.45
+        },
+        {
+          "focus": "c",
+          "i": 7,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/6f4649b07f654dd0.wav",
+      "duration": 6.3
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every operation is O of one. The price is O of n extra space for the second stack.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(1) each",
+          "space": "O(n)",
+          "y": -0.7,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/7d12fbfc28cd28d3.wav",
+      "duration": 6.725
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you do it with just one stack?",
+      "audio_path": "audio/a3c0a3c86a60414c.wav",
+      "duration": 3.325
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: store pairs. Comment your design... next up, Daily Temperatures.",
+      "audio_path": "audio/182dab23e65708c7.wav",
+      "duration": 5.25
+    }
+  ]
+}

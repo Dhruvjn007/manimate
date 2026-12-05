@@ -1,0 +1,70 @@
+{
+  "title": "Context windows and the KV cache",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Paste a whole textbook into a chatbot, and it might say: too long. Every model has a context window, the maximum number of tokens it can look at once.",
+      "audio_path": "audio/dcb5b0e4668bafbc.wav",
+      "duration": 10.975
+    },
+    {
+      "id": "w1",
+      "scene": "Window",
+      "text": "The context window holds everything: your instructions, the chat history, pasted documents, and the reply being written. Early GPT models had about two thousand tokens. Today, many models handle hundreds of thousands, some a million or more.",
+      "audio_path": "audio/f0e708c3b8205f73.wav",
+      "duration": 17.675
+    },
+    {
+      "id": "w2",
+      "scene": "Window",
+      "text": "Why not infinite? Self attention compares every token with every other token. Double the length, and the attention work roughly quadruples. Memory and cost grow fast.",
+      "audio_path": "audio/38c01ee9ea628e3c.wav",
+      "duration": 12.2
+    },
+    {
+      "id": "k1",
+      "scene": "Recompute",
+      "text": "Now, generation. The model writes one token at a time. Naively, for every new token, it would recompute the keys and values for the entire text so far. Again, and again.",
+      "audio_path": "audio/d21f0040fc9f158b.wav",
+      "duration": 13.075
+    },
+    {
+      "id": "k2",
+      "scene": "Cache",
+      "text": "But the keys and values of past tokens never change. So we store them. That's the KV cache.",
+      "audio_path": "audio/c5079ad5cd7866f6.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "k3",
+      "scene": "Cache",
+      "text": "For each new token, compute only its own query, key and value, append to the cache, and attend over the stored keys and values. Generation becomes dramatically faster.",
+      "audio_path": "audio/163e5649033b09eb.wav",
+      "duration": 12.625
+    },
+    {
+      "id": "m1",
+      "scene": "Memory",
+      "text": "The price is memory. The cache grows with every token, every layer, and every user being served. For long chats, the KV cache can take more GPU memory than the model weights themselves. Tricks like grouped query attention shrink it.",
+      "audio_path": "audio/6e77760c47233b0a.wav",
+      "duration": 16.95
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. The context window limits how much the model sees. Attention cost grows with the square of length. The KV cache trades memory for speed.",
+      "audio_path": "audio/dae9cd0c6b89432d.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why does the first token of a long reply take longer to appear than the ones after it? Comment below. Next, instruction tuning and SFT.",
+      "audio_path": "audio/2b6cf8b01baf692b.wav",
+      "duration": 11.425
+    }
+  ]
+}

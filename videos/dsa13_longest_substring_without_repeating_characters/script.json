@@ -1,0 +1,634 @@
+{
+  "title": "Longest Substring Without Repeating Characters (LeetCode 3)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 13,
+    "lc": 3,
+    "title": "Longest Substring Without Repeats",
+    "topic": "Sliding Window",
+    "diff": "Medium",
+    "hook": "Grow right, shrink left",
+    "follow": "What if at most TWO repeats\nof any character are allowed?",
+    "hint": "a count map instead of a set",
+    "next": "Longest Repeating Character Replacement (LeetCode 424)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode three. Longest Substring Without Repeating Characters.",
+      "speak": "LeetCode three... Longest Substring Without Repeating Characters.",
+      "audio_path": "audio/15e8136c63f08b8f.wav",
+      "duration": 4.95
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "This is THE sliding window problem. Master this one, and the rest of the section gets much easier.",
+      "audio_path": "audio/1536ae39015bcb5b.wav",
+      "duration": 7.1
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get a string. Find the length of the longest substring, a contiguous piece, that has no repeated characters.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "a",
+            "b",
+            "c",
+            "a",
+            "b",
+            "c",
+            "b",
+            "b"
+          ],
+          "y": 3.3,
+          "size": 0.78
+        }
+      ],
+      "audio_path": "audio/96ebe55909b22df6.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "In a b c a b c b b, the piece a b c has three different characters. Nothing longer works. So the answer is three.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "green",
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "\"abc\"  \u2192  3",
+          "c": "green",
+          "y": 1.9,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/9aa8fa94a3df1d05.wav",
+      "duration": 9.4
+    },
+    {
+      "id": "q3",
+      "scene": "Question",
+      "text": "Careful: it must be contiguous. Picking letters from all over the place doesn't count.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "substring = contiguous",
+          "c": "yellow",
+          "y": 1.0,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/5e8539e05e64a69c.wav",
+      "duration": 5.85
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: start at every index, and extend to the right until you hit a repeat, using a set to spot it.",
+      "do": [
+        {
+          "heading": "Brute force"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "a",
+            "b",
+            "c",
+            "a",
+            "b",
+            "c",
+            "b",
+            "b"
+          ],
+          "y": 3.1,
+          "size": 0.78
+        },
+        {
+          "new": "ptr",
+          "id": "i",
+          "on": "a",
+          "i": 0,
+          "name": "i",
+          "at": 0.25
+        },
+        {
+          "new": "ptr",
+          "id": "j",
+          "on": "a",
+          "i": 0,
+          "name": "j",
+          "side": "down",
+          "c": "blue"
+        },
+        {
+          "move": "j",
+          "i": 1,
+          "rt": 0.3,
+          "at": 0.55
+        },
+        {
+          "move": "j",
+          "i": 2,
+          "rt": 0.3
+        },
+        {
+          "move": "j",
+          "i": 3,
+          "rt": 0.3
+        },
+        {
+          "hl": "a",
+          "i": [
+            3
+          ],
+          "c": "red"
+        }
+      ],
+      "audio_path": "audio/514e722aa55c778b.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Then start again from the next index, throwing away everything we learned. That's O of n squared time.",
+      "do": [
+        {
+          "reset": "a"
+        },
+        {
+          "par": [
+            {
+              "move": "i",
+              "i": 1
+            },
+            {
+              "move": "j",
+              "i": 1
+            }
+          ],
+          "at": 0.2
+        },
+        {
+          "move": "j",
+          "i": 2,
+          "rt": 0.3
+        },
+        {
+          "move": "j",
+          "i": 3,
+          "rt": 0.3
+        },
+        {
+          "move": "j",
+          "i": 4,
+          "rt": 0.3
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2)",
+          "space": "O(k)",
+          "y": 0.9,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/9fdb425792671b0f.wav",
+      "duration": 7.35
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "The waste is restarting. Instead, keep a window, from L to R, that never contains a repeat.",
+      "do": [
+        {
+          "heading": "The idea: a sliding window"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "a",
+            "b",
+            "c",
+            "a",
+            "b",
+            "c",
+            "b",
+            "b"
+          ],
+          "y": 3.1,
+          "size": 0.78
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "a",
+          "i": 0,
+          "name": "L",
+          "c": "green",
+          "at": 0.45
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "a",
+          "i": 2,
+          "name": "R",
+          "side": "down",
+          "c": "blue"
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/d9aa04fc0e9f699d.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Grow the window by moving R. If the new character is already inside, shrink from the left until it's gone. Like a caterpillar crawling forward.",
+      "do": [
+        {
+          "move": "r",
+          "i": 3,
+          "at": 0.15
+        },
+        {
+          "hl": "a",
+          "i": 3,
+          "c": "red"
+        },
+        {
+          "reset": "a",
+          "i": 0,
+          "at": 0.5
+        },
+        {
+          "move": "l",
+          "i": 1
+        },
+        {
+          "hl": "a",
+          "i": 3,
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "grow right \u00b7 shrink left",
+          "c": "yellow",
+          "y": 1.2,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/12e4211867912646.wav",
+      "duration": 10.15
+    },
+    {
+      "id": "o3",
+      "scene": "OptimalIdea",
+      "text": "Better still, remember the last index of every character. Then L can jump straight past the old copy.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "last[ch]  \u2192  jump L",
+          "c": "blue",
+          "y": 0.3,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/4aff95b712d6aded.wav",
+      "duration": 7.775
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "R walks: a, b, c. No repeats. Window length three, best is three.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            "a",
+            "b",
+            "c",
+            "a",
+            "b",
+            "c",
+            "b",
+            "b"
+          ],
+          "y": 3.1,
+          "size": 0.78
+        },
+        {
+          "new": "ptr",
+          "id": "l",
+          "on": "a",
+          "i": 0,
+          "name": "L",
+          "c": "green"
+        },
+        {
+          "new": "ptr",
+          "id": "r",
+          "on": "a",
+          "i": 0,
+          "name": "R",
+          "side": "down",
+          "c": "blue"
+        },
+        {
+          "new": "map",
+          "id": "m",
+          "title": "last",
+          "headers": [
+            "ch",
+            "idx"
+          ],
+          "y": 1.3,
+          "x": -1.9,
+          "cw": 1.0
+        },
+        {
+          "new": "eq",
+          "id": "best",
+          "text": "best = 1",
+          "y": 0.6,
+          "x": 1.7,
+          "size": 32
+        },
+        {
+          "put": "m",
+          "k": "a",
+          "v": 0,
+          "at": 0.3
+        },
+        {
+          "par": [
+            {
+              "move": "r",
+              "i": 1
+            },
+            {
+              "put": "m",
+              "k": "b",
+              "v": 1
+            }
+          ]
+        },
+        {
+          "par": [
+            {
+              "move": "r",
+              "i": 2
+            },
+            {
+              "put": "m",
+              "k": "c",
+              "v": 2
+            }
+          ]
+        },
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "green"
+        },
+        {
+          "update": "best",
+          "text": "best = 3",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/995d7f6dadf13d74.wav",
+      "duration": 5.45
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Next is a, last seen at index zero, inside the window. So L jumps to one. Window b c a, still three.",
+      "do": [
+        {
+          "move": "r",
+          "i": 3
+        },
+        {
+          "flash": "m",
+          "k": "a",
+          "c": "red",
+          "at": 0.3
+        },
+        {
+          "reset": "a",
+          "i": 0,
+          "at": 0.55
+        },
+        {
+          "move": "l",
+          "i": 1
+        },
+        {
+          "hl": "a",
+          "i": 3,
+          "c": "green"
+        },
+        {
+          "put": "m",
+          "k": "a",
+          "v": 3
+        }
+      ],
+      "audio_path": "audio/1d71e606eb81b418.wav",
+      "duration": 8.2
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "The same happens for b and for c. The window slides along, but never beats three. Answer: three.",
+      "do": [
+        {
+          "move": "r",
+          "i": 4
+        },
+        {
+          "reset": "a",
+          "i": 1
+        },
+        {
+          "move": "l",
+          "i": 2
+        },
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "green"
+        },
+        {
+          "put": "m",
+          "k": "b",
+          "v": 4
+        },
+        {
+          "move": "r",
+          "i": 5,
+          "at": 0.35
+        },
+        {
+          "reset": "a",
+          "i": 2
+        },
+        {
+          "move": "l",
+          "i": 3
+        },
+        {
+          "hl": "a",
+          "i": 5,
+          "c": "green"
+        },
+        {
+          "put": "m",
+          "k": "c",
+          "v": 5
+        },
+        {
+          "indicate": "best",
+          "c": "green",
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/4f8a9d65577cbdff.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a map of last positions, and L starting at zero. R walks the string.",
+      "do": [
+        {
+          "heading": "Optimal: sliding window"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "last = {}\nl = best = 0\nfor r, ch in enumerate(s):\n  if ch in last and last[ch] >= l:\n    l = last[ch] + 1\n  last[ch] = r\n  best = max(best, r - l + 1)\nreturn best",
+          "y": 2.6,
+          "size": 23
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": 2,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/56f325043a2859ab.wav",
+      "duration": 6.325
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "If this character was last seen inside the window, jump L past it. Record its new position, and update the best length.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 5,
+          "at": 0.55
+        },
+        {
+          "focus": "c",
+          "i": 6,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/e48028fc921cc4a9.wav",
+      "duration": 8.85
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "R moves n times and L only moves forward. Time O of n. Space is the size of the alphabet.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(alphabet)",
+          "y": -0.4,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/98537286f4ac0e54.wav",
+      "duration": 7.75
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if each character may appear at most twice in the substring?",
+      "audio_path": "audio/59087e54eabee0c3.wav",
+      "duration": 4.925
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: swap the set for a count map. Comment your solution... next up, Longest Repeating Character Replacement.",
+      "audio_path": "audio/4673b897e99cf073.wav",
+      "duration": 7.95
+    }
+  ]
+}

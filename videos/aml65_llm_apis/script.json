@@ -1,0 +1,84 @@
+{
+  "title": "Calling LLM APIs and structured outputs",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You want an app that reads thousands of food delivery reviews and pulls out the dish, the rating, and the complaints. You can't paste them into a chat window one by one. You call the model from code, through an API.",
+      "audio_path": "audio/5e8230d65c266fb1.wav",
+      "duration": 14.525
+    },
+    {
+      "id": "a1",
+      "scene": "Request",
+      "text": "An API call is a web request. You send your API key, the model name, a list of messages, and settings like max tokens and temperature.",
+      "audio_path": "audio/0f1d3446d435a5c8.wav",
+      "duration": 10.775
+    },
+    {
+      "id": "a2",
+      "scene": "Request",
+      "text": "You get back the generated text, plus how many tokens went in and came out. You pay per million tokens, so count them.",
+      "audio_path": "audio/0636b1620498ebd3.wav",
+      "duration": 8.15
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "With the Anthropic Python SDK, create a client. It reads your API key from an environment variable. Never hard code keys.",
+      "audio_path": "audio/a6c1e4fad6a7fad3.wav",
+      "duration": 9.95
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "Call messages dot create with the model, max tokens, and your messages. Then print the text of the reply.",
+      "audio_path": "audio/f72ae0f0efaccd7c.wav",
+      "duration": 7.675
+    },
+    {
+      "id": "s1",
+      "scene": "Structured",
+      "text": "But free text is hard for code to use. You want structured output: JSON with exact fields.",
+      "audio_path": "audio/514bbaa668c7a817.wav",
+      "duration": 7.625
+    },
+    {
+      "id": "s2",
+      "scene": "Structured",
+      "text": "You can ask for JSON in the prompt, which mostly works. More reliable: provide a JSON schema through tool definitions or a structured output mode, so the model must fill those exact fields.",
+      "audio_path": "audio/2a0c92bcec814714.wav",
+      "duration": 14.4
+    },
+    {
+      "id": "p1",
+      "scene": "Pydantic",
+      "text": "Either way, validate it. Define a Pydantic model with the fields and types, and parse the response. If it doesn't match, you catch the error instead of storing garbage.",
+      "audio_path": "audio/dcf87871944b45f8.wav",
+      "duration": 10.975
+    },
+    {
+      "id": "r1",
+      "scene": "Robust",
+      "text": "Production tips: retry with backoff when you hit rate limits, set timeouts, stream the output so users see text appear immediately, and log token usage to watch the bill.",
+      "audio_path": "audio/bc9a50197381fa51.wav",
+      "duration": 12.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Call the API from code, keep keys in environment variables, ask for structured output, validate it, and handle errors.",
+      "audio_path": "audio/ff5faa9c4dcd8432.wav",
+      "duration": 9.85
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why validate the model's JSON even when you asked it for JSON? Comment below. Next, vector databases and semantic search.",
+      "audio_path": "audio/7580af8b5b99d189.wav",
+      "duration": 11.075
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "title": "Number of 1 Bits (LeetCode 191)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 77,
+    "lc": 191,
+    "title": "Number of 1 Bits",
+    "topic": "Bit Manipulation",
+    "diff": "Easy",
+    "hook": "n & (n \u2212 1) drops the lowest 1",
+    "follow": "Check if a number is a power of\ntwo in one line. (LeetCode 231)",
+    "hint": "n > 0 and n & (n\u22121) == 0",
+    "next": "Counting Bits (LeetCode 338)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one ninety one. Number of One Bits.",
+      "speak": "LeetCode one ninety one... Number of One Bits.",
+      "audio_path": "audio/62c5fe346e6bb47e.wav",
+      "duration": 3.95
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Counting set bits, and a trick that jumps straight from one set bit to the next.",
+      "audio_path": "audio/0764d97f702333bd.wav",
+      "duration": 5.375
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Given a positive integer, return how many ones are in its binary form. This is also called the Hamming weight.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "eq",
+          "id": "n",
+          "text": "n = 44",
+          "c": "yellow",
+          "y": 3.4,
+          "size": 40
+        },
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "y": 2.2,
+          "index": false,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/1114ff392237760e.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Forty four is one zero one one zero zero in binary. Three ones. The answer is three.",
+      "do": [
+        {
+          "hl": "b",
+          "i": [
+            0,
+            2,
+            3
+          ],
+          "c": "green",
+          "at": 0.45
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "answer = 3",
+          "c": "green",
+          "y": 1.0,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/7cf210930d42d9b1.wav",
+      "duration": 6.925
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Simple approach: check the lowest bit with n AND one, add it to the count, then shift n right by one. Repeat until n is zero.",
+      "do": [
+        {
+          "heading": "Approach 1: check every bit"
+        },
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "y": 3.2,
+          "index": false
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "b",
+          "i": 5,
+          "name": "& 1",
+          "side": "down",
+          "at": 0.3
+        },
+        {
+          "move": "p",
+          "i": 4,
+          "rt": 0.3,
+          "at": 0.6
+        },
+        {
+          "move": "p",
+          "i": 3,
+          "rt": 0.3
+        },
+        {
+          "hl": "b",
+          "i": 3,
+          "c": "green"
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "rt": 0.3
+        },
+        {
+          "hl": "b",
+          "i": 2,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/ba7034cfbc03d877.wav",
+      "duration": 9.45
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "It loops once per bit, thirty two times for a thirty two bit number, even if only one bit is set.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(32)",
+          "space": "O(1)",
+          "y": 1.2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/4da81f27acaf3a87.wav",
+      "duration": 7.275
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Here's the trick. Subtracting one from n flips the lowest one bit to zero, and every zero below it to one.",
+      "do": [
+        {
+          "heading": "The idea: n & (n \u2212 1)"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "y": 3.3,
+          "index": false,
+          "name": "n"
+        },
+        {
+          "new": "array",
+          "id": "c",
+          "values": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "y": 2.3,
+          "index": false,
+          "name": "n\u22121",
+          "c": "purple",
+          "at": 0.4
+        },
+        {
+          "hl": "c",
+          "i": [
+            3,
+            4,
+            5
+          ],
+          "c": "yellow",
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/323bf2aacc301022.wav",
+      "duration": 8.0
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "So n AND n minus one keeps everything except that lowest one bit. Each step removes exactly one set bit. We loop only as many times as there are ones.",
+      "do": [
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "y": 1.2,
+          "index": false,
+          "name": "AND",
+          "c": "green",
+          "at": 0.25
+        },
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "removes the lowest 1, nothing else",
+          "c": "green",
+          "y": 0.0,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/f8cd87e1aa0c0eb1.wav",
+      "duration": 11.6
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Forty four AND forty three is forty. Count one. Forty AND thirty nine is thirty two. Count two.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "y": 3.2,
+          "index": false,
+          "name": "n"
+        },
+        {
+          "new": "eq",
+          "id": "c",
+          "text": "count = 0",
+          "y": 1.8,
+          "size": 34
+        },
+        {
+          "set": "a",
+          "i": 3,
+          "v": 0,
+          "at": 0.3
+        },
+        {
+          "hl": "a",
+          "i": 3,
+          "c": "red"
+        },
+        {
+          "update": "c",
+          "text": "count = 1",
+          "c": "green"
+        },
+        {
+          "set": "a",
+          "i": 2,
+          "v": 0,
+          "at": 0.75
+        },
+        {
+          "hl": "a",
+          "i": 2,
+          "c": "red"
+        },
+        {
+          "update": "c",
+          "text": "count = 2",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/48458fb0e1fdac07.wav",
+      "duration": 7.7
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Thirty two AND thirty one is zero. Count three. n is zero, so we stop after just three steps.",
+      "do": [
+        {
+          "set": "a",
+          "i": 0,
+          "v": 0,
+          "at": 0.3
+        },
+        {
+          "hl": "a",
+          "i": 0,
+          "c": "red"
+        },
+        {
+          "update": "c",
+          "text": "count = 3",
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "3 loops, not 32",
+          "c": "green",
+          "y": 0.7,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/23c342f67cb7a0c9.wav",
+      "duration": 7.55
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "The code: while n isn't zero, clear its lowest set bit and count.",
+      "do": [
+        {
+          "heading": "Optimal: Brian Kernighan's trick"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "count = 0\nwhile n:\n  n &= n - 1\n  count += 1\nreturn count",
+          "y": 2.8,
+          "size": 28
+        },
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2,
+            3
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/3345e6ba59b8ba49.wav",
+      "duration": 5.05
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Return the count.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 4
+        }
+      ],
+      "audio_path": "audio/0d4439935f699127.wav",
+      "duration": 1.925
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of the number of set bits, at most thirty two. Space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(set bits)",
+          "space": "O(1)",
+          "y": 0.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/affb9c10b0d6151d.wav",
+      "duration": 5.6
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: using this trick, check if a number is a power of two in one line.",
+      "audio_path": "audio/7d7e58615d8d15a4.wav",
+      "duration": 5.65
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: a power of two has exactly one set bit. Comment the one-liner... next up, Counting Bits, the final video.",
+      "audio_path": "audio/58294e87801f4876.wav",
+      "duration": 8.375
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Famous CNNs: LeNet to AlexNet to VGG to ResNet",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "In 2012, in the ImageNet competition, one network cut the error rate from twenty six percent to sixteen. Overnight, everyone switched to deep learning. Here's the family tree.",
+      "audio_path": "audio/494dca0e771ab32e.wav",
+      "duration": 13.1
+    },
+    {
+      "id": "l1",
+      "scene": "LeNet",
+      "text": "1998: LeNet five, by Yann LeCun. Two convolution layers and three dense layers, about sixty thousand weights. Banks used it to read handwritten digits on cheques.",
+      "audio_path": "audio/b259fa8cfe9ab701.wav",
+      "duration": 12.075
+    },
+    {
+      "id": "a1",
+      "scene": "AlexNet",
+      "text": "2012: AlexNet. Eight layers and sixty million weights. It used ReLU, dropout, and two gaming GPUs. It won ImageNet by a huge margin, and kicked off the deep learning boom.",
+      "audio_path": "audio/4e1b9c6c4e06b319.wav",
+      "duration": 14.05
+    },
+    {
+      "id": "v1",
+      "scene": "VGG",
+      "text": "2014: VGG. One simple rule: use only tiny three by three convolutions, and stack lots of them. Sixteen to nineteen layers deep. Clean and powerful, but heavy: a hundred thirty eight million weights.",
+      "audio_path": "audio/9487f59a9463ac31.wav",
+      "duration": 15.925
+    },
+    {
+      "id": "p1",
+      "scene": "Problem",
+      "text": "So, deeper is better? Not quite. Researchers found a fifty six layer network did worse than a twenty layer one, even on the training data. Not overfitting. The deep one simply couldn't be trained well.",
+      "audio_path": "audio/e1dd052b864e9d38.wav",
+      "duration": 13.575
+    },
+    {
+      "id": "r1",
+      "scene": "ResNet",
+      "text": "2015: ResNet's fix was beautifully simple. A skip connection. Each block's output is its result, plus its own input, added back.",
+      "audio_path": "audio/d15768f3d69c4ff0.wav",
+      "duration": 10.5
+    },
+    {
+      "id": "r2",
+      "scene": "ResNet",
+      "text": "If a block isn't useful, it can just learn to output zero, and the input passes straight through. And gradients get a highway back to the early layers.",
+      "audio_path": "audio/4ec27d29d1ca9f04.wav",
+      "duration": 10.325
+    },
+    {
+      "id": "r3",
+      "scene": "ResNet",
+      "text": "With a hundred fifty two layers, ResNet reached about three and a half percent error on ImageNet. That's better than the estimated human error of around five percent.",
+      "audio_path": "audio/cd7def63f8f2ff62.wav",
+      "duration": 11.3
+    },
+    {
+      "id": "t1",
+      "scene": "Timeline",
+      "text": "Error dropped year after year, as networks got deeper, and smarter about it. Skip connections are now everywhere, including inside transformers.",
+      "audio_path": "audio/9fd454515f83fef0.wav",
+      "duration": 10.55
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. LeNet started it, AlexNet scaled it, VGG went deep, ResNet made very deep networks trainable with skip connections.",
+      "audio_path": "audio/5c7d589827237f55.wav",
+      "duration": 10.15
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why does adding the input back make it easy for a block to do nothing when it isn't helping? Comment below. Next, transfer learning.",
+      "audio_path": "audio/74477ff01d5f1d7f.wav",
+      "duration": 9.825
+    }
+  ]
+}

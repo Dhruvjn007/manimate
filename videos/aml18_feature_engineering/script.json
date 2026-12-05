@@ -1,0 +1,98 @@
+{
+  "title": "Feature engineering and scaling",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "You want to predict cab fares. Your raw data has a pickup time, like fourteenth March, six forty two PM, and four GPS coordinates.",
+      "audio_path": "audio/d85641dcb5894926.wav",
+      "duration": 10.275
+    },
+    {
+      "id": "h2",
+      "scene": "Hook",
+      "text": "A model can't do much with a raw timestamp. But give it the hour, whether it's a weekend, and the trip distance in kilometres, and suddenly it understands. That's feature engineering.",
+      "audio_path": "audio/24c568867134d574.wav",
+      "duration": 12.55
+    },
+    {
+      "id": "f1",
+      "scene": "Signals",
+      "text": "Feature engineering means turning raw data into signals the model can use. Dates become hour, weekday, or festival season. Two coordinates become a distance.",
+      "audio_path": "audio/f79062b40562ce4a.wav",
+      "duration": 11.8
+    },
+    {
+      "id": "f2",
+      "scene": "Signals",
+      "text": "Ratios help too. Price per square foot often says more than price and area separately. Good features usually beat a fancier model.",
+      "audio_path": "audio/b86cf093d0e9b6d8.wav",
+      "duration": 9.9
+    },
+    {
+      "id": "e1",
+      "scene": "Encode",
+      "text": "Models need numbers, so categories need encoding. Don't just number cities one, two, three. That tells the model Mumbai is somehow twice Delhi.",
+      "audio_path": "audio/0314c8467a1ba2b4.wav",
+      "duration": 10.55
+    },
+    {
+      "id": "e2",
+      "scene": "Encode",
+      "text": "Use one hot encoding instead. One column per city, with a one in the right place. And for missing values, fill in the median, and add a flag column saying it was missing.",
+      "audio_path": "audio/b9b8015367945976.wav",
+      "duration": 11.9
+    },
+    {
+      "id": "s1",
+      "scene": "Scale",
+      "text": "Now scaling. Income runs into lakhs, age is under a hundred. For k N N, SVMs, PCA and gradient descent, the big numbers dominate everything.",
+      "audio_path": "audio/a4fc56f96d8ba653.wav",
+      "duration": 12.4
+    },
+    {
+      "id": "s2",
+      "scene": "Scale",
+      "text": "Standardisation shifts each feature to mean zero and spread one. Min max scaling squeezes it between zero and one. Tree models don't care, but most others do.",
+      "audio_path": "audio/95f674928db3b0aa.wav",
+      "duration": 11.825
+    },
+    {
+      "id": "s3",
+      "scene": "Scale",
+      "text": "One rule: fit the scaler on the training data only, then apply it to the test data. Otherwise test information leaks into training.",
+      "audio_path": "audio/0ff389753eff1f09.wav",
+      "duration": 9.6
+    },
+    {
+      "id": "c1",
+      "scene": "Code",
+      "text": "In pandas: pull the hour and weekend out of the timestamp, compute distance, one hot encode the city, and fill missing values.",
+      "audio_path": "audio/90268703a6986c09.wav",
+      "duration": 9.425
+    },
+    {
+      "id": "c2",
+      "scene": "Code",
+      "text": "Then fit the scaler on train, and only transform test.",
+      "audio_path": "audio/60b9348fd8b93951.wav",
+      "duration": 4.425
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Engineer signals, encode categories, scale numbers, avoid leakage. That wraps up part one, classical machine learning.",
+      "audio_path": "audio/bf84c36b227f540f.wav",
+      "duration": 9.825
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. What feature would you engineer to predict whether a food delivery will be late? Comment below. Next, part two begins with the perceptron.",
+      "audio_path": "audio/d291599d354175cf.wav",
+      "duration": 10.625
+    }
+  ]
+}

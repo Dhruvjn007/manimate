@@ -1,0 +1,99 @@
+{
+  "title": "Sessions vs JWT",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "HTTP forgets you after every request. So after you log in once, how does each next request prove it's still you, without sending your password again?",
+      "speak": "H T T P forgets you after every request. So after you log in once, how does each next request prove it's still you, without sending your password again?",
+      "audio_path": "audio/69834d8e6ea426cd.wav",
+      "duration": 11.525
+    },
+    {
+      "id": "s1",
+      "scene": "Session",
+      "text": "Option one: sessions. When you log in, the server creates a session, a random id pointing to user forty two, and stores it, often in Redis.",
+      "speak": "Option one: sessions. When you log in, the server creates a session, a random I D pointing to user forty two, and stores it, often in Reddis.",
+      "audio_path": "audio/6d3c7a52d3803af2.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "s2",
+      "scene": "Session",
+      "text": "The browser gets that id in a cookie. On every request, the server looks the id up. Found? You're user forty two.",
+      "audio_path": "audio/bb029283ec7a994e.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "j1",
+      "scene": "JWT",
+      "text": "Option two: a JSON web token, or JWT. At login, the server writes your user id and an expiry time into a token, and signs it with a secret key.",
+      "speak": "Option two: a Jason web token, or J W T. At login, the server writes your user I D and an expiry time into a token, and signs it with a secret key.",
+      "audio_path": "audio/bf3e143c6177b2f4.wav",
+      "duration": 12.425
+    },
+    {
+      "id": "j2",
+      "scene": "JWT",
+      "text": "The client sends it with every request. The server just checks the signature. No database lookup at all. Any server with the key can verify it.",
+      "audio_path": "audio/249e696a9fef680b.wav",
+      "duration": 10.4
+    },
+    {
+      "id": "a1",
+      "scene": "Anatomy",
+      "text": "A JWT has three parts, joined by dots: a header, the payload with your claims, and the signature. Important: the payload is only encoded, not encrypted. Anyone can read it.",
+      "speak": "A J W T has three parts, joined by dots: a header, the payload with your claims, and the signature. Important: the payload is only encoded, not encrypted. Anyone can read it.",
+      "audio_path": "audio/0500bf7981343cc5.wav",
+      "duration": 13.35
+    },
+    {
+      "id": "c1",
+      "scene": "SignVerify",
+      "text": "In Node, signing takes the payload, your secret, and an expiry. Fifteen minutes here.",
+      "audio_path": "audio/57c3fdc7cdeb1f99.wav",
+      "duration": 5.925
+    },
+    {
+      "id": "c2",
+      "scene": "SignVerify",
+      "text": "Verifying checks the signature and the expiry. If anyone changed even one character, verify throws, and you reply 401.",
+      "speak": "Verifying checks the signature and the expiry. If anyone changed even one character, verify throws, and you reply four oh one.",
+      "audio_path": "audio/f5efaf1dc7d6c8e5.wav",
+      "duration": 9.925
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Now the trade off. A user logs out, or gets banned. With sessions, delete the row, and they're out instantly.",
+      "audio_path": "audio/d831ab5a88b8f08a.wav",
+      "duration": 7.725
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "A JWT stays valid until it expires. You can't take it back. So keep them short lived, refresh them with a separate long lived token, or keep a deny list, which brings back the lookup.",
+      "speak": "A J W T stays valid until it expires. You can't take it back. So keep them short lived, refresh them with a separate long lived token, or keep a deny list, which brings back the lookup.",
+      "audio_path": "audio/5cec45c9525b365c.wav",
+      "duration": 13.925
+    },
+    {
+      "id": "w1",
+      "scene": "WhenNot",
+      "text": "For a typical web app, sessions are simpler and safer. JWTs shine across many services, mobile apps, or third parties. And never put secrets in the payload.",
+      "speak": "For a typical web app, sessions are simpler and safer. J W Ts shine across many services, mobile apps, or third parties. And never put secrets in the payload.",
+      "audio_path": "audio/741c3379dd6c1c66.wav",
+      "duration": 11.8
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: sessions store state on the server and are easy to revoke, JWTs carry signed state and are hard to revoke. Next up: OAuth 2, visualized. Follow for part twenty eight.",
+      "speak": "Recap: sessions store state on the server and are easy to revoke, J W Ts carry signed state and are hard to revoke. Next up: O auth two, visualized. Follow for part twenty eight.",
+      "audio_path": "audio/d0b1ff5ac4c87a53.wav",
+      "duration": 13.45
+    }
+  ]
+}

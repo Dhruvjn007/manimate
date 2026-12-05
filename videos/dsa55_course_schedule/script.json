@@ -1,0 +1,602 @@
+{
+  "title": "Course Schedule (LeetCode 207)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 55,
+    "lc": 207,
+    "title": "Course Schedule",
+    "topic": "Graphs",
+    "diff": "Medium",
+    "hook": "Topological sort finds cycles",
+    "follow": "Return an actual valid ORDER\nof courses. (LeetCode 210)",
+    "hint": "record the order Kahn's pops them",
+    "next": "Pacific Atlantic Water Flow (LeetCode 417)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two oh seven. Course Schedule.",
+      "speak": "LeetCode two oh seven... Course Schedule.",
+      "audio_path": "audio/0fbec5994dce75e9.wav",
+      "duration": 3.4
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A dependency problem, the same one your package manager and build system solve every day.",
+      "audio_path": "audio/ae75454a838d9fe6.wav",
+      "duration": 6.675
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "There are n courses. Some have prerequisites: to take course one, you must first finish course zero. Can you finish all the courses?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "0": [
+              -2.2,
+              0
+            ],
+            "1": [
+              0,
+              1
+            ],
+            "2": [
+              0,
+              -1
+            ],
+            "3": [
+              2.2,
+              0
+            ]
+          },
+          "edges": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "2"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "3"
+            ]
+          ],
+          "directed": true,
+          "y": 2.6
+        }
+      ],
+      "audio_path": "audio/30cd9647f49b3793.wav",
+      "duration": 9.275
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Here, yes: zero, then one and two, then three. But if zero needs one, AND one needs zero, it's a cycle. Impossible.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "0 \u2192 1, 2 \u2192 3  \u2713",
+          "c": "green",
+          "y": 0.7,
+          "at": 0.15
+        },
+        {
+          "new": "graph",
+          "id": "c",
+          "nodes": {
+            "A": [
+              -1.0,
+              0
+            ],
+            "B": [
+              1.0,
+              0
+            ]
+          },
+          "edges": [
+            [
+              "A",
+              "B"
+            ]
+          ],
+          "directed": true,
+          "y": -0.6,
+          "c": "red",
+          "at": 0.5
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "cycle  \u2192  false",
+          "c": "red",
+          "y": -1.6,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/13b4e152d285bd4e.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "The question is really: does this directed graph contain a cycle? Brute force: from every course, run a search and see if you can get back to where you started.",
+      "do": [
+        {
+          "heading": "Brute force: search from every node"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "0": [
+              -2.2,
+              0
+            ],
+            "1": [
+              0,
+              1
+            ],
+            "2": [
+              0,
+              -1
+            ],
+            "3": [
+              2.2,
+              0
+            ]
+          },
+          "edges": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "2"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "3"
+            ]
+          ],
+          "directed": true,
+          "y": 2.6
+        },
+        {
+          "hl": "g",
+          "i": "0",
+          "c": "yellow",
+          "at": 0.6
+        },
+        {
+          "hl": "g",
+          "i": [
+            "1",
+            "2",
+            "3"
+          ],
+          "c": "blue",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/773634b418a45699.wav",
+      "duration": 10.7
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "One full search per course: O of V times V plus E.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(V \u00b7 (V + E))",
+          "space": "O(V + E)",
+          "y": 0.2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/cf26a457dcdd6ee2.wav",
+      "duration": 4.3
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Use Kahn's algorithm. Count each course's in-degree: how many prerequisites it still waits on. Courses with zero can be taken right now.",
+      "do": [
+        {
+          "heading": "The idea: Kahn's algorithm"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "0": [
+              -2.2,
+              0
+            ],
+            "1": [
+              0,
+              1
+            ],
+            "2": [
+              0,
+              -1
+            ],
+            "3": [
+              2.2,
+              0
+            ]
+          },
+          "edges": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "2"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "3"
+            ]
+          ],
+          "directed": true,
+          "y": 2.6
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "y": 0.4,
+          "name": "in-deg",
+          "at": 0.5
+        },
+        {
+          "hl": "d",
+          "i": 0,
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/63c1238dea2a79f2.wav",
+      "duration": 9.625
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Take a free course, and remove its arrows, which lowers its neighbours' counts. Anything that hits zero becomes free. If we take all n courses, there's no cycle.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "taken == n  \u2192  true",
+          "c": "green",
+          "y": -1.0,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/26ea3aa98ca9311b.wav",
+      "duration": 11.225
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Only course zero has in-degree zero. Take it. Courses one and two drop to zero. Queue them.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "graph",
+          "id": "g",
+          "nodes": {
+            "0": [
+              -2.2,
+              0
+            ],
+            "1": [
+              0,
+              1
+            ],
+            "2": [
+              0,
+              -1
+            ],
+            "3": [
+              2.2,
+              0
+            ]
+          },
+          "edges": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "2"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "3"
+            ]
+          ],
+          "directed": true,
+          "y": 3.0
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "y": 1.0,
+          "name": "in-deg"
+        },
+        {
+          "new": "eq",
+          "id": "n",
+          "text": "taken = 0",
+          "y": -0.6,
+          "size": 32
+        },
+        {
+          "hl": "g",
+          "i": "0",
+          "c": "green",
+          "at": 0.25
+        },
+        {
+          "update": "n",
+          "text": "taken = 1",
+          "c": "green"
+        },
+        {
+          "edge": "g",
+          "e": "0-1",
+          "c": "muted",
+          "at": 0.5
+        },
+        {
+          "edge": "g",
+          "e": "0-2",
+          "c": "muted"
+        },
+        {
+          "set": "d",
+          "i": 1,
+          "v": 0
+        },
+        {
+          "set": "d",
+          "i": 2,
+          "v": 0
+        },
+        {
+          "hl": "d",
+          "i": [
+            1,
+            2
+          ],
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/ec55dc06145eb2a1.wav",
+      "duration": 6.85
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Take one: three drops to one. Take two: three drops to zero. Take three.",
+      "do": [
+        {
+          "hl": "g",
+          "i": "1",
+          "c": "green",
+          "at": 0.1
+        },
+        {
+          "edge": "g",
+          "e": "1-3",
+          "c": "muted"
+        },
+        {
+          "set": "d",
+          "i": 3,
+          "v": 1
+        },
+        {
+          "update": "n",
+          "text": "taken = 2",
+          "c": "green"
+        },
+        {
+          "hl": "g",
+          "i": "2",
+          "c": "green",
+          "at": 0.45
+        },
+        {
+          "edge": "g",
+          "e": "2-3",
+          "c": "muted"
+        },
+        {
+          "set": "d",
+          "i": 3,
+          "v": 0
+        },
+        {
+          "update": "n",
+          "text": "taken = 3",
+          "c": "green"
+        },
+        {
+          "hl": "g",
+          "i": "3",
+          "c": "green",
+          "at": 0.8
+        },
+        {
+          "update": "n",
+          "text": "taken = 4",
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/713001d7afed53f0.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "Four courses taken, out of four. No cycle, so return true. With a cycle, the courses in it never reach zero, and the count falls short.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "4 == n  \u2192  true",
+          "c": "green",
+          "y": -1.5,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/7648950f8f7ebcdd.wav",
+      "duration": 10.175
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: build the adjacency list and the in-degree counts. Queue every course with in-degree zero.",
+      "do": [
+        {
+          "heading": "Optimal: topological sort"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "adj = [[] for _ in range(n)]; indeg = [0] * n\nfor a, b in prereqs:\n  adj[b].append(a); indeg[a] += 1\nq = deque(i for i in range(n) if indeg[i] == 0)\ntaken = 0\nwhile q:\n  u = q.popleft(); taken += 1\n  for v in adj[u]:\n    indeg[v] -= 1\n    if indeg[v] == 0: q.append(v)\nreturn taken == n",
+          "y": 2.4,
+          "size": 21
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.3
+        },
+        {
+          "focus": "c",
+          "i": 3,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/b1670476bd7afb67.wav",
+      "duration": 7.25
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Pop a course, count it, and decrease each neighbour's in-degree, queueing any that reach zero. Finally, compare the count with n.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            5,
+            6
+          ]
+        },
+        {
+          "focus": "c",
+          "i": [
+            7,
+            8,
+            9
+          ],
+          "at": 0.4
+        },
+        {
+          "focus": "c",
+          "i": 10,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/4d212dc27f6126c1.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every course and prerequisite is processed once. Time and space O of V plus E.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(V + E)",
+          "space": "O(V + E)",
+          "y": -1.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/f59de42355483808.wav",
+      "duration": 6.125
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: return an actual order in which to take all the courses.",
+      "audio_path": "audio/9b57055b7331aa92.wav",
+      "duration": 4.875
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: it's the order Kahn's algorithm pops them. Comment below... next up, Pacific Atlantic Water Flow.",
+      "audio_path": "audio/db833ae0ddebee5a.wav",
+      "duration": 7.8
+    }
+  ]
+}

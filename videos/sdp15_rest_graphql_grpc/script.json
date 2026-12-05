@@ -1,0 +1,84 @@
+{
+  "title": "REST APIs vs GraphQL vs gRPC",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Every app talks to its server through an API: a fixed set of requests the server understands. But there are three popular styles. Which one should you use?",
+      "speak": "Every app talks to its server through an A P I: a fixed set of requests the server understands. But there are three popular styles. Which one should you use?",
+      "audio_path": "audio/b5cdbbac078f2e9b.wav",
+      "duration": 11.275
+    },
+    {
+      "id": "r1",
+      "scene": "Rest",
+      "text": "First, REST. Everything is a resource with its own URL. You use simple verbs: GET to read, POST to create, DELETE to remove.",
+      "speak": "First, REST. Everything is a resource with its own U R L. You use simple verbs: GET to read, POST to create, DELETE to remove.",
+      "audio_path": "audio/61828e84c9d8c98e.wav",
+      "duration": 9.5
+    },
+    {
+      "id": "r2",
+      "scene": "Rest",
+      "text": "It's simple, works everywhere, and responses are easy to cache. That's why most public APIs are REST.",
+      "speak": "It's simple, works everywhere, and responses are easy to cache. That's why most public A P Is are REST.",
+      "audio_path": "audio/f6a0af50b1a10249.wav",
+      "duration": 7.65
+    },
+    {
+      "id": "r3",
+      "scene": "Rest",
+      "text": "The catch: a profile screen might need three calls, for the user, their posts and their followers. And each call returns fields you never use.",
+      "audio_path": "audio/b4477447481b1abc.wav",
+      "duration": 10.0
+    },
+    {
+      "id": "g1",
+      "scene": "GraphQL",
+      "text": "GraphQL fixes that. There's one endpoint, and the app asks for exactly the fields it wants, in one query.",
+      "speak": "Graph Q L fixes that. There's one endpoint, and the app asks for exactly the fields it wants, in one query.",
+      "audio_path": "audio/5a05aec76c54baa5.wav",
+      "duration": 8.125
+    },
+    {
+      "id": "g2",
+      "scene": "GraphQL",
+      "text": "Great for mobile apps with many screens. But it's harder to cache, and one careless query can make the server do a lot of work.",
+      "audio_path": "audio/fde3893f2baa0efa.wav",
+      "duration": 8.775
+    },
+    {
+      "id": "p1",
+      "scene": "Grpc",
+      "text": "gRPC is built for servers talking to servers. Instead of text, it sends compact binary messages, and it feels like calling a function.",
+      "speak": "G R P C is built for servers talking to servers. Instead of text, it sends compact binary messages, and it feels like calling a function.",
+      "audio_path": "audio/95e528e2036f35ed.wav",
+      "duration": 10.925
+    },
+    {
+      "id": "p2",
+      "scene": "Grpc",
+      "text": "It's very fast and supports streaming. But browsers can't easily call it, and the messages aren't human readable.",
+      "audio_path": "audio/96020afa229dec60.wav",
+      "duration": 8.025
+    },
+    {
+      "id": "c1",
+      "scene": "Pick",
+      "text": "So: REST for public APIs and simple apps. GraphQL when many screens need different slices of data. gRPC between your own microservices.",
+      "speak": "So: REST for public A P Is and simple apps. Graph Q L when many screens need different slices of data. G R P C between your own microservices.",
+      "audio_path": "audio/50b8aaca4b791d73.wav",
+      "duration": 10.45
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: REST is simple, GraphQL is flexible, gRPC is fast. Next up: polling versus WebSockets versus server-sent events. Follow for part sixteen.",
+      "speak": "Recap: REST is simple, Graph Q L is flexible, G R P C is fast. Next up: polling versus web sockets versus server sent events. Follow for part sixteen.",
+      "audio_path": "audio/3d2ad15aa0f11845.wav",
+      "duration": 12.85
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "title": "Kth Largest Element in an Array (LeetCode 215)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 42,
+    "lc": 215,
+    "title": "Kth Largest Element",
+    "topic": "Heap / Priority Queue",
+    "diff": "Medium",
+    "hook": "A min-heap of size k",
+    "follow": "Can you get O(n) on average\nwith QuickSelect?",
+    "hint": "partition like quicksort, recurse one side",
+    "next": "K Closest Points to Origin (LeetCode 973)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two fifteen. Kth Largest Element in an Array.",
+      "speak": "LeetCode two fifteen... K-th Largest Element in an Array.",
+      "audio_path": "audio/7fafd1d13be2668a.wav",
+      "duration": 4.625
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to the Heap section. A heap always gives you the smallest, or largest, item in O of log n.",
+      "audio_path": "audio/920991229bfadc43.wav",
+      "duration": 7.425
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get an array and a number k. Return the k-th largest element, in sorted order, not the k-th distinct one.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            3,
+            2,
+            1,
+            5,
+            6,
+            4
+          ],
+          "y": 3.3
+        },
+        {
+          "new": "tag",
+          "id": "k",
+          "text": "k = 2",
+          "c": "yellow",
+          "y": 2.0,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/650bf1fbd4a7fa43.wav",
+      "duration": 7.975
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "The largest is six, the second largest is five. So the answer is five.",
+      "do": [
+        {
+          "hl": "a",
+          "i": 4,
+          "c": "blue",
+          "at": 0.2
+        },
+        {
+          "hl": "a",
+          "i": 3,
+          "c": "green",
+          "at": 0.5
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return 5",
+          "c": "green",
+          "y": 1.1,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/215308395541ea29.wav",
+      "duration": 5.625
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: sort the array in descending order, and pick index k minus one.",
+      "do": [
+        {
+          "heading": "Brute force: sort"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            3,
+            2,
+            1,
+            5,
+            6,
+            4
+          ],
+          "y": 3.3
+        },
+        {
+          "new": "array",
+          "id": "s",
+          "values": [
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ],
+          "y": 2.0,
+          "c": "yellow",
+          "at": 0.45
+        },
+        {
+          "hl": "s",
+          "i": 1,
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/9cd6b5dcad2ef8b9.wav",
+      "duration": 5.875
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Simple, but sorting everything costs O of n log n, when we only care about the top k.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log n)",
+          "space": "O(1)",
+          "y": 0.7,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/3cc1400b098de24c.wav",
+      "duration": 6.525
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Keep only the k largest values seen so far, in a MIN-heap. Its top is the smallest of those k, which is exactly the k-th largest.",
+      "do": [
+        {
+          "heading": "The idea: min-heap of size k"
+        },
+        {
+          "new": "tree",
+          "id": "h",
+          "values": [
+            5,
+            6
+          ],
+          "y": 2.8,
+          "w": 3.0,
+          "lh": 1.1,
+          "c": "yellow",
+          "at": 0.4
+        },
+        {
+          "new": "text",
+          "id": "t",
+          "text": "top = k-th largest",
+          "c": "yellow",
+          "y": 1.3,
+          "size": 28,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/ab17d681d5393ac9.wav",
+      "duration": 10.075
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Like a top two leaderboard. A new score gets in only if it beats the weakest one on the board, which then drops off.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "push x; if size > k: pop smallest",
+          "c": "blue",
+          "y": 0.2,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/467e47ffb3b0a405.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Push three. Push two. Push one, now the heap has three items, more than k. Pop the smallest, one.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  k = 2"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            3,
+            2,
+            1,
+            5,
+            6,
+            4
+          ],
+          "y": 3.3
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "x",
+          "side": "down"
+        },
+        {
+          "new": "bag",
+          "id": "h",
+          "name": "min-heap (size \u2264 2)",
+          "values": [],
+          "y": 0.6,
+          "w": 4.0,
+          "h": 1.0
+        },
+        {
+          "push": "h",
+          "v": 3,
+          "at": 0.15
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "at": 0.25
+        },
+        {
+          "push": "h",
+          "v": 2
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "at": 0.4
+        },
+        {
+          "push": "h",
+          "v": 1,
+          "c": "red"
+        },
+        {
+          "pop": "h",
+          "v": 1,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/cc4f8189fd35ff19.wav",
+      "duration": 7.05
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Push five, pop two. Push six, pop three. Push four. Four is the smallest now, so it gets popped right away.",
+      "do": [
+        {
+          "move": "p",
+          "i": 3,
+          "at": 0.05
+        },
+        {
+          "push": "h",
+          "v": 5
+        },
+        {
+          "pop": "h",
+          "v": 2,
+          "at": 0.2
+        },
+        {
+          "move": "p",
+          "i": 4,
+          "at": 0.35
+        },
+        {
+          "push": "h",
+          "v": 6
+        },
+        {
+          "pop": "h",
+          "v": 3,
+          "at": 0.5
+        },
+        {
+          "move": "p",
+          "i": 5,
+          "at": 0.65
+        },
+        {
+          "push": "h",
+          "v": 4,
+          "c": "red"
+        },
+        {
+          "pop": "h",
+          "v": 4,
+          "at": 0.85
+        }
+      ],
+      "audio_path": "audio/ebf5b5072fdaa7d7.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "The heap holds five and six. Its top, the smaller, is five. That's the answer.",
+      "do": [
+        {
+          "flash": "h",
+          "k": 5,
+          "c": "green",
+          "at": 0.5
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "return heap top = 5",
+          "c": "green",
+          "y": -0.9,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/fbaee78a236af289.wav",
+      "duration": 5.8
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: an empty min-heap. Push every number.",
+      "do": [
+        {
+          "heading": "Optimal: min-heap"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "heap = []\nfor x in nums:\n  heappush(heap, x)\n  if len(heap) > k:\n    heappop(heap)\nreturn heap[0]",
+          "y": 2.8,
+          "size": 26
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/8a75585a305dbbc1.wav",
+      "duration": 3.95
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "If it grows past k, pop the smallest. At the end, the top of the heap is the answer.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 5,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/57754314d597befb.wav",
+      "duration": 6.475
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Each push and pop costs log k. Time O of n log k. Space O of k.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n log k)",
+          "space": "O(k)",
+          "y": 0.1,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/b08845f157735e22.wav",
+      "duration": 5.55
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you get O of n on average, using QuickSelect?",
+      "audio_path": "audio/bd06f9a41a26e925.wav",
+      "duration": 4.6
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: partition like quicksort, but recurse into only one side. Comment your code... next up, K Closest Points to Origin.",
+      "audio_path": "audio/ef7642ab55214758.wav",
+      "duration": 7.9
+    }
+  ]
+}

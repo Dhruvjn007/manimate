@@ -1,0 +1,84 @@
+{
+  "title": "Diffusion models: noise to image, step by step",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Type: a tiger riding a Kolkata tram, watercolour. Seconds later, there it is. And it started as pure static. That's a diffusion model.",
+      "audio_path": "audio/17120600175fed4c.wav",
+      "duration": 10.125
+    },
+    {
+      "id": "f1",
+      "scene": "Forward",
+      "text": "First, the easy direction. Take a real photo, and add a little random noise. Then a little more. After about a thousand small steps, nothing is left but static.",
+      "audio_path": "audio/35c51b18e155b404.wav",
+      "duration": 11.325
+    },
+    {
+      "id": "f2",
+      "scene": "Forward",
+      "text": "This forward process needs no learning at all. It just destroys information, step by step.",
+      "audio_path": "audio/8a6668fd3623fdac.wav",
+      "duration": 6.875
+    },
+    {
+      "id": "r1",
+      "scene": "Reverse",
+      "text": "Now the clever part. Train a network to undo one step. Show it a noisy image and the step number, and ask: what noise was added?",
+      "audio_path": "audio/3699878f34d7342f.wav",
+      "duration": 9.1
+    },
+    {
+      "id": "r2",
+      "scene": "Reverse",
+      "text": "The loss is simple: the difference between the noise it predicts, and the noise we actually added. Removing a little noise is a much easier job than painting a whole picture at once.",
+      "audio_path": "audio/89544584a4cd7fc9.wav",
+      "duration": 12.6
+    },
+    {
+      "id": "g1",
+      "scene": "Generate",
+      "text": "To generate, start from pure random static. Predict the noise, remove a bit of it. Repeat, dozens of times. Shapes appear, then details, and finally a clean image that never existed.",
+      "audio_path": "audio/3648fad14edbb48e.wav",
+      "duration": 13.55
+    },
+    {
+      "id": "t1",
+      "scene": "Steer",
+      "text": "How does the prompt steer it? The text is turned into embeddings, and the network looks at them through cross attention at every step.",
+      "audio_path": "audio/b8375987b9c8412e.wav",
+      "duration": 8.675
+    },
+    {
+      "id": "t2",
+      "scene": "Steer",
+      "text": "A trick called classifier free guidance pushes harder towards the prompt, by comparing predictions with and without the text.",
+      "audio_path": "audio/2c225adee4431067.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "w1",
+      "scene": "Why",
+      "text": "Compared to GANs, diffusion trains stably and gives more varied images. The downside is speed: many steps per image. Newer samplers cut that to just a handful.",
+      "audio_path": "audio/9c82846ca9e672b3.wav",
+      "duration": 12.65
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Quick recap. Add noise step by step. Train a network to predict the noise. Generate by denoising from static, guided by text.",
+      "audio_path": "audio/1c2fbd7c15621462.wav",
+      "duration": 8.875
+    },
+    {
+      "id": "o2",
+      "scene": "Outro",
+      "text": "Your turn. Why is learning to remove a little noise easier than generating a whole image in one go? Comment below. Next, Stable Diffusion and latent diffusion.",
+      "audio_path": "audio/6d4f7552461671fa.wav",
+      "duration": 11.875
+    }
+  ]
+}

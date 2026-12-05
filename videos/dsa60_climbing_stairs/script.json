@@ -1,0 +1,431 @@
+{
+  "title": "Climbing Stairs (LeetCode 70)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 60,
+    "lc": 70,
+    "title": "Climbing Stairs",
+    "topic": "1D Dynamic Programming",
+    "diff": "Easy",
+    "hook": "Your first DP: it's Fibonacci",
+    "follow": "What if you can climb 1, 2 OR 3\nsteps at a time?",
+    "hint": "ways(n) = sum of the last three",
+    "next": "House Robber (LeetCode 198)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode seventy. Climbing Stairs.",
+      "speak": "LeetCode seventy... Climbing Stairs.",
+      "audio_path": "audio/b144a6c8e4f50ee0.wav",
+      "duration": 3.275
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to Dynamic Programming. This is the problem that makes the whole idea click.",
+      "audio_path": "audio/67e33daf18ad56d5.wav",
+      "duration": 6.25
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You're climbing a staircase with n steps. Each move, you climb one step or two. How many distinct ways can you reach the top?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "bars",
+          "id": "s",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "y": 1.4,
+          "unit": 0.5,
+          "w": 0.9,
+          "labels": true
+        }
+      ],
+      "audio_path": "audio/b91ad3266ceca092.wav",
+      "duration": 8.65
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "For three steps, there are three ways: one one one, one two, or two one. For five steps, there are eight.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "a",
+          "text": "n = 3:  1+1+1, 1+2, 2+1",
+          "c": "yellow",
+          "y": 0.4,
+          "at": 0.2
+        },
+        {
+          "new": "tag",
+          "id": "b",
+          "text": "n = 5:  8 ways",
+          "c": "green",
+          "y": -0.4,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/29852ef316309f7e.wav",
+      "duration": 7.175
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Think about the last move. To stand on step n, you came from step n minus one, or from step n minus two. So ways of n is ways of n minus one plus ways of n minus two.",
+      "do": [
+        {
+          "heading": "Brute force: plain recursion"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "ways(n) = ways(n\u22121) + ways(n\u22122)",
+          "c": "yellow",
+          "y": 3.3,
+          "size": 28,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/cd8ede3f2cc66266.wav",
+      "duration": 13.525
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Coding that recursion directly recomputes the same values again and again. Ways of three gets computed twice, ways of two three times. The calls double each level.",
+      "do": [
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            "5",
+            "4",
+            "3",
+            "3",
+            "2",
+            "2",
+            "1",
+            "2",
+            "1"
+          ],
+          "y": 1.0,
+          "w": 6.4,
+          "lh": 0.9,
+          "r": 0.3,
+          "at": 0.2
+        },
+        {
+          "hl": "t",
+          "i": [
+            2,
+            3
+          ],
+          "c": "red",
+          "at": 0.55
+        },
+        {
+          "hl": "t",
+          "i": [
+            4,
+            5,
+            7
+          ],
+          "c": "yellow",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/a8fdada8461f849c.wav",
+      "duration": 12.275
+    },
+    {
+      "id": "b3",
+      "scene": "Brute",
+      "text": "That's O of two to the n. For n equal to forty five, about a trillion calls.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(2\u207f)",
+          "space": "O(n)",
+          "y": -1.3,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/3ed6fb0b1d7a40d3.wav",
+      "duration": 5.9
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Dynamic programming: solve each small problem once, store the answer, and build upward. Start with ways of one equals one, and ways of two equals two.",
+      "do": [
+        {
+          "heading": "The idea: build up a table"
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            "",
+            1,
+            2,
+            "",
+            "",
+            ""
+          ],
+          "y": 3.0,
+          "name": "ways"
+        },
+        {
+          "hl": "d",
+          "i": [
+            1,
+            2
+          ],
+          "c": "blue",
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/c8e5505b24d5624f.wav",
+      "duration": 11.2
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Each next entry is the sum of the two before it. It's exactly the Fibonacci sequence.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "it's Fibonacci!",
+          "c": "green",
+          "y": 1.5,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/dbf674317a57a9ab.wav",
+      "duration": 5.7
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Ways of three: two plus one, three. Ways of four: three plus two, five.",
+      "do": [
+        {
+          "heading": "Walkthrough  \u00b7  n = 5"
+        },
+        {
+          "new": "array",
+          "id": "d",
+          "values": [
+            "",
+            1,
+            2,
+            "",
+            "",
+            ""
+          ],
+          "y": 3.0,
+          "name": "ways"
+        },
+        {
+          "hl": "d",
+          "i": [
+            1,
+            2
+          ],
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "set": "d",
+          "i": 3,
+          "v": 3,
+          "at": 0.3
+        },
+        {
+          "reset": "d"
+        },
+        {
+          "hl": "d",
+          "i": 3,
+          "c": "green"
+        },
+        {
+          "hl": "d",
+          "i": [
+            2,
+            3
+          ],
+          "c": "yellow",
+          "at": 0.6
+        },
+        {
+          "set": "d",
+          "i": 4,
+          "v": 5,
+          "at": 0.8
+        },
+        {
+          "reset": "d"
+        },
+        {
+          "hl": "d",
+          "i": 4,
+          "c": "green"
+        }
+      ],
+      "audio_path": "audio/667af4aed0c06fd5.wav",
+      "duration": 5.6
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Ways of five: five plus three, eight. Done in five steps instead of a tree of calls.",
+      "do": [
+        {
+          "hl": "d",
+          "i": [
+            3,
+            4
+          ],
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "set": "d",
+          "i": 5,
+          "v": 8,
+          "at": 0.3
+        },
+        {
+          "reset": "d"
+        },
+        {
+          "hl": "d",
+          "i": 5,
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "answer = 8",
+          "c": "green",
+          "y": 1.3,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/c7fe923f181bc20b.wav",
+      "duration": 6.675
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "And notice: each step only needs the previous two values. So we don't even need the whole table. Two variables are enough.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t",
+          "text": "only the last two matter",
+          "c": "blue",
+          "y": 0.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/69eb952a8e8932c8.wav",
+      "duration": 8.5
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: a and b hold the ways for the last two steps.",
+      "do": [
+        {
+          "heading": "Optimal: two variables"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "a, b = 1, 1     # ways(0), ways(1)\nfor _ in range(n - 1):\n  a, b = b, a + b\nreturn b",
+          "y": 2.8,
+          "size": 26
+        },
+        {
+          "focus": "c",
+          "i": 0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/41f26bedfda08141.wav",
+      "duration": 4.25
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Each round, shift them forward: the new b is a plus b. After n minus one rounds, b is the answer.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            1,
+            2
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 3,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/e55b5460d458ff49.wav",
+      "duration": 7.85
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of n. Space O of one. From a trillion calls down to forty five additions.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": 0.6,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/ea1074591bb05573.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if you can climb one, two, or three steps at a time?",
+      "audio_path": "audio/b4e5607fe5477395.wav",
+      "duration": 4.925
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: add up the last three instead of two. Comment below... next up, House Robber.",
+      "audio_path": "audio/f22a7572baa71ada.wav",
+      "duration": 5.9
+    }
+  ]
+}

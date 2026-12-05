@@ -1,0 +1,132 @@
+{
+  "title": "TCP vs UDP in 2.5 minutes",
+  "tts_provider": "cloudflare",
+  "segments": [
+    {
+      "id": "p1",
+      "scene": "Problem",
+      "text": "When you download a photo, it doesn't travel as one piece. It's chopped into small chunks called packets.",
+      "audio_path": "audio/3707e0675912f26b.wav",
+      "duration": 7.2
+    },
+    {
+      "id": "p2",
+      "scene": "Problem",
+      "text": "And the internet is messy. Some packets get lost along the way, and the rest can show up in the wrong order.",
+      "audio_path": "audio/813c4813a636e396.wav",
+      "duration": 6.76
+    },
+    {
+      "id": "a1",
+      "scene": "Analogy",
+      "text": "So you have two choices. Send it like a tracked letter, where someone signs for it, and it's resent if it goes missing. Or send it like a postcard: drop it in the box, and hope.",
+      "audio_path": "audio/c23f59455f790d54.wav",
+      "duration": 12.28
+    },
+    {
+      "id": "a2",
+      "scene": "Analogy",
+      "text": "The tracked letter is TCP. The postcard is UDP.",
+      "audio_path": "audio/e4742d9f023d4a4a.wav",
+      "duration": 3.96
+    },
+    {
+      "id": "h1",
+      "scene": "Handshake",
+      "text": "TCP starts with a quick handshake. The phone asks, can we talk? The server answers, yes, can you hear me? And the phone says, yes.",
+      "audio_path": "audio/1c0e48d06866ffcb.wav",
+      "duration": 10.08
+    },
+    {
+      "id": "h2",
+      "scene": "Handshake",
+      "text": "Now both sides know the line works. Only then does real data flow.",
+      "audio_path": "audio/23090056bf44f6db.wav",
+      "duration": 5.32
+    },
+    {
+      "id": "r1",
+      "scene": "Reliable",
+      "text": "Every packet gets a number, and for each one that arrives, the phone sends back a small: got it.",
+      "audio_path": "audio/a8dbba0c1cf5c0e7.wav",
+      "duration": 6.0
+    },
+    {
+      "id": "r2",
+      "scene": "Reliable",
+      "text": "Packet three gets lost. The server never hears got it for three... so after a short wait, it sends three again.",
+      "audio_path": "audio/f04f60302c1a91fb.wav",
+      "duration": 8.8
+    },
+    {
+      "id": "r3",
+      "scene": "Reliable",
+      "text": "The phone puts everything back in order. One, two, three, four, five. Nothing missing, nothing scrambled.",
+      "audio_path": "audio/a4e04dba04032d78.wav",
+      "duration": 8.36
+    },
+    {
+      "id": "u1",
+      "scene": "FireAndForget",
+      "text": "UDP skips all of that. No handshake, no got it, no reordering. It just fires packets as fast as it can.",
+      "audio_path": "audio/f8b8f29f42022bf4.wav",
+      "duration": 8.68
+    },
+    {
+      "id": "u2",
+      "scene": "FireAndForget",
+      "text": "If one gets lost, nobody notices, and nobody sends it again. The stream just keeps going.",
+      "audio_path": "audio/9e4fcf04807d4afd.wav",
+      "duration": 6.8
+    },
+    {
+      "id": "v1",
+      "scene": "VideoCall",
+      "text": "So why would anyone want that? Picture a video call, and one packet goes missing.",
+      "audio_path": "audio/ca48f406c3b76478.wav",
+      "duration": 6.72
+    },
+    {
+      "id": "v2",
+      "scene": "VideoCall",
+      "text": "With TCP, everything after the missing packet has to wait until it's resent. Your call freezes.",
+      "audio_path": "audio/b90e45be8baab63f.wav",
+      "duration": 7.0
+    },
+    {
+      "id": "v3",
+      "scene": "VideoCall",
+      "text": "With UDP, you lose a tiny slice, maybe a blip of sound, and the call keeps moving. For live things, late data is useless anyway.",
+      "audio_path": "audio/1e3dd561a02ed92e.wav",
+      "duration": 10.0
+    },
+    {
+      "id": "w1",
+      "scene": "WhenToUse",
+      "text": "So, use TCP when every byte matters: web pages, file downloads, payments.",
+      "audio_path": "audio/8f7c1eccb7c37276.wav",
+      "duration": 7.76
+    },
+    {
+      "id": "w2",
+      "scene": "WhenToUse",
+      "text": "Use UDP when speed matters more than perfection: calls, online games, live video.",
+      "audio_path": "audio/520b90f58e285a68.wav",
+      "duration": 6.36
+    },
+    {
+      "id": "w3",
+      "scene": "WhenToUse",
+      "text": "And the flip side. Don't use UDP for data you can't afford to lose. And don't use TCP when a late answer is as bad as no answer at all.",
+      "audio_path": "audio/5715843bd283ea68.wav",
+      "duration": 10.2
+    },
+    {
+      "id": "c1",
+      "scene": "Recap",
+      "text": "TCP is the tracked letter: reliable, in order, a little slower. UDP is the postcard: fast, and fire-and-forget.",
+      "audio_path": "audio/96727e113f75af95.wav",
+      "duration": 8.76
+    }
+  ]
+}

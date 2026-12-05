@@ -1,0 +1,426 @@
+{
+  "title": "Jump Game (LeetCode 55)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 72,
+    "lc": 55,
+    "title": "Jump Game",
+    "topic": "Greedy & Intervals",
+    "diff": "Medium",
+    "hook": "Track the farthest reach",
+    "follow": "Return the MINIMUM number of\njumps to reach the end. (45)",
+    "hint": "greedy BFS levels",
+    "next": "Merge Intervals (LeetCode 56)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode fifty five. Jump Game.",
+      "speak": "LeetCode fifty five... Jump Game.",
+      "audio_path": "audio/d0be32d34770a05c.wav",
+      "duration": 3.275
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "A DP that collapses into a single greedy variable.",
+      "audio_path": "audio/8a0467998cb3ec0b.wav",
+      "duration": 4.2
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You start at index zero. Each number is the maximum jump length from that spot. Can you reach the last index?",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            2,
+            3,
+            1,
+            1,
+            4
+          ],
+          "y": 3.3
+        }
+      ],
+      "audio_path": "audio/8b9dbb9789b8f600.wav",
+      "duration": 8.25
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Two, three, one, one, four: jump one step to three, then three steps to the end. True. But three, two, one, zero, four always gets stuck at the zero. False.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            0,
+            1,
+            4
+          ],
+          "c": "green",
+          "at": 0.15
+        },
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            3,
+            2,
+            1,
+            0,
+            4
+          ],
+          "y": 1.6,
+          "at": 0.55
+        },
+        {
+          "hl": "b",
+          "i": 3,
+          "c": "red",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/8a95bbeefc1bc26a.wav",
+      "duration": 11.65
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "Brute force: from each index, try every jump length, recursively. Memoize it, and you get a DP where each index checks up to n others.",
+      "do": [
+        {
+          "heading": "Brute force \u2192 DP"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            2,
+            3,
+            1,
+            1,
+            4
+          ],
+          "y": 3.2
+        },
+        {
+          "hl": "a",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.3
+        },
+        {
+          "hl": "a",
+          "i": [
+            1,
+            2
+          ],
+          "c": "blue",
+          "at": 0.45
+        }
+      ],
+      "audio_path": "audio/a3ce0fc0c6b8509c.wav",
+      "duration": 9.4
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "Plain recursion is exponential. Even the DP is O of n squared.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n\u00b2) with memo",
+          "space": "O(n)",
+          "y": 1.8,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/c3ec503d8d7077db.wav",
+      "duration": 5.6
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Greedy insight: we don't care HOW we reach a spot, only how FAR we can reach. Keep one number: the farthest index reachable so far.",
+      "do": [
+        {
+          "heading": "The idea: farthest reach"
+        },
+        {
+          "new": "eq",
+          "id": "e",
+          "text": "reach = max(reach, i + nums[i])",
+          "c": "yellow",
+          "y": 3.3,
+          "size": 30,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/0c37dc72987c4099.wav",
+      "duration": 9.475
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Walk left to right. If you ever stand at an index beyond reach, you're stuck: false. If reach covers the last index: true.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t1",
+          "text": "i > reach  \u2192  stuck",
+          "c": "red",
+          "y": 2.2,
+          "at": 0.35
+        },
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "reach \u2265 last  \u2192  true",
+          "c": "green",
+          "y": 1.4,
+          "at": 0.7
+        }
+      ],
+      "audio_path": "audio/576e2074b02b73f8.wav",
+      "duration": 9.25
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Index zero: reach is two. Index one: one plus three is four. That already covers the last index. True!",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            2,
+            3,
+            1,
+            1,
+            4
+          ],
+          "y": 3.2
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "i"
+        },
+        {
+          "new": "eq",
+          "id": "r",
+          "text": "reach = 0",
+          "y": 1.6,
+          "size": 34
+        },
+        {
+          "update": "r",
+          "text": "reach = 2",
+          "c": "yellow",
+          "at": 0.2
+        },
+        {
+          "hl": "a",
+          "i": [
+            1,
+            2
+          ],
+          "c": "blue"
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "at": 0.4
+        },
+        {
+          "update": "r",
+          "text": "reach = 4",
+          "c": "green"
+        },
+        {
+          "hl": "a",
+          "i": [
+            3,
+            4
+          ],
+          "c": "green"
+        },
+        {
+          "new": "tag",
+          "id": "ok",
+          "text": "4 \u2265 last index  \u2192  true",
+          "c": "green",
+          "y": 0.6,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/bb5e5e46eb7e60ea.wav",
+      "duration": 8.325
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Now three, two, one, zero, four. Reach goes three, three, three, three. At index four, i is beyond reach. Stuck. False.",
+      "do": [
+        {
+          "out": [
+            "a",
+            "p",
+            "ok"
+          ]
+        },
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            3,
+            2,
+            1,
+            0,
+            4
+          ],
+          "y": 3.2
+        },
+        {
+          "new": "ptr",
+          "id": "q",
+          "on": "b",
+          "i": 0,
+          "name": "i"
+        },
+        {
+          "update": "r",
+          "text": "reach = 3",
+          "c": "yellow",
+          "at": 0.25
+        },
+        {
+          "move": "q",
+          "i": 1,
+          "rt": 0.3
+        },
+        {
+          "move": "q",
+          "i": 2,
+          "rt": 0.3
+        },
+        {
+          "move": "q",
+          "i": 3,
+          "rt": 0.3
+        },
+        {
+          "move": "q",
+          "i": 4,
+          "at": 0.7
+        },
+        {
+          "hl": "b",
+          "i": 4,
+          "c": "red"
+        },
+        {
+          "update": "r",
+          "text": "4 > reach 3  \u2192  false",
+          "c": "red"
+        }
+      ],
+      "audio_path": "audio/9f3171ea753e451a.wav",
+      "duration": 9.7
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "In code: reach starts at zero. For each index, if it's past reach, return false.",
+      "do": [
+        {
+          "heading": "Optimal: greedy"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "reach = 0\nfor i, x in enumerate(nums):\n  if i > reach: return False\n  reach = max(reach, i + x)\nreturn True",
+          "y": 2.8,
+          "size": 26
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/ea59a7477a99d913.wav",
+      "duration": 6.35
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Otherwise extend reach. If the loop finishes, the end was reachable.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 3
+        },
+        {
+          "focus": "c",
+          "i": 4,
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/b5a62f61437510bb.wav",
+      "duration": 5.3
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of n. Space O of one.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": 0.4,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/d88df95d8704e973.wav",
+      "duration": 2.9
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: assuming the end is always reachable, what's the minimum number of jumps?",
+      "audio_path": "audio/d993fd0bb5dedbb0.wav",
+      "duration": 5.875
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: think of BFS levels, tracked greedily. Comment below... next up, Merge Intervals.",
+      "audio_path": "audio/bb8e98d8042dcc31.wav",
+      "duration": 6.5
+    }
+  ]
+}

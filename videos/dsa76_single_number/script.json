@@ -1,0 +1,398 @@
+{
+  "title": "Single Number (LeetCode 136)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 76,
+    "lc": 136,
+    "title": "Single Number",
+    "topic": "Bit Manipulation",
+    "diff": "Easy",
+    "hook": "XOR cancels pairs",
+    "follow": "Every number appears THREE times\nexcept one. (Single Number II)",
+    "hint": "count each bit mod 3",
+    "next": "Number of 1 Bits (LeetCode 191)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode one thirty six. Single Number.",
+      "speak": "LeetCode one thirty six... Single Number.",
+      "audio_path": "audio/e6f9da0e5147f79d.wav",
+      "duration": 3.625
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to Bit Manipulation. One operator, XOR, solves this in a single line.",
+      "audio_path": "audio/edab20c052c0e926.wav",
+      "duration": 6.825
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "Every number in the array appears exactly twice, except for one. Find that one. Use linear time and constant extra space.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            4,
+            1,
+            2,
+            1,
+            2
+          ],
+          "y": 3.3
+        },
+        {
+          "new": "tag",
+          "id": "c",
+          "text": "O(n) time, O(1) space",
+          "c": "red",
+          "y": 2.0,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/138f8ccab068a144.wav",
+      "duration": 9.575
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "One and two appear twice. Four appears once. The answer is four.",
+      "do": [
+        {
+          "hl": "a",
+          "i": [
+            1,
+            3
+          ],
+          "c": "blue",
+          "at": 0.1
+        },
+        {
+          "hl": "a",
+          "i": [
+            2,
+            4
+          ],
+          "c": "purple",
+          "at": 0.3
+        },
+        {
+          "hl": "a",
+          "i": 0,
+          "c": "green",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/7b02d60a0d1e65d7.wav",
+      "duration": 5.025
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "The obvious way: count each number in a hash map, then return the one with count one.",
+      "do": [
+        {
+          "heading": "Brute force: count"
+        },
+        {
+          "new": "map",
+          "id": "m",
+          "title": "count",
+          "headers": [
+            "num",
+            "cnt"
+          ],
+          "y": 3.6,
+          "values": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "at": 0.4
+        },
+        {
+          "flash": "m",
+          "k": 4,
+          "c": "green",
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/246cd4d7fde9fc78.wav",
+      "duration": 6.225
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "That's O of n time, but O of n space. The problem wants constant space.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n)  \u2717",
+          "y": 0.6,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/450fe9ffbc604c10.wav",
+      "duration": 5.775
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "XOR compares bits: same bits give zero, different bits give one. Two key facts: x XOR x is zero, and x XOR zero is x.",
+      "do": [
+        {
+          "heading": "The idea: XOR"
+        },
+        {
+          "new": "eq",
+          "id": "e1",
+          "text": "x ^ x = 0",
+          "c": "red",
+          "y": 3.3,
+          "size": 40,
+          "at": 0.55
+        },
+        {
+          "new": "eq",
+          "id": "e2",
+          "text": "x ^ 0 = x",
+          "c": "green",
+          "y": 2.4,
+          "size": 40,
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/107eb8ac5eb96c6a.wav",
+      "duration": 11.2
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "And XOR doesn't care about order. So XOR everything together: every pair cancels to zero, and only the single number survives.",
+      "do": [
+        {
+          "new": "eq",
+          "id": "e3",
+          "text": "4^1^2^1^2 = 4^(1^1)^(2^2) = 4",
+          "c": "yellow",
+          "y": 1.2,
+          "size": 28,
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/2ae91b642b5a195a.wav",
+      "duration": 10.3
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "Start at zero. XOR four: one zero zero. XOR one: one zero one, five. XOR two: one one one, seven.",
+      "do": [
+        {
+          "heading": "Walkthrough in binary"
+        },
+        {
+          "new": "array",
+          "id": "a",
+          "values": [
+            4,
+            1,
+            2,
+            1,
+            2
+          ],
+          "y": 3.3
+        },
+        {
+          "new": "ptr",
+          "id": "p",
+          "on": "a",
+          "i": 0,
+          "name": "x",
+          "side": "down"
+        },
+        {
+          "new": "array",
+          "id": "b",
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "y": 0.9,
+          "name": "acc",
+          "index": false,
+          "c": "yellow"
+        },
+        {
+          "set": "b",
+          "i": 0,
+          "v": 1,
+          "at": 0.25
+        },
+        {
+          "move": "p",
+          "i": 1,
+          "at": 0.45
+        },
+        {
+          "set": "b",
+          "i": 2,
+          "v": 1
+        },
+        {
+          "move": "p",
+          "i": 2,
+          "at": 0.75
+        },
+        {
+          "set": "b",
+          "i": 1,
+          "v": 1
+        }
+      ],
+      "audio_path": "audio/3f95036c374ce74a.wav",
+      "duration": 9.6
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "XOR one: the last bit flips back, six. XOR two: the middle bit flips back, one zero zero. Four!",
+      "do": [
+        {
+          "move": "p",
+          "i": 3,
+          "at": 0.1
+        },
+        {
+          "set": "b",
+          "i": 2,
+          "v": 0
+        },
+        {
+          "move": "p",
+          "i": 4,
+          "at": 0.45
+        },
+        {
+          "set": "b",
+          "i": 1,
+          "v": 0
+        },
+        {
+          "hl": "b",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "c": "green",
+          "at": 0.8
+        },
+        {
+          "new": "tag",
+          "id": "r",
+          "text": "100\u2082 = 4",
+          "c": "green",
+          "y": -0.3
+        }
+      ],
+      "audio_path": "audio/14b9dd215a17e21d.wav",
+      "duration": 8.475
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "The code: start at zero and XOR every number in.",
+      "do": [
+        {
+          "heading": "Optimal: XOR everything"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "res = 0\nfor x in nums:\n  res ^= x\nreturn res",
+          "y": 2.8,
+          "size": 28
+        },
+        {
+          "focus": "c",
+          "i": [
+            0,
+            1,
+            2
+          ],
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/6466275f6c3b9395.wav",
+      "duration": 4.3
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Return what's left.",
+      "do": [
+        {
+          "focus": "c",
+          "i": 3
+        }
+      ],
+      "audio_path": "audio/7db3432f4e10c6fe.wav",
+      "duration": 2.025
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Time O of n. Space O of one. Exactly what was asked.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(1)",
+          "y": 0.8,
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/cf6d30c1d8704aa3.wav",
+      "duration": 4.675
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: what if every number appears three times, except one? XOR alone won't work.",
+      "audio_path": "audio/77431c24d3859d07.wav",
+      "duration": 6.575
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: count each bit position, modulo three. Comment below... next up, Number of One Bits.",
+      "audio_path": "audio/f86e7f3e14a42e4b.wav",
+      "duration": 6.675
+    }
+  ]
+}

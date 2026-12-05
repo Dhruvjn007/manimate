@@ -1,0 +1,433 @@
+{
+  "title": "Invert Binary Tree (LeetCode 226)",
+  "tts_provider": "local",
+  "format": "reel",
+  "dsa": {
+    "no": 32,
+    "lc": 226,
+    "title": "Invert Binary Tree",
+    "topic": "Trees",
+    "diff": "Easy",
+    "hook": "Swap children, recurse",
+    "follow": "Can you do it iteratively,\nwith a queue (level by level)?",
+    "hint": "pop a node, swap, push children",
+    "next": "Maximum Depth of Binary Tree (LeetCode 104)"
+  },
+  "segments": [
+    {
+      "id": "i1",
+      "scene": "Intro",
+      "text": "LeetCode two twenty six. Invert Binary Tree.",
+      "speak": "LeetCode two twenty six... Invert Binary Tree.",
+      "audio_path": "audio/bd0621f51ed694ee.wav",
+      "duration": 4.125
+    },
+    {
+      "id": "i2",
+      "scene": "Intro",
+      "text": "Welcome to the Trees section. We start with recursion in its purest form: solve the root, trust the children.",
+      "audio_path": "audio/95d084b8a65f5b4f.wav",
+      "duration": 7.125
+    },
+    {
+      "id": "q1",
+      "scene": "Question",
+      "text": "You get the root of a binary tree. Invert it, meaning mirror it left to right, and return the root.",
+      "do": [
+        {
+          "heading": "The question"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            4,
+            2,
+            7,
+            1,
+            3,
+            6,
+            9
+          ],
+          "y": 3.2,
+          "w": 5.6,
+          "lh": 1.0
+        }
+      ],
+      "audio_path": "audio/e2aa0b61f91742d6.wav",
+      "duration": 6.75
+    },
+    {
+      "id": "q2",
+      "scene": "Question",
+      "text": "Four stays on top. Two and seven swap sides. And on the bottom, one, three, six, nine becomes nine, six, three, one.",
+      "do": [
+        {
+          "new": "tree",
+          "id": "r",
+          "values": [
+            4,
+            7,
+            2,
+            9,
+            6,
+            3,
+            1
+          ],
+          "y": 0.2,
+          "w": 5.6,
+          "lh": 1.0,
+          "c": "green",
+          "at": 0.3
+        }
+      ],
+      "audio_path": "audio/1ea3fc29b0faf128.wav",
+      "duration": 9.075
+    },
+    {
+      "id": "b1",
+      "scene": "Brute",
+      "text": "A first idea: build a brand new mirrored tree. For each node, create a copy, whose left is the mirror of the original's right, and whose right is the mirror of the left.",
+      "do": [
+        {
+          "heading": "First idea: build a mirror copy"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            4,
+            2,
+            7
+          ],
+          "y": 3.0,
+          "w": 3.0,
+          "lh": 1.0,
+          "x": -1.8
+        },
+        {
+          "new": "tree",
+          "id": "r",
+          "values": [
+            4,
+            7,
+            2
+          ],
+          "y": 3.0,
+          "w": 3.0,
+          "lh": 1.0,
+          "x": 1.8,
+          "c": "green",
+          "at": 0.5
+        }
+      ],
+      "audio_path": "audio/f0f878714b92d6d1.wav",
+      "duration": 11.95
+    },
+    {
+      "id": "b2",
+      "scene": "Brute",
+      "text": "It's O of n time, but it allocates n new nodes: O of n extra space. We can do it in place.",
+      "do": [
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(n) new nodes",
+          "y": 1.0,
+          "at": 0.35
+        }
+      ],
+      "audio_path": "audio/beac976098ef16fc.wav",
+      "duration": 7.4
+    },
+    {
+      "id": "o1",
+      "scene": "OptimalIdea",
+      "text": "Here's the recursive thought. To invert a tree: swap the root's left and right children, then invert each subtree the same way.",
+      "do": [
+        {
+          "heading": "The idea: swap and recurse"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            4,
+            2,
+            7,
+            1,
+            3,
+            6,
+            9
+          ],
+          "y": 3.2,
+          "w": 5.6,
+          "lh": 1.0
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.35
+        },
+        {
+          "hl": "t",
+          "i": [
+            1,
+            2
+          ],
+          "c": "blue",
+          "at": 0.55
+        }
+      ],
+      "audio_path": "audio/2d2c208342843860.wav",
+      "duration": 8.3
+    },
+    {
+      "id": "o2",
+      "scene": "OptimalIdea",
+      "text": "Like flipping a photo. Flip the whole picture, and every small detail inside it ends up flipped too.",
+      "do": [
+        {
+          "new": "tag",
+          "id": "t2",
+          "text": "swap(left, right), then recurse",
+          "c": "yellow",
+          "y": 0.3,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/23c729765d629413.wav",
+      "duration": 7.025
+    },
+    {
+      "id": "w1",
+      "scene": "Walk",
+      "text": "At the root, four: swap two and seven. Now seven is on the left, with its children six and nine.",
+      "do": [
+        {
+          "heading": "Walkthrough"
+        },
+        {
+          "new": "tree",
+          "id": "t",
+          "values": [
+            4,
+            2,
+            7,
+            1,
+            3,
+            6,
+            9
+          ],
+          "y": 3.0,
+          "w": 5.6,
+          "lh": 1.1
+        },
+        {
+          "hl": "t",
+          "i": 0,
+          "c": "yellow",
+          "at": 0.15
+        },
+        {
+          "par": [
+            {
+              "set": "t",
+              "i": 1,
+              "v": 7
+            },
+            {
+              "set": "t",
+              "i": 2,
+              "v": 2
+            },
+            {
+              "set": "t",
+              "i": 3,
+              "v": 6
+            },
+            {
+              "set": "t",
+              "i": 4,
+              "v": 9
+            },
+            {
+              "set": "t",
+              "i": 5,
+              "v": 1
+            },
+            {
+              "set": "t",
+              "i": 6,
+              "v": 3
+            }
+          ],
+          "at": 0.35,
+          "rt": 0.8
+        }
+      ],
+      "audio_path": "audio/969d9230c3d566e2.wav",
+      "duration": 7.0
+    },
+    {
+      "id": "w2",
+      "scene": "Walk",
+      "text": "Recurse into seven: swap six and nine. Then into two: swap one and three.",
+      "do": [
+        {
+          "hl": "t",
+          "i": 1,
+          "c": "yellow",
+          "at": 0.1
+        },
+        {
+          "par": [
+            {
+              "set": "t",
+              "i": 3,
+              "v": 9
+            },
+            {
+              "set": "t",
+              "i": 4,
+              "v": 6
+            }
+          ],
+          "at": 0.3
+        },
+        {
+          "hl": "t",
+          "i": 2,
+          "c": "yellow",
+          "at": 0.6
+        },
+        {
+          "par": [
+            {
+              "set": "t",
+              "i": 5,
+              "v": 3
+            },
+            {
+              "set": "t",
+              "i": 6,
+              "v": 1
+            }
+          ],
+          "at": 0.8
+        }
+      ],
+      "audio_path": "audio/93864d0750d5b32d.wav",
+      "duration": 5.175
+    },
+    {
+      "id": "w3",
+      "scene": "Walk",
+      "text": "The leaves have no children, so recursion stops there. The tree is fully mirrored.",
+      "do": [
+        {
+          "hl": "t",
+          "i": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "c": "green",
+          "at": 0.6
+        }
+      ],
+      "audio_path": "audio/f1db12a35f211527.wav",
+      "duration": 5.9
+    },
+    {
+      "id": "p1",
+      "scene": "Code",
+      "text": "The code is four lines. If the node is empty, return. Otherwise swap the children.",
+      "do": [
+        {
+          "heading": "Optimal: recursive swap"
+        },
+        {
+          "new": "code",
+          "id": "c",
+          "code": "def invert(root):\n  if not root: return None\n  root.left, root.right = root.right, root.left\n  invert(root.left)\n  invert(root.right)\n  return root",
+          "y": 2.8,
+          "size": 24
+        },
+        {
+          "focus": "c",
+          "i": 1,
+          "at": 0.4
+        },
+        {
+          "focus": "c",
+          "i": 2,
+          "at": 0.75
+        }
+      ],
+      "audio_path": "audio/493ab216327d763c.wav",
+      "duration": 6.775
+    },
+    {
+      "id": "p2",
+      "scene": "Code",
+      "text": "Then invert both subtrees, and return the root.",
+      "do": [
+        {
+          "focus": "c",
+          "i": [
+            3,
+            4
+          ]
+        },
+        {
+          "focus": "c",
+          "i": 5,
+          "at": 0.65
+        }
+      ],
+      "audio_path": "audio/71b97e2d83961ef1.wav",
+      "duration": 3.05
+    },
+    {
+      "id": "p3",
+      "scene": "Code",
+      "text": "Every node is visited once: O of n time. The recursion stack is as deep as the tree: O of h space.",
+      "do": [
+        {
+          "unfocus": "c"
+        },
+        {
+          "new": "complexity",
+          "id": "cx",
+          "time": "O(n)",
+          "space": "O(h)",
+          "y": 0.0,
+          "at": 0.4
+        }
+      ],
+      "audio_path": "audio/b0152c5c061521a0.wav",
+      "duration": 7.95
+    },
+    {
+      "id": "f1",
+      "scene": "FollowUp",
+      "text": "Follow-up: can you invert the tree iteratively, using a queue, level by level?",
+      "audio_path": "audio/50955ad8b0da5982.wav",
+      "duration": 6.025
+    },
+    {
+      "id": "f2",
+      "scene": "FollowUp",
+      "text": "Hint: pop a node, swap its children, push them. Comment your code... next up, Maximum Depth of Binary Tree.",
+      "audio_path": "audio/1d2f5116520b6ad6.wav",
+      "duration": 8.025
+    }
+  ]
+}

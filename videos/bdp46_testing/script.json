@@ -1,0 +1,80 @@
+{
+  "title": "Testing backend code: unit vs integration",
+  "tts_provider": "local",
+  "format": "reel",
+  "segments": [
+    {
+      "id": "h1",
+      "scene": "Hook",
+      "text": "Friday evening, someone tweaks the coupon code. Now the flat hundred coupon gives a thousand rupees off. Nobody notices until Monday's finance report.",
+      "audio_path": "audio/8220579f6cb36d73.wav",
+      "duration": 11.625
+    },
+    {
+      "id": "u1",
+      "scene": "Unit",
+      "text": "A unit test checks one small piece of logic on its own. Here: apply coupon, with a five hundred rupee order, and flat hundred.",
+      "audio_path": "audio/fd9cd368714b929f.wav",
+      "duration": 9.325
+    },
+    {
+      "id": "u2",
+      "scene": "Unit",
+      "text": "Expect four hundred. No database, no network, no server. It runs in a few milliseconds, so you can have thousands of them.",
+      "audio_path": "audio/fb11d9008d706093.wav",
+      "duration": 8.95
+    },
+    {
+      "id": "i1",
+      "scene": "Integration",
+      "text": "An integration test checks that the pieces work together. It sends a real HTTP request to post slash orders, through routing, validation and the database.",
+      "speak": "An integration test checks that the pieces work together. It sends a real H T T P request to post slash orders, through routing, validation and the database.",
+      "audio_path": "audio/dae491f5895330b5.wav",
+      "duration": 11.825
+    },
+    {
+      "id": "i2",
+      "scene": "Integration",
+      "text": "Then it checks the response status is 201, and that the order row really exists in the test database. Slower, but it catches the bugs between pieces.",
+      "speak": "Then it checks the response status is two oh one, and that the order row really exists in the test database. Slower, but it catches the bugs between pieces.",
+      "audio_path": "audio/8e7536d1362604ff.wav",
+      "duration": 11.25
+    },
+    {
+      "id": "p1",
+      "scene": "Pyramid",
+      "text": "The usual balance is a pyramid. Lots of fast unit tests at the bottom, fewer integration tests in the middle, and a handful of slow end to end tests at the top.",
+      "audio_path": "audio/f68e5b529630f837.wav",
+      "duration": 11.825
+    },
+    {
+      "id": "m1",
+      "scene": "Fakes",
+      "text": "What about outside services? Fake the payment gateway, you don't want real charges in tests. But for the database, use a real Postgres in a throwaway Docker container. Fake databases hide real bugs.",
+      "audio_path": "audio/fbd7b6569f180431.wav",
+      "duration": 13.85
+    },
+    {
+      "id": "f1",
+      "scene": "Failure",
+      "text": "Watch out for flaky tests that pass or fail at random, usually from shared data, the clock, or test order. They teach the team to ignore red builds.",
+      "audio_path": "audio/f148ec578a8fffca.wav",
+      "duration": 11.225
+    },
+    {
+      "id": "f2",
+      "scene": "Failure",
+      "text": "Test behaviour, not internal details, so refactoring doesn't break everything. And a hundred percent coverage means nothing if the assertions are weak.",
+      "audio_path": "audio/c70927c60a461032.wav",
+      "duration": 11.0
+    },
+    {
+      "id": "o1",
+      "scene": "Outro",
+      "text": "Recap: unit tests check logic fast, integration tests check the pieces together, keep a pyramid, and kill flaky tests quickly. Next up: the CI CD pipeline, visualized. Follow for part forty seven.",
+      "speak": "Recap: unit tests check logic fast, integration tests check the pieces together, keep a pyramid, and kill flaky tests quickly. Next up: the C I C D pipeline, visualized. Follow for part forty seven.",
+      "audio_path": "audio/b3aaaf4e1d73e06f.wav",
+      "duration": 15.45
+    }
+  ]
+}
